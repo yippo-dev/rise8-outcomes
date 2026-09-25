@@ -25,9 +25,9 @@ Developers and the customer (the program office and leadership who fund the work
 
 ## Glossary
 
-- **OPSCAP.** The unit's ability to perform its assigned mission.
-- **SYSCAP.** The condition of a specific system the unit operates.
-- **Reportable.** Anything whose status a unit reports: the unit's OPSCAP, or the SYSCAP of one of its systems. Each reportable has its own status levels, timing standard and classification.
+- **Reportable.** Anything whose status a unit reports. Every reportable is either OPSCAP or SYSCAP, and a unit may have several of each (see A24). Each reportable has its own status levels, timing standard and classification.
+- **OPSCAP.** Operational capability: a kind of reportable for a unit's ability to perform an assigned mission.
+- **SYSCAP.** System capability: a kind of reportable for the condition of a system the unit operates.
 - **Status level.** One of Fully Mission Capable (FMC), Partially Mission Capable (PMC), Not Mission Capable (NMC) or Standby. Each reportable allows its own set: some have no Standby, some have no PMC, and some have no NMC. The criteria for each level are classified. The reporter applies them, and they never appear in this repo.
 - **Status change.** A change in one reportable's status, recorded by the unit reporter. It holds the reportable, the new status level (one the reportable allows) and the time of incident. It has the same classification as its reportable.
 - **Time of incident.** When the status actually changed. It cannot be in the future.
