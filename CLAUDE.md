@@ -44,7 +44,10 @@ heading (`## Backlog N — <title>` in backlog.md, with case IDs such as `B1.3`)
    *Outcome reached*.
 7. **Test cases.** A table with the columns `ID | State | Given | When | Then`.
    Cover at least one **Success**, **Failure**, **Empty** and **In progress**
-   case. Give the inputs in *Given* and the observable output in *Then*.
+   case. When the story has a state the user can undo, such as a draft that is
+   dismissed, a subscription that is removed or a status that returns to FMC,
+   also cover a **Reverted** case: *Then* shows what is left once it is undone.
+   Give the inputs in *Given* and the observable output in *Then*.
 
 **One story, one outcome.** A story has one user, one problem and one user
 outcome. If its output solves a second problem, or its user outcome has a
@@ -62,7 +65,7 @@ markdown that Jira's editor converts on paste:
 - Don't use HTML, checkboxes (`- [ ]`), nested lists, footnotes, or line
   breaks and pipes inside table cells.
 - Each story must read on its own, starting from its `##` heading. A story may
-  point at another one ("see Story 4") but never depends on text outside it.
+  point at another one ("see Story 3") but never depends on text outside it.
 
 ## Writing rules
 
@@ -126,7 +129,8 @@ defines each column.
      withdrawn, and move the answer into the glossary or the story it affects.
      Rescore open rows the change affected, and re-sort.
    - Check every story in spec.md and backlog.md still has all seven parts, all
-     four test states, and exactly one problem and one user outcome.
+     four test states, a Reverted case for every state that can be undone, and
+     exactly one problem and one user outcome.
    - Delete tests that the change made redundant, or that no longer assert
      anything, and say why in the commit message.
 8. **Commit without being asked.** The message cites the story and test-case
@@ -136,7 +140,7 @@ defines each column.
 ## Tests
 
 - Every test-case row in spec.md becomes at least one automated test, and the
-  test cites its ID (for example `Story 4 — 4.2`). Backlog cases get no tests
+  test cites its ID (for example `Story 3 — 3.2`). Backlog cases get no tests
   until their story moves into spec.md.
 - Names are sentences about one behaviour, and assertion messages say in plain
   English what went wrong.

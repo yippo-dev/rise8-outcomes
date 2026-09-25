@@ -69,7 +69,7 @@ The subscriber's picture of capability stays current, and fewer decisions rest o
 | B2.1 | Success | Every reportable of Unit A was reported within its interval | The board is viewed | Nothing of Unit A's is marked Overdue |
 | B2.2 | Failure | System 1 and System 2 of Unit A have different intervals. System 1's last report is older than its interval, and System 2's is not | The board is viewed | System 1 is marked Overdue with the time of its last report. System 2 is not |
 | B2.3 | In progress | A reportable of Unit A is close to its due time | The reporter signs in | The reporter sees a reminder naming the reportable and the time its report is due |
-| B2.4 | Success | Unit A's System 1 is Overdue | Unit A submits a report | The Overdue mark clears |
+| B2.4 | Reverted | Unit A's System 1 is Overdue | Unit A submits a report | The Overdue mark clears |
 | B2.5 | Empty | A reportable has no reporting interval set | The board is viewed | It is never marked Overdue |
 
 ---
@@ -104,3 +104,38 @@ Fewer confirmation calls and duplicate reports, so subscribers see each change o
 | B3.2 | Failure | Warp Core Secret cannot be reached | The reporter submits | The report shows "Not published yet" and that it is being retried |
 | B3.3 | In progress | The reporter has submitted, and Warp Core Secret has not yet confirmed it | The reporter views the report | It shows "Publishing" until the dataset confirms it, then "Published" with the time |
 | B3.4 | Empty | Unit A has not submitted any reports | The reporter opens its reports | The page says there are no submitted reports |
+
+---
+
+## Backlog 4 — Be alerted when a unit degrades
+
+**As a** watch officer, **I want** to be alerted as soon as the status of a unit I follow drops, **so that** I can act before it affects the mission.
+
+**Problem**
+A degradation is only noticed when someone reads the latest report or takes a call. On a busy floor, a drop from FMC to NMC can sit unseen.
+
+**Output**
+- An alert for every subscriber following the unit when a submitted report lowers the level of any reportable, from FMC to PMC or NMC, or from PMC to NMC. It shows the unit, the reportable, the old and new level, the reason and the ETRO.
+- The alert stays until a watch officer on that watch floor clears it. Clearing it affects only that watch floor (see A8).
+
+**User outcome**
+The watch officer learns about a degradation from the product, not from a phone call, and starts their response straight away.
+
+**Impact**
+Less time between a capability loss and a command response.
+
+**Validation signal**
+- *Problem is real:* for past degradations, compare the time of the change with the time a command acted on it.
+- *Output works:* every drop in level raises an alert for every subscriber following the unit, and for nobody else.
+- *Outcome reached:* the time from a published drop to a command's response shortens.
+
+**Test cases**
+
+| ID | State | Given | When | Then |
+|---|---|---|---|---|
+| B4.1 | Success | CSpOC follows Unit A and NSDC does not. System 1 is at FMC | A report sets System 1 to NMC | CSpOC gets an alert showing Unit A, System 1, FMC to NMC, the reason and the ETRO. NSDC gets no alert |
+| B4.2 | Reverted | Unit A, System 1 at NMC | A report sets System 1 back to FMC | The board updates. It raises a notice, not an alert |
+| B4.3 | Empty | Unit A, System 1 at PMC | A report keeps System 1 at PMC with a new ETRO | No alert. The board shows the new ETRO |
+| B4.4 | In progress | An alert is raised | Nobody has cleared it yet | It stays visible and shows how long it has been waiting |
+| B4.5 | Failure | The watch officer's session is closed when the alert is raised | They next sign in | The alert is waiting for them |
+| B4.6 | In progress | Unit A's reporter has drafted a change of System 1 from FMC to NMC but not submitted it | The watch officer views the board | No alert is raised, and System 1 still shows FMC |

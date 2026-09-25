@@ -27,7 +27,7 @@ Developers and the customer (the program office and leadership who fund the work
 - **Time of incident.** When the status actually changed. It cannot be in the future.
 - **Status report.** One status change as the unit reports it, with a reason and an ETRO if the new level is PMC or NMC. The flow is always status change, then draft, then submission: recording a status change drafts a report, and submitting the report publishes it.
 - **Correction.** A new status report that replaces a published one it points at. The report it corrects is never changed.
-- **Draft.** A status report that has not been submitted. It is never published, so subscribers never see it. The reporter submits or discards it.
+- **Draft.** A status report that has not been submitted. It is never published, so subscribers never see it. The reporter submits or dismisses it.
 - **Waiting period.** The time a unit may deliberately wait between a status change and submitting its report, so that a change that turns out to be a false positive never reaches a subscriber.
 - **ETRO.** Estimated time to return operational: when the unit expects the capability to be restored.
 - **Change-reporting time.** How soon after an incident a unit must report the change in status. It varies by reportable. The strictest is about 5 minutes.
@@ -36,7 +36,7 @@ Developers and the customer (the program office and leadership who fund the work
 - **Subscriber.** A command or other stakeholder that subscribes to units in the published dataset. Commands such as CSpOC and NSDC are the main subscribers, and others include HQ. Anyone cleared to see the data may subscribe.
 - **Unit page.** The page in the product for one unit. Every change to a unit's data is made on its page and scoped to that unit.
 - **Shared identity service.** The identity service, run outside this product and shared with other products, that says which units a user may change. Its spec is not in this repo.
-- **Unit permission.** A user's permission to change one unit's data on its unit page: recording status changes, changing, discarding and submitting drafts, submitting corrections and dismissing alerts. The shared identity service grants it unit by unit. A user may have it for several units, or for none. Reading a unit's data needs no unit permission.
+- **Unit permission.** A user's permission to change one unit's data on its unit page: recording status changes, changing, dismissing and submitting drafts, and submitting corrections. The shared identity service grants it unit by unit. A user may have it for several units, or for none. Reading a unit's data needs no unit permission.
 - **Network.** The product runs on SIPR, the SECRET network. A one-way diode carries the published dataset up to the TOP SECRET network. Nothing comes back down through it.
 
 ## How to read a story
@@ -46,7 +46,7 @@ Developers and the customer (the program office and leadership who fund the work
 - **User outcome.** How the user's behaviour or ability changes once they use the output.
 - **Impact.** The mission result.
 - **Validation signal.** The data that shows whether the problem is real and the output is working.
-- **Test cases.** Inputs and expected results for the success, failure, empty and in-progress states.
+- **Test cases.** Inputs and expected results for the success, failure, empty and in-progress states, and the reverted state when something can be undone.
 
 ---
 
@@ -114,7 +114,7 @@ Any cleared command or stakeholder can get a unit's status without extra work fr
 |---|---|---|---|---|
 | 2.1 | Success | Unit A publishes to the dataset, and the CSpOC watch officer does not follow it | They subscribe to Unit A | Unit A appears on their board with its latest report |
 | 2.2 | Success | Watch officers at CSpOC and NSDC both follow Unit A | Unit A submits a report | Both see the same report |
-| 2.3 | Success | The CSpOC watch officer follows Unit A | They unsubscribe | Unit A leaves their board and raises no more alerts for them. Unit A's reporting is unchanged |
+| 2.3 | Reverted | The CSpOC watch officer follows Unit A | They unsubscribe | Unit A leaves their board. Unit A's reporting is unchanged |
 | 2.4 | Failure | The subscription cannot be saved | The watch officer subscribes to Unit A | They are told it was not saved, and their board is unchanged |
 | 2.5 | Empty | No unit has published to the dataset yet | The watch officer opens the unit list | The list says no units are publishing yet |
 | 2.6 | In progress | The watch officer has just subscribed to Unit A | Unit A's latest report is still loading | Unit A is shown as loading, not as having no status |
@@ -154,41 +154,7 @@ Commanders make tasking and defence decisions on current capability, sooner.
 | 3.5 | Failure | The board loses its connection | The watch officer is viewing it | A banner shows that the board is disconnected and when it last updated. Data is not shown as current |
 | 3.6 | In progress | A followed unit has a draft that is not submitted | The watch officer views the board | The draft is not shown. The unit's last published report is |
 | 3.7 | Empty | A followed unit has never reported | The watch officer opens the board | The unit is listed as "No report received", not left off |
-
----
-
-## Story 4 — Be alerted when a unit degrades
-
-**As a** watch officer, **I want** to be alerted as soon as the status of a unit I follow drops, **so that** I can act before it affects the mission.
-
-**Problem**
-A degradation is only noticed when someone reads the latest report or takes a call. On a busy floor, a drop from FMC to NMC can sit unseen.
-
-**Output**
-- An alert for every subscriber following the unit when a submitted report lowers the level of any reportable, from FMC to PMC or NMC, or from PMC to NMC. It shows the unit, the reportable, the old and new level, the reason and the ETRO.
-- The alert stays until someone on that watch floor who has unit permission for the unit dismisses it (see Story 6).
-
-**User outcome**
-The watch officer learns about a degradation from the product, not from a phone call, and starts their response straight away.
-
-**Impact**
-Less time between a capability loss and a command response.
-
-**Validation signal**
-- *Problem is real:* for past degradations, compare the time of the change with the time a command acted on it.
-- *Output works:* every drop in level raises an alert for every subscriber following the unit, and for nobody else.
-- *Outcome reached:* the time from a published drop to a command's response shortens.
-
-**Test cases**
-
-| ID | State | Given | When | Then |
-|---|---|---|---|---|
-| 4.1 | Success | CSpOC follows Unit A and NSDC does not. System 1 is at FMC | A report sets System 1 to NMC | CSpOC gets an alert showing Unit A, System 1, FMC to NMC, the reason and the ETRO. NSDC gets no alert |
-| 4.2 | Success | Unit A, System 1 at NMC | A report sets System 1 to FMC | The board updates. It raises a notice, not an alert |
-| 4.3 | Empty | Unit A, System 1 at PMC | A report keeps System 1 at PMC with a new ETRO | No alert. The board shows the new ETRO |
-| 4.4 | In progress | An alert is raised | Nobody has dismissed it yet | It stays visible and shows how long it has been waiting |
-| 4.5 | Failure | The watch officer's session is closed when the alert is raised | They next sign in | The alert is waiting for them |
-| 4.6 | In progress | Unit A's reporter has drafted a change of System 1 from FMC to NMC but not submitted it | The watch officer views the board | No alert is raised, and System 1 still shows FMC |
+| 3.8 | Reverted | The watch officer has filtered the board to NMC | They clear the filter | Every unit they follow is listed again |
 
 ---
 
@@ -236,7 +202,7 @@ Faster, better-supported after-action reviews, and trends that expose systems th
 If anyone who can see a unit's status could also change it, subscribers could not trust that a report came from someone allowed to make it. Some people act for several units and need to change each of them, while others act for none. We believe subscribers need this trust, but haven't confirmed it with users.
 
 **Output**
-- On each unit page, the product asks the shared identity service whether the user has unit permission before letting them record a status change, change or discard a draft, submit a report, submit a correction or dismiss one of the unit's alerts. The product keeps no permissions of its own.
+- On each unit page, the product asks the shared identity service whether the user has unit permission before letting them record a status change, change or dismiss a draft, submit a report or submit a correction. The product keeps no permissions of its own.
 - On a unit page where the user lacks unit permission, the data is read-only and the change controls are not offered.
 - If the identity service cannot be reached, every change is refused, and the data can still be read.
 
@@ -255,12 +221,13 @@ Subscribers can trust every report in the published dataset, because each one wa
 
 | ID | State | Given | When | Then |
 |---|---|---|---|---|
-| 6.1 | Success | The user has unit permission for Unit A and is on Unit A's page | They record a status change, change a draft, discard a draft, submit, submit a correction or dismiss an alert (one case each) | The action is allowed |
+| 6.1 | Success | The user has unit permission for Unit A and is on Unit A's page | They record a status change, change a draft, dismiss a draft, submit or submit a correction (one case each) | The action is allowed |
 | 6.2 | Success | The user has unit permission for Units A and B | They open each unit's page | Both pages offer the change controls |
 | 6.3 | Failure | The user has unit permission for Unit A only and is on Unit B's page | They try each change (one case each) | The change controls are not offered, a change sent anyway is refused, and Unit B's data is unchanged but still readable |
 | 6.4 | Empty | The user has no unit permission for any unit | They open any unit page | The page is read-only and says they have no unit permissions and how to request them from the identity service |
 | 6.5 | Failure | The identity service cannot be reached | The user tries to submit on Unit A's page | The submission is refused with a message that permissions cannot be checked. The draft is kept, and the data is still readable |
 | 6.6 | In progress | The user's unit permission for Unit A is removed while they have a draft open on Unit A's page | They submit | The submission is refused. The draft is kept and nothing is published |
+| 6.7 | Reverted | The user had unit permission for Unit A, and it has been removed | They open Unit A's page again | The page is read-only and offers no change controls |
 
 ---
 
@@ -275,8 +242,8 @@ Reporting every change the moment it happens floods the commands with changes th
 - On the unit page, the reporter records a status change: the reportable, its new status level and the time of incident. Only the levels that reportable allows are offered, and the time of incident cannot be in the future.
 - Recording a status change drafts a report. Nothing is published until the draft is submitted (see Story 1).
 - The draft shows how long it has been since the time of incident. The reporter can add a reason and an ETRO while they wait.
-- If the change proves to be a false positive, the reporter discards the draft and nothing is sent.
-- Only a user with unit permission for the unit may record a status change, or change or discard a draft (see Story 6).
+- If the change proves to be a false positive, the reporter dismisses the draft and nothing is sent.
+- Only a user with unit permission for the unit may record a status change, or change or dismiss a draft (see Story 6).
 
 **User outcome**
 The reporter holds each change until they have confirmed it, and submits only the ones that are real.
@@ -294,13 +261,13 @@ The commands get fewer false alarms, so they can trust and act on each report th
 | ID | State | Given | When | Then |
 |---|---|---|---|---|
 | 7.1 | Success | Unit A, System 1 at FMC | The reporter records a status change of System 1 to NMC, with a time of incident in the past | A draft holds the change and shows the time since the incident. Nothing is published |
-| 7.2 | Success | A draft sets System 1 to NMC, and System 1 recovers before the draft is submitted | The reporter discards the draft | Nothing is published, and no subscriber ever sees the change |
+| 7.2 | Reverted | A draft sets System 1 to NMC, and System 1 recovers before the draft is submitted | The reporter dismisses the draft | Nothing is published, and no subscriber ever sees the change |
 | 7.3 | Failure | The time of incident is later than now | The reporter records the status change | Recording is refused with a message that the time of incident cannot be in the future. No draft is made |
 | 7.4 | Failure | The reporter leaves out the reportable, the new level or the time of incident (one case each) | They record the status change | Recording is refused and the missing field is named. No draft is made |
 | 7.5 | Failure | System 2 allows no PMC level | The reporter records a status change of System 2 | PMC is not offered, and a status change that sets it anyway is refused with the levels System 2 allows |
 | 7.6 | Empty | A unit with no systems assigned | The reporter records a status change | Only OPSCAP is offered as the reportable, with a note that there are no systems to report and who to contact |
 | 7.7 | In progress | A draft is waiting to be submitted | The reporter leaves the page and comes back | The draft is still there, unpublished, and shows the time since the incident |
-| 7.8 | In progress | A draft for System 1 is waiting | The reporter records a status change for System 2 | A second draft is made. Each is submitted or discarded on its own |
+| 7.8 | In progress | A draft for System 1 is waiting | The reporter records a status change for System 2 | A second draft is made. Each is submitted or dismissed on its own |
 
 ---
 
@@ -336,3 +303,4 @@ Subscribers' picture of capability is put right quickly, with a clear record of 
 | 8.3 | Failure | A user tries to edit a published report directly | They save | The change is refused and they are pointed to "Submit a correction" |
 | 8.4 | Empty | Unit A has no published reports | The reporter opens Unit A's page | No "Submit a correction" is offered |
 | 8.5 | In progress | A correction has been drafted but not submitted | A subscriber views the board | They still see the original report |
+| 8.6 | Reverted | A correction has been drafted | The reporter dismisses it | Nothing is published, and subscribers still see the original report |
