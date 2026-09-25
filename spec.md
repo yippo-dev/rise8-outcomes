@@ -103,7 +103,7 @@ Every subscriber acts on the same, consistent picture of unit capability, and re
 Past status lives in inboxes, chat logs and overwritten spreadsheets. Rebuilding a timeline after an event is slow and incomplete.
 
 **Output**
-- A history for each unit, listing every report with its reportable, status, time of incident, report fields, the reporter and the publish time.
+- A history for each unit, listing every report with its reportable, status, time of incident, report fields and the reporter.
 - Reports are never edited in place. A correction (see Story 8) is listed as a new report linked to the one it corrects.
 - The history can be exported for after-action review.
 
@@ -122,7 +122,7 @@ Faster, better-supported after-action reviews, and trends that expose systems th
 
 | ID | State | Given | When | Then |
 |---|---|---|---|---|
-| 5.1 | Success | Unit A has submitted several reports | The watch officer opens Unit A's history | Every report is listed newest first, with reportable, status, time of incident, report fields, reporter and publish time |
+| 5.1 | Success | Unit A has submitted several reports | The watch officer opens Unit A's history | Every report is listed newest first, with reportable, status, time of incident, report fields and reporter |
 | 5.2 | Success | A reporter corrects an earlier report | The history is viewed | The original stays, and the correction is shown as a new report linked to it |
 | 5.3 | Success | A date range is chosen | The history is exported | The file holds exactly the reports in that range |
 | 5.4 | Empty | Unit B has never reported | Its history is opened | The page says there are no reports for Unit B |
