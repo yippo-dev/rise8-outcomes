@@ -10,7 +10,7 @@ This spec says who sends and receives those reports, what gets in their way toda
 
 ## What subscribers build
 
-Subscribers' own development teams integrate the published dataset into their products and build their own dashboards on it. Choosing which units to follow, showing their status on a board, alerting when a unit degrades, and flagging status that is overdue are theirs to build, so this spec has no stories for them.
+Subscribers' own development teams integrate the published dataset into their products and build their own dashboards on it. Choosing which units to follow, showing their status on a board, alerting when a unit degrades, flagging status that is overdue, and acknowledging a report are theirs to build, so this spec has no stories for them.
 
 ## Users
 
