@@ -287,14 +287,14 @@ Everyone cleared for a reportable gets the full picture from one place, and no r
 
 ## Story 10 — Record a status change
 
-**As a** unit reporter, **I want** to record a status change with just its reportable, new status and time of incident, and have mistakes caught as I enter them, **so that** every status change I record is valid for that reportable.
+**As a** unit reporter, **I want** to record a status change by choosing its reportable, new status and time of incident from only the valid options, **so that** every status change I record is valid for that reportable.
 
 **Problem**
 Today a reporter can send a status a reportable doesn't have, or a time of incident that cannot be right, and nobody notices until someone reads the report. A status change cannot be edited once it is recorded (see Story 8), so a mistake that gets through needs a new status change to fix it. We believe this, but haven't confirmed it with users.
 
 **Output**
-- On the unit page, the reporter records a status change: the reportable, its new status and the time of incident. All three are needed.
-- Only the statuses that reportable allows are offered, and the time of incident cannot be in the future.
+- On the unit page, the reporter selects a reportable, then its new status, then the time of incident.
+- Only the statuses that reportable allows are presented, and the time of incident cannot be in the future.
 - The status change takes the reportable's classification (see Story 9).
 - Recording a status change drafts a report (see Story 7).
 - Only a user with unit permission for the unit may record a status change (see Story 6).
@@ -314,9 +314,7 @@ Subscribers never see a status a reportable cannot have, or a time of incident i
 
 | ID | State | Given | When | Then |
 |---|---|---|---|---|
-| 10.1 | Success | Unit A, System 1 at FMC | The reporter records a status change of System 1 to NMC, with a time of incident in the past | The status change is recorded with System 1's classification, and a draft is made |
+| 10.1 | Success | Unit A, System 1 at FMC | The reporter selects System 1, chooses NMC and a time of incident in the past, and records the status change | The status change is recorded with System 1's classification, and a draft is made |
 | 10.2 | Failure | The time of incident is later than now | The reporter records the status change | Recording is refused with a message that the time of incident cannot be in the future. No draft is made |
-| 10.3 | Failure | The reporter leaves out the reportable, the new status or the time of incident (one case each) | They record the status change | Recording is refused and the missing field is named. No draft is made |
-| 10.4 | Failure | System 2 allows no PMC status | A status change that sets System 2 to PMC is sent anyway | It is refused with the statuses System 2 allows. No draft is made |
-| 10.5 | Empty | A unit with no systems assigned | The reporter records a status change | Only OPSCAP is offered as the reportable, with a note that there are no systems to report and who to contact |
-| 10.6 | In progress | The reporter has chosen System 2 but not yet a status | They choose the status | Only the statuses System 2 allows are offered |
+| 10.3 | Empty | Unit A has no reportables | The reporter opens Unit A's page | No reportables are listed, and no status change can be recorded |
+| 10.4 | In progress | System 2 allows FMC and NMC but no PMC, and the reporter has selected System 2 | They choose the status | Only FMC and NMC are presented |
