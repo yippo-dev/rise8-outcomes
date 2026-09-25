@@ -10,10 +10,14 @@ stories in spec.md come first. Code follows them.
 
 | file | holds |
 |---|---|
-| [spec.md](spec.md) | users, glossary, open questions, and the user stories with their test cases. Read it first |
-| [backlog.md](backlog.md) | stories we may build later, in the same format, not yet planned |
+| [spec.md](spec.md) | users, glossary, and the planned stories with their test cases. Read it first |
+| [backlog.md](backlog.md) | stories we may build later, in the same format. Not planned, and not tested |
+| [assumptions.md](assumptions.md) | what the spec takes as true without proof, scored by priority, and how each one was closed |
 | README.md | how a person sets up and runs the repo, once there is code |
 | CLAUDE.md | how we write stories, code and tests (this file) |
+
+A story lives in exactly one of spec.md or backlog.md. Anything the spec rests
+on that nobody has confirmed goes in assumptions.md, not in a story.
 
 Say each thing once, in the file that owns it. Define a term in the spec.md
 glossary and nowhere else. Never copy a number that the code or its fixtures
@@ -22,7 +26,7 @@ decide into spec.md or the README. A test works it out instead.
 ## Story format
 
 Every story has these parts, in this order, under its own `## Story N — <title>`
-heading:
+heading (`## Backlog N — <title>` in backlog.md, with case IDs such as `B1.3`):
 
 1. **As a / I want / so that**, in one sentence.
 2. **Problem.** The specific pain point, frustration or friction the user has.
@@ -66,16 +70,34 @@ markdown that Jira's editor converts on paste:
   choose what to follow. Tests and fixtures use placeholder values.
 - **Don't invent numbers.** Time limits and targets come from the governing
   reporting instruction or from the product owner. Until one is known, name it
-  (for example "the change-reporting time") and list the gap under **Open
-  questions** in spec.md.
+  (for example "the change-reporting time") and add the gap to assumptions.md.
 - **Frame assumptions as things to validate.** A problem we believe but haven't
   confirmed with users gets a *Problem is real* signal that would prove or
-  disprove it.
+  disprove it. Every other unconfirmed belief the spec rests on, including a
+  default we chose ourselves, gets a row in assumptions.md.
+
+## Assumptions format
+
+assumptions.md is one table with the columns `ID | Date opened | Assumption |
+Risk | Severity | Uncertainty | Priority | Date closed | Disposition`. Its header
+defines each column.
+
+- Write the assumption as a statement of what we currently take as true, not as
+  a question, and the risk as what goes wrong if it is false.
+- Priority is Severity × Uncertainty. Keep open rows first, sorted by priority,
+  highest first. Ties go to the higher severity, then the older date. Closed
+  rows follow, most recently closed first.
+- Never delete a row. Close it with the date and a disposition that says who
+  settled it and where the answer went.
+- IDs (`A1`, `A2`, …) are never reused or renumbered, so the table's order and
+  its IDs differ. Point at an assumption by ID ("see A3") from a story.
 
 ## Workflow
 
 1. **spec.md → failing test → code.** If a request conflicts with the spec,
-   change the spec first.
+   change the spec first. Build only stories in spec.md. To plan a backlog
+   story, move it to the end of spec.md as the next `Story N` and renumber its
+   cases.
 2. **Watch each new test fail on its own assertion**, against a stub that
    returns a wrong answer. An import error or a missing file doesn't count. A
    test that passes against the stub asserts nothing.
@@ -88,14 +110,17 @@ markdown that Jira's editor converts on paste:
    reason.
 6. **Update the README** only when something a person types or sees changes,
    and run every command you put in it.
-7. **Clean up every document before committing**: spec.md, README.md, this
-   file, and the tests' names, docstrings and comments.
+7. **Clean up every document before committing**: spec.md, backlog.md,
+   assumptions.md, README.md, this file, and the tests' names, docstrings and
+   comments.
    - Grep all of them for the terms the change touched, and fix every sentence
      it made false.
    - Merge repeats, and cut history except the case that motivated a rule.
-   - Reread **Open questions**. Close any that are answered, and move the answer
-     into the glossary or the story it affects.
-   - Check every story still has all seven parts and all four test states.
+   - Reread assumptions.md. Close any row that has been confirmed, disproved or
+     withdrawn, and move the answer into the glossary or the story it affects.
+     Rescore open rows the change affected, and re-sort.
+   - Check every story in spec.md and backlog.md still has all seven parts and
+     all four test states.
    - Delete tests that the change made redundant, or that no longer assert
      anything, and say why in the commit message.
 8. **Commit without being asked.** The message cites the story and test-case
@@ -105,13 +130,14 @@ markdown that Jira's editor converts on paste:
 ## Tests
 
 - Every test-case row in spec.md becomes at least one automated test, and the
-  test cites its ID (for example `Story 4 — 4.2`).
+  test cites its ID (for example `Story 4 — 4.2`). Backlog cases get no tests
+  until their story moves into spec.md.
 - Names are sentences about one behaviour, and assertion messages say in plain
   English what went wrong.
 - Use Arrange / Act / Assert. For several inputs, use a parametrized
   (table-driven) test with an ID per case, not a loop.
 - Prefer one check across every fixture to a test about a single fixture. Test
   a single fixture only for the rule it is the example of.
-- Mock only what crosses the system boundary, such as the network or the
-  clock. Fixtures are realistic but unclassified.
+- Mock only what crosses the system boundary, such as the network, the clock,
+  the shared identity service or Warp Core Secret. Fixtures are realistic but unclassified.
 - Break the code a test guards to prove the test has value.

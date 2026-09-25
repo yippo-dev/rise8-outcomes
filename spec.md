@@ -8,7 +8,7 @@ The product changes that. A unit publishes its status once, to the status datase
 
 This spec says who sends and receives those reports, what gets in their way today, what we will ship, and how we will know it worked.
 
-Each story is self-contained. Paste one story per Jira ticket, starting from its `##` heading. Ideas that are not yet planned are in [backlog.md](backlog.md).
+Each story is self-contained. Paste one story per Jira ticket, starting from its `##` heading. Stories that are not yet planned are in [backlog.md](backlog.md), and what the spec takes as true without proof is in [assumptions.md](assumptions.md).
 
 ## Users
 
@@ -33,17 +33,6 @@ Developers and the customer (the program office and leadership who fund the work
 - **Shared identity service.** The identity service, run outside this product and shared with other products, that says which units a user may change. Its spec is not in this repo.
 - **Unit permission.** A user's permission to change one unit's data on its unit page: its status levels, reports, corrections and alert dismissals. The shared identity service grants it unit by unit. A user may have it for several units, or for none. Reading a unit's data needs no unit permission.
 - **Network.** The product runs on SIPR, the SECRET network. A one-way diode carries the status dataset up to the TOP SECRET network. Nothing comes back down through it.
-
-## Open questions
-
-1. How does Standby rank against PMC and NMC when deciding whether a status has dropped (Story 4)? Does Standby need a reason and an ETRO?
-2. Where is the set of status levels each reportable allows kept, who maintains it, and how do changes reach the product?
-3. How much of the change-reporting time may the product itself use, from the moment a reporter submits to the moment a subscriber sees the report, including the trip across the diode?
-4. Who subscribes? The full list of subscribers is still being gathered.
-5. Do subscribers view the status dataset through the product's own board, or through their own tools in Foundry? On the TOP SECRET network, what do they view it with?
-6. Does a subscription belong to one watch officer or to their whole watch floor? Do subscribers follow whole units, or single reportables?
-7. Does the identity service grant one unit permission per unit, or separate permissions for changing status, submitting, correcting and dismissing?
-8. A watch officer at a command dismisses alerts about units they don't belong to. Do they get unit permission for those units? Does a dismissal clear the alert for them only, or for every subscriber?
 
 ## How to read a story
 

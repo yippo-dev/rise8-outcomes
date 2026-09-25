@@ -1,0 +1,25 @@
+# Assumptions
+
+What the spec takes as true without proof. The stories in [spec.md](spec.md) are built on them, and each one needs confirming with users, the product owner or the platform owners. Terms are defined in the spec.md glossary.
+
+- **Assumption.** Something taken for granted or accepted as true without formal proof.
+- **Risk.** A future uncertain event that, if it occurs, will have a negative impact if the assumption is wrong.
+- **Severity (1–3).** The degree or magnitude of impact if the risk actually occurs.
+- **Uncertainty (1–3).** The level of uncertainty or distrust we have in our data, assumptions or estimates.
+- **Priority.** Severity × Uncertainty.
+- **Date closed.** When the assumption was confirmed, disproved or withdrawn. Blank while it is open.
+- **Disposition.** How it closed: *Confirmed*, *Disproved* or *Withdrawn*, then who settled it and where the answer now lives in the spec. Blank while it is open.
+
+Open rows come first, sorted by priority, highest first. Ties go to the higher severity, then the older date. Closed rows follow, most recently closed first.
+
+| ID | Date opened | Assumption | Risk | Severity | Uncertainty | Priority | Date closed | Disposition |
+|---|---|---|---|---|---|---|---|---|
+| A3 | 2026-09-25 | The product takes only a small part of the change-reporting time, from submission to a subscriber seeing the report, including the trip across the diode. | Publishing through Warp Core Secret and the diode takes long enough that units miss the strictest change-reporting time of about 5 minutes. | 3 | 3 | 9 |  |  |
+| A5 | 2026-09-25 | Subscribers view the status dataset on the product's own board (Stories 2–4), on both SECRET and TOP SECRET. | Subscribers use their own Foundry tools instead, so we build a board nobody uses, and nothing exists to view status on TOP SECRET. | 3 | 3 | 9 |  |  |
+| A8 | 2026-09-25 | Command watch officers get unit permission for the units they follow, and a dismissal clears an alert only for their own watch floor. | Without that permission nobody at a command can dismiss an alert. If a dismissal clears the alert for every subscriber, one command hides a degradation from another. | 3 | 3 | 9 |  |  |
+| A7 | 2026-09-25 | The shared identity service grants one unit permission per unit, covering every change: status levels, submissions, corrections and dismissals. | The service has a separate permission for each action, and a user permitted only to dismiss alerts can publish a unit's status. | 3 | 2 | 6 |  |  |
+| A9 | 2026-09-25 | Refusing every change while the shared identity service is unreachable is acceptable (Story 6, case 6.5). | An identity service outage during an incident stops units reporting within the change-reporting time. | 3 | 2 | 6 |  |  |
+| A1 | 2026-09-25 | Moving into or out of Standby is not a drop in status, so it raises no alert, and Standby needs no reason or ETRO. | Subscribers treat a move to Standby as a loss of capability and miss it, or reporters cannot explain one. | 2 | 3 | 6 |  |  |
+| A2 | 2026-09-25 | The set of status levels each reportable allows is unclassified and can be kept in the product's own configuration. | The sets are owned or classified elsewhere, so the form offers the wrong levels and the configuration has to be rebuilt. | 2 | 3 | 6 |  |  |
+| A4 | 2026-09-25 | Commands such as CSpOC and NSDC, and HQ, are the main subscribers, and the watch officer stories meet their needs. The full list of subscribers is still being gathered. | Subscribers we don't know about yet need something different, and the stories miss them. | 2 | 2 | 4 |  |  |
+| A6 | 2026-09-25 | A subscription belongs to one watch officer and covers a whole unit. | Watch floors share one view and lose their subscriptions at shift change, or subscribers need to follow single reportables. | 2 | 2 | 4 |  |  |
