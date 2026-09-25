@@ -149,5 +149,5 @@ defines each column.
 - Prefer one check across every fixture to a test about a single fixture. Test
   a single fixture only for the rule it is the example of.
 - Mock only what crosses the system boundary, such as the network, the clock,
-  the shared identity service or Warp Core Secret. Fixtures are realistic but unclassified.
+  the shared identity service or publishing to the published dataset. Fixtures are realistic but unclassified.
 - Break the code a test guards to prove the test has value.

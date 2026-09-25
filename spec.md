@@ -31,12 +31,14 @@ Developers and the customer (the program office and leadership who fund the work
 - **Waiting period.** The time a unit may deliberately wait between a status change and submitting its report, so that a change that turns out to be a false positive never reaches a subscriber.
 - **ETRO.** Estimated time to return operational: when the unit expects the capability to be restored.
 - **Change-reporting time.** How soon after an incident a unit must report the change in status. It varies by reportable. The strictest is about 5 minutes.
-- **Warp Core Secret.** The Palantir Foundry platform on SIPR where the product publishes its data.
-- **Published dataset.** The dataset of status reports that the product publishes in Warp Core Secret. Units publish to it once, and never address a report to a particular command. It can go anywhere Warp Core data can go.
+- **Warp Core Secret.** The Palantir Foundry platform on SIPR where the product runs.
+- **Private dataset.** The product's internal dataset in Warp Core Secret. A submitted report is saved here first. Subscribers never see it.
+- **Published dataset.** The external-facing dataset of status reports in Warp Core Secret that subscribers consume. The product publishes each submitted report into it from the private dataset, so that changes inside the product don't affect subscribers. Units publish to it once, and never address a report to a particular command. It can go anywhere Warp Core data can go.
 - **Subscriber.** A command or other stakeholder that subscribes to units in the published dataset. Commands such as CSpOC and NSDC are the main subscribers, and others include HQ. Anyone cleared to see the data may subscribe.
 - **Unit page.** The page in the product for one unit. Every change to a unit's data is made on its page and scoped to that unit.
 - **Shared identity service.** The identity service, run outside this product and shared with other products, that says which units a user may change. Its spec is not in this repo.
 - **Unit permission.** A user's permission to change one unit's data on its unit page: recording status changes, changing, dismissing and submitting drafts, and submitting corrections. The shared identity service grants it unit by unit. A user may have it for several units, or for none. Reading a unit's data needs no unit permission.
+- **Product team.** The Rise8 team that builds and runs the product.
 - **Network.** The product runs on SIPR, the SECRET network. A one-way diode carries the published dataset up to the TOP SECRET network. Nothing comes back down through it.
 
 ## How to read a story
@@ -59,7 +61,7 @@ Today the reporter may re-send the same status to the command that has tactical 
 
 **Output**
 - The reporter submits a draft (see Story 7). A report whose level is PMC or NMC needs a reason and an ETRO before it can be submitted.
-- On submission, the report is added once to the published dataset in Warp Core Secret and carried across the diode to the TOP SECRET network. The reporter never addresses it to anyone.
+- On submission, the report is saved in the private dataset, published once to the published dataset, and carried across the diode to the TOP SECRET network. The reporter never addresses it to anyone.
 - Only a user with unit permission for the unit may submit (see Story 6).
 
 **User outcome**
@@ -80,9 +82,8 @@ Every subscriber acts on the same, consistent picture of unit capability, and re
 | 1.1 | Success | A draft sets System 1 of Unit A to NMC, with a reason and an ETRO | The reporter submits | The report appears in the published dataset once, with the reportable, status, time of incident, reason and ETRO |
 | 1.2 | Success | Unit A has submitted a report | A subscriber on the TOP SECRET network reads the dataset | The report arrives through the diode with the same content as on SECRET |
 | 1.3 | Failure | A draft sets OPSCAP to PMC with no reason or ETRO | The reporter submits | Submission is blocked and the missing fields are named. Nothing is published |
-| 1.4 | Failure | Warp Core Secret cannot be reached | The reporter submits | The report is not published yet. It is kept and retried, and is not lost |
+| 1.4 | In progress | Unit A has drafts for System 1 and System 2 | The reporter submits only the System 1 draft | Only the System 1 report is published. The System 2 draft stays unpublished |
 | 1.5 | Empty | Unit A has no drafts | The reporter opens Unit A's page | The page says there are no drafts, and nothing can be submitted |
-| 1.6 | In progress | A submitted report is waiting to be retried because Warp Core Secret could not be reached | Warp Core Secret can be reached again | The report appears in the published dataset exactly once |
 
 ---
 

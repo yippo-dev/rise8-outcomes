@@ -101,8 +101,8 @@ Fewer confirmation calls and duplicate reports, so subscribers see each change o
 | ID | State | Given | When | Then |
 |---|---|---|---|---|
 | B3.1 | Success | Unit A's report has been published | The reporter views it | It shows "Published" with the publish time |
-| B3.2 | Failure | Warp Core Secret cannot be reached | The reporter submits | The report shows "Not published yet" and that it is being retried |
-| B3.3 | In progress | The reporter has submitted, and Warp Core Secret has not yet confirmed it | The reporter views the report | It shows "Publishing" until the dataset confirms it, then "Published" with the time |
+| B3.2 | Failure | The report cannot be published to the published dataset | The reporter views the report | The report shows "Not published yet" and that it is being retried |
+| B3.3 | In progress | The reporter has submitted, and the report is not yet in the published dataset | The reporter views the report | It shows "Publishing" until the dataset confirms it, then "Published" with the time |
 | B3.4 | Empty | Unit A has not submitted any reports | The reporter opens its reports | The page says there are no submitted reports |
 
 ---
@@ -139,3 +139,39 @@ Less time between a capability loss and a command response.
 | B4.4 | In progress | An alert is raised | Nobody has cleared it yet | It stays visible and shows how long it has been waiting |
 | B4.5 | Failure | The watch officer's session is closed when the alert is raised | They next sign in | The alert is waiting for them |
 | B4.6 | In progress | Unit A's reporter has drafted a change of System 1 from FMC to NMC but not submitted it | The watch officer views the board | No alert is raised, and System 1 still shows FMC |
+
+---
+
+## Backlog 5 — Get my report published even when publishing fails
+
+**As a** unit reporter, **I want** the product to keep trying to publish my report if publishing fails, and to get it fixed if it keeps failing, **so that** my report still reaches subscribers, especially the command, without my submitting it again.
+
+**Problem**
+A submitted report is saved in the private dataset and then published to the published dataset. If publishing fails, the reporter has no way to know it or fix it, so the command may never see the change. We don't know how publishing fails today, or whether the platform lets us detect and retry a failure (see A14).
+
+**Output**
+- If a submitted report cannot be published, the product keeps retrying on the reporter's behalf. The report stays in the private dataset and is never lost.
+- If retrying keeps failing, the product team is notified with the report and the failure, so they can fix it and get the report to subscribers as soon as possible.
+- Reports for the same reportable are published in the order they were submitted, so a retried report never replaces a later one.
+
+**User outcome**
+The reporter submits once and returns to the incident, even when publishing fails. They don't re-submit or fall back to email, chat or phone.
+
+**Impact**
+A publishing fault doesn't stop a status change reaching the command, and it is fixed sooner.
+
+**Validation signal**
+- *Problem is real:* find out from the platform owners how and how often publishing to a Warp Core Secret dataset fails.
+- *Output works:* every submitted report reaches the published dataset exactly once, or the product team is notified.
+- *Outcome reached:* no report is re-submitted or sent through a side channel because publishing failed.
+
+**Test cases**
+
+| ID | State | Given | When | Then |
+|---|---|---|---|---|
+| B5.1 | Success | Publishing Unit A's report fails once | The product retries | The report appears in the published dataset exactly once. The reporter does nothing |
+| B5.2 | Failure | Publishing Unit A's report keeps failing | Retrying does not succeed | The product team is notified with the report and the failure. The report stays in the private dataset |
+| B5.3 | In progress | Unit A's report is being retried | A subscriber reads the published dataset | The report is not there yet, and Unit A's last published report is still shown |
+| B5.4 | In progress | An earlier report for System 1 is being retried | A later report for System 1 is submitted | Both are published in the order they were submitted, and the later one stays the latest |
+| B5.5 | Success | The product team has fixed a publishing fault | Publishing resumes | Every waiting report appears in the published dataset exactly once, in submission order |
+| B5.6 | Empty | Every report has been published | No publish fails | The product team gets no notification |
