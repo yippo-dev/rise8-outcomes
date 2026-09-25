@@ -31,8 +31,8 @@ Developers and the customer (the program office and leadership who fund the work
 - **Status level.** One of Fully Mission Capable (FMC), Partially Mission Capable (PMC), Not Mission Capable (NMC) or Standby. Each reportable allows its own set: some have no Standby, some have no PMC, and some have no NMC. The criteria for each level are classified. The reporter applies them, and they never appear in this repo.
 - **Status change.** A change in one reportable's status, recorded by the unit reporter. It holds the reportable, the new status level (one the reportable allows) and the time of incident. It has the same classification as its reportable.
 - **Time of incident.** When the status actually changed. It cannot be in the future.
-- **Status report.** One status change as the unit reports it. Its reportable, status and time of incident come from the status change and cannot be edited. The reporter adds the report fields, and every one is needed to submit. The flow is always status change, then draft, then submission: recording a status change drafts a report, and submitting the report publishes it.
-- **Report fields.** What the reporter adds to a status report: the status reason (why the reportable is at its status), the mission impact (how that affects the unit's mission), the actions taken (what the unit has done about it), the ETRO, and the report's classification.
+- **Status report.** One status change as the unit reports it. Its reportable, status and time of incident come from the status change and cannot be edited. The reporter adds the report fields, and every required one is needed to submit. The flow is always status change, then draft, then submission: recording a status change drafts a report, and submitting the report publishes it.
+- **Report fields.** What the reporter adds to a status report. Five are required: the status reason (why the reportable is at its status), the mission impact (how that affects the unit's mission), the actions taken (what the unit has done about it), the ETRO, and the report's classification. Any other report field is optional and may be left empty.
 - **Classification.** Every reportable has a predefined classification, and its status changes have the same one. It controls who may see the reportable, its status changes and its reports. A report also has its own classification, which the reporter sets as one of the report fields.
 - **Submission time.** When the reporter submitted the report. It is not always the publish time, because publishing can happen later.
 - **Correction.** A new status report that replaces a published one it points at. Everything but the status change can be corrected: the report fields, but not the reportable, status or time of incident. The report it corrects is never changed.
@@ -70,7 +70,7 @@ Developers and the customer (the program office and leadership who fund the work
 Today the reporter may re-send the same status to the command that has tactical control of the unit and then to each other stakeholder, such as HQ, each in its own format, by email, chat or phone. The report to the command with tactical control must meet the timing standard, at its strictest about 5 minutes, and every other copy uses some of that time. The copies can also disagree with each other.
 
 **Output**
-- The reporter submits a draft (see Story 7). Every report field must be filled in before it can be submitted.
+- The reporter submits a draft (see Story 7). Every required report field must be filled in before it can be submitted. Optional ones may be left empty.
 - On submission, the report is saved in the private dataset, published once to the published dataset, and carried across the diode to the TOP SECRET network. The reporter never addresses it to anyone.
 - Only a user with unit permission for the unit may submit (see Story 6).
 
@@ -89,11 +89,12 @@ Every subscriber acts on the same, consistent picture of unit capability, and re
 
 | ID | State | Given | When | Then |
 |---|---|---|---|---|
-| 1.1 | Success | A draft for a status change of System 1 of Unit A to NMC, with every report field filled in | The reporter submits | The report appears in the published dataset once, with the reportable, status and time of incident from the status change, every report field and the submission time |
+| 1.1 | Success | A draft for a status change of System 1 of Unit A to NMC, with every required report field filled in | The reporter submits | The report appears in the published dataset once, with the reportable, status and time of incident from the status change, its report fields and the submission time |
 | 1.2 | Success | Unit A has submitted a report | A subscriber on the TOP SECRET network reads the dataset | The report arrives through the diode with the same content as on SECRET |
 | 1.3 | Failure | A draft is missing the status reason, mission impact, actions taken, ETRO or classification (one case each) | The reporter submits | Submission is blocked and the missing field is named. Nothing is published |
 | 1.4 | In progress | Unit A has drafts for System 1 and System 2 | The reporter submits only the System 1 draft | Only the System 1 report is published. The System 2 draft stays unpublished |
 | 1.5 | Empty | Unit A has no drafts | The reporter opens Unit A's page | The page says there are no drafts, and nothing can be submitted |
+| 1.6 | Success | A draft has every required report field filled in and an optional report field left empty | The reporter submits | The report is published with the optional field empty |
 
 ---
 
@@ -236,7 +237,7 @@ Subscribers' picture of capability is put right quickly, and every mistake and i
 | ID | State | Given | When | Then |
 |---|---|---|---|---|
 | 8.1 | Success | Unit A published a report for System 1 with the wrong mission impact | The reporter submits a correction with the right mission impact | The correction is published, linked to the original. Subscribers see the corrected mission impact, and the original is unchanged |
-| 8.2 | Failure | A correction has an empty report field | The reporter submits it | Submission is blocked and the missing field is named. Nothing is published |
+| 8.2 | Failure | A correction has an empty required report field | The reporter submits it | Submission is blocked and the missing field is named. Nothing is published |
 | 8.3 | Failure | A user tries to edit a published report directly | They save | The change is refused and they are pointed to "Submit a correction" |
 | 8.4 | Empty | Unit A has no published reports | The reporter opens Unit A's page | No "Submit a correction" is offered |
 | 8.5 | In progress | A correction has been drafted but not submitted | A subscriber reads the published dataset | They still see the original report |
