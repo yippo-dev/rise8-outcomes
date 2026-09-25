@@ -29,6 +29,9 @@ Developers and the customer (the program office and leadership who fund the work
 - **Warp Core Secret.** The Palantir Foundry platform on SIPR where the product publishes its data.
 - **Status dataset.** The dataset of status reports that the product publishes in Warp Core Secret. Units publish to it once, and never address a report to a particular command. It can go anywhere Warp Core data can go.
 - **Subscriber.** A command or other stakeholder that subscribes to units in the status dataset. Commands such as CSpOC and NSDC are the main subscribers, and others include HQ. Anyone cleared to see the data may subscribe.
+- **Unit page.** The page in the product for one unit. Every change to a unit's data is made on its page and scoped to that unit.
+- **Shared identity service.** The identity service, run outside this product and shared with other products, that says which units a user may change. Its spec is not in this repo.
+- **Unit permission.** A user's permission to change one unit's data on its unit page: its status levels, reports, corrections and alert dismissals. The shared identity service grants it unit by unit. A user may have it for several units, or for none. Reading a unit's data needs no unit permission.
 - **Network.** The product runs on SIPR, the SECRET network. A one-way diode carries the status dataset up to the TOP SECRET network. Nothing comes back down through it.
 
 ## Open questions
@@ -39,6 +42,8 @@ Developers and the customer (the program office and leadership who fund the work
 4. Who subscribes? The full list of subscribers is still being gathered.
 5. Do subscribers view the status dataset through the product's own board, or through their own tools in Foundry? On the TOP SECRET network, what do they view it with?
 6. Does a subscription belong to one watch officer or to their whole watch floor? Do subscribers follow whole units, or single reportables?
+7. Does the identity service grant one unit permission per unit, or separate permissions for changing status, submitting, correcting and dismissing?
+8. A watch officer at a command dismisses alerts about units they don't belong to. Do they get unit permission for those units? Does a dismissal clear the alert for them only, or for every subscriber?
 
 ## How to read a story
 
@@ -61,6 +66,7 @@ Today the reporter may re-send the same status to the command that has tactical 
 **Output**
 - A status report form listing each of the unit's reportables. It opens with the last submitted levels, so the reporter changes only what changed.
 - Each reportable offers only the status levels it allows. PMC and NMC require a reason and an ETRO.
+- Only a user with unit permission for the unit may change or submit the form (see Story 6).
 - On submission, the report is published once to the status dataset in Warp Core Secret and carried across the diode to the TOP SECRET network. The reporter sees when it was published.
 
 **User outcome**
@@ -169,7 +175,7 @@ A degradation is only noticed when someone reads the latest report or takes a ca
 
 **Output**
 - An alert for every subscriber following the unit when a report lowers the level of any reportable, from FMC to PMC or NMC, or from PMC to NMC. It shows the unit, the reportable, the old and new level, the reason and the ETRO.
-- The alert stays until someone on that watch floor dismisses it.
+- The alert stays until someone on that watch floor who has unit permission for the unit dismisses it (see Story 6).
 
 **User outcome**
 The watch officer learns about a degradation from the product, not from a phone call, and starts their response straight away.
@@ -203,7 +209,7 @@ Past status lives in inboxes, chat logs and overwritten spreadsheets. Rebuilding
 
 **Output**
 - A history for each unit, listing every report with its levels, reason, ETRO, the reporter and the publish time.
-- Reports are never edited in place. A correction is a new report that points at the one it corrects.
+- Reports are never edited in place. A correction is a new report that points at the one it corrects. Submitting one needs unit permission for the unit (see Story 6).
 - The history can be exported for after-action review.
 
 **User outcome**
@@ -227,3 +233,39 @@ Faster, better-supported after-action reviews, and trends that expose systems th
 | 5.4 | Empty | Unit B has never reported | Its history is opened | The page says there are no reports for Unit B |
 | 5.5 | Failure | A user tries to change a published report | They save | The change is refused and they are pointed to "Submit a correction" |
 | 5.6 | In progress | A large export is being generated | The watch officer waits | Progress is shown, and the file is offered when it is ready |
+
+---
+
+## Story 6 — Change only the units I have permission for
+
+**As a** unit reporter or watch officer, **I want** to change the data of exactly the units I have permission for, **so that** I can act for each of my units and nobody without permission can change a unit's status.
+
+**Problem**
+If anyone who can see a unit's status could also change it, subscribers could not trust that a report came from someone allowed to make it. Some people act for several units and need to change each of them, while others act for none. We believe subscribers need this trust, but haven't confirmed it with users.
+
+**Output**
+- On each unit page, the product asks the shared identity service whether the user has unit permission before letting them change a status level, submit a report, submit a correction or dismiss one of the unit's alerts. The product keeps no permissions of its own.
+- On a unit page where the user lacks unit permission, the data is read-only and the change controls are not offered.
+- If the identity service cannot be reached, every change is refused, and the data can still be read.
+
+**User outcome**
+Users act for each of their units without asking someone else to do it. On other units' pages they read the data and cannot change it by mistake.
+
+**Impact**
+Subscribers can trust every report in the status dataset, because each one was made by someone permitted for that unit.
+
+**Validation signal**
+- *Problem is real:* ask subscribers whether they would act on a status without knowing who may submit it, and count the users who act for more than one unit.
+- *Output works:* every change in the status dataset was made by a user whom the identity service permitted for that unit at that time.
+- *Outcome reached:* no report is later disowned as made by someone without permission, and users with several units change each of them without help.
+
+**Test cases**
+
+| ID | State | Given | When | Then |
+|---|---|---|---|---|
+| 6.1 | Success | The user has unit permission for Unit A and is on Unit A's page | They change a status level, submit, submit a correction or dismiss an alert (one case each) | The action is allowed |
+| 6.2 | Success | The user has unit permission for Units A and B | They open each unit's page | Both pages offer the change controls |
+| 6.3 | Failure | The user has unit permission for Unit A only and is on Unit B's page | They try each change (one case each) | The change controls are not offered, a change sent anyway is refused, and Unit B's data is unchanged but still readable |
+| 6.4 | Empty | The user has no unit permission for any unit | They open any unit page | The page is read-only and says they have no unit permissions and how to request them from the identity service |
+| 6.5 | Failure | The identity service cannot be reached | The user tries to submit on Unit A's page | The submission is refused with a message that permissions cannot be checked. The draft is kept, and the data is still readable |
+| 6.6 | In progress | The user's unit permission for Unit A is removed while they have a draft open on Unit A's page | They submit | The submission is refused. The draft is kept and nothing is published |

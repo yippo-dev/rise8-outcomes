@@ -33,7 +33,7 @@ Fewer confirmation calls between units and commands, and a record of when each c
 |---|---|---|---|---|
 | B1.1 | Success | CSpOC follows Unit A, and Unit A publishes a report | The CSpOC watch officer acknowledges it | The reporter sees "Acknowledged by CSpOC" with the officer's name and the time |
 | B1.2 | In progress | CSpOC and NSDC follow Unit A, and only CSpOC has acknowledged | The reporter views the report | CSpOC shows as acknowledged. NSDC does not |
-| B1.3 | Failure | A user without acknowledge rights | They try to acknowledge | The action is refused and the report stays unacknowledged |
+| B1.3 | Failure | A user whom the shared identity service does not permit to acknowledge Unit A's reports | They try to acknowledge | The action is refused and the report stays unacknowledged |
 | B1.4 | Failure | A watch officer reads Unit A's report on the TOP SECRET network | They look for a way to acknowledge it | None is offered, and the reporter's view says that TOP SECRET subscribers cannot acknowledge |
 | B1.5 | Empty | Nobody has acknowledged the report | The reporter views it | The report says it has no acknowledgements yet |
 
