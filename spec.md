@@ -35,7 +35,8 @@ Developers and the customer (the program office and leadership who fund the work
 - **Report fields.** What the reporter adds to a status report: the status reason (why the reportable is at its status), the mission impact (how that affects the unit's mission), the actions taken (what the unit has done about it), the ETRO, and the report's classification.
 - **Classification.** Every reportable has a predefined classification, and its status changes have the same one. It controls who may see the reportable, its status changes and its reports. A report also has its own classification, which the reporter sets as one of the report fields.
 - **Submission time.** When the reporter submitted the report. It is not always the publish time, because publishing can happen later.
-- **Correction.** A new status report that replaces a published one it points at, with corrected report fields. The report it corrects is never changed.
+- **Correction.** A new status report that replaces a published one it points at. Everything but the status change can be corrected: the report fields, but not the reportable, status or time of incident. The report it corrects is never changed.
+- **Current status.** A reportable's status from its report with the latest time of incident. When two reports have the same time of incident, the one with the later submission time wins. No report is ever changed or hidden, so mistakes stay visible, and operators cannot cover them.
 - **Draft.** A status report that has not been submitted. It is never published, so subscribers never see it. The reporter submits or dismisses it.
 - **Waiting period.** The time a unit may deliberately wait between a status change and submitting its report, so that a change that turns out to be a false positive never reaches a subscriber.
 - **ETRO.** Estimated time to return operational: when the unit expects the capability to be restored.
@@ -219,19 +220,21 @@ The commands get fewer false alarms, so they can trust and act on each report th
 Today a wrong report can only be fixed with another email or call. Subscribers may miss the fix, or not know which version is right. We believe this, but haven't confirmed it with users.
 
 **Output**
-- From a published report, the reporter drafts a correction that points at it. The correction keeps the reportable, status and time of incident of the report it corrects, and the reporter corrects the report fields. A wrong status is fixed by recording a new status change instead (see Story 7).
-- The correction is submitted like any report (see Story 1). The report it corrects is never changed, and subscribers see the correction as the latest status.
+- From a published report, the reporter drafts a correction that points at it. They can correct every report field. The correction keeps the reportable, status and time of incident of the report it corrects, because those belong to the status change.
+- If the reportable, status or time of incident is wrong, the reporter records a new status change with the same time of incident, and submits its report (see Story 7).
+- The correction is submitted like any report (see Story 1). Nothing is ever changed or hidden, so the mistake stays visible next to its fix, and operators cannot cover a mistake.
+- The current status of each reportable comes from its report with the latest time of incident, and then the latest submission time, so a fix with the same time of incident replaces the mistake.
 - Only a user with unit permission for the unit may correct its reports (see Story 6).
 
 **User outcome**
 The reporter fixes a wrong report in the product instead of sending follow-up messages.
 
 **Impact**
-Subscribers' picture of capability is put right quickly, with a clear record of what was corrected and when.
+Subscribers' picture of capability is put right quickly, and every mistake and its fix stay on the record.
 
 **Validation signal**
 - *Problem is real:* count the follow-up messages that correct an earlier report over a sample period.
-- *Output works:* every correction points at the report it corrects, and the corrected report is unchanged.
+- *Output works:* every correction points at the report it corrects, no report is ever changed or hidden, and each reportable's current status matches the latest time of incident and then the latest submission time.
 - *Outcome reached:* corrections sent through email, chat or phone stop.
 
 **Test cases**
@@ -244,7 +247,9 @@ Subscribers' picture of capability is put right quickly, with a clear record of 
 | 8.4 | Empty | Unit A has no published reports | The reporter opens Unit A's page | No "Submit a correction" is offered |
 | 8.5 | In progress | A correction has been drafted but not submitted | A subscriber reads the published dataset | They still see the original report |
 | 8.6 | Reverted | A correction has been drafted | The reporter dismisses it | Nothing is published, and subscribers still see the original report |
-| 8.7 | Failure | A correction has been drafted | The reporter tries to change its reportable, status or time of incident (one case each) | The field cannot be edited, and they are pointed to recording a new status change |
+| 8.7 | Failure | A correction has been drafted | The reporter tries to change its reportable, status or time of incident (one case each) | The field cannot be edited, and they are pointed to recording a new status change with the same time of incident |
+| 8.8 | Success | Unit A published System 1 at NMC, but it was really at PMC | The reporter records a status change of System 1 to PMC with the same time of incident, and submits its report | Both reports stay visible. System 1's current status is PMC, because the new report has the same time of incident and a later submission time |
+| 8.9 | Success | System 1's latest report is FMC. A report of NMC with an earlier time of incident is submitted after it | The current status is worked out | System 1's current status stays FMC, because the FMC report has the later time of incident |
 
 ---
 
