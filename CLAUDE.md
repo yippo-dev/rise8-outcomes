@@ -46,6 +46,12 @@ heading (`## Backlog N — <title>` in backlog.md, with case IDs such as `B1.3`)
    Cover at least one **Success**, **Failure**, **Empty** and **In progress**
    case. Give the inputs in *Given* and the observable output in *Then*.
 
+**One story, one outcome.** A story has one user, one problem and one user
+outcome. If its output solves a second problem, or its user outcome has a
+second change in behaviour, or it serves a second kind of user, split it into
+its own story. Put the new story at the end with the next number, so the
+numbers of existing stories never change, and link the two with "see Story N".
+
 ## Jira formatting
 
 The user pastes one story at a time into a Jira Cloud text field. Keep to the
@@ -119,8 +125,8 @@ defines each column.
    - Reread assumptions.md. Close any row that has been confirmed, disproved or
      withdrawn, and move the answer into the glossary or the story it affects.
      Rescore open rows the change affected, and re-sort.
-   - Check every story in spec.md and backlog.md still has all seven parts and
-     all four test states.
+   - Check every story in spec.md and backlog.md still has all seven parts, all
+     four test states, and exactly one problem and one user outcome.
    - Delete tests that the change made redundant, or that no longer assert
      anything, and say why in the commit message.
 8. **Commit without being asked.** The message cites the story and test-case

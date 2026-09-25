@@ -23,7 +23,12 @@ Developers and the customer (the program office and leadership who fund the work
 - **SYSCAP.** The condition of a specific system the unit operates.
 - **Reportable.** Anything whose status a unit reports: the unit's OPSCAP, or the SYSCAP of one of its systems. Each reportable has its own status levels and change-reporting time.
 - **Status level.** One of Fully Mission Capable (FMC), Partially Mission Capable (PMC), Not Mission Capable (NMC) or Standby. Each reportable allows its own set: some have no Standby, some have no PMC, and some have no NMC. The criteria for each level are classified. The reporter applies them, and they never appear in this repo.
-- **Status report.** One submission from a unit. It holds a status level for each of the unit's reportables, and for any reportable at PMC or NMC, a reason and an ETRO.
+- **Status change.** A change in one reportable's status, recorded by the unit reporter. It holds the reportable, the new status level (one the reportable allows) and the time of incident.
+- **Time of incident.** When the status actually changed. It cannot be in the future.
+- **Status report.** One status change as the unit reports it, with a reason and an ETRO if the new level is PMC or NMC. The flow is always status change, then draft, then submission: recording a status change drafts a report, and submitting the report publishes it.
+- **Correction.** A new status report that replaces a published one it points at. The report it corrects is never changed.
+- **Draft.** A status report that has not been submitted. It is never published, so subscribers never see it. The reporter submits or discards it.
+- **Waiting period.** The time a unit may deliberately wait between a status change and submitting its report, so that a change that turns out to be a false positive never reaches a subscriber.
 - **ETRO.** Estimated time to return operational: when the unit expects the capability to be restored.
 - **Change-reporting time.** How soon after an incident a unit must report the change in status. It varies by reportable. The strictest is about 5 minutes.
 - **Warp Core Secret.** The Palantir Foundry platform on SIPR where the product publishes its data.
@@ -31,7 +36,7 @@ Developers and the customer (the program office and leadership who fund the work
 - **Subscriber.** A command or other stakeholder that subscribes to units in the status dataset. Commands such as CSpOC and NSDC are the main subscribers, and others include HQ. Anyone cleared to see the data may subscribe.
 - **Unit page.** The page in the product for one unit. Every change to a unit's data is made on its page and scoped to that unit.
 - **Shared identity service.** The identity service, run outside this product and shared with other products, that says which units a user may change. Its spec is not in this repo.
-- **Unit permission.** A user's permission to change one unit's data on its unit page: its status levels, reports, corrections and alert dismissals. The shared identity service grants it unit by unit. A user may have it for several units, or for none. Reading a unit's data needs no unit permission.
+- **Unit permission.** A user's permission to change one unit's data on its unit page: recording status changes, changing, discarding and submitting drafts, submitting corrections and dismissing alerts. The shared identity service grants it unit by unit. A user may have it for several units, or for none. Reading a unit's data needs no unit permission.
 - **Network.** The product runs on SIPR, the SECRET network. A one-way diode carries the status dataset up to the TOP SECRET network. Nothing comes back down through it.
 
 ## How to read a story
@@ -45,42 +50,40 @@ Developers and the customer (the program office and leadership who fund the work
 
 ---
 
-## Story 1 — Report once, publish to every subscriber
+## Story 1 — Report once, reach every subscriber
 
-**As a** unit reporter, **I want** to submit my unit's status once, **so that** every command and stakeholder that follows my unit gets the same report without my re-sending it.
+**As a** unit reporter, **I want** to submit each report once, **so that** every command and stakeholder that follows my unit gets the same report without my re-sending it.
 
 **Problem**
-Today the reporter may re-send the same status to the command that has tactical control of the unit and then to each other stakeholder, such as HQ, each in its own format, by email, chat or phone. After an incident the strictest change-reporting time is about 5 minutes, and every copy sent uses some of it. The copies can also disagree with each other.
+Today the reporter may re-send the same status to the command that has tactical control of the unit and then to each other stakeholder, such as HQ, each in its own format, by email, chat or phone. Every copy uses some of the change-reporting time, which at its strictest is about 5 minutes, and the copies can disagree with each other.
 
 **Output**
-- A status report form listing each of the unit's reportables. It opens with the last submitted levels, so the reporter changes only what changed.
-- Each reportable offers only the status levels it allows. PMC and NMC require a reason and an ETRO.
-- Only a user with unit permission for the unit may change or submit the form (see Story 6).
-- On submission, the report is published once to the status dataset in Warp Core Secret and carried across the diode to the TOP SECRET network. The reporter sees when it was published.
+- The reporter submits a draft (see Story 7). A report whose level is PMC or NMC needs a reason and an ETRO before it can be submitted.
+- On submission, the report is published once to the status dataset in Warp Core Secret and carried across the diode to the TOP SECRET network. The reporter never addresses it to anyone.
+- The reporter sees when it was published.
+- Only a user with unit permission for the unit may submit (see Story 6).
 
 **User outcome**
 The reporter submits one report and returns to the incident. They stop re-typing the same status into several channels.
 
 **Impact**
-Every subscriber acts on the same, consistent picture of unit capability. Units meet the change-reporting time, and reporting takes fewer operator hours.
+Every subscriber acts on the same, consistent picture of unit capability, and reporting takes fewer operator hours.
 
 **Validation signal**
 - *Problem is real:* shadow reporters during a status change, and record how many recipients and channels they use and the time from the incident to the last copy sent.
-- *Output works:* every submitted report appears in the status dataset once, with identical content on both networks, and every reportable accepts only its own levels.
-- *Outcome reached:* reporters stop sending status through side channels such as email and chat, and the time from incident to published report stays within the change-reporting time.
+- *Output works:* every submitted report appears in the status dataset once, with identical content on both networks.
+- *Outcome reached:* reporters stop sending status through side channels such as email and chat.
 
 **Test cases**
 
 | ID | State | Given | When | Then |
 |---|---|---|---|---|
-| 1.1 | Success | Unit A. OPSCAP FMC, System 1 FMC | The reporter submits | The report is published to the status dataset once, and the reporter sees "Published" with the time |
-| 1.2 | Success | Unit A reports OPSCAP PMC and System 1 NMC, each with a reason and an ETRO | The reporter submits | The published report holds each level, reason and ETRO |
-| 1.3 | Success | Unit A has submitted a report | A subscriber on the TOP SECRET network reads the dataset | The report arrives through the diode with the same content as on SECRET |
-| 1.4 | Failure | System 2 allows no PMC level | The reporter tries to set System 2 to PMC | PMC is not offered for System 2, and a report that sets it anyway is rejected with the levels System 2 allows |
-| 1.5 | Failure | OPSCAP PMC with no reason or ETRO | The reporter submits | Submission is blocked and the missing fields are named. Nothing is published |
-| 1.6 | Failure | Warp Core Secret cannot be reached | The reporter submits | The report is held and shown as "Not published yet". It retries until it is published, and then shows the publish time |
-| 1.7 | Empty | A unit with no systems assigned | The reporter opens the form | The form says there are no systems to report and who to contact, and it allows an OPSCAP-only report |
-| 1.8 | In progress | The reporter has filled in part of the form | They leave the page and come back | The draft is still there and has not been published |
+| 1.1 | Success | A draft sets System 1 of Unit A to NMC, with a reason and an ETRO | The reporter submits | The report is published to the status dataset once with the reportable, level, time of incident, reason and ETRO, and the reporter sees "Published" with the time |
+| 1.2 | Success | Unit A has submitted a report | A subscriber on the TOP SECRET network reads the dataset | The report arrives through the diode with the same content as on SECRET |
+| 1.3 | Failure | A draft sets OPSCAP to PMC with no reason or ETRO | The reporter submits | Submission is blocked and the missing fields are named. Nothing is published |
+| 1.4 | Failure | Warp Core Secret cannot be reached | The reporter submits | The report is held and shown as "Not published yet". It retries until it is published, and then shows the publish time |
+| 1.5 | Empty | Unit A has no drafts | The reporter opens Unit A's page | The page says there are no drafts, and nothing can be submitted |
+| 1.6 | In progress | The reporter has submitted, and Warp Core Secret has not yet confirmed it | The reporter views the report | It shows "Publishing" until the dataset confirms it, then "Published" with the time |
 
 ---
 
@@ -96,7 +99,7 @@ Today a command or stakeholder gets a unit's status only if the unit sends it to
 - The watch officer subscribes to or unsubscribes from any unit on the list. The change takes effect straight away, and the unit does nothing.
 
 **User outcome**
-The watch officer sets up what they follow themselves. Units stop maintaining lists of who to send status to.
+The watch officer sets up what they follow themselves, and stops asking units to add them to their distribution lists.
 
 **Impact**
 Any cleared command or stakeholder can get a unit's status without extra work from the unit, so more of the people who need the picture have it.
@@ -104,7 +107,7 @@ Any cleared command or stakeholder can get a unit's status without extra work fr
 **Validation signal**
 - *Problem is real:* count how many recipients each unit sends status to today, and how often a stakeholder asks to be added or finds out they were missed.
 - *Output works:* every subscription change shows on the subscriber's board straight away, with no change to what the unit does.
-- *Outcome reached:* stakeholders who were missing out start subscribing, and units stop keeping distribution lists.
+- *Outcome reached:* watch officers subscribe for themselves, and their requests to units to be added to distribution lists stop.
 
 **Test cases**
 
@@ -163,7 +166,7 @@ Commanders make tasking and defence decisions on current capability, sooner.
 A degradation is only noticed when someone reads the latest report or takes a call. On a busy floor, a drop from FMC to NMC can sit unseen.
 
 **Output**
-- An alert for every subscriber following the unit when a report lowers the level of any reportable, from FMC to PMC or NMC, or from PMC to NMC. It shows the unit, the reportable, the old and new level, the reason and the ETRO.
+- An alert for every subscriber following the unit when a submitted report lowers the level of any reportable, from FMC to PMC or NMC, or from PMC to NMC. It shows the unit, the reportable, the old and new level, the reason and the ETRO.
 - The alert stays until someone on that watch floor who has unit permission for the unit dismisses it (see Story 6).
 
 **User outcome**
@@ -186,6 +189,7 @@ Less time between a capability loss and a command response.
 | 4.3 | Empty | Unit A, System 1 at PMC | A report keeps System 1 at PMC with a new ETRO | No alert. The board shows the new ETRO |
 | 4.4 | In progress | An alert is raised | Nobody has dismissed it yet | It stays visible and shows how long it has been waiting |
 | 4.5 | Failure | The watch officer's session is closed when the alert is raised | They next sign in | The alert is waiting for them |
+| 4.6 | In progress | Unit A's reporter has drafted a change of System 1 from FMC to NMC but not submitted it | The watch officer views the board | No alert is raised, and System 1 still shows FMC |
 
 ---
 
@@ -197,8 +201,8 @@ Less time between a capability loss and a command response.
 Past status lives in inboxes, chat logs and overwritten spreadsheets. Rebuilding a timeline after an event is slow and incomplete.
 
 **Output**
-- A history for each unit, listing every report with its levels, reason, ETRO, the reporter and the publish time.
-- Reports are never edited in place. A correction is a new report that points at the one it corrects. Submitting one needs unit permission for the unit (see Story 6).
+- A history for each unit, listing every report with its reportable, level, time of incident, reason, ETRO, the reporter and the publish time.
+- Reports are never edited in place. A correction (see Story 8) is listed as a new report linked to the one it corrects.
 - The history can be exported for after-action review.
 
 **User outcome**
@@ -216,11 +220,11 @@ Faster, better-supported after-action reviews, and trends that expose systems th
 
 | ID | State | Given | When | Then |
 |---|---|---|---|---|
-| 5.1 | Success | Unit A has submitted several reports | The watch officer opens Unit A's history | Every report is listed newest first, with levels, reason, ETRO, reporter and publish time |
+| 5.1 | Success | Unit A has submitted several reports | The watch officer opens Unit A's history | Every report is listed newest first, with reportable, level, time of incident, reason, ETRO, reporter and publish time |
 | 5.2 | Success | A reporter corrects an earlier report | The history is viewed | The original stays, and the correction is shown as a new report linked to it |
 | 5.3 | Success | A date range is chosen | The history is exported | The file holds exactly the reports in that range |
 | 5.4 | Empty | Unit B has never reported | Its history is opened | The page says there are no reports for Unit B |
-| 5.5 | Failure | A user tries to change a published report | They save | The change is refused and they are pointed to "Submit a correction" |
+| 5.5 | Failure | The export cannot be generated | The watch officer asks for it | They are told it failed and can try again. No partial file is offered |
 | 5.6 | In progress | A large export is being generated | The watch officer waits | Progress is shown, and the file is offered when it is ready |
 
 ---
@@ -233,7 +237,7 @@ Faster, better-supported after-action reviews, and trends that expose systems th
 If anyone who can see a unit's status could also change it, subscribers could not trust that a report came from someone allowed to make it. Some people act for several units and need to change each of them, while others act for none. We believe subscribers need this trust, but haven't confirmed it with users.
 
 **Output**
-- On each unit page, the product asks the shared identity service whether the user has unit permission before letting them change a status level, submit a report, submit a correction or dismiss one of the unit's alerts. The product keeps no permissions of its own.
+- On each unit page, the product asks the shared identity service whether the user has unit permission before letting them record a status change, change or discard a draft, submit a report, submit a correction or dismiss one of the unit's alerts. The product keeps no permissions of its own.
 - On a unit page where the user lacks unit permission, the data is read-only and the change controls are not offered.
 - If the identity service cannot be reached, every change is refused, and the data can still be read.
 
@@ -252,9 +256,84 @@ Subscribers can trust every report in the status dataset, because each one was m
 
 | ID | State | Given | When | Then |
 |---|---|---|---|---|
-| 6.1 | Success | The user has unit permission for Unit A and is on Unit A's page | They change a status level, submit, submit a correction or dismiss an alert (one case each) | The action is allowed |
+| 6.1 | Success | The user has unit permission for Unit A and is on Unit A's page | They record a status change, change a draft, discard a draft, submit, submit a correction or dismiss an alert (one case each) | The action is allowed |
 | 6.2 | Success | The user has unit permission for Units A and B | They open each unit's page | Both pages offer the change controls |
 | 6.3 | Failure | The user has unit permission for Unit A only and is on Unit B's page | They try each change (one case each) | The change controls are not offered, a change sent anyway is refused, and Unit B's data is unchanged but still readable |
 | 6.4 | Empty | The user has no unit permission for any unit | They open any unit page | The page is read-only and says they have no unit permissions and how to request them from the identity service |
 | 6.5 | Failure | The identity service cannot be reached | The user tries to submit on Unit A's page | The submission is refused with a message that permissions cannot be checked. The draft is kept, and the data is still readable |
 | 6.6 | In progress | The user's unit permission for Unit A is removed while they have a draft open on Unit A's page | They submit | The submission is refused. The draft is kept and nothing is published |
+
+---
+
+## Story 7 — Hold a status change until it's confirmed
+
+**As a** unit reporter, **I want** to record a status change as a draft and wait until I'm sure it's real before I submit it, **so that** the commands aren't flooded with false positives.
+
+**Problem**
+Reporting every change the moment it happens floods the commands with changes that turn out to be false positives. But waiting too long uses up the change-reporting time, which at its strictest is about 5 minutes. The reporter has no place to hold a change while they confirm it, and nothing shows them how long it has been since the incident.
+
+**Output**
+- On the unit page, the reporter records a status change: the reportable, its new status level and the time of incident. Only the levels that reportable allows are offered, and the time of incident cannot be in the future.
+- Recording a status change drafts a report. Nothing is published until the draft is submitted (see Story 1).
+- The draft shows how long it has been since the time of incident. The reporter can add a reason and an ETRO while they wait.
+- If the change proves to be a false positive, the reporter discards the draft and nothing is sent.
+- Only a user with unit permission for the unit may record a status change, or change or discard a draft (see Story 6).
+
+**User outcome**
+The reporter holds each change until they have confirmed it, and submits only the ones that are real.
+
+**Impact**
+The commands get fewer false alarms, so they can trust and act on each report they receive.
+
+**Validation signal**
+- *Problem is real:* count the reports sent today that were later reversed as false positives, and ask watch officers how often they acted on one.
+- *Output works:* every draft comes from a status change with a reportable, an allowed level and a time of incident that is not in the future, and nothing in a draft is published before it is submitted.
+- *Outcome reached:* fewer published reports are reversed as false positives, and the time from incident to published report stays within the change-reporting time.
+
+**Test cases**
+
+| ID | State | Given | When | Then |
+|---|---|---|---|---|
+| 7.1 | Success | Unit A, System 1 at FMC | The reporter records a status change of System 1 to NMC, with a time of incident in the past | A draft holds the change and shows the time since the incident. Nothing is published |
+| 7.2 | Success | A draft sets System 1 to NMC, and System 1 recovers before the draft is submitted | The reporter discards the draft | Nothing is published, and no subscriber ever sees the change |
+| 7.3 | Failure | The time of incident is later than now | The reporter records the status change | Recording is refused with a message that the time of incident cannot be in the future. No draft is made |
+| 7.4 | Failure | The reporter leaves out the reportable, the new level or the time of incident (one case each) | They record the status change | Recording is refused and the missing field is named. No draft is made |
+| 7.5 | Failure | System 2 allows no PMC level | The reporter records a status change of System 2 | PMC is not offered, and a status change that sets it anyway is refused with the levels System 2 allows |
+| 7.6 | Empty | A unit with no systems assigned | The reporter records a status change | Only OPSCAP is offered as the reportable, with a note that there are no systems to report and who to contact |
+| 7.7 | In progress | A draft is waiting to be submitted | The reporter leaves the page and comes back | The draft is still there, unpublished, and shows the time since the incident |
+| 7.8 | In progress | A draft for System 1 is waiting | The reporter records a status change for System 2 | A second draft is made. Each is submitted or discarded on its own |
+
+---
+
+## Story 8 — Correct a report I got wrong
+
+**As a** unit reporter, **I want** to correct a report I submitted by mistake, **so that** subscribers act on the right status and can see what was corrected.
+
+**Problem**
+Today a wrong status can only be fixed with another email or call. Subscribers may miss the fix, or not know which version is right. We believe this, but haven't confirmed it with users.
+
+**Output**
+- From a published report, the reporter drafts a correction. It holds the same fields as any report and points at the report it corrects.
+- The correction is submitted like any report (see Story 1). The report it corrects is never changed, and subscribers see the correction as the latest status.
+- Only a user with unit permission for the unit may correct its reports (see Story 6).
+
+**User outcome**
+The reporter fixes a wrong report in the product instead of sending follow-up messages.
+
+**Impact**
+Subscribers' picture of capability is put right quickly, with a clear record of what was corrected and when.
+
+**Validation signal**
+- *Problem is real:* count the follow-up messages that correct an earlier status over a sample period.
+- *Output works:* every correction points at the report it corrects, and the corrected report is unchanged.
+- *Outcome reached:* corrections sent through email, chat or phone stop.
+
+**Test cases**
+
+| ID | State | Given | When | Then |
+|---|---|---|---|---|
+| 8.1 | Success | Unit A published System 1 at NMC by mistake | The reporter submits a correction setting System 1 to FMC | The correction is published, linked to the original. Subscribers see System 1 at FMC, and the original is unchanged |
+| 8.2 | Failure | A correction sets System 1 to PMC with no reason or ETRO | The reporter submits it | Submission is blocked and the missing fields are named. Nothing is published |
+| 8.3 | Failure | A user tries to edit a published report directly | They save | The change is refused and they are pointed to "Submit a correction" |
+| 8.4 | Empty | Unit A has no published reports | The reporter opens Unit A's page | No "Submit a correction" is offered |
+| 8.5 | In progress | A correction has been drafted but not submitted | A subscriber views the board | They still see the original report |
