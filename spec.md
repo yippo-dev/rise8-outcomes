@@ -34,6 +34,7 @@ Developers and the customer (the program office and leadership who fund the work
 - **Status report.** One status change as the unit reports it. Its reportable, status and time of incident come from the status change and cannot be edited. The reporter adds the report fields, and every one is needed to submit. The flow is always status change, then draft, then submission: recording a status change drafts a report, and submitting the report publishes it.
 - **Report fields.** What the reporter adds to a status report: the status reason (why the reportable is at its status), the mission impact (how that affects the unit's mission), the actions taken (what the unit has done about it), the ETRO, and the report's classification.
 - **Classification.** Every reportable has a predefined classification, and its status changes have the same one. It controls who may see the reportable, its status changes and its reports. A report also has its own classification, which the reporter sets as one of the report fields.
+- **Submission time.** When the reporter submitted the report. It is not always the publish time, because publishing can happen later.
 - **Correction.** A new status report that replaces a published one it points at, with corrected report fields. The report it corrects is never changed.
 - **Draft.** A status report that has not been submitted. It is never published, so subscribers never see it. The reporter submits or dismisses it.
 - **Waiting period.** The time a unit may deliberately wait between a status change and submitting its report, so that a change that turns out to be a false positive never reaches a subscriber.
@@ -87,7 +88,7 @@ Every subscriber acts on the same, consistent picture of unit capability, and re
 
 | ID | State | Given | When | Then |
 |---|---|---|---|---|
-| 1.1 | Success | A draft for a status change of System 1 of Unit A to NMC, with every report field filled in | The reporter submits | The report appears in the published dataset once, with the reportable, status and time of incident from the status change, and every report field |
+| 1.1 | Success | A draft for a status change of System 1 of Unit A to NMC, with every report field filled in | The reporter submits | The report appears in the published dataset once, with the reportable, status and time of incident from the status change, every report field and the submission time |
 | 1.2 | Success | Unit A has submitted a report | A subscriber on the TOP SECRET network reads the dataset | The report arrives through the diode with the same content as on SECRET |
 | 1.3 | Failure | A draft is missing the status reason, mission impact, actions taken, ETRO or classification (one case each) | The reporter submits | Submission is blocked and the missing field is named. Nothing is published |
 | 1.4 | In progress | Unit A has drafts for System 1 and System 2 | The reporter submits only the System 1 draft | Only the System 1 report is published. The System 2 draft stays unpublished |
@@ -103,7 +104,7 @@ Every subscriber acts on the same, consistent picture of unit capability, and re
 Past status lives in inboxes, chat logs and overwritten spreadsheets. Rebuilding a timeline after an event is slow and incomplete.
 
 **Output**
-- A history for each unit, listing every report with its reportable, status, time of incident, report fields and the reporter.
+- A history for each unit, listing every report with its reportable, status, time of incident, report fields, reporter and submission time.
 - Reports are never edited in place. A correction (see Story 8) is listed as a new report linked to the one it corrects.
 - The history can be exported for after-action review.
 
@@ -122,7 +123,7 @@ Faster, better-supported after-action reviews, and trends that expose systems th
 
 | ID | State | Given | When | Then |
 |---|---|---|---|---|
-| 5.1 | Success | Unit A has submitted several reports | The watch officer opens Unit A's history | Every report is listed newest first, with reportable, status, time of incident, report fields and reporter |
+| 5.1 | Success | Unit A has submitted several reports | The watch officer opens Unit A's history | Every report is listed newest submission first, with reportable, status, time of incident, report fields, reporter and submission time |
 | 5.2 | Success | A reporter corrects an earlier report | The history is viewed | The original stays, and the correction is shown as a new report linked to it |
 | 5.3 | Success | A date range is chosen | The history is exported | The file holds exactly the reports in that range |
 | 5.4 | Empty | Unit B has never reported | Its history is opened | The page says there are no reports for Unit B |

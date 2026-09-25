@@ -175,3 +175,38 @@ A publishing fault doesn't stop a status change reaching the command, and it is 
 | B5.4 | In progress | An earlier report for System 1 is being retried | A later report for System 1 is submitted | Both are published in the order they were submitted, and the later one stays the latest |
 | B5.5 | Success | The product team has fixed a publishing fault | Publishing resumes | Every waiting report appears in the published dataset exactly once, in submission order |
 | B5.6 | Empty | Every report has been published | No publish fails | The product team gets no notification |
+
+---
+
+## Backlog 6 — See when each report was published
+
+**As a** watch officer, **I want** each report in a unit's history to show when it was published as well as when it was submitted, **so that** I can tell when subscribers could actually see each change.
+
+**Problem**
+The history shows each report's submission time (see Story 5), but a report is not always published when it is submitted. In an after-action review, the watch officer cannot tell when a change became visible to subscribers, which is what matters for the timing standard. We believe this, but haven't confirmed it with users.
+
+**Output**
+- Each report in the history shows its publish time next to its submission time.
+- A report that is not yet published says so, instead of showing a publish time.
+- The export includes both times.
+
+**User outcome**
+The watch officer builds a timeline of when subscribers could see each change, not only when the unit sent it.
+
+**Impact**
+After-action reviews measure the timing standard against when the command could see a report, and expose publishing delays.
+
+**Validation signal**
+- *Problem is real:* ask watch officers whether their after-action reviews need the time a report became visible, and how they find it today.
+- *Output works:* every published report in the history shows a publish time that matches the published dataset.
+- *Outcome reached:* after-action reviews cite publish times from the history.
+
+**Test cases**
+
+| ID | State | Given | When | Then |
+|---|---|---|---|---|
+| B6.1 | Success | Unit A's report was submitted and published at the same moment | The watch officer opens Unit A's history | The report shows the same submission time and publish time |
+| B6.2 | Success | Unit A's report was published some time after it was submitted | The watch officer opens Unit A's history | The report shows both times, and they differ |
+| B6.3 | In progress | Unit A's report has been submitted but not yet published | The watch officer opens Unit A's history | The report shows its submission time and says it is not yet published |
+| B6.4 | Failure | The publish time cannot be read from the published dataset | The watch officer opens Unit A's history | The report shows its submission time and says the publish time is unavailable, not a wrong time |
+| B6.5 | Empty | Unit A has never reported | The watch officer opens Unit A's history | The page says there are no reports for Unit A |
