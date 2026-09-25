@@ -4,7 +4,7 @@
 
 Combat Forces Command (CFC) units report their operational capability (OPSCAP) and system capability (SYSCAP). Today each unit sends its status to the command that has tactical control of it, either the Combined Space Operations Center (CSpOC) or the National Space Defense Center (NSDC), and to other stakeholders such as its headquarters (HQ).
 
-The product changes that. A unit publishes its status once, to the status dataset in Warp Core Secret. Commands and other stakeholders subscribe to the units they need. The dataset can go anywhere Warp Core data can go, and anyone cleared to see it may subscribe, so the product never needs to know who has tactical control of a unit or who else wants its status.
+The product changes that. A unit publishes its status once, to the published dataset in Warp Core Secret. Commands and other stakeholders subscribe to the units they need. The dataset can go anywhere Warp Core data can go, and anyone cleared to see it may subscribe, so the product never needs to know who has tactical control of a unit or who else wants its status.
 
 This spec says who sends and receives those reports, what gets in their way today, what we will ship, and how we will know it worked.
 
@@ -32,12 +32,12 @@ Developers and the customer (the program office and leadership who fund the work
 - **ETRO.** Estimated time to return operational: when the unit expects the capability to be restored.
 - **Change-reporting time.** How soon after an incident a unit must report the change in status. It varies by reportable. The strictest is about 5 minutes.
 - **Warp Core Secret.** The Palantir Foundry platform on SIPR where the product publishes its data.
-- **Status dataset.** The dataset of status reports that the product publishes in Warp Core Secret. Units publish to it once, and never address a report to a particular command. It can go anywhere Warp Core data can go.
-- **Subscriber.** A command or other stakeholder that subscribes to units in the status dataset. Commands such as CSpOC and NSDC are the main subscribers, and others include HQ. Anyone cleared to see the data may subscribe.
+- **Published dataset.** The dataset of status reports that the product publishes in Warp Core Secret. Units publish to it once, and never address a report to a particular command. It can go anywhere Warp Core data can go.
+- **Subscriber.** A command or other stakeholder that subscribes to units in the published dataset. Commands such as CSpOC and NSDC are the main subscribers, and others include HQ. Anyone cleared to see the data may subscribe.
 - **Unit page.** The page in the product for one unit. Every change to a unit's data is made on its page and scoped to that unit.
 - **Shared identity service.** The identity service, run outside this product and shared with other products, that says which units a user may change. Its spec is not in this repo.
 - **Unit permission.** A user's permission to change one unit's data on its unit page: recording status changes, changing, discarding and submitting drafts, submitting corrections and dismissing alerts. The shared identity service grants it unit by unit. A user may have it for several units, or for none. Reading a unit's data needs no unit permission.
-- **Network.** The product runs on SIPR, the SECRET network. A one-way diode carries the status dataset up to the TOP SECRET network. Nothing comes back down through it.
+- **Network.** The product runs on SIPR, the SECRET network. A one-way diode carries the published dataset up to the TOP SECRET network. Nothing comes back down through it.
 
 ## How to read a story
 
@@ -59,8 +59,7 @@ Today the reporter may re-send the same status to the command that has tactical 
 
 **Output**
 - The reporter submits a draft (see Story 7). A report whose level is PMC or NMC needs a reason and an ETRO before it can be submitted.
-- On submission, the report is published once to the status dataset in Warp Core Secret and carried across the diode to the TOP SECRET network. The reporter never addresses it to anyone.
-- The reporter sees when it was published.
+- On submission, the report is added once to the published dataset in Warp Core Secret and carried across the diode to the TOP SECRET network. The reporter never addresses it to anyone.
 - Only a user with unit permission for the unit may submit (see Story 6).
 
 **User outcome**
@@ -71,19 +70,19 @@ Every subscriber acts on the same, consistent picture of unit capability, and re
 
 **Validation signal**
 - *Problem is real:* shadow reporters during a status change, and record how many recipients and channels they use and the time from the incident to the last copy sent.
-- *Output works:* every submitted report appears in the status dataset once, with identical content on both networks.
+- *Output works:* every submitted report appears in the published dataset once, with identical content on both networks.
 - *Outcome reached:* reporters stop sending status through side channels such as email and chat.
 
 **Test cases**
 
 | ID | State | Given | When | Then |
 |---|---|---|---|---|
-| 1.1 | Success | A draft sets System 1 of Unit A to NMC, with a reason and an ETRO | The reporter submits | The report is published to the status dataset once with the reportable, level, time of incident, reason and ETRO, and the reporter sees "Published" with the time |
+| 1.1 | Success | A draft sets System 1 of Unit A to NMC, with a reason and an ETRO | The reporter submits | The report appears in the published dataset once, with the reportable, status, time of incident, reason and ETRO |
 | 1.2 | Success | Unit A has submitted a report | A subscriber on the TOP SECRET network reads the dataset | The report arrives through the diode with the same content as on SECRET |
 | 1.3 | Failure | A draft sets OPSCAP to PMC with no reason or ETRO | The reporter submits | Submission is blocked and the missing fields are named. Nothing is published |
-| 1.4 | Failure | Warp Core Secret cannot be reached | The reporter submits | The report is held and shown as "Not published yet". It retries until it is published, and then shows the publish time |
+| 1.4 | Failure | Warp Core Secret cannot be reached | The reporter submits | The report is not published yet. It is kept and retried, and is not lost |
 | 1.5 | Empty | Unit A has no drafts | The reporter opens Unit A's page | The page says there are no drafts, and nothing can be submitted |
-| 1.6 | In progress | The reporter has submitted, and Warp Core Secret has not yet confirmed it | The reporter views the report | It shows "Publishing" until the dataset confirms it, then "Published" with the time |
+| 1.6 | In progress | A submitted report is waiting to be retried because Warp Core Secret could not be reached | Warp Core Secret can be reached again | The report appears in the published dataset exactly once |
 
 ---
 
@@ -95,7 +94,7 @@ Every subscriber acts on the same, consistent picture of unit capability, and re
 Today a command or stakeholder gets a unit's status only if the unit sends it to them. A stakeholder who needs it must ask each unit to add them, and units don't know everyone who needs their status. We believe this, but haven't confirmed it with users.
 
 **Output**
-- A list of every unit that publishes to the status dataset.
+- A list of every unit that publishes to the published dataset.
 - The watch officer subscribes to or unsubscribes from any unit on the list. The change takes effect straight away, and the unit does nothing.
 
 **User outcome**
@@ -245,11 +244,11 @@ If anyone who can see a unit's status could also change it, subscribers could no
 Users act for each of their units without asking someone else to do it. On other units' pages they read the data and cannot change it by mistake.
 
 **Impact**
-Subscribers can trust every report in the status dataset, because each one was made by someone permitted for that unit.
+Subscribers can trust every report in the published dataset, because each one was made by someone permitted for that unit.
 
 **Validation signal**
 - *Problem is real:* ask subscribers whether they would act on a status without knowing who may submit it, and count the users who act for more than one unit.
-- *Output works:* every change in the status dataset was made by a user whom the identity service permitted for that unit at that time.
+- *Output works:* every change in the published dataset was made by a user whom the identity service permitted for that unit at that time.
 - *Outcome reached:* no report is later disowned as made by someone without permission, and users with several units change each of them without help.
 
 **Test cases**

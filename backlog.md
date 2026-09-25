@@ -71,3 +71,36 @@ The subscriber's picture of capability stays current, and fewer decisions rest o
 | B2.3 | In progress | A reportable of Unit A is close to its due time | The reporter signs in | The reporter sees a reminder naming the reportable and the time its report is due |
 | B2.4 | Success | Unit A's System 1 is Overdue | Unit A submits a report | The Overdue mark clears |
 | B2.5 | Empty | A reportable has no reporting interval set | The board is viewed | It is never marked Overdue |
+
+---
+
+## Backlog 3 — Know my report was published
+
+**As a** unit reporter, **I want** to see that my report was published and when, **so that** I'm confident it reached the published dataset without calling anyone to check.
+
+**Problem**
+After submitting, the reporter cannot tell whether the report made it into the published dataset. They may call a command to check, or submit the same report again. We believe this, but haven't confirmed it with users.
+
+**Output**
+- Each submitted report shows its publishing state: "Publishing", "Published" with the publish time, or "Not published yet" with the retry state.
+- The state covers the published dataset on SECRET only. Nothing comes back down the diode, so the report cannot show that it reached the TOP SECRET network.
+
+**User outcome**
+The reporter checks the report's state instead of calling or re-submitting, and follows up only when it stays unpublished.
+
+**Impact**
+Fewer confirmation calls and duplicate reports, so subscribers see each change once.
+
+**Validation signal**
+- *Problem is real:* count how often reporters call a command or re-submit to check that a report went through, over a sample period.
+- *Output works:* every submitted report shows the state that matches the published dataset.
+- *Outcome reached:* confirmation calls and duplicate submissions fall after launch.
+
+**Test cases**
+
+| ID | State | Given | When | Then |
+|---|---|---|---|---|
+| B3.1 | Success | Unit A's report has been published | The reporter views it | It shows "Published" with the publish time |
+| B3.2 | Failure | Warp Core Secret cannot be reached | The reporter submits | The report shows "Not published yet" and that it is being retried |
+| B3.3 | In progress | The reporter has submitted, and Warp Core Secret has not yet confirmed it | The reporter views the report | It shows "Publishing" until the dataset confirms it, then "Published" with the time |
+| B3.4 | Empty | Unit A has not submitted any reports | The reporter opens its reports | The page says there are no submitted reports |
