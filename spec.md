@@ -173,12 +173,12 @@ Subscribers can trust every report in the published dataset, because each one wa
 **As a** unit reporter, **I want** to record a status change as a draft and wait until I'm sure it's real before I submit it, **so that** the commands aren't flooded with false positives.
 
 **Problem**
-Reporting every change the moment it happens floods the commands with changes that turn out to be false positives. But waiting too long risks missing the timing standard for the command with tactical control, which at its strictest is about 5 minutes. The reporter has no place to hold a change while they confirm it, and nothing shows them how long it has been since the incident.
+Reporting every change the moment it happens floods the commands with changes that turn out to be false positives. But waiting too long risks missing the timing standard for the command with tactical control, which at its strictest is about 5 minutes. The reporter has no place to hold a change while they confirm it.
 
 **Output**
 - On the unit page, the reporter records a status change: the reportable, its new status level and the time of incident. Only the levels that reportable allows are offered, the time of incident cannot be in the future, and the status change takes the reportable's classification.
 - Recording a status change drafts a report. Nothing is published until the draft is submitted (see Story 1).
-- The draft shows how long it has been since the time of incident. The reporter fills in the report fields while they wait.
+- The reporter fills in the report fields while they wait.
 - The draft's reportable, status and time of incident come from the status change and cannot be edited. To change them, the reporter dismisses the draft and records a new status change.
 - If the change proves to be a false positive, the reporter dismisses the draft and nothing is sent.
 - Only a user with unit permission for the unit may record a status change, or change or dismiss a draft (see Story 6).
@@ -198,13 +198,13 @@ The commands get fewer false alarms, so they can trust and act on each report th
 
 | ID | State | Given | When | Then |
 |---|---|---|---|---|
-| 7.1 | Success | Unit A, System 1 at FMC | The reporter records a status change of System 1 to NMC, with a time of incident in the past | A draft holds the change and shows the time since the incident. Nothing is published |
+| 7.1 | Success | Unit A, System 1 at FMC | The reporter records a status change of System 1 to NMC, with a time of incident in the past | A draft holds the change with its reportable, status and time of incident. Nothing is published |
 | 7.2 | Reverted | A draft sets System 1 to NMC, and System 1 recovers before the draft is submitted | The reporter dismisses the draft | Nothing is published, and no subscriber ever sees the change |
 | 7.3 | Failure | The time of incident is later than now | The reporter records the status change | Recording is refused with a message that the time of incident cannot be in the future. No draft is made |
 | 7.4 | Failure | The reporter leaves out the reportable, the new level or the time of incident (one case each) | They record the status change | Recording is refused and the missing field is named. No draft is made |
 | 7.5 | Failure | System 2 allows no PMC level | The reporter records a status change of System 2 | PMC is not offered, and a status change that sets it anyway is refused with the levels System 2 allows |
 | 7.6 | Empty | A unit with no systems assigned | The reporter records a status change | Only OPSCAP is offered as the reportable, with a note that there are no systems to report and who to contact |
-| 7.7 | In progress | A draft is waiting to be submitted | The reporter leaves the page and comes back | The draft is still there, unpublished, and shows the time since the incident |
+| 7.7 | In progress | A draft is waiting to be submitted | The reporter leaves the page and comes back | The draft is still there and unpublished |
 | 7.8 | In progress | A draft for System 1 is waiting | The reporter records a status change for System 2 | A second draft is made. Each is submitted or dismissed on its own |
 | 7.9 | Failure | A draft for a status change of System 1 to NMC | The reporter tries to change its reportable, status or time of incident (one case each) | The field cannot be edited, and the draft points them to dismissing it and recording a new status change |
 

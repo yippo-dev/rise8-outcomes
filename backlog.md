@@ -243,3 +243,35 @@ After-action reviews are faster and quote the record exactly.
 | B7.2 | Failure | The export cannot be generated | The watch officer asks for it | They are told it failed and can try again. No partial file is offered |
 | B7.3 | In progress | A large export is being generated | The watch officer waits | Progress is shown, and the file is offered when it is ready |
 | B7.4 | Empty | Unit A has no reports in the chosen date range | The watch officer exports that range | They are told there are no reports in the range, and no empty file is offered |
+
+---
+
+## Backlog 8 — See how long a draft has been waiting
+
+**As a** unit reporter, **I want** each draft to show how long it has been since the time of incident, **so that** I can judge how much longer I can wait to confirm a change before I risk missing the timing standard.
+
+**Problem**
+While a draft waits (see Story 7), the reporter has to work out for themselves how long it has been since the incident. During a busy incident they can lose track, and submit too early or too late for the timing standard, which at its strictest is about 5 minutes. We believe this, but haven't confirmed it with users.
+
+**Output**
+- Each draft shows the time elapsed since its time of incident, and keeps it up to date while the reporter is on the page.
+
+**User outcome**
+The reporter submits each confirmed change in time, without working out the elapsed time in their head.
+
+**Impact**
+More reports reach the command with tactical control within the timing standard.
+
+**Validation signal**
+- *Problem is real:* ask reporters how they track the time since an incident today, and how often they misjudge it.
+- *Output works:* the elapsed time on every draft matches the time since its time of incident.
+- *Outcome reached:* fewer reports miss the timing standard.
+
+**Test cases**
+
+| ID | State | Given | When | Then |
+|---|---|---|---|---|
+| B8.1 | Success | A draft has a time of incident in the past | The reporter opens it | It shows the time elapsed since the time of incident |
+| B8.2 | In progress | The reporter has a draft open | Time passes | The elapsed time goes up without a page reload |
+| B8.3 | Failure | The reporter's device clock is wrong | The reporter opens a draft | The elapsed time is worked out from the product's clock, not the device's |
+| B8.4 | Empty | Unit A has no drafts | The reporter opens Unit A's page | No elapsed time is shown |
