@@ -35,8 +35,8 @@ Developers and the customer (the program office and leadership who fund the work
 - **Report fields.** What the reporter adds to a status report. Five are required: the status reason (why the reportable is at its status), the mission impact (how that affects the unit's mission), the actions taken (what the unit has done about it), the ETRO, and the report's classification. Any other report field is optional and may be left empty.
 - **Classification.** Every reportable has a predefined classification, and its status changes have the same one. It controls who may see the reportable, its status changes and its reports. A report also has its own classification, which the reporter sets as one of the report fields.
 - **Submission time.** When the reporter submitted the report. It is not always the publish time, because publishing can happen later.
-- **Correction.** A new status report that replaces a published one it points at. Everything but the status change can be corrected: the report fields, but not the reportable, status or time of incident. The report it corrects is never changed.
-- **Current status.** A reportable's status from its report with the latest time of incident. When two reports have the same time of incident, the one with the later submission time wins. No report is ever changed or hidden, so mistakes stay visible, and operators cannot cover them.
+- **Correction.** An edit to a published report. Submitting it saves a new version of the report, with its own submission time. Every earlier version is kept, mistakes included, and every version stays attached to the status change behind the report. Everything but the status change can be corrected: the report fields, but not the reportable, status or time of incident.
+- **Current status.** A reportable's status from its report with the latest time of incident. When two reports have the same time of incident, the one with the later submission time wins. The latest version of a report is the one that counts. No version is ever changed or hidden, so mistakes stay visible, and operators cannot cover them.
 - **Draft.** A status report that has not been submitted. It is never published, so subscribers never see it. The reporter submits or dismisses it.
 - **Waiting period.** The time a unit may deliberately wait between a status change and submitting its report, so that a change that turns out to be a false positive never reaches a subscriber.
 - **ETRO.** Estimated time to return operational: when the unit expects the capability to be restored.
@@ -47,7 +47,7 @@ Developers and the customer (the program office and leadership who fund the work
 - **Subscriber.** A command or other stakeholder that reads the published dataset and builds its own products on it, such as dashboards. Commands such as CSpOC and NSDC are the main subscribers, and others include HQ. Anyone cleared to see the data may use it.
 - **Unit page.** The page in the product for one unit. Every change to a unit's data is made on its page and scoped to that unit.
 - **Shared identity service.** The identity service, run outside this product and shared with other products, that says which units a user may change. Its spec is not in this repo.
-- **Unit permission.** A user's permission to change one unit's data on its unit page: recording status changes, changing, dismissing and submitting drafts, and submitting corrections. The shared identity service grants it unit by unit. A user may have it for several units, or for none. Reading a unit's data needs no unit permission.
+- **Unit permission.** A user's permission to change one unit's data on its unit page: recording status changes, changing, dismissing and submitting drafts, and correcting published reports. The shared identity service grants it unit by unit. A user may have it for several units, or for none. Reading a unit's data needs no unit permission.
 - **Product team.** The Rise8 team that builds and runs the product.
 - **Network.** The product runs on SIPR, the SECRET network. A one-way diode carries the published dataset up to the TOP SECRET network. Nothing comes back down through it.
 
@@ -107,7 +107,7 @@ Past status lives in inboxes, chat logs and overwritten spreadsheets. Rebuilding
 
 **Output**
 - A history for each unit, listing every report with its reportable, status, time of incident, report fields, reporter and submission time.
-- Reports are never edited in place. A correction (see Story 8) is listed as a new report linked to the one it corrects.
+- Every version of a report is listed under its status change, with the latest marked as current (see Story 8).
 
 **User outcome**
 The watch officer builds an event timeline from the product in minutes and stops searching email and chat.
@@ -125,7 +125,7 @@ Faster, better-supported after-action reviews, and trends that expose systems th
 | ID | State | Given | When | Then |
 |---|---|---|---|---|
 | 5.1 | Success | Unit A has submitted several reports | The watch officer opens Unit A's history | Every report is listed newest submission first, with reportable, status, time of incident, report fields, reporter and submission time |
-| 5.2 | Success | A reporter corrects an earlier report | The history is viewed | The original stays, and the correction is shown as a new report linked to it |
+| 5.2 | Success | A reporter has corrected an earlier report | The history is viewed | The earlier version stays, and the new version is listed with it under the same status change |
 | 5.3 | Empty | Unit B has never reported | Its history is opened | The page says there are no reports for Unit B |
 | 5.4 | Failure | Unit A's history cannot be loaded | The watch officer opens it | They are told it could not be loaded. Nothing is shown as if it were the full history |
 | 5.5 | In progress | Unit A's history is still loading | The watch officer is waiting | It is shown as loading, not as having no reports |
@@ -140,7 +140,7 @@ Faster, better-supported after-action reviews, and trends that expose systems th
 If anyone who can see a unit's status could also change it, subscribers could not trust that a report came from someone allowed to make it. Some people act for several units and need to change each of them, while others act for none. We believe subscribers need this trust, but haven't confirmed it with users.
 
 **Output**
-- On each unit page, the product asks the shared identity service whether the user has unit permission before letting them record a status change, change or dismiss a draft, submit a report or submit a correction. The product keeps no permissions of its own.
+- On each unit page, the product asks the shared identity service whether the user has unit permission before letting them record a status change, change or dismiss a draft, submit a report or correct a published report. The product keeps no permissions of its own.
 - On a unit page where the user lacks unit permission, the data is read-only and the change controls are not offered.
 - If the identity service cannot be reached, every change is refused, and the data can still be read.
 
@@ -159,7 +159,7 @@ Subscribers can trust every report in the published dataset, because each one wa
 
 | ID | State | Given | When | Then |
 |---|---|---|---|---|
-| 6.1 | Success | The user has unit permission for Unit A and is on Unit A's page | They record a status change, change a draft, dismiss a draft, submit or submit a correction (one case each) | The action is allowed |
+| 6.1 | Success | The user has unit permission for Unit A and is on Unit A's page | They record a status change, change a draft, dismiss a draft, submit or correct a published report (one case each) | The action is allowed |
 | 6.2 | Success | The user has unit permission for Units A and B | They open each unit's page | Both pages offer the change controls |
 | 6.3 | Failure | The user has unit permission for Unit A only and is on Unit B's page | They try each change (one case each) | The change controls are not offered, a change sent anyway is refused, and Unit B's data is unchanged but still readable |
 | 6.4 | Empty | The user has no unit permission for any unit | They open any unit page | The page is read-only and says they have no unit permissions and how to request them from the identity service |
@@ -215,10 +215,10 @@ The commands get fewer false alarms, so they can trust and act on each report th
 Today a wrong report can only be fixed with another email or call. Subscribers may miss the fix, or not know which version is right. We believe this, but haven't confirmed it with users.
 
 **Output**
-- From a published report, the reporter drafts a correction that points at it. They can correct every report field. The correction keeps the reportable, status and time of incident of the report it corrects, because those belong to the status change.
+- The reporter edits a published report directly, and can correct every report field. The reportable, status and time of incident cannot be edited, because they belong to the status change.
 - If the reportable, status or time of incident is wrong, the reporter records a new status change with the same time of incident, and submits its report (see Stories 7 and 10).
-- The correction is submitted like any report (see Story 1). Nothing is ever changed or hidden, so the mistake stays visible next to its fix, and operators cannot cover a mistake.
-- The current status of each reportable comes from its report with the latest time of incident, and then the latest submission time, so a fix with the same time of incident replaces the mistake.
+- Submitting the edit publishes a new version of the report (see Story 1). The earlier version is kept, and every version stays attached to the same status change. Nothing is ever changed or hidden, so the mistake stays visible next to its fix, and operators cannot cover a mistake.
+- The current status of each reportable comes from the latest version of its report with the latest time of incident, and then the latest submission time, so a fix replaces the mistake.
 - Only a user with unit permission for the unit may correct its reports (see Story 6).
 
 **User outcome**
@@ -229,20 +229,20 @@ Subscribers' picture of capability is put right quickly, and every mistake and i
 
 **Validation signal**
 - *Problem is real:* count the follow-up messages that correct an earlier report over a sample period.
-- *Output works:* every correction points at the report it corrects, no report is ever changed or hidden, and each reportable's current status matches the latest time of incident and then the latest submission time.
+- *Output works:* every correction adds a new version under the same status change, no earlier version is ever changed or hidden, and each reportable's current status matches the latest time of incident and then the latest submission time.
 - *Outcome reached:* corrections sent through email, chat or phone stop.
 
 **Test cases**
 
 | ID | State | Given | When | Then |
 |---|---|---|---|---|
-| 8.1 | Success | Unit A published a report for System 1 with the wrong mission impact | The reporter submits a correction with the right mission impact | The correction is published, linked to the original. Subscribers see the corrected mission impact, and the original is unchanged |
-| 8.2 | Failure | A correction has an empty required report field | The reporter submits it | Submission is blocked and the missing field is named. Nothing is published |
-| 8.3 | Failure | A user tries to edit a published report directly | They save | The change is refused and they are pointed to "Submit a correction" |
-| 8.4 | Empty | Unit A has no published reports | The reporter opens Unit A's page | No "Submit a correction" is offered |
-| 8.5 | In progress | A correction has been drafted but not submitted | A subscriber reads the published dataset | They still see the original report |
-| 8.6 | Reverted | A correction has been drafted | The reporter dismisses it | Nothing is published, and subscribers still see the original report |
-| 8.7 | Failure | A correction has been drafted | The reporter tries to change its reportable, status or time of incident (one case each) | The field cannot be edited, and they are pointed to recording a new status change with the same time of incident |
+| 8.1 | Success | Unit A published a report for System 1 with the wrong mission impact | The reporter edits the mission impact and submits | A new version is published with the right mission impact. The earlier version is kept, both are attached to System 1's status change, and subscribers see the new version as current |
+| 8.2 | Failure | The reporter clears a required report field while correcting a published report | They submit | Submission is blocked and the missing field is named. No new version is published |
+| 8.3 | Success | A report has been corrected twice | Its versions are viewed | All three versions are kept in order under the same status change, and the latest is current |
+| 8.4 | Empty | Unit A has no published reports | The reporter opens Unit A's page | There is no published report to correct |
+| 8.5 | In progress | The reporter has started correcting a published report but not submitted | A subscriber reads the published dataset | They still see the current version |
+| 8.6 | Reverted | The reporter has started correcting a published report | They cancel | No new version is saved, and the report is unchanged |
+| 8.7 | Failure | The reporter is correcting a published report | They try to change its reportable, status or time of incident (one case each) | The field cannot be edited |
 | 8.8 | Success | Unit A published System 1 at NMC, but it was really at PMC | The reporter records a status change of System 1 to PMC with the same time of incident, and submits its report | Both reports stay visible. System 1's current status is PMC, because the new report has the same time of incident and a later submission time |
 | 8.9 | Success | System 1's latest report is FMC. A report of NMC with an earlier time of incident is submitted after it | The current status is worked out | System 1's current status stays FMC, because the FMC report has the later time of incident |
 
