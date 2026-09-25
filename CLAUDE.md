@@ -79,7 +79,7 @@ markdown that Jira's editor converts on paste:
   choose what to follow. Tests and fixtures use placeholder values.
 - **Don't invent numbers.** Time limits and targets come from the governing
   reporting instruction or from the product owner. Until one is known, name it
-  (for example "the change-reporting time") and add the gap to assumptions.md.
+  (for example "the timing standard") and add the gap to assumptions.md.
 - **Frame assumptions as things to validate.** A problem we believe but haven't
   confirmed with users gets a *Problem is real* signal that would prove or
   disprove it. Every other unconfirmed belief the spec rests on, including a

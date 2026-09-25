@@ -115,7 +115,7 @@ Fewer confirmation calls and duplicate reports, so subscribers see each change o
 A degradation is only noticed when someone reads the latest report or takes a call. On a busy floor, a drop from FMC to NMC can sit unseen.
 
 **Output**
-- An alert for every subscriber following the unit when a submitted report lowers the level of any reportable, from FMC to PMC or NMC, or from PMC to NMC. It shows the unit, the reportable, the old and new level, the reason and the ETRO.
+- An alert for every subscriber following the unit when a submitted report lowers the level of any reportable, from FMC to PMC or NMC, or from PMC to NMC. It shows the unit, the reportable, the old and new level, the status reason and the ETRO.
 - The alert stays until a watch officer on that watch floor clears it. Clearing it affects only that watch floor (see A8).
 
 **User outcome**
@@ -133,7 +133,7 @@ Less time between a capability loss and a command response.
 
 | ID | State | Given | When | Then |
 |---|---|---|---|---|
-| B4.1 | Success | CSpOC follows Unit A and NSDC does not. System 1 is at FMC | A report sets System 1 to NMC | CSpOC gets an alert showing Unit A, System 1, FMC to NMC, the reason and the ETRO. NSDC gets no alert |
+| B4.1 | Success | CSpOC follows Unit A and NSDC does not. System 1 is at FMC | A report sets System 1 to NMC | CSpOC gets an alert showing Unit A, System 1, FMC to NMC, the status reason and the ETRO. NSDC gets no alert |
 | B4.2 | Reverted | Unit A, System 1 at NMC | A report sets System 1 back to FMC | The board updates. It raises a notice, not an alert |
 | B4.3 | Empty | Unit A, System 1 at PMC | A report keeps System 1 at PMC with a new ETRO | No alert. The board shows the new ETRO |
 | B4.4 | In progress | An alert is raised | Nobody has cleared it yet | It stays visible and shows how long it has been waiting |
