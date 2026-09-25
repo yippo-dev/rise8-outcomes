@@ -1,9 +1,9 @@
 # CLAUDE.md — OPSCAP / SYSCAP status reporting (Rise8)
 
-Rise8 is building a product in which Combat Forces Command (CFC) units report
-their OPSCAP and SYSCAP status to the higher command that has tactical control
-of them, either the Combined Space Operations Center (CSpOC) or the National
-Space Defense Center (NSDC), and to other stakeholders such as HQ. The user
+Rise8 is building a product in which Combat Forces Command (CFC) units publish
+their OPSCAP and SYSCAP status once. Commands such as the Combined Space
+Operations Center (CSpOC) and the National Space Defense Center (NSDC), and
+other stakeholders such as HQ, subscribe to the units they need. The user
 stories in spec.md come first. Code follows them.
 
 ## Where things go
@@ -11,6 +11,7 @@ stories in spec.md come first. Code follows them.
 | file | holds |
 |---|---|
 | [spec.md](spec.md) | users, glossary, open questions, and the user stories with their test cases. Read it first |
+| [backlog.md](backlog.md) | stories we may build later, in the same format, not yet planned |
 | README.md | how a person sets up and runs the repo, once there is code |
 | CLAUDE.md | how we write stories, code and tests (this file) |
 
@@ -59,10 +60,14 @@ markdown that Jira's editor converts on paste:
   unit and system names ("Unit A", "System 1"). Never write real unit
   designators, system names, locations, frequencies, vulnerabilities or real
   status data.
-- **Don't invent numbers.** Reporting intervals, time limits and targets come
-  from the governing reporting instruction or from the product owner. Until they
-  are known, write "the required reporting interval" and list the gap under
-  **Open questions** in spec.md.
+- **Keep classified values out of the repo.** The criteria for each status
+  level, the reporting intervals and which command has tactical control of a
+  unit are classified. Code reads them from configuration on the classified
+  network, and tests and fixtures use placeholder values.
+- **Don't invent numbers.** Time limits and targets come from the governing
+  reporting instruction or from the product owner. Until one is known, name it
+  (for example "the change-reporting time") and list the gap under **Open
+  questions** in spec.md.
 - **Frame assumptions as things to validate.** A problem we believe but haven't
   confirmed with users gets a *Problem is real* signal that would prove or
   disprove it.
