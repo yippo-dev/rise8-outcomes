@@ -1,9 +1,10 @@
 # CLAUDE.md — OPSCAP / SYSCAP status reporting (Rise8)
 
 Rise8 is building a product in which Combat Forces Command (CFC) units report
-their OPSCAP and SYSCAP status to higher commands: the Combined Space
-Operations Center (CSpOC) and the National Space Defense Center (NSDC). The
-user stories in spec.md come first. Code follows them.
+their OPSCAP and SYSCAP status to the higher command that has tactical control
+of them, either the Combined Space Operations Center (CSpOC) or the National
+Space Defense Center (NSDC), and to other stakeholders such as HQ. The user
+stories in spec.md come first. Code follows them.
 
 ## Where things go
 
