@@ -275,3 +275,37 @@ More reports reach the command with tactical control within the timing standard.
 | B8.2 | In progress | The reporter has a draft open | Time passes | The elapsed time goes up without a page reload |
 | B8.3 | Failure | The reporter's device clock is wrong | The reporter opens a draft | The elapsed time is worked out from the product's clock, not the device's |
 | B8.4 | Empty | Unit A has no drafts | The reporter opens Unit A's page | No elapsed time is shown |
+
+---
+
+## Backlog 9 — Show me how to fix a wrong status change on a draft
+
+**As a** unit reporter, **I want** to be told how to fix a draft whose reportable, status or time of incident is wrong, **so that** I fix it straight away without asking for help.
+
+**Problem**
+A draft's reportable, status and time of incident cannot be edited (see Story 7). A reporter who tries to change one finds it locked, and may not know that the fix is to dismiss the draft and record a new status change. We believe this, but haven't confirmed it with users.
+
+**Output**
+- When the reporter tries to change a draft's reportable, status or time of incident, the draft tells them to dismiss it and record a new status change, and offers both.
+- Before dismissing, it warns that the report fields already filled in will be lost.
+
+**User outcome**
+The reporter fixes a wrong status change on a draft themselves, first time, instead of asking someone how.
+
+**Impact**
+Wrong status changes are fixed before they are submitted, so fewer mistakes reach subscribers.
+
+**Validation signal**
+- *Problem is real:* count how often reporters ask for help, or submit a draft they know is wrong, because they could not change its status change.
+- *Output works:* every attempt to change a locked field shows the guidance.
+- *Outcome reached:* reporters dismiss and re-record wrong drafts without help.
+
+**Test cases**
+
+| ID | State | Given | When | Then |
+|---|---|---|---|---|
+| B9.1 | Success | A draft for a status change of System 1 to NMC | The reporter tries to change its reportable, status or time of incident (one case each) | The draft says to dismiss it and record a new status change, and offers both |
+| B9.2 | In progress | The reporter has filled in some report fields on the draft | They choose to dismiss it from the guidance | They are warned that the report fields will be lost before the draft is dismissed |
+| B9.3 | Reverted | The guidance is showing | The reporter closes it | The draft is unchanged |
+| B9.4 | Failure | The user has no unit permission for Unit A | They view one of Unit A's drafts | No guidance or change controls are offered (see Story 6) |
+| B9.5 | Empty | The reporter changes only report fields on the draft | They edit them | No guidance is shown |
