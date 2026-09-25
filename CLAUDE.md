@@ -1,0 +1,111 @@
+# CLAUDE.md — OPSCAP / SYSCAP status reporting (Rise8)
+
+Rise8 is building a product in which Combat Forces Command (CFC) units report
+their OPSCAP and SYSCAP status to higher commands: the Combined Space
+Operations Center (CSpOC) and the National Space Defense Center (NSDC). The
+user stories in spec.md come first. Code follows them.
+
+## Where things go
+
+| file | holds |
+|---|---|
+| [spec.md](spec.md) | users, glossary, open questions, and the user stories with their test cases. Read it first |
+| README.md | how a person sets up and runs the repo, once there is code |
+| CLAUDE.md | how we write stories, code and tests (this file) |
+
+Say each thing once, in the file that owns it. Define a term in the spec.md
+glossary and nowhere else. Never copy a number that the code or its fixtures
+decide into spec.md or the README. A test works it out instead.
+
+## Story format
+
+Every story has these parts, in this order, under its own `## Story N — <title>`
+heading:
+
+1. **As a / I want / so that**, in one sentence.
+2. **Problem.** The specific pain point, frustration or friction the user has.
+   What stops them reaching their goal?
+3. **Output.** The tangible thing the team builds and ships, such as a feature or
+   a screen. What did we actually create?
+4. **User outcome.** The change in the *user's* behaviour or capability after
+   they use the output. How did their workflow improve? The user is the person
+   who reports or receives status. They are never a developer, and never the
+   customer (the program office or leadership who funds the work).
+5. **Impact.** The mission or business result that follows from the user
+   outcome. How does it help CFC, CSpOC, NSDC or Rise8 succeed?
+6. **Validation signal.** The data or feedback that shows we are on the right
+   track. Give one line each for *Problem is real*, *Output works* and
+   *Outcome reached*.
+7. **Test cases.** A table with the columns `ID | State | Given | When | Then`.
+   Cover at least one **Success**, **Failure**, **Empty** and **In progress**
+   case. Give the inputs in *Given* and the observable output in *Then*.
+
+## Jira formatting
+
+The user pastes one story at a time into a Jira Cloud text field. Keep to the
+markdown that Jira's editor converts on paste:
+
+- `#`, `##` and `###` headings, `**bold**`, `*italic*`, `` `code` ``, bullet and
+  numbered lists, `---` rules, and simple pipe tables.
+- Don't use HTML, checkboxes (`- [ ]`), nested lists, footnotes, or line
+  breaks and pipes inside table cells.
+- Each story must read on its own, starting from its `##` heading. A story may
+  point at another one ("see Story 4") but never depends on text outside it.
+
+## Writing rules
+
+- **Keep it unclassified.** In stories, code, fixtures and commits, use generic
+  unit and system names ("Unit A", "System 1"). Never write real unit
+  designators, system names, locations, frequencies, vulnerabilities or real
+  status data.
+- **Don't invent numbers.** Reporting intervals, time limits and targets come
+  from the governing reporting instruction or from the product owner. Until they
+  are known, write "the required reporting interval" and list the gap under
+  **Open questions** in spec.md.
+- **Frame assumptions as things to validate.** A problem we believe but haven't
+  confirmed with users gets a *Problem is real* signal that would prove or
+  disprove it.
+
+## Workflow
+
+1. **spec.md → failing test → code.** If a request conflicts with the spec,
+   change the spec first.
+2. **Watch each new test fail on its own assertion**, against a stub that
+   returns a wrong answer. An import error or a missing file doesn't count. A
+   test that passes against the stub asserts nothing.
+3. **Write the smallest code that passes.** Add no fields, options or sources
+   that the spec doesn't ask for.
+4. **Verify it in the running product**, not only in the suite, before calling
+   a story done.
+5. **Keep the full suite green before every commit.** Settle every failure:
+   repair it, delete it (and say why), or mark it as an expected failure with a
+   reason.
+6. **Update the README** only when something a person types or sees changes,
+   and run every command you put in it.
+7. **Clean up every document before committing**: spec.md, README.md, this
+   file, and the tests' names, docstrings and comments.
+   - Grep all of them for the terms the change touched, and fix every sentence
+     it made false.
+   - Merge repeats, and cut history except the case that motivated a rule.
+   - Reread **Open questions**. Close any that are answered, and move the answer
+     into the glossary or the story it affects.
+   - Check every story still has all seven parts and all four test states.
+   - Delete tests that the change made redundant, or that no longer assert
+     anything, and say why in the commit message.
+8. **Commit without being asked.** The message cites the story and test-case
+   IDs (for example "Story 1, cases 1.3–1.4") and says what is unfinished.
+   Never commit secrets, local environments or build output.
+
+## Tests
+
+- Every test-case row in spec.md becomes at least one automated test, and the
+  test cites its ID (for example `Story 4 — 4.2`).
+- Names are sentences about one behaviour, and assertion messages say in plain
+  English what went wrong.
+- Use Arrange / Act / Assert. For several inputs, use a parametrized
+  (table-driven) test with an ID per case, not a loop.
+- Prefer one check across every fixture to a test about a single fixture. Test
+  a single fixture only for the rule it is the example of.
+- Mock only what crosses the system boundary, such as the network or the
+  clock. Fixtures are realistic but unclassified.
+- Break the code a test guards to prove the test has value.
