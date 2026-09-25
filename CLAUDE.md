@@ -49,11 +49,17 @@ heading (`## Backlog N — <title>` in backlog.md, with case IDs such as `B1.3`)
    also cover a **Reverted** case: *Then* shows what is left once it is undone.
    Give the inputs in *Given* and the observable output in *Then*.
 
+**Group stories by theme.** spec.md and backlog.md group their stories under
+the same `# <theme>` headings, each with a one-line intro. Within a theme,
+stories follow the order the user meets them, so their numbers are not in
+sequence. A theme with no stories in a file is left out of that file.
+
 **One story, one outcome.** A story has one user, one problem and one user
 outcome. If its output solves a second problem, or its user outcome has a
 second change in behaviour, or it serves a second kind of user, split it into
-its own story. Put the new story at the end with the next number, so the
-numbers of existing stories never change, and link the two with "see Story N".
+its own story. Put the new story at the end of its theme with the next number,
+so the numbers of existing stories never change, and link the two with "see
+Story N".
 
 ## Jira formatting
 
@@ -91,25 +97,26 @@ markdown that Jira's editor converts on paste:
 
 ## Assumptions format
 
-assumptions.md is one table with the columns `ID | Date opened | Assumption |
-Risk | Severity | Uncertainty | Priority | Date closed | Disposition`. Its header
-defines each column.
+assumptions.md has one table per theme under its own `## <theme>` heading,
+then a `## Closed` table. Every table has the columns `ID | Date opened |
+Assumption | Risk | Severity | Uncertainty | Priority | Date closed |
+Disposition`. The file's header defines each column.
 
 - Write the assumption as a statement of what we currently take as true, not as
   a question, and the risk as what goes wrong if it is false.
-- Priority is Severity × Uncertainty. Keep open rows first, sorted by priority,
-  highest first. Ties go to the higher severity, then the older date. Closed
-  rows follow, most recently closed first.
+- Priority is Severity × Uncertainty. Sort each theme's table by priority,
+  highest first. Ties go to the higher severity, then the older date.
 - Never delete a row. Close it with the date and a disposition that says who
-  settled it and where the answer went.
-- IDs (`A1`, `A2`, …) are never reused or renumbered, so the table's order and
-  its IDs differ. Point at an assumption by ID ("see A3") from a story.
+  settled it and where the answer went, and move it to the Closed table, most
+  recently closed first.
+- IDs (`A1`, `A2`, …) are never reused or renumbered, so the tables' order and
+  the IDs differ. Point at an assumption by ID ("see A3") from a story.
 
 ## Workflow
 
 1. **spec.md → failing test → code.** If a request conflicts with the spec,
    change the spec first. Build only stories in spec.md. To plan a backlog
-   story, move it to the end of spec.md as the next `Story N` and renumber its
+   story, move it to the end of its theme in spec.md as the next `Story N` and renumber its
    cases.
 2. **Watch each new test fail on its own assertion**, against a stub that
    returns a wrong answer. An import error or a missing file doesn't count. A

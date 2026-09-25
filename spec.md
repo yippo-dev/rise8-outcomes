@@ -12,10 +12,6 @@ This spec says who sends and receives those reports, what gets in their way toda
 
 Subscribers' own development teams integrate the published dataset into their products and build their own dashboards on it. Choosing which units to follow, and showing their status on a board, are theirs to build, so this spec has no stories for them.
 
-## Using this spec
-
-Each story is self-contained. Paste one story per Jira ticket, starting from its `##` heading. Stories that are not yet planned are in [backlog.md](backlog.md), and what the spec takes as true without proof is in [assumptions.md](assumptions.md).
-
 ## Users
 
 - **Unit reporter.** The operator or unit operations controller at a CFC unit who submits and updates the unit's OPSCAP and SYSCAP.
@@ -23,35 +19,11 @@ Each story is self-contained. Paste one story per Jira ticket, starting from its
 
 Developers and the customer (the program office and leadership who fund the work) are not users in this spec.
 
-## Glossary
+## Using this spec
 
-- **Reportable.** Anything whose status a unit reports. Every reportable is either OPSCAP or SYSCAP, and a unit may have several of each (see A24). Each reportable has its own status levels, timing standard and classification.
-- **OPSCAP.** Operational capability: a kind of reportable for a unit's ability to perform an assigned mission.
-- **SYSCAP.** System capability: a kind of reportable for the condition of a system the unit operates.
-- **Status level.** One of Fully Mission Capable (FMC), Partially Mission Capable (PMC), Not Mission Capable (NMC) or Standby. Each reportable allows its own set: some have no Standby, some have no PMC, and some have no NMC. The criteria for each level are classified. The reporter applies them, and they never appear in this repo.
-- **Status change.** A change in one reportable's status, recorded by the unit reporter. It holds the reportable, the new status level (one the reportable allows) and the time of incident. It has the same classification as its reportable.
-- **Time of incident.** When the status actually changed. It cannot be in the future.
-- **Status report.** One status change as the unit reports it. Its reportable, status and time of incident come from the status change and cannot be edited. The reporter adds the report fields, and every required one is needed to submit. The flow is always status change, then draft, then submission: recording a status change drafts a report, and submitting the report publishes it.
-- **Report fields.** What the reporter adds to a status report. Five are required: the status reason (why the reportable is at its status), the mission impact (how that affects the unit's mission), the actions taken (what the unit has done about it), the ETRO, and the report's classification. Any other report field is optional and may be left empty.
-- **Classification.** Every reportable has a predefined classification, and its status changes have the same one. It controls who may see the reportable, its status changes and its reports. A report also has its own classification, which the reporter sets as one of the report fields.
-- **Submission time.** When the reporter submitted the report. It is not always the publish time, because publishing can happen later.
-- **Correction.** An edit to a published report. Submitting it saves a new version of the report, with its own submission time. Every earlier version is kept, mistakes included, and every version stays attached to the status change behind the report. Everything but the status change can be corrected: the report fields, but not the reportable, status or time of incident.
-- **Current status.** A reportable's status from its report with the latest time of incident. When two reports have the same time of incident, the one with the later submission time wins. The latest version of a report is the one that counts. No version is ever changed or hidden, so mistakes stay visible, and operators cannot cover them.
-- **Draft.** A status report that has not been submitted. It is never published, so subscribers never see it. The reporter submits or dismisses it.
-- **Waiting period.** The time a unit may deliberately wait between a status change and submitting its report, so that a change that turns out to be a false positive never reaches a subscriber.
-- **ETRO.** Estimated time to return operational: when the unit expects the capability to be restored.
-- **Timing standard.** How soon after an incident a unit must report a status change to the command that has tactical control of it. It varies by reportable, and the strictest is about 5 minutes. It applies only to that command, not to other subscribers.
-- **Warp Core Secret.** The Palantir Foundry platform on SIPR where the product runs.
-- **Private dataset.** The product's internal dataset in Warp Core Secret. A submitted report is saved here first. Subscribers never see it.
-- **Published dataset.** The external-facing dataset of status reports in Warp Core Secret that subscribers consume. The product publishes each submitted report into it from the private dataset, so that changes inside the product don't affect subscribers. Units publish to it once, and never address a report to a particular command. It can go anywhere Warp Core data can go.
-- **Subscriber.** A command or other stakeholder that reads the published dataset and builds its own products on it, such as dashboards. Commands such as CSpOC and NSDC are the main subscribers, and others include HQ. Anyone cleared to see the data may use it.
-- **Unit page.** The page in the product for one unit. Every change to a unit's data is made on its page and scoped to that unit.
-- **Shared identity service.** The identity service, run outside this product and shared with other products, that says which units a user may change. Its spec is not in this repo.
-- **Unit permission.** A user's permission to change one unit's data on its unit page: recording status changes, changing, dismissing and submitting drafts, and correcting published reports. The shared identity service grants it unit by unit. A user may have it for several units, or for none. Reading a unit's data needs no unit permission.
-- **Product team.** The Rise8 team that builds and runs the product.
-- **Network.** The product runs on SIPR, the SECRET network. A one-way diode carries the published dataset up to the TOP SECRET network. Nothing comes back down through it.
+Stories are grouped by theme, and within a theme they follow the order the user meets them. A story keeps its number wherever it sits, so the numbers are not in sequence. Each story is self-contained: paste one story per Jira ticket, starting from its `##` heading. Stories that are not yet planned are in [backlog.md](backlog.md), under the same themes, and what the spec takes as true without proof is in [assumptions.md](assumptions.md).
 
-## How to read a story
+Each story has these parts:
 
 - **Problem.** What stops the user from reaching their goal.
 - **Output.** What we build and ship.
@@ -60,112 +32,86 @@ Developers and the customer (the program office and leadership who fund the work
 - **Validation signal.** The data that shows whether the problem is real and the output is working.
 - **Test cases.** Inputs and expected results for the success, failure, empty and in-progress states, and the reverted state when something can be undone.
 
+## Glossary
+
+### Reportables
+
+- **Reportable.** Anything whose status a unit reports. Every reportable is either OPSCAP or SYSCAP, and a unit may have several of each (see A24). Each reportable has its own status levels, timing standard and classification.
+- **OPSCAP.** Operational capability: a kind of reportable for a unit's ability to perform an assigned mission.
+- **SYSCAP.** System capability: a kind of reportable for the condition of a system the unit operates.
+- **Status level.** One of Fully Mission Capable (FMC), Partially Mission Capable (PMC), Not Mission Capable (NMC) or Standby. Each reportable allows its own set: some have no Standby, some have no PMC, and some have no NMC. The criteria for each level are classified. The reporter applies them, and they never appear in this repo.
+- **Classification.** Every reportable has a predefined classification, and its status changes have the same one. It controls who may see the reportable, its status changes and its reports. A report also has its own classification, which the reporter sets as one of the report fields.
+
+### Reporting a status change
+
+- **Status change.** A change in one reportable's status, recorded by the unit reporter. It holds the reportable, the new status level (one the reportable allows) and the time of incident. It has the same classification as its reportable.
+- **Time of incident.** When the status actually changed. It cannot be in the future.
+- **Status report.** One status change as the unit reports it. Its reportable, status and time of incident come from the status change and cannot be edited. The reporter adds the report fields, and every required one is needed to submit. The flow is always status change, then draft, then submission: recording a status change drafts a report, and submitting the report publishes it.
+- **Report fields.** What the reporter adds to a status report. Five are required: the status reason (why the reportable is at its status), the mission impact (how that affects the unit's mission), the actions taken (what the unit has done about it), the ETRO, and the report's classification. Any other report field is optional and may be left empty.
+- **ETRO.** Estimated time to return operational: when the unit expects the capability to be restored.
+- **Draft.** A status report that has not been submitted. It is never published, so subscribers never see it. The reporter submits or dismisses it.
+- **Waiting period.** The time a unit may deliberately wait between a status change and submitting its report, so that a change that turns out to be a false positive never reaches a subscriber.
+- **Timing standard.** How soon after an incident a unit must report a status change to the command that has tactical control of it. It varies by reportable, and the strictest is about 5 minutes. It applies only to that command, not to other subscribers.
+- **Submission time.** When the reporter submitted the report. It is not always the publish time, because publishing can happen later.
+- **Correction.** An edit to a published report. Submitting it saves a new version of the report, with its own submission time. Every earlier version is kept, mistakes included, and every version stays attached to the status change behind the report. Everything but the status change can be corrected: the report fields, but not the reportable, status or time of incident.
+- **Current status.** A reportable's status from its report with the latest time of incident. When two reports have the same time of incident, the one with the later submission time wins. The latest version of a report is the one that counts. No version is ever changed or hidden, so mistakes stay visible, and operators cannot cover them.
+
+### Platform and data
+
+- **Network.** The product runs on SIPR, the SECRET network. A one-way diode carries the published dataset up to the TOP SECRET network. Nothing comes back down through it.
+- **Warp Core Secret.** The Palantir Foundry platform on SIPR where the product runs.
+- **Private dataset.** The product's internal dataset in Warp Core Secret. A submitted report is saved here first. Subscribers never see it.
+- **Published dataset.** The external-facing dataset of status reports in Warp Core Secret that subscribers consume. The product publishes each submitted report into it from the private dataset, so that changes inside the product don't affect subscribers. Units publish to it once, and never address a report to a particular command. It can go anywhere Warp Core data can go.
+- **Unit page.** The page in the product for one unit. Every change to a unit's data is made on its page and scoped to that unit.
+
+### People and permissions
+
+- **Subscriber.** A command or other stakeholder that reads the published dataset and builds its own products on it, such as dashboards. Commands such as CSpOC and NSDC are the main subscribers, and others include HQ. Anyone cleared to see the data may use it.
+- **Product team.** The Rise8 team that builds and runs the product.
+- **Shared identity service.** The identity service, run outside this product and shared with other products, that says which units a user may change. Its spec is not in this repo.
+- **Unit permission.** A user's permission to change one unit's data on its unit page: recording status changes, changing, dismissing and submitting drafts, and correcting published reports. The shared identity service grants it unit by unit. A user may have it for several units, or for none. Reading a unit's data needs no unit permission.
+
 ---
 
-## Story 1 — Report once, reach every subscriber
+# Reporting a status change
 
-**As a** unit reporter, **I want** to submit each report once, **so that** every command and stakeholder that reads the published dataset gets the same report without my re-sending it.
+The unit reporter records a status change, holds it as a draft until it is confirmed, submits it once to every subscriber, and corrects it if it was wrong.
+
+---
+
+## Story 10 — Record a status change
+
+**As a** unit reporter, **I want** to record a status change by choosing its reportable, new status and time of incident from only the valid options, **so that** every status change I record is valid for that reportable.
 
 **Problem**
-Today the reporter may re-send the same status to the command that has tactical control of the unit and then to each other stakeholder, such as HQ, each in its own format, by email, chat or phone. The report to the command with tactical control must meet the timing standard, at its strictest about 5 minutes, and every other copy uses some of that time. The copies can also disagree with each other.
+Today a reporter can send a status a reportable doesn't have, or a time of incident that cannot be right, and nobody notices until someone reads the report. A status change cannot be edited once it is recorded (see Story 8), so a mistake that gets through needs a new status change to fix it. We believe this, but haven't confirmed it with users.
 
 **Output**
-- The reporter submits a draft (see Story 7). Every required report field must be filled in before it can be submitted. Optional ones may be left empty.
-- On submission, the report is saved in the private dataset, published once to the published dataset, and carried across the diode to the TOP SECRET network. The reporter never addresses it to anyone.
-- Only a user with unit permission for the unit may submit (see Story 6).
+- On the unit page, the reporter selects a reportable, then its new status, then the time of incident.
+- Only the statuses that reportable allows are presented, and the time of incident cannot be in the future.
+- The status change takes the reportable's classification (see Story 9).
+- Recording a status change drafts a report (see Story 7).
+- Only a user with unit permission for the unit may record a status change (see Story 6).
 
 **User outcome**
-The reporter submits one report and returns to the incident. They stop re-typing the same status into several channels.
+The reporter records a valid status change the first time, instead of recording another one to fix a mistake.
 
 **Impact**
-Every subscriber acts on the same, consistent picture of unit capability, and reporting takes fewer operator hours.
+Subscribers never see a status a reportable cannot have, or a time of incident in the future.
 
 **Validation signal**
-- *Problem is real:* shadow reporters during a status change, and record how many recipients and channels they use and the time from the incident to the last copy sent.
-- *Output works:* every submitted report appears in the published dataset once, with identical content on both networks.
-- *Outcome reached:* reporters stop sending status through side channels such as email and chat.
+- *Problem is real:* count the reports sent today with a status their reportable doesn't have, or a wrong time of incident.
+- *Output works:* every recorded status change has a reportable, a status that reportable allows, and a time of incident that is not in the future.
+- *Outcome reached:* fewer status changes are recorded only to fix an invalid one.
 
 **Test cases**
 
 | ID | State | Given | When | Then |
 |---|---|---|---|---|
-| 1.1 | Success | A draft for a status change of System 1 of Unit A to NMC, with every required report field filled in | The reporter submits | The report appears in the published dataset once, with the reportable, status and time of incident from the status change, its report fields and the submission time |
-| 1.2 | Success | Unit A has submitted a report | A subscriber on the TOP SECRET network reads the dataset | The report arrives through the diode with the same content as on SECRET |
-| 1.3 | Failure | A draft is missing the status reason, mission impact, actions taken, ETRO or classification (one case each) | The reporter submits | Submission is blocked and the missing field is named. Nothing is published |
-| 1.4 | In progress | Unit A has drafts for System 1 and System 2 | The reporter submits only the System 1 draft | Only the System 1 report is published. The System 2 draft stays unpublished |
-| 1.5 | Empty | Unit A has no drafts | The reporter opens Unit A's page | The page says there are no drafts, and nothing can be submitted |
-| 1.6 | Success | A draft has every required report field filled in and an optional report field left empty | The reporter submits | The report is published with the optional field empty |
-
----
-
-## Story 5 — Look back at what was reported
-
-**As a** watch officer, **I want** the full history of each unit's reports, **so that** I can reconstruct what we knew and when, for after-action reviews and trends.
-
-**Problem**
-Past status lives in inboxes, chat logs and overwritten spreadsheets. Rebuilding a timeline after an event is slow and incomplete.
-
-**Output**
-- A history for each unit, listing every report with its reportable, status, time of incident, report fields, reporter and submission time.
-- Every version of a report is listed under its status change, with the latest marked as current (see Story 8).
-
-**User outcome**
-The watch officer builds an event timeline from the product in minutes and stops searching email and chat.
-
-**Impact**
-Faster, better-supported after-action reviews, and trends that expose systems that keep degrading.
-
-**Validation signal**
-- *Problem is real:* time how long it takes to reconstruct one past event's status timeline today.
-- *Output works:* each unit's history holds every published report, in order, with none missing or altered.
-- *Outcome reached:* after-action reviews cite the product's history as their source.
-
-**Test cases**
-
-| ID | State | Given | When | Then |
-|---|---|---|---|---|
-| 5.1 | Success | Unit A has submitted several reports | The watch officer opens Unit A's history | Every report is listed newest submission first, with reportable, status, time of incident, report fields, reporter and submission time |
-| 5.2 | Success | A reporter has corrected an earlier report | The history is viewed | The earlier version stays, and the new version is listed with it under the same status change |
-| 5.3 | Empty | Unit B has never reported | Its history is opened | The page says there are no reports for Unit B |
-| 5.4 | Failure | Unit A's history cannot be loaded | The watch officer opens it | They are told it could not be loaded. Nothing is shown as if it were the full history |
-| 5.5 | In progress | Unit A's history is still loading | The watch officer is waiting | It is shown as loading, not as having no reports |
-
----
-
-## Story 6 — Change only the units I have permission for
-
-**As a** unit reporter, **I want** to change the data of exactly the units I have permission for, **so that** I can act for each of my units and nobody without permission can change a unit's status.
-
-**Problem**
-If anyone who can see a unit's status could also change it, subscribers could not trust that a report came from someone allowed to make it. Some people act for several units and need to change each of them, while others act for none. We believe subscribers need this trust, but haven't confirmed it with users.
-
-**Output**
-- On each unit page, the product asks the shared identity service whether the user has unit permission before letting them record a status change, change or dismiss a draft, submit a report or correct a published report. The product keeps no permissions of its own.
-- On a unit page where the user lacks unit permission, the data is read-only and the change controls are not offered.
-- If the identity service cannot be reached, every change is refused, and the data can still be read.
-
-**User outcome**
-Users act for each of their units without asking someone else to do it. On other units' pages they read the data and cannot change it by mistake.
-
-**Impact**
-Subscribers can trust every report in the published dataset, because each one was made by someone permitted for that unit.
-
-**Validation signal**
-- *Problem is real:* ask subscribers whether they would act on a status without knowing who may submit it, and count the users who act for more than one unit.
-- *Output works:* every change in the published dataset was made by a user whom the identity service permitted for that unit at that time.
-- *Outcome reached:* no report is later disowned as made by someone without permission, and users with several units change each of them without help.
-
-**Test cases**
-
-| ID | State | Given | When | Then |
-|---|---|---|---|---|
-| 6.1 | Success | The user has unit permission for Unit A and is on Unit A's page | They record a status change, change a draft, dismiss a draft, submit or correct a published report (one case each) | The action is allowed |
-| 6.2 | Success | The user has unit permission for Units A and B | They open each unit's page | Both pages offer the change controls |
-| 6.3 | Failure | The user has unit permission for Unit A only and is on Unit B's page | They try each change (one case each) | The change controls are not offered, a change sent anyway is refused, and Unit B's data is unchanged but still readable |
-| 6.4 | Empty | The user has no unit permission for any unit | They open any unit page | The page is read-only and says they have no unit permissions and how to request them from the identity service |
-| 6.5 | Failure | The identity service cannot be reached | The user tries to submit on Unit A's page | The submission is refused with a message that permissions cannot be checked. The draft is kept, and the data is still readable |
-| 6.6 | In progress | The user's unit permission for Unit A is removed while they have a draft open on Unit A's page | They submit | The submission is refused. The draft is kept and nothing is published |
-| 6.7 | Reverted | The user had unit permission for Unit A, and it has been removed | They open Unit A's page again | The page is read-only and offers no change controls |
+| 10.1 | Success | Unit A, System 1 at FMC | The reporter selects System 1, chooses NMC and a time of incident in the past, and records the status change | The status change is recorded with System 1's classification, and a draft is made |
+| 10.2 | Failure | The time of incident is later than now | The reporter records the status change | Recording is refused with a message that the time of incident cannot be in the future. No draft is made |
+| 10.3 | Empty | Unit A has no reportables | The reporter opens Unit A's page | No reportables are listed, and no status change can be recorded |
+| 10.4 | In progress | System 2 allows FMC and NMC but no PMC, and the reporter has selected System 2 | They choose the status | Only FMC and NMC are presented |
 
 ---
 
@@ -204,6 +150,42 @@ The commands get fewer false alarms, so they can trust and act on each report th
 | 7.4 | In progress | A draft for System 1 is waiting | The reporter records a status change for System 2 | A second draft is made. Each is submitted or dismissed on its own |
 | 7.5 | Failure | A draft for a status change of System 1 to NMC | The reporter tries to change its reportable, status or time of incident (one case each) | The field cannot be edited |
 | 7.6 | Empty | Every draft of Unit A has been submitted or dismissed | The reporter opens Unit A's page | The page says no drafts are waiting |
+
+---
+
+## Story 1 — Report once, reach every subscriber
+
+**As a** unit reporter, **I want** to submit each report once, **so that** every command and stakeholder that reads the published dataset gets the same report without my re-sending it.
+
+**Problem**
+Today the reporter may re-send the same status to the command that has tactical control of the unit and then to each other stakeholder, such as HQ, each in its own format, by email, chat or phone. The report to the command with tactical control must meet the timing standard, at its strictest about 5 minutes, and every other copy uses some of that time. The copies can also disagree with each other.
+
+**Output**
+- The reporter submits a draft (see Story 7). Every required report field must be filled in before it can be submitted. Optional ones may be left empty.
+- On submission, the report is saved in the private dataset, published once to the published dataset, and carried across the diode to the TOP SECRET network. The reporter never addresses it to anyone.
+- Only a user with unit permission for the unit may submit (see Story 6).
+
+**User outcome**
+The reporter submits one report and returns to the incident. They stop re-typing the same status into several channels.
+
+**Impact**
+Every subscriber acts on the same, consistent picture of unit capability, and reporting takes fewer operator hours.
+
+**Validation signal**
+- *Problem is real:* shadow reporters during a status change, and record how many recipients and channels they use and the time from the incident to the last copy sent.
+- *Output works:* every submitted report appears in the published dataset once, with identical content on both networks.
+- *Outcome reached:* reporters stop sending status through side channels such as email and chat.
+
+**Test cases**
+
+| ID | State | Given | When | Then |
+|---|---|---|---|---|
+| 1.1 | Success | A draft for a status change of System 1 of Unit A to NMC, with every required report field filled in | The reporter submits | The report appears in the published dataset once, with the reportable, status and time of incident from the status change, its report fields and the submission time |
+| 1.2 | Success | Unit A has submitted a report | A subscriber on the TOP SECRET network reads the dataset | The report arrives through the diode with the same content as on SECRET |
+| 1.3 | Failure | A draft is missing the status reason, mission impact, actions taken, ETRO or classification (one case each) | The reporter submits | Submission is blocked and the missing field is named. Nothing is published |
+| 1.4 | In progress | Unit A has drafts for System 1 and System 2 | The reporter submits only the System 1 draft | Only the System 1 report is published. The System 2 draft stays unpublished |
+| 1.5 | Empty | Unit A has no drafts | The reporter opens Unit A's page | The page says there are no drafts, and nothing can be submitted |
+| 1.6 | Success | A draft has every required report field filled in and an optional report field left empty | The reporter submits | The report is published with the optional field empty |
 
 ---
 
@@ -248,6 +230,49 @@ Subscribers' picture of capability is put right quickly, and every mistake and i
 
 ---
 
+# Who may change and see a unit's data
+
+Unit permission decides who may change a unit's data. Classification decides who may see each reportable.
+
+---
+
+## Story 6 — Change only the units I have permission for
+
+**As a** unit reporter, **I want** to change the data of exactly the units I have permission for, **so that** I can act for each of my units and nobody without permission can change a unit's status.
+
+**Problem**
+If anyone who can see a unit's status could also change it, subscribers could not trust that a report came from someone allowed to make it. Some people act for several units and need to change each of them, while others act for none. We believe subscribers need this trust, but haven't confirmed it with users.
+
+**Output**
+- On each unit page, the product asks the shared identity service whether the user has unit permission before letting them record a status change, change or dismiss a draft, submit a report or correct a published report. The product keeps no permissions of its own.
+- On a unit page where the user lacks unit permission, the data is read-only and the change controls are not offered.
+- If the identity service cannot be reached, every change is refused, and the data can still be read.
+
+**User outcome**
+Users act for each of their units without asking someone else to do it. On other units' pages they read the data and cannot change it by mistake.
+
+**Impact**
+Subscribers can trust every report in the published dataset, because each one was made by someone permitted for that unit.
+
+**Validation signal**
+- *Problem is real:* ask subscribers whether they would act on a status without knowing who may submit it, and count the users who act for more than one unit.
+- *Output works:* every change in the published dataset was made by a user whom the identity service permitted for that unit at that time.
+- *Outcome reached:* no report is later disowned as made by someone without permission, and users with several units change each of them without help.
+
+**Test cases**
+
+| ID | State | Given | When | Then |
+|---|---|---|---|---|
+| 6.1 | Success | The user has unit permission for Unit A and is on Unit A's page | They record a status change, change a draft, dismiss a draft, submit or correct a published report (one case each) | The action is allowed |
+| 6.2 | Success | The user has unit permission for Units A and B | They open each unit's page | Both pages offer the change controls |
+| 6.3 | Failure | The user has unit permission for Unit A only and is on Unit B's page | They try each change (one case each) | The change controls are not offered, a change sent anyway is refused, and Unit B's data is unchanged but still readable |
+| 6.4 | Empty | The user has no unit permission for any unit | They open any unit page | The page is read-only and says they have no unit permissions and how to request them from the identity service |
+| 6.5 | Failure | The identity service cannot be reached | The user tries to submit on Unit A's page | The submission is refused with a message that permissions cannot be checked. The draft is kept, and the data is still readable |
+| 6.6 | In progress | The user's unit permission for Unit A is removed while they have a draft open on Unit A's page | They submit | The submission is refused. The draft is kept and nothing is published |
+| 6.7 | Reverted | The user had unit permission for Unit A, and it has been removed | They open Unit A's page again | The page is read-only and offers no change controls |
+
+---
+
 ## Story 9 — Show each reportable only to people cleared for it
 
 **As a** unit reporter, **I want** each reportable, its status changes and its reports shown only to people cleared for its classification, **so that** I can report every reportable in the product without exposing any of them to people who must not see them.
@@ -285,36 +310,40 @@ Everyone cleared for a reportable gets the full picture from one place, and no r
 
 ---
 
-## Story 10 — Record a status change
+# Looking back
 
-**As a** unit reporter, **I want** to record a status change by choosing its reportable, new status and time of incident from only the valid options, **so that** every status change I record is valid for that reportable.
+Every published report is kept, so what was reported and when can be reconstructed later.
+
+---
+
+## Story 5 — Look back at what was reported
+
+**As a** watch officer, **I want** the full history of each unit's reports, **so that** I can reconstruct what we knew and when, for after-action reviews and trends.
 
 **Problem**
-Today a reporter can send a status a reportable doesn't have, or a time of incident that cannot be right, and nobody notices until someone reads the report. A status change cannot be edited once it is recorded (see Story 8), so a mistake that gets through needs a new status change to fix it. We believe this, but haven't confirmed it with users.
+Past status lives in inboxes, chat logs and overwritten spreadsheets. Rebuilding a timeline after an event is slow and incomplete.
 
 **Output**
-- On the unit page, the reporter selects a reportable, then its new status, then the time of incident.
-- Only the statuses that reportable allows are presented, and the time of incident cannot be in the future.
-- The status change takes the reportable's classification (see Story 9).
-- Recording a status change drafts a report (see Story 7).
-- Only a user with unit permission for the unit may record a status change (see Story 6).
+- A history for each unit, listing every report with its reportable, status, time of incident, report fields, reporter and submission time.
+- Every version of a report is listed under its status change, with the latest marked as current (see Story 8).
 
 **User outcome**
-The reporter records a valid status change the first time, instead of recording another one to fix a mistake.
+The watch officer builds an event timeline from the product in minutes and stops searching email and chat.
 
 **Impact**
-Subscribers never see a status a reportable cannot have, or a time of incident in the future.
+Faster, better-supported after-action reviews, and trends that expose systems that keep degrading.
 
 **Validation signal**
-- *Problem is real:* count the reports sent today with a status their reportable doesn't have, or a wrong time of incident.
-- *Output works:* every recorded status change has a reportable, a status that reportable allows, and a time of incident that is not in the future.
-- *Outcome reached:* fewer status changes are recorded only to fix an invalid one.
+- *Problem is real:* time how long it takes to reconstruct one past event's status timeline today.
+- *Output works:* each unit's history holds every published report, in order, with none missing or altered.
+- *Outcome reached:* after-action reviews cite the product's history as their source.
 
 **Test cases**
 
 | ID | State | Given | When | Then |
 |---|---|---|---|---|
-| 10.1 | Success | Unit A, System 1 at FMC | The reporter selects System 1, chooses NMC and a time of incident in the past, and records the status change | The status change is recorded with System 1's classification, and a draft is made |
-| 10.2 | Failure | The time of incident is later than now | The reporter records the status change | Recording is refused with a message that the time of incident cannot be in the future. No draft is made |
-| 10.3 | Empty | Unit A has no reportables | The reporter opens Unit A's page | No reportables are listed, and no status change can be recorded |
-| 10.4 | In progress | System 2 allows FMC and NMC but no PMC, and the reporter has selected System 2 | They choose the status | Only FMC and NMC are presented |
+| 5.1 | Success | Unit A has submitted several reports | The watch officer opens Unit A's history | Every report is listed newest submission first, with reportable, status, time of incident, report fields, reporter and submission time |
+| 5.2 | Success | A reporter has corrected an earlier report | The history is viewed | The earlier version stays, and the new version is listed with it under the same status change |
+| 5.3 | Empty | Unit B has never reported | Its history is opened | The page says there are no reports for Unit B |
+| 5.4 | Failure | Unit A's history cannot be loaded | The watch officer opens it | They are told it could not be loaded. Nothing is shown as if it were the full history |
+| 5.5 | In progress | Unit A's history is still loading | The watch officer is waiting | It is shown as loading, not as having no reports |
