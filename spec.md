@@ -4,16 +4,22 @@
 
 Combat Forces Command (CFC) units report their operational capability (OPSCAP) and system capability (SYSCAP). Today each unit sends its status to the command that has tactical control of it, either the Combined Space Operations Center (CSpOC) or the National Space Defense Center (NSDC), and to other stakeholders such as its headquarters (HQ).
 
-The product changes that. A unit publishes its status once, to the published dataset in Warp Core Secret. Commands and other stakeholders subscribe to the units they need. The dataset can go anywhere Warp Core data can go, and anyone cleared to see it may subscribe, so the product never needs to know who has tactical control of a unit or who else wants its status.
+The product changes that. A unit publishes its status once, to the published dataset in Warp Core Secret. Commands and other stakeholders read it in their own products. The dataset can go anywhere Warp Core data can go, and anyone cleared to see it may use it, so the product never needs to know who has tactical control of a unit or who else wants its status.
 
 This spec says who sends and receives those reports, what gets in their way today, what we will ship, and how we will know it worked.
+
+## What subscribers build
+
+Subscribers' own development teams integrate the published dataset into their products and build their own dashboards on it. Choosing which units to follow, and showing their status on a board, are theirs to build, so this spec has no stories for them.
+
+## Using this spec
 
 Each story is self-contained. Paste one story per Jira ticket, starting from its `##` heading. Stories that are not yet planned are in [backlog.md](backlog.md), and what the spec takes as true without proof is in [assumptions.md](assumptions.md).
 
 ## Users
 
 - **Unit reporter.** The operator or unit operations controller at a CFC unit who submits and updates the unit's OPSCAP and SYSCAP.
-- **Watch officer.** The operations-floor officer at a subscriber, usually a command such as CSpOC or NSDC, who uses unit status to plan, task and brief.
+- **Watch officer.** The operations-floor officer at a subscriber, usually a command such as CSpOC or NSDC, who uses unit status, through their own command's products, to plan, task and brief.
 
 Developers and the customer (the program office and leadership who fund the work) are not users in this spec.
 
@@ -36,7 +42,7 @@ Developers and the customer (the program office and leadership who fund the work
 - **Warp Core Secret.** The Palantir Foundry platform on SIPR where the product runs.
 - **Private dataset.** The product's internal dataset in Warp Core Secret. A submitted report is saved here first. Subscribers never see it.
 - **Published dataset.** The external-facing dataset of status reports in Warp Core Secret that subscribers consume. The product publishes each submitted report into it from the private dataset, so that changes inside the product don't affect subscribers. Units publish to it once, and never address a report to a particular command. It can go anywhere Warp Core data can go.
-- **Subscriber.** A command or other stakeholder that subscribes to units in the published dataset. Commands such as CSpOC and NSDC are the main subscribers, and others include HQ. Anyone cleared to see the data may subscribe.
+- **Subscriber.** A command or other stakeholder that reads the published dataset and builds its own products on it, such as dashboards. Commands such as CSpOC and NSDC are the main subscribers, and others include HQ. Anyone cleared to see the data may use it.
 - **Unit page.** The page in the product for one unit. Every change to a unit's data is made on its page and scoped to that unit.
 - **Shared identity service.** The identity service, run outside this product and shared with other products, that says which units a user may change. Its spec is not in this repo.
 - **Unit permission.** A user's permission to change one unit's data on its unit page: recording status changes, changing, dismissing and submitting drafts, and submitting corrections. The shared identity service grants it unit by unit. A user may have it for several units, or for none. Reading a unit's data needs no unit permission.
@@ -56,7 +62,7 @@ Developers and the customer (the program office and leadership who fund the work
 
 ## Story 1 — Report once, reach every subscriber
 
-**As a** unit reporter, **I want** to submit each report once, **so that** every command and stakeholder that follows my unit gets the same report without my re-sending it.
+**As a** unit reporter, **I want** to submit each report once, **so that** every command and stakeholder that reads the published dataset gets the same report without my re-sending it.
 
 **Problem**
 Today the reporter may re-send the same status to the command that has tactical control of the unit and then to each other stakeholder, such as HQ, each in its own format, by email, chat or phone. The report to the command with tactical control must meet the timing standard, at its strictest about 5 minutes, and every other copy uses some of that time. The copies can also disagree with each other.
@@ -86,78 +92,6 @@ Every subscriber acts on the same, consistent picture of unit capability, and re
 | 1.3 | Failure | A draft is missing the status reason, mission impact, actions taken, ETRO or classification (one case each) | The reporter submits | Submission is blocked and the missing field is named. Nothing is published |
 | 1.4 | In progress | Unit A has drafts for System 1 and System 2 | The reporter submits only the System 1 draft | Only the System 1 report is published. The System 2 draft stays unpublished |
 | 1.5 | Empty | Unit A has no drafts | The reporter opens Unit A's page | The page says there are no drafts, and nothing can be submitted |
-
----
-
-## Story 2 — Follow the units my command needs
-
-**As a** watch officer, **I want** to subscribe to the units my command needs to follow, **so that** I get their status without asking each unit to add me to its distribution list.
-
-**Problem**
-Today a command or stakeholder gets a unit's status only if the unit sends it to them. A stakeholder who needs it must ask each unit to add them, and units don't know everyone who needs their status. We believe this, but haven't confirmed it with users.
-
-**Output**
-- A list of every unit that publishes to the published dataset.
-- The watch officer subscribes to or unsubscribes from any unit on the list. The change takes effect straight away, and the unit does nothing.
-
-**User outcome**
-The watch officer sets up what they follow themselves, and stops asking units to add them to their distribution lists.
-
-**Impact**
-Any cleared command or stakeholder can get a unit's status without extra work from the unit, so more of the people who need the picture have it.
-
-**Validation signal**
-- *Problem is real:* count how many recipients each unit sends status to today, and how often a stakeholder asks to be added or finds out they were missed.
-- *Output works:* every subscription change shows on the subscriber's board straight away, with no change to what the unit does.
-- *Outcome reached:* watch officers subscribe for themselves, and their requests to units to be added to distribution lists stop.
-
-**Test cases**
-
-| ID | State | Given | When | Then |
-|---|---|---|---|---|
-| 2.1 | Success | Unit A publishes to the dataset, and the CSpOC watch officer does not follow it | They subscribe to Unit A | Unit A appears on their board with its latest report |
-| 2.2 | Success | Watch officers at CSpOC and NSDC both follow Unit A | Unit A submits a report | Both see the same report |
-| 2.3 | Reverted | The CSpOC watch officer follows Unit A | They unsubscribe | Unit A leaves their board. Unit A's reporting is unchanged |
-| 2.4 | Failure | The subscription cannot be saved | The watch officer subscribes to Unit A | They are told it was not saved, and their board is unchanged |
-| 2.5 | Empty | No unit has published to the dataset yet | The watch officer opens the unit list | The list says no units are publishing yet |
-| 2.6 | In progress | The watch officer has just subscribed to Unit A | Unit A's latest report is still loading | Unit A is shown as loading, not as having no status |
-
----
-
-## Story 3 — See every unit's status in one place
-
-**As a** watch officer, **I want** one view of the current OPSCAP and SYSCAP of every unit I follow, **so that** I can answer "what can we do right now?" without collecting reports by hand.
-
-**Problem**
-Status arrives through many channels, and the watch officer assembles it into a slide or spreadsheet by hand. That picture is out of date as soon as it is built, and nobody can tell how old each line is.
-
-**Output**
-- A status board listing each unit the watch officer follows, with its latest OPSCAP, each system's SYSCAP, the report fields of each one's latest report, and when it was last reported.
-- The board can be filtered by status level and sorted by the time of the last report.
-
-**User outcome**
-The watch officer briefs and plans straight from the board. They stop keeping a separate status slide or spreadsheet.
-
-**Impact**
-Commanders make tasking and defence decisions on current capability, sooner.
-
-**Validation signal**
-- *Problem is real:* measure how long it takes to build the current status product and how old its oldest line is when it is briefed.
-- *Output works:* the board matches each followed unit's latest published report.
-- *Outcome reached:* watch officers brief from the board and retire the manual status product.
-
-**Test cases**
-
-| ID | State | Given | When | Then |
-|---|---|---|---|---|
-| 3.1 | Success | The watch officer follows Units A and B but not Unit C, and all three have reported | They open the board | Units A and B each show their latest OPSCAP, SYSCAP per system, report fields and time of report. Unit C is not listed |
-| 3.2 | Success | Unit A submits a new report while the board is open | The board updates | Unit A's row shows the new report without a page reload |
-| 3.3 | Success | The watch officer filters to NMC | The filter is applied | Only units or systems at NMC are listed |
-| 3.4 | Empty | The watch officer follows no units yet | They open the board | The board says they follow no units and links to the unit list (see Story 2) |
-| 3.5 | Failure | The board loses its connection | The watch officer is viewing it | A banner shows that the board is disconnected and when it last updated. Data is not shown as current |
-| 3.6 | In progress | A followed unit has a draft that is not submitted | The watch officer views the board | The draft is not shown. The unit's last published report is |
-| 3.7 | Empty | A followed unit has never reported | The watch officer opens the board | The unit is listed as "No report received", not left off |
-| 3.8 | Reverted | The watch officer has filtered the board to NMC | They clear the filter | Every unit they follow is listed again |
 
 ---
 
@@ -199,7 +133,7 @@ Faster, better-supported after-action reviews, and trends that expose systems th
 
 ## Story 6 — Change only the units I have permission for
 
-**As a** unit reporter or watch officer, **I want** to change the data of exactly the units I have permission for, **so that** I can act for each of my units and nobody without permission can change a unit's status.
+**As a** unit reporter, **I want** to change the data of exactly the units I have permission for, **so that** I can act for each of my units and nobody without permission can change a unit's status.
 
 **Problem**
 If anyone who can see a unit's status could also change it, subscribers could not trust that a report came from someone allowed to make it. Some people act for several units and need to change each of them, while others act for none. We believe subscribers need this trust, but haven't confirmed it with users.
@@ -307,7 +241,7 @@ Subscribers' picture of capability is put right quickly, with a clear record of 
 | 8.2 | Failure | A correction has an empty report field | The reporter submits it | Submission is blocked and the missing field is named. Nothing is published |
 | 8.3 | Failure | A user tries to edit a published report directly | They save | The change is refused and they are pointed to "Submit a correction" |
 | 8.4 | Empty | Unit A has no published reports | The reporter opens Unit A's page | No "Submit a correction" is offered |
-| 8.5 | In progress | A correction has been drafted but not submitted | A subscriber views the board | They still see the original report |
+| 8.5 | In progress | A correction has been drafted but not submitted | A subscriber reads the published dataset | They still see the original report |
 | 8.6 | Reverted | A correction has been drafted | The reporter dismisses it | Nothing is published, and subscribers still see the original report |
 | 8.7 | Failure | A correction has been drafted | The reporter tries to change its reportable, status or time of incident (one case each) | The field cannot be edited, and they are pointed to recording a new status change |
 
@@ -323,7 +257,7 @@ A unit's reportables do not all have the same classification. If the product sho
 **Output**
 - Each reportable has a predefined classification, and its status changes have the same one. The reporter cannot change either.
 - Each report has its own classification, which the reporter sets as one of the report fields. It cannot be lower than its reportable's (see A18).
-- The product shows a reportable, its status changes, drafts and reports only to users allowed to see its classification: on unit pages, the unit list, the board and the history, and in the published dataset.
+- The product shows a reportable, its status changes, drafts and reports only to users allowed to see its classification: on unit pages and in the history, and in the published dataset.
 
 **User outcome**
 The reporter reports every reportable through the product, including the restricted ones, and stops reporting those out of band.
@@ -340,8 +274,8 @@ Everyone cleared for a reportable gets the full picture from one place, and no r
 
 | ID | State | Given | When | Then |
 |---|---|---|---|---|
-| 9.1 | Success | System 3 of Unit A has a more restricted classification, and the user is allowed to see it | They open Unit A's page, the board or Unit A's history | System 3 and its reports are shown |
-| 9.2 | Failure | The user is not allowed to see System 3's classification | They open Unit A's page, the unit list, the board, Unit A's history or the published dataset (one case each) | System 3, its status changes and its reports are not shown |
+| 9.1 | Success | System 3 of Unit A has a more restricted classification, and the user is allowed to see it | They open Unit A's page or Unit A's history | System 3 and its reports are shown |
+| 9.2 | Failure | The user is not allowed to see System 3's classification | They open Unit A's page or Unit A's history, or read the published dataset (one case each) | System 3, its status changes and its reports are not shown |
 | 9.3 | Failure | A draft for System 3 has a report classification lower than System 3's | The reporter submits | Submission is blocked with the lowest classification allowed. Nothing is published |
 | 9.4 | Failure | A draft for System 3 | The reporter tries to change the classification of System 3 or of its status change | It cannot be edited |
 | 9.5 | Empty | The user is not allowed to see the classification of any of Unit A's reportables | They open Unit A's page | The page says there is nothing on Unit A they are allowed to see |

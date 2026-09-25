@@ -3,8 +3,8 @@
 Rise8 is building a product in which Combat Forces Command (CFC) units publish
 their OPSCAP and SYSCAP status once. Commands such as the Combined Space
 Operations Center (CSpOC) and the National Space Defense Center (NSDC), and
-other stakeholders such as HQ, subscribe to the units they need. The user
-stories in spec.md come first. Code follows them.
+other stakeholders such as HQ, read the published dataset in their own
+products. The user stories in spec.md come first. Code follows them.
 
 ## Where things go
 
@@ -65,7 +65,7 @@ markdown that Jira's editor converts on paste:
 - Don't use HTML, checkboxes (`- [ ]`), nested lists, footnotes, or line
   breaks and pipes inside table cells.
 - Each story must read on its own, starting from its `##` heading. A story may
-  point at another one ("see Story 3") but never depends on text outside it.
+  point at another one ("see Story 7") but never depends on text outside it.
 
 ## Writing rules
 
@@ -76,7 +76,11 @@ markdown that Jira's editor converts on paste:
 - **Keep classified values out of the repo.** The criteria for each status
   level and which command has tactical control of a unit are classified. The
   product needs neither: the reporter applies the criteria, and subscribers
-  choose what to follow. Tests and fixtures use placeholder values.
+  read the published dataset. Tests and fixtures use placeholder values.
+- **Write stories only for work we do.** Subscribers' own development teams
+  build their dashboards and products on the published dataset. A problem they
+  solve with their own tools gets no story here, even when the problem is real.
+  Say so once, under **What subscribers build** in spec.md.
 - **Don't invent numbers.** Time limits and targets come from the governing
   reporting instruction or from the product owner. Until one is known, name it
   (for example "the timing standard") and add the gap to assumptions.md.
@@ -140,7 +144,7 @@ defines each column.
 ## Tests
 
 - Every test-case row in spec.md becomes at least one automated test, and the
-  test cites its ID (for example `Story 3 — 3.2`). Backlog cases get no tests
+  test cites its ID (for example `Story 7 — 7.2`). Backlog cases get no tests
   until their story moves into spec.md.
 - Names are sentences about one behaviour, and assertion messages say in plain
   English what went wrong.
