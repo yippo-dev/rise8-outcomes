@@ -36,3 +36,38 @@ Fewer confirmation calls between units and commands, and a record of when each c
 | B1.3 | Failure | A user without acknowledge rights | They try to acknowledge | The action is refused and the report stays unacknowledged |
 | B1.4 | Failure | A watch officer reads Unit A's report on the TOP SECRET network | They look for a way to acknowledge it | None is offered, and the reporter's view says that TOP SECRET subscribers cannot acknowledge |
 | B1.5 | Empty | Nobody has acknowledged the report | The reporter views it | The report says it has no acknowledgements yet |
+
+---
+
+## Backlog 2 — Spot units that have gone quiet
+
+**As a** watch officer, **I want** anything that hasn't been reported within its reporting interval flagged as overdue, **so that** I never mistake old status for current status.
+
+**Problem**
+A missing report looks the same as a unit that has nothing to report. The watch officer may be briefing a status that is hours or days old without knowing.
+
+**Output**
+- A reporting interval for each reportable: the longest it may go without a report. The product has none today. The real values would be classified, so they would stay out of this repo and tests would use placeholders.
+- A reportable that has not been reported within its own reporting interval is marked Overdue on the board, with the time of its last report.
+- The unit reporter sees a reminder before any of their unit's reportables becomes overdue.
+
+**User outcome**
+The watch officer chases overdue units by exception instead of checking each unit by hand. Reporters submit on time without a call from a subscriber.
+
+**Impact**
+The subscriber's picture of capability stays current, and fewer decisions rest on stale status.
+
+**Validation signal**
+- *Problem is real:* sample past briefings for status lines older than their reporting interval.
+- *Output works:* every reportable past its interval is shown as Overdue, and none within it is.
+- *Outcome reached:* the share of reportables reported on time rises.
+
+**Test cases**
+
+| ID | State | Given | When | Then |
+|---|---|---|---|---|
+| B2.1 | Success | Every reportable of Unit A was reported within its interval | The board is viewed | Nothing of Unit A's is marked Overdue |
+| B2.2 | Failure | System 1 and System 2 of Unit A have different intervals. System 1's last report is older than its interval, and System 2's is not | The board is viewed | System 1 is marked Overdue with the time of its last report. System 2 is not |
+| B2.3 | In progress | A reportable of Unit A is close to its due time | The reporter signs in | The reporter sees a reminder naming the reportable and the time its report is due |
+| B2.4 | Success | Unit A's System 1 is Overdue | Unit A submits a report | The Overdue mark clears |
+| B2.5 | Empty | A reportable has no reporting interval set | The board is viewed | It is never marked Overdue |

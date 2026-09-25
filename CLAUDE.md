@@ -61,9 +61,9 @@ markdown that Jira's editor converts on paste:
   designators, system names, locations, frequencies, vulnerabilities or real
   status data.
 - **Keep classified values out of the repo.** The criteria for each status
-  level, the reporting intervals and which command has tactical control of a
-  unit are classified. Code reads them from configuration on the classified
-  network, and tests and fixtures use placeholder values.
+  level and which command has tactical control of a unit are classified. The
+  product needs neither: the reporter applies the criteria, and subscribers
+  choose what to follow. Tests and fixtures use placeholder values.
 - **Don't invent numbers.** Time limits and targets come from the governing
   reporting instruction or from the product owner. Until one is known, name it
   (for example "the change-reporting time") and list the gap under **Open
