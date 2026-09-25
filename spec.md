@@ -107,7 +107,6 @@ Past status lives in inboxes, chat logs and overwritten spreadsheets. Rebuilding
 **Output**
 - A history for each unit, listing every report with its reportable, status, time of incident, report fields, reporter and submission time.
 - Reports are never edited in place. A correction (see Story 8) is listed as a new report linked to the one it corrects.
-- The history can be exported for after-action review.
 
 **User outcome**
 The watch officer builds an event timeline from the product in minutes and stops searching email and chat.
@@ -126,10 +125,9 @@ Faster, better-supported after-action reviews, and trends that expose systems th
 |---|---|---|---|---|
 | 5.1 | Success | Unit A has submitted several reports | The watch officer opens Unit A's history | Every report is listed newest submission first, with reportable, status, time of incident, report fields, reporter and submission time |
 | 5.2 | Success | A reporter corrects an earlier report | The history is viewed | The original stays, and the correction is shown as a new report linked to it |
-| 5.3 | Success | A date range is chosen | The history is exported | The file holds exactly the reports in that range |
-| 5.4 | Empty | Unit B has never reported | Its history is opened | The page says there are no reports for Unit B |
-| 5.5 | Failure | The export cannot be generated | The watch officer asks for it | They are told it failed and can try again. No partial file is offered |
-| 5.6 | In progress | A large export is being generated | The watch officer waits | Progress is shown, and the file is offered when it is ready |
+| 5.3 | Empty | Unit B has never reported | Its history is opened | The page says there are no reports for Unit B |
+| 5.4 | Failure | Unit A's history cannot be loaded | The watch officer opens it | They are told it could not be loaded. Nothing is shown as if it were the full history |
+| 5.5 | In progress | Unit A's history is still loading | The watch officer is waiting | It is shown as loading, not as having no reports |
 
 ---
 

@@ -188,7 +188,7 @@ The history shows each report's submission time (see Story 5), but a report is n
 **Output**
 - Each report in the history shows its publish time next to its submission time.
 - A report that is not yet published says so, instead of showing a publish time.
-- The export includes both times.
+- If the history can be exported (see Backlog 7), the export includes both times.
 
 **User outcome**
 The watch officer builds a timeline of when subscribers could see each change, not only when the unit sent it.
@@ -210,3 +210,36 @@ After-action reviews measure the timing standard against when the command could 
 | B6.3 | In progress | Unit A's report has been submitted but not yet published | The watch officer opens Unit A's history | The report shows its submission time and says it is not yet published |
 | B6.4 | Failure | The publish time cannot be read from the published dataset | The watch officer opens Unit A's history | The report shows its submission time and says the publish time is unavailable, not a wrong time |
 | B6.5 | Empty | Unit A has never reported | The watch officer opens Unit A's history | The page says there are no reports for Unit A |
+
+---
+
+## Backlog 7 — Export a unit's history
+
+**As a** watch officer, **I want** to export a unit's history for a chosen date range, **so that** I can use it in an after-action review without retyping it.
+
+**Problem**
+The history can be read in the product (see Story 5), but an after-action review is written and briefed elsewhere. Copying reports out by hand is slow and error-prone. We believe this, but haven't confirmed it with users.
+
+**Output**
+- The watch officer chooses a unit and a date range, and gets a file holding exactly the reports in that range, with the same fields as the history.
+- The export shows only the reportables the watch officer is cleared to see (see Story 9).
+
+**User outcome**
+The watch officer takes the history into their after-action review in one step, instead of copying reports by hand.
+
+**Impact**
+After-action reviews are faster and quote the record exactly.
+
+**Validation signal**
+- *Problem is real:* time how long it takes to copy one event's reports into an after-action review today.
+- *Output works:* every export holds exactly the reports in its range, with none missing or altered.
+- *Outcome reached:* after-action reviews use exported histories instead of hand-copied ones.
+
+**Test cases**
+
+| ID | State | Given | When | Then |
+|---|---|---|---|---|
+| B7.1 | Success | Unit A has reports inside and outside a chosen date range | The watch officer exports that range | The file holds exactly the reports in the range |
+| B7.2 | Failure | The export cannot be generated | The watch officer asks for it | They are told it failed and can try again. No partial file is offered |
+| B7.3 | In progress | A large export is being generated | The watch officer waits | Progress is shown, and the file is offered when it is ready |
+| B7.4 | Empty | Unit A has no reports in the chosen date range | The watch officer exports that range | They are told there are no reports in the range, and no empty file is offered |
