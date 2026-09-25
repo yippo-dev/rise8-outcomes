@@ -10,7 +10,7 @@ This spec says who sends and receives those reports, what gets in their way toda
 
 ## What subscribers build
 
-Subscribers' own development teams integrate the published dataset into their products and build their own dashboards on it. Choosing which units to follow, and showing their status on a board, are theirs to build, so this spec has no stories for them.
+Subscribers' own development teams integrate the published dataset into their products and build their own dashboards on it. Choosing which units to follow, showing their status on a board, alerting when a unit degrades, and flagging status that is overdue are theirs to build, so this spec has no stories for them.
 
 ## Users
 
@@ -46,22 +46,24 @@ Each story has these parts:
 
 - **Status change.** A change in one reportable's status, recorded by the unit reporter. It holds the reportable, the new status level (one the reportable allows) and the time of incident. It has the same classification as its reportable.
 - **Time of incident.** When the status actually changed. It cannot be in the future.
-- **Status report.** One status change as the unit reports it. Its reportable, status and time of incident come from the status change and cannot be edited. The reporter adds the report fields, and every required one is needed to submit. The flow is always status change, then draft, then submission: recording a status change drafts a report, and submitting the report publishes it.
-- **Report fields.** What the reporter adds to a status report. Five are required: the status reason (why the reportable is at its status), the mission impact (how that affects the unit's mission), the actions taken (what the unit has done about it), the ETRO, and the report's classification. Any other report field is optional and may be left empty.
+- **Status report.** One status change as the unit reports it. Its reportable, status and time of incident come from the status change and cannot be edited. The reporter adds the report fields, and every required one is needed to submit. The flow is always status change, then draft, then submission: recording a status change drafts a report, and submitting the report publishes its first version. A report has one or more versions, and subscribers see its latest version.
+- **Report fields.** What the reporter adds to a status report. Five are required: the status reason (why the reportable is at its status), the mission impact (how that affects the unit's mission), the actions taken (what the unit has done about it), the ETRO, and the report's classification. The ETRO is required only when the status is not FMC. At FMC it is optional (see A28). Any other report field is optional and may be left empty.
 - **ETRO.** Estimated time to return operational: when the unit expects the capability to be restored.
 - **Draft.** A status report that has not been submitted. It is never published, so subscribers never see it. The reporter submits or dismisses it.
 - **Waiting period.** The time a unit may deliberately wait between a status change and submitting its report, so that a change that turns out to be a false positive never reaches a subscriber.
 - **Timing standard.** How soon after an incident a unit must report a status change to the command that has tactical control of it. It varies by reportable, and the strictest is about 5 minutes. It applies only to that command, not to other subscribers.
-- **Submission time.** When the reporter submitted the report. It is not always the publish time, because publishing can happen later.
-- **Correction.** An edit to a published report. Submitting it saves a new version of the report, with its own submission time. Every earlier version is kept, mistakes included, and every version stays attached to the status change behind the report. Everything but the status change can be corrected: the report fields, but not the reportable, status or time of incident.
-- **Current status.** A reportable's status from its report with the latest time of incident. When two reports have the same time of incident, the one with the later submission time wins. The latest version of a report is the one that counts. No version is ever changed or hidden, so mistakes stay visible, and operators cannot cover them.
+- **Version.** One submitted state of a report. Submitting a draft saves the first version, and each correction or invalidation saves a new one. Every version is kept in the private and published datasets, mistakes included, and stays attached to the report's status change. No version is ever changed or hidden, so operators cannot cover a mistake. The latest version is the report as subscribers see it.
+- **Submission time.** When the reporter submitted a version. A report's submission time is that of its first version, so a correction does not change it (see A27). It is not always the publish time, because publishing can happen later.
+- **Correction.** An edit to the report fields of a published report. Submitting it saves a new version. The reportable, status and time of incident cannot be corrected, because they belong to the status change. A wrong one is fixed by invalidation.
+- **Invalidation.** Marking a published report as wrong because its reportable, status or time of incident is wrong. It saves a last version of the report, marked invalid. The report stays visible, but no longer counts toward current status, and it cannot be corrected or restored (see A26). The reporter then records the right status change.
+- **Current status.** A reportable's status from its valid report with the latest time of incident. A report counts by its latest version, and an invalidated report does not count. When two valid reports have the same time of incident, the one with the later submission time wins.
 
 ### Platform and data
 
 - **Network.** The product runs on SIPR, the SECRET network. A one-way diode carries the published dataset up to the TOP SECRET network. Nothing comes back down through it.
 - **Warp Core Secret.** The Palantir Foundry platform on SIPR where the product runs.
-- **Private dataset.** The product's internal dataset in Warp Core Secret. A submitted report is saved here first. Subscribers never see it.
-- **Published dataset.** The external-facing dataset of status reports in Warp Core Secret that subscribers consume. The product publishes each submitted report into it from the private dataset, so that changes inside the product don't affect subscribers. Units publish to it once, and never address a report to a particular command. It can go anywhere Warp Core data can go.
+- **Private dataset.** The product's internal dataset in Warp Core Secret. Every version of a report is saved here first. Subscribers never see it.
+- **Published dataset.** The external-facing dataset of status reports in Warp Core Secret that subscribers consume. The product publishes each version of a report into it from the private dataset, so that changes inside the product don't affect subscribers. It keeps every version, with the latest version of each report marked, so subscribers see the latest and can still use earlier ones. Units publish to it once, and never address a report to a particular command. It can go anywhere Warp Core data can go.
 - **Unit page.** The page in the product for one unit. Every change to a unit's data is made on its page and scoped to that unit.
 
 ### People and permissions
@@ -69,13 +71,13 @@ Each story has these parts:
 - **Subscriber.** A command or other stakeholder that reads the published dataset and builds its own products on it, such as dashboards. Commands such as CSpOC and NSDC are the main subscribers, and others include HQ. Anyone cleared to see the data may use it.
 - **Product team.** The Rise8 team that builds and runs the product.
 - **Shared identity service.** The identity service, run outside this product and shared with other products, that says which units a user may change. Its spec is not in this repo.
-- **Unit permission.** A user's permission to change one unit's data on its unit page: recording status changes, changing, dismissing and submitting drafts, and correcting published reports. The shared identity service grants it unit by unit. A user may have it for several units, or for none. Reading a unit's data needs no unit permission.
+- **Unit permission.** A user's permission to change one unit's data on its unit page: recording status changes, changing, dismissing and submitting drafts, and correcting and invalidating published reports. The shared identity service grants it unit by unit. A user may have it for several units, or for none. Reading a unit's data needs no unit permission.
 
 ---
 
 # Reporting a status change
 
-The unit reporter records a status change, holds it as a draft until it is confirmed, submits it once to every subscriber, and corrects it if it was wrong.
+The unit reporter records a status change, holds it as a draft until it is confirmed, submits it once to every subscriber, and invalidates or corrects it if it was wrong.
 
 ---
 
@@ -84,7 +86,7 @@ The unit reporter records a status change, holds it as a draft until it is confi
 **As a** unit reporter, **I want** to record a status change by choosing its reportable, new status and time of incident from only the valid options, **so that** every status change I record is valid for that reportable.
 
 **Problem**
-Today a reporter can send a status a reportable doesn't have, or a time of incident that cannot be right, and nobody notices until someone reads the report. A status change cannot be edited once it is recorded (see Story 8), so a mistake that gets through needs a new status change to fix it. We believe this, but haven't confirmed it with users.
+Today a reporter can send a status a reportable doesn't have, or a time of incident that cannot be right, and nobody notices until someone reads the report. A status change cannot be edited once it is recorded, so a mistake that gets through means invalidating its report and recording a new status change (see Story 11). We believe this, but haven't confirmed it with users.
 
 **Output**
 - On the unit page, the reporter selects a reportable, then its new status, then the time of incident.
@@ -102,7 +104,7 @@ Subscribers never see a status a reportable cannot have, or a time of incident i
 **Validation signal**
 - *Problem is real:* count the reports sent today with a status their reportable doesn't have, or a wrong time of incident.
 - *Output works:* every recorded status change has a reportable, a status that reportable allows, and a time of incident that is not in the future.
-- *Outcome reached:* fewer status changes are recorded only to fix an invalid one.
+- *Outcome reached:* fewer reports are invalidated because their status change was invalid.
 
 **Test cases**
 
@@ -161,7 +163,7 @@ The commands get fewer false alarms, so they can trust and act on each report th
 Today the reporter may re-send the same status to the command that has tactical control of the unit and then to each other stakeholder, such as HQ, each in its own format, by email, chat or phone. The report to the command with tactical control must meet the timing standard, at its strictest about 5 minutes, and every other copy uses some of that time. The copies can also disagree with each other.
 
 **Output**
-- The reporter submits a draft (see Story 7). Every required report field must be filled in before it can be submitted. Optional ones may be left empty.
+- The reporter submits a draft (see Story 7). Every required report field must be filled in before it can be submitted. The ETRO is required only when the new status is not FMC. Optional fields may be left empty.
 - On submission, the report is saved in the private dataset, published once to the published dataset, and carried across the diode to the TOP SECRET network. The reporter never addresses it to anyone.
 - Only a user with unit permission for the unit may submit (see Story 6).
 
@@ -182,10 +184,51 @@ Every subscriber acts on the same, consistent picture of unit capability, and re
 |---|---|---|---|---|
 | 1.1 | Success | A draft for a status change of System 1 of Unit A to NMC, with every required report field filled in | The reporter submits | The report appears in the published dataset once, with the reportable, status and time of incident from the status change, its report fields and the submission time |
 | 1.2 | Success | Unit A has submitted a report | A subscriber on the TOP SECRET network reads the dataset | The report arrives through the diode with the same content as on SECRET |
-| 1.3 | Failure | A draft is missing the status reason, mission impact, actions taken, ETRO or classification (one case each) | The reporter submits | Submission is blocked and the missing field is named. Nothing is published |
+| 1.3 | Failure | A draft for a status change to NMC is missing the status reason, mission impact, actions taken, ETRO or classification (one case each) | The reporter submits | Submission is blocked and the missing field is named. Nothing is published |
 | 1.4 | In progress | Unit A has drafts for System 1 and System 2 | The reporter submits only the System 1 draft | Only the System 1 report is published. The System 2 draft stays unpublished |
 | 1.5 | Empty | Unit A has no drafts | The reporter opens Unit A's page | The page says there are no drafts, and nothing can be submitted |
 | 1.6 | Success | A draft has every required report field filled in and an optional report field left empty | The reporter submits | The report is published with the optional field empty |
+| 1.7 | Success | A draft for a status change of System 1 to FMC, with every required report field but the ETRO filled in | The reporter submits | The report is published with the ETRO empty |
+
+---
+
+## Story 11 — Invalidate a report whose status change was wrong
+
+**As a** unit reporter, **I want** to invalidate a published report whose reportable, status or time of incident is wrong, **so that** subscribers stop acting on a status that was never true.
+
+**Problem**
+A report's reportable, status and time of incident come from its status change, and cannot be corrected (see Story 8). Recording a new status change alone doesn't take the wrong one away. A report against the wrong reportable leaves that reportable at the wrong status. A report whose time of incident is later than the real one stays current, because it has the latest time of incident. Subscribers keep acting on the wrong status, and the reporter has to message them to ignore it. We believe this, but haven't confirmed it with users.
+
+**Output**
+- On the unit page, the reporter invalidates a published report, and confirms before it takes effect.
+- Invalidating saves a last version of the report, marked invalid, and publishes it (see Story 1). Every earlier version is kept, so the mistake stays visible.
+- An invalidated report no longer counts toward current status. The reportable's current status comes from its remaining valid reports.
+- An invalidated report cannot be corrected or restored (see A26).
+- The reporter then records the right status change (see Story 10) and submits its report.
+- Only a user with unit permission for the unit may invalidate its reports (see Story 6).
+
+**User outcome**
+The reporter takes a wrong status change out of the picture in the product, instead of messaging subscribers to ignore a report.
+
+**Impact**
+No subscriber acts on a status reported against the wrong reportable or at the wrong time, and the mistake stays on the record.
+
+**Validation signal**
+- *Problem is real:* count the reports sent today against the wrong reportable, or with the wrong status or time of incident, and how each was put right.
+- *Output works:* no invalidated report ever counts toward current status, and every invalidated report keeps all its versions.
+- *Outcome reached:* messages telling subscribers to ignore a report stop.
+
+**Test cases**
+
+| ID | State | Given | When | Then |
+|---|---|---|---|---|
+| 11.1 | Success | Unit A published System 1 at NMC, but it was System 2 that changed. System 1's previous report was FMC | The reporter invalidates the System 1 report, then records and submits a status change of System 2 to NMC | System 1's current status is FMC again and System 2's is NMC. The invalidated report stays visible, marked invalid |
+| 11.2 | Success | Unit A published System 1 at NMC with a time of incident later than the real one | The reporter invalidates it, then records and submits a status change of System 1 to NMC with the right time of incident | System 1's current status comes from the new report, although its time of incident is earlier than the invalidated one's |
+| 11.3 | Success | Unit A published System 1 at NMC, but it was really at PMC | The reporter invalidates it, then records and submits a status change of System 1 to PMC with the same time of incident | System 1's current status is PMC. The NMC report stays visible, marked invalid |
+| 11.4 | Reverted | The reporter has chosen to invalidate a report but not confirmed | They cancel | Nothing is saved or published, and the report still counts toward current status |
+| 11.5 | Failure | A report has been invalidated | The reporter tries to correct it or invalidate it again (one case each) | Neither is offered, and the report is unchanged |
+| 11.6 | Empty | System 1's only report has been invalidated | Its current status is worked out | System 1 has no current status, and nothing shows the invalidated status as current |
+| 11.7 | In progress | The reporter has invalidated a report but not yet submitted the right status change | A subscriber reads the published dataset | They see the report marked invalid, and the reportable's current status from its remaining valid reports |
 
 ---
 
@@ -198,7 +241,7 @@ Today a wrong report can only be fixed with another email or call. Subscribers m
 
 **Output**
 - The reporter edits a published report directly, and can correct every report field. The reportable, status and time of incident cannot be edited, because they belong to the status change.
-- If the reportable, status or time of incident is wrong, the reporter records a new status change with the same time of incident, and submits its report (see Stories 7 and 10).
+- If the reportable, status or time of incident is wrong, the reporter invalidates the report instead (see Story 11).
 - Submitting the edit publishes a new version of the report (see Story 1). The earlier version is kept, and every version stays attached to the same status change. Nothing is ever changed or hidden, so the mistake stays visible next to its fix, and operators cannot cover a mistake.
 - The current status of each reportable comes from the latest version of its report with the latest time of incident, and then the latest submission time, so a fix replaces the mistake.
 - Only a user with unit permission for the unit may correct its reports (see Story 6).
@@ -218,14 +261,13 @@ Subscribers' picture of capability is put right quickly, and every mistake and i
 
 | ID | State | Given | When | Then |
 |---|---|---|---|---|
-| 8.1 | Success | Unit A published a report for System 1 with the wrong mission impact | The reporter edits the mission impact and submits | A new version is published with the right mission impact. The earlier version is kept, both are attached to System 1's status change, and subscribers see the new version as current |
+| 8.1 | Success | Unit A published a report for System 1 with the wrong mission impact | The reporter edits the mission impact and submits | A new version is published with the right mission impact. The earlier version is kept, both are attached to System 1's status change, and subscribers see the new version as the latest |
 | 8.2 | Failure | The reporter clears a required report field while correcting a published report | They submit | Submission is blocked and the missing field is named. No new version is published |
-| 8.3 | Success | A report has been corrected twice | Its versions are viewed | All three versions are kept in order under the same status change, and the latest is current |
+| 8.3 | Success | A report has been corrected twice | Its versions are viewed | All three versions are kept in order under the same status change, and subscribers see the latest |
 | 8.4 | Empty | Unit A has no published reports | The reporter opens Unit A's page | There is no published report to correct |
-| 8.5 | In progress | The reporter has started correcting a published report but not submitted | A subscriber reads the published dataset | They still see the current version |
+| 8.5 | In progress | The reporter has started correcting a published report but not submitted | A subscriber reads the published dataset | They still see the latest submitted version |
 | 8.6 | Reverted | The reporter has started correcting a published report | They cancel | No new version is saved, and the report is unchanged |
 | 8.7 | Failure | The reporter is correcting a published report | They try to change its reportable, status or time of incident (one case each) | The field cannot be edited |
-| 8.8 | Success | Unit A published System 1 at NMC, but it was really at PMC | The reporter records a status change of System 1 to PMC with the same time of incident, and submits its report | Both reports stay visible. System 1's current status is PMC, because the new report has the same time of incident and a later submission time |
 | 8.9 | Success | System 1's latest report is FMC. A report of NMC with an earlier time of incident is submitted after it | The current status is worked out | System 1's current status stays FMC, because the FMC report has the later time of incident |
 
 ---
@@ -244,7 +286,7 @@ Unit permission decides who may change a unit's data. Classification decides who
 If anyone who can see a unit's status could also change it, subscribers could not trust that a report came from someone allowed to make it. Some people act for several units and need to change each of them, while others act for none. We believe subscribers need this trust, but haven't confirmed it with users.
 
 **Output**
-- On each unit page, the product asks the shared identity service whether the user has unit permission before letting them record a status change, change or dismiss a draft, submit a report or correct a published report. The product keeps no permissions of its own.
+- On each unit page, the product asks the shared identity service whether the user has unit permission before letting them record a status change, change or dismiss a draft, submit a report, or correct or invalidate a published report. The product keeps no permissions of its own.
 - On a unit page where the user lacks unit permission, the data is read-only and the change controls are not offered.
 - If the identity service cannot be reached, every change is refused, and the data can still be read.
 
@@ -263,7 +305,7 @@ Subscribers can trust every report in the published dataset, because each one wa
 
 | ID | State | Given | When | Then |
 |---|---|---|---|---|
-| 6.1 | Success | The user has unit permission for Unit A and is on Unit A's page | They record a status change, change a draft, dismiss a draft, submit or correct a published report (one case each) | The action is allowed |
+| 6.1 | Success | The user has unit permission for Unit A and is on Unit A's page | They record a status change, change a draft, dismiss a draft, submit, correct a published report or invalidate one (one case each) | The action is allowed |
 | 6.2 | Success | The user has unit permission for Units A and B | They open each unit's page | Both pages offer the change controls |
 | 6.3 | Failure | The user has unit permission for Unit A only and is on Unit B's page | They try each change (one case each) | The change controls are not offered, a change sent anyway is refused, and Unit B's data is unchanged but still readable |
 | 6.4 | Empty | The user has no unit permission for any unit | They open any unit page | The page is read-only and says they have no unit permissions and how to request them from the identity service |
@@ -312,7 +354,7 @@ Everyone cleared for a reportable gets the full picture from one place, and no r
 
 # Looking back
 
-Every published report is kept, so what was reported and when can be reconstructed later.
+Every published report, and every version of it, is kept, so what was reported and when can be reconstructed later.
 
 ---
 
@@ -324,8 +366,9 @@ Every published report is kept, so what was reported and when can be reconstruct
 Past status lives in inboxes, chat logs and overwritten spreadsheets. Rebuilding a timeline after an event is slow and incomplete.
 
 **Output**
-- A history for each unit, listing every report with its reportable, status, time of incident, report fields, reporter and submission time.
-- Every version of a report is listed under its status change, with the latest marked as current (see Story 8).
+- A history for each unit, listing every report newest submission first. Each report is shown as its latest version, with its reportable, status, time of incident, report fields, reporter and submission time.
+- An invalidated report stays in the list, marked invalid (see Story 11).
+- Selecting a report shows every version of it (see Story 12).
 
 **User outcome**
 The watch officer builds an event timeline from the product in minutes and stops searching email and chat.
@@ -343,7 +386,42 @@ Faster, better-supported after-action reviews, and trends that expose systems th
 | ID | State | Given | When | Then |
 |---|---|---|---|---|
 | 5.1 | Success | Unit A has submitted several reports | The watch officer opens Unit A's history | Every report is listed newest submission first, with reportable, status, time of incident, report fields, reporter and submission time |
-| 5.2 | Success | A reporter has corrected an earlier report | The history is viewed | The earlier version stays, and the new version is listed with it under the same status change |
+| 5.2 | Success | A reporter has corrected an earlier report | The history is viewed | The report is listed once, showing its latest version, in the place its submission time gives it |
 | 5.3 | Empty | Unit B has never reported | Its history is opened | The page says there are no reports for Unit B |
 | 5.4 | Failure | Unit A's history cannot be loaded | The watch officer opens it | They are told it could not be loaded. Nothing is shown as if it were the full history |
 | 5.5 | In progress | Unit A's history is still loading | The watch officer is waiting | It is shown as loading, not as having no reports |
+| 5.6 | Success | A reporter has invalidated one of Unit A's reports | The watch officer opens Unit A's history | The report is still listed, marked invalid |
+
+---
+
+## Story 12 — See every version of a report
+
+**As a** watch officer, **I want** to see every version of a report, **so that** I know what a unit had reported before each correction, and when.
+
+**Problem**
+A unit's history shows each report as its latest version (see Story 5). When a report was corrected, an after-action review needs what it said before, because decisions were made on the earlier version. We believe this, but haven't confirmed it with users.
+
+**Output**
+- Selecting a report in a unit's history lists every version of it, newest submission first, each with its report fields, reporter and submission time.
+- The latest version is marked as the one subscribers see. An invalidation shows as the latest version (see Story 11).
+
+**User outcome**
+The watch officer explains a decision made on an earlier version of a report from the product, instead of searching email and chat for what was said at the time.
+
+**Impact**
+After-action reviews judge decisions against what was known at the time, not against the corrected record.
+
+**Validation signal**
+- *Problem is real:* ask watch officers how often an after-action review needs what a report said before it was corrected.
+- *Output works:* every version of every report is listed, in order, with none missing or altered.
+- *Outcome reached:* after-action reviews cite earlier versions from the product.
+
+**Test cases**
+
+| ID | State | Given | When | Then |
+|---|---|---|---|---|
+| 12.1 | Success | A report in Unit A's history has been corrected twice | The watch officer selects it | Three versions are listed newest submission first, each with its report fields, reporter and submission time, and the latest is marked as the one subscribers see |
+| 12.2 | Success | A report in Unit A's history has been invalidated | The watch officer selects it | The invalidation is listed first, as the latest version, with every earlier version below it |
+| 12.3 | Empty | A report has never been corrected | The watch officer selects it | One version is listed, and the report says it has not been corrected |
+| 12.4 | Failure | A report's versions cannot be loaded | The watch officer selects it | They are told the versions could not be loaded. Nothing is shown as if the report had only one version |
+| 12.5 | In progress | A report's versions are still loading | The watch officer is waiting | They are shown as loading |
