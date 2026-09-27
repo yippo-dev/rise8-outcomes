@@ -25,7 +25,6 @@ Score = (Stake × Doubt) ÷ Effort. Stake (1–5) is how much of the epic's valu
 | Item 42 — Have dataset changes broken subscribers' products? | Epic 25 — Keep seeing unit status in my command's products when this product changes | 4 | 3 | 2 | 6.00 | • *Stake:* Epic 25 is deleted if it has never happened. • *Doubt:* only our belief. • *Effort:* a question to each subscriber's development team. |
 | Item 44 — Why are reports submitted days to months after the incident? | Epic 27 — See the drafts I left waiting | 4 | 3 | 2 | 6.00 | • *Stake:* Epic 27 is deleted or rewritten by the answer. • *Doubt:* the delay is in the product's data, but its cause is only our belief. • *Effort:* a query of the product's data, and questions to reporters at several units. |
 | Item 15 — Do any systems report their own status? | Epic 20 — Get a draft from a system's own status | 3 | 2 | 1 | 6.00 | • *Stake:* Epic 20 is deleted if none does. Tests A12, *reporters record status changes by hand*. • *Doubt:* A12's uncertainty. • *Effort:* one question to the product owner. |
-| Item 32 — Can a report's classification be lower than its reportable's? | Epic 9 — Show each reportable only to people cleared for it | 3 | 2 | 1 | 6.00 | • *Stake:* Epic 9 blocks correct reports or exposes a restricted reportable if the rule is wrong. Tests A18, *a report is classified no lower than its reportable*. • *Doubt:* A18's uncertainty. • *Effort:* one question to the product owner. |
 | Item 21 — Do reporters misjudge the time since an incident? | Epic 17 — See how long a draft has been waiting | 3 | 3 | 2 | 4.50 | • *Stake:* Epic 17 is deleted if they don't. • *Doubt:* only our belief. • *Effort:* questions to reporters at several units. |
 | Item 16 — Can a system be connected without code? | Epic 20 — Get a draft from a system's own status | 3 | 3 | 2 | 4.50 | • *Stake:* Epic 20's complexity rises, and it shrinks to the systems that can be connected, if not. Tests A34, *systems can be connected without code*. • *Doubt:* A34's uncertainty. • *Effort:* a question to the platform owners for each system that Item 15, *Do any systems report their own status?*, finds. |
 | Item 30 — Do reporters keep restricted reportables out of normal channels? | Epic 9 — Show each reportable only to people cleared for it | 4 | 2 | 2 | 4.00 | • *Stake:* the product owner may drop Epic 9 if they don't. • *Doubt:* only our belief. • *Effort:* questions to reporters at units with more than one classification. |
@@ -36,6 +35,7 @@ Score = (Stake × Doubt) ÷ Effort. Stake (1–5) is how much of the epic's valu
 | Item 19 — Can a SYSCAP reportable belong to an OPSCAP one? | Epic 19 — Link a status change to the change that caused it | 2 | 2 | 1 | 4.00 | • *Stake:* Epic 19 is rewritten, and the glossary's model of reportables changes, if it can, but Epic 19's value is small. Tests A24, *a unit may have any number of reportables*. • *Doubt:* A24's uncertainty. • *Effort:* one question to the product owner. |
 | Item 14 — How long does typing a self-reported change take? | Epic 20 — Get a draft from a system's own status | 3 | 3 | 3 | 3.00 | • *Stake:* Epic 20 is deleted if the time is small. • *Doubt:* only our belief. • *Effort:* timing reporters, only once Item 15, *Do any systems report their own status?*, names the systems. |
 | Item 36 — Do after-action reviews need when a report became visible? | Epic 15 — See when each report was published | 2 | 3 | 2 | 3.00 | • *Stake:* Epic 15 is deleted if not. • *Doubt:* only our belief. • *Effort:* questions to watch officers who write reviews. |
+| Item 45 — Why would a report be classified lower than its reportable? | Epic 29 — Warn me before I classify a report lower than its reportable | 2 | 3 | 2 | 3.00 | • *Stake:* Epic 29 is deleted if no report is classified lower by mistake. • *Doubt:* nobody has named a use for it. • *Effort:* a query of the product's data, and questions to its reporters and the product owner. |
 | Item 4 — Do false positives reach the commands? | Epic 7 — Hold a status change until it's confirmed | 4 | 2 | 3 | 2.67 | • *Stake:* Epic 7 may drop drafts altogether if not. • *Doubt:* the product owner has described the flooding, but it hasn't been counted. • *Effort:* counting a sample period of units' records, and questions to watch officers. |
 | Item 38 — Does copying reports into reviews hold them up? | Epic 16 — Export a unit's history | 2 | 3 | 3 | 2.00 | • *Stake:* Epic 16 is deleted if not. • *Doubt:* only our belief. • *Effort:* timing a watch officer copying one event's reports. |
 | Item 17 — Does any subscriber need to see which reports share an incident? | Epic 19 — Link a status change to the change that caused it | 2 | 3 | 3 | 2.00 | • *Stake:* Epic 19 is deleted if no subscriber does, and its value is small, because subscribers haven't asked for reports to be grouped. • *Doubt:* only our belief. • *Effort:* questions to watch officers and other subscribers, and a count that waits for Epic 1, *Report once, reach every subscriber*, to go live. |
@@ -460,20 +460,6 @@ Whether subscribers need the trust that unit permission and classification give,
 
 ---
 
-## Item 32 — Can a report's classification be lower than its reportable's?
-
-**Epic** Epic 9 — Show each reportable only to people cleared for it · **Kind** Requirement · **For** unit reporter · **Tests** A18, *a report is classified no lower than its reportable*
-
-**We believe** a report's classification can be no lower than its reportable's classification.
-
-**To find out** we ask the product owner what the rule is.
-
-**We'll know** when that is the rule. Close A18 as confirmed.
-
-**If not** close A18 as disproved, and change Epic 9's rule and case 9.3, *submission blocked below the reportable's classification*.
-
----
-
 ## Item 33 — How often is the identity service unreachable?
 
 **Epic** Epic 22 — Keep reporting when permissions can't be checked · **Kind** Value · **For** unit reporter · **Tests** Problem is real
@@ -485,6 +471,20 @@ Whether subscribers need the trust that unit permission and classification give,
 **We'll know** when it is unreachable often enough that the product owner wants it handled, and the owners accept it.
 
 **If not** delete Epic 22.
+
+---
+
+## Item 45 — Why would a report be classified lower than its reportable?
+
+**Epic** Epic 29 — Warn me before I classify a report lower than its reportable · **Kind** Value · **For** unit reporter · **Tests** Problem is real
+
+**We believe** no reporter means to classify a report lower than its reportable, so each one that is was a mistake, and left subscribers allowed to see only the report's classification with the report text but not the status change.
+
+**To find out** before Epic 29 is built, we count the published reports in the product's data that are classified lower than their reportable, ask the reporters who submitted them whether they meant it and why, and ask the product owner whether the governing reporting instruction calls for it.
+
+**We'll know** when some were submitted and none was meant. The count is the baseline for 29.V1, the epic's *Outcome reached* case.
+
+**If not** delete Epic 29 if none were submitted, or if every one was meant, and put the reason in Epic 9, *Show each reportable only to people cleared for it*.
 
 ---
 
@@ -630,6 +630,7 @@ Whether the team taking over the product can keep it matching the units and fixe
 
 | Item | Date done | Result |
 |---|---|---|
+| Item 32 — Can a report's classification be lower than its reportable's? | 2026-09-27 | The product owner: yes, a report may have any classification. Its status change keeps the reportable's, so a subscriber allowed to see only the report's classification sees the report text but not the published status change. Closed A18, *a report is classified no lower than its reportable*, as disproved, changed Epic 9's rule and case 9.3, and added Epic 29, *Warn me before I classify a report lower than its reportable*, with Item 45, *Why would a report be classified lower than its reportable?* |
 | Item 18 — Are separate reports with a link enough for connected changes? | 2026-09-27 | The product owner: units do report an incident's changes together, and the product already lets them record one status and time of incident for several reportables and submit several drafts at once. Each is still its own report, and subscribers haven't asked for them to be grouped. Closed A11, *each report holds one status change*, as confirmed, added Epic 28, *Report an incident's status changes together*, to spec.md, rewrote Item 17 to find who would use grouping, and rescored Epic 19. |
 | Item 22 — Does the reporting instruction set a waiting period? | 2026-09-27 | The product owner: the governing reporting instruction sets a waiting period for certain reportables, and its length differs by reportable. Nobody has collected them all, and the government customer could supply them. The product enforces none, and that has not been a problem: the product's data shows reports submitted days, weeks and sometimes months after the incident, far beyond any waiting period. A10, *the reporter sets the waiting period*, closed as disproved, and the glossary's waiting period rewritten. Epic 17, *See how long a draft has been waiting*, is not rewritten to show the time left in the waiting period, since reporters are late, not early. It still rests on Item 21, *Do reporters misjudge the time since an incident?*, and its score is unchanged at 0.75. |
 | Item 2 — Are status levels unclassified and ours to keep? | 2026-09-27 | The product owner: the command with tactical control of each unit sets which status levels its reportables allow. The real levels are classified and kept only in Secret production, and the repo uses the placeholders FMC, PMC, NMC and Standby. When a command changes them it asks the product team, and the change has taken a few days. A2, *status levels are ours to configure*, closed as disproved. Epic 10, *Record a status change*, unchanged. The evidence moved to Epic 23, *Report a new reportable without waiting for a release*, and Item 39 rescored 12.00 -> 8.00. |

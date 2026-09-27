@@ -16,6 +16,7 @@ Leadership is handing the product to another product team, which changes it only
 | Epic 25 — Keep seeing unit status in my command's products when this product changes | 4 | 50% | 2 | 1.00 | • *Value:* every watch officer at every subscriber, on every change to the product after handoff. One bad change blanks every product built on the published dataset. Addresses A31, *changes after handoff don't break the published dataset*. • *Confidence:* we don't know how often the product will change after handoff, or how subscribers' products react to a changed field. • *Complexity:* a check on the published dataset's fields before a change goes live, which we believe Warp Core's pipeline checks give without code. |
 | Epic 18 — Show me how to fix a wrong status change on a draft | 2 | 50% | 1 | 1.00 | • *Value:* only reporters who get a status change wrong, before submitting. Mistakes still get fixed without it, only more slowly. • *Confidence:* problem unconfirmed. • *Complexity:* guidance and a warning on top of the dismiss and record actions that Epics 7 and 10, *Hold a status change until it's confirmed* and *Record a status change*, already give. |
 | Epic 21 — Say why I invalidated a report | 2 | 50% | 1 | 1.00 | • *Value:* only reporters who invalidate a report, which should be rare, and the calls it saves them. Addresses A25, *invalidating needs no reason*. • *Confidence:* problem unconfirmed. • *Complexity:* one required field on the invalid version that Epic 11, *Invalidate a report whose status change was wrong*, already saves and publishes. |
+| Epic 29 — Warn me before I classify a report lower than its reportable | 2 | 50% | 1 | 1.00 | • *Value:* only subscribers of reports classified lower than their reportable, which we believe are rare mistakes. • *Confidence:* nobody knows why a report would be classified lower on purpose (see Item 45, *Why would a report be classified lower than its reportable?*). • *Complexity:* one comparison of two classifications on the draft, and a warning, within Warp Core's low-code tools. |
 | Epic 26 — Get the problems I report fixed after handoff | 5 | 50% | 3 | 0.83 | • *Value:* every reporter, on every problem, for as long as the product runs after handoff. Without it, Epic 24, *Tell the team that runs the product when something is wrong*, reports problems nobody can fix. Addresses A35, *the product team can learn to fix problems without Rise8*, A36, *every part built with code has an owner after handoff*, A29, *the team taking over uses only low-code tools*, and A33, *a failed publish can be fixed without code*. • *Confidence:* leadership has asked for the handoff, but whether the product team can fix problems without Rise8 is only our belief. • *Complexity:* no feature code, but the triage guide needs real problems from Epic 24, access and escalation need agreement from several owners, and the handover period's length rests on A35. |
 | Epic 17 — See how long a draft has been waiting | 3 | 50% | 2 | 0.75 | • *Value:* every reporter, on every draft, during the incidents where the strictest timing standard of about 5 minutes bites. • *Confidence:* problem unconfirmed. The reporting instruction sets a waiting period for some reportables, but reports are submitted long after it ends, so showing the time left in it would help nobody. • *Complexity:* one elapsed time per draft from the product's clock, but keeping it up to date without a reload may need a custom widget beyond the low-code tools. |
 | Epic 14 — Get my report published even when publishing fails | 5 | 50% | 5 | 0.50 | • *Value:* every report to every subscriber. A silent failure means no subscriber sees the change. Addresses A14, *a failed publish can be detected and retried*, and A33, *a failed publish can be fixed without code*. • *Confidence:* we don't know how often publishing fails, whether Warp Core Secret lets us detect and retry it (see A14), or whether the product team can fix a fault without code (see A33). • *Complexity:* retry, notification with steps a non-engineer can follow, and exactly-once publishing in submission order, all on a platform whose failure behaviour we don't know. |
@@ -337,7 +338,7 @@ Measured before work starts, as an item in [backlog.md](backlog.md): Item 44 (Pr
 
 # Who may change and see a unit's data
 
-Keeping units able to report when their permissions cannot be checked.
+Keeping units able to report when their permissions cannot be checked, and warning reporters before a report hides its status change.
 
 ---
 
@@ -376,6 +377,46 @@ Measured before work starts, as items in [backlog.md](backlog.md): Item 33, *How
 | 22.3 | Empty | The user's unit permission for Unit A has never been confirmed, and the identity service cannot be reached | They open Unit A's page | The page is read-only |
 | 22.4 | In progress | The user is changing Unit A's data on a last-confirmed permission | The identity service can be reached again | Their next change is checked live |
 | 22.5 | Reverted | The identity service can be reached again, and says the user no longer has unit permission for Unit A | They open Unit A's page | The page is read-only. Changes they made during the outage stay, recorded as made without a live check |
+
+---
+
+## Epic 29 — Warn me before I classify a report lower than its reportable
+
+**As a** unit reporter, **I want** to be warned when I set a report's classification lower than its reportable's, **so that** I don't hide its status change from subscribers by mistake.
+
+**Problem**
+A report may be classified lower than its reportable (see Epic 9, *Show each reportable only to people cleared for it*). A subscriber allowed to see only the report's classification then sees the report text but not the published status change, so they read why something changed without knowing which reportable or its new status. Nobody has named a reason to do this on purpose, so we believe reporters do it by mistake, but haven't confirmed it with users.
+
+**Output**
+- When the reporter sets a report classification lower than its reportable's, the draft warns that subscribers allowed to see only that classification will see the report text but not the status change.
+- The warning also shows when several drafts are submitted together with one classification (see Epic 28, *Report an incident's status changes together*), and names each draft whose reportable is classified higher.
+- The reporter may still submit.
+- Each published report keeps its own classification and its status change's, so the reports classified lower than their reportable can be counted.
+
+**User outcome**
+The reporter classifies a report lower than its reportable only when they mean to.
+
+**Impact**
+Subscribers get each report with its status change, instead of text about a reportable they cannot identify.
+
+**Validation signal**
+
+| ID | Signal | Given | When | Then | If not |
+|---|---|---|---|---|---|
+| 29.V1 | Outcome reached | The baseline from Item 45, *Why would a report be classified lower than its reportable?* | After launch, over the sample period, we count the published reports classified lower than their reportable, and ask the reporters of each whether they meant it | Fewer than the baseline, and each one was meant | Ask reporters why they submitted anyway, and ask the product owner whether Epic 9 should block it instead |
+
+Measured before work starts, as an item in [backlog.md](backlog.md): Item 45 (Problem is real).
+
+**Test cases**
+
+| ID | State | Given | When | Then |
+|---|---|---|---|---|
+| 29.1 | Success | A draft for System 3 | The reporter sets a report classification lower than System 3's | The draft warns that subscribers allowed to see only that classification will see the report text but not the status change |
+| 29.2 | Success | A draft for System 3 shows the warning | The reporter submits anyway | The report is published with its own classification, and its status change keeps System 3's |
+| 29.3 | Failure | System 3's classification cannot be loaded | The reporter sets a report classification | The draft says the classification could not be checked. It does not show the classification as safe |
+| 29.4 | Empty | A draft for System 3 | The reporter sets a report classification the same as or higher than System 3's | No warning is shown |
+| 29.5 | In progress | The reporter has selected drafts for System 1 and System 3, and System 3 is classified higher than System 1 | They set one report classification at System 1's | The warning names System 3's draft only |
+| 29.6 | Reverted | A draft for System 3 shows the warning | The reporter raises the report classification to System 3's | The warning goes away, and the draft keeps its other report fields |
 
 ---
 

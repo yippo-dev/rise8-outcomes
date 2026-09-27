@@ -40,7 +40,7 @@ Each epic has these parts:
 - **OPSCAP.** Operational capability: a kind of reportable for a unit's ability to perform an assigned mission.
 - **SYSCAP.** System capability: a kind of reportable for the condition of a system the unit operates.
 - **Status level.** A level of capability that a reportable's status can take. The command with tactical control of the unit sets which levels each reportable allows, and may change them. Each command has its own levels, finer than FMC, PMC, NMC and Standby. The real levels, their granularity and their criteria are classified and are kept only in the product's configuration in Secret production. The reporter applies the criteria. This repo uses four unclassified placeholders that roughly match every command's levels, Fully Mission Capable (FMC), Partially Mission Capable (PMC), Not Mission Capable (NMC) and Standby, and each placeholder reportable allows its own set: some have no Standby, some have no PMC, and some have no NMC.
-- **Classification.** Every reportable has a predefined classification, and its status changes have the same one. It controls who may see the reportable, its status changes and its reports. A report also has its own classification, which the reporter sets as one of the report fields.
+- **Classification.** Every reportable has a predefined classification, and its status changes have the same one. It controls who may see the reportable and its status changes. A report also has its own classification, which the reporter sets as one of the report fields, and which controls who may see the report. It may be lower than its reportable's, and then a user allowed to see only the report's classification sees the report fields but not its status change.
 
 ### Reporting a status change
 
@@ -327,7 +327,7 @@ Reporters spend less of an incident on reporting, and every change from it reach
 
 Measured before work starts: nothing. The product owner confirmed the problem when closing A11.
 
-28.V1 confirmed on 2026-09-27: operators at one unit told the product owner they reported incidents across several reportables with these features.
+28.V1 confirmed: operators at one unit told the product owner they reported incidents across several reportables with these features.
 
 **Test cases**
 
@@ -400,8 +400,8 @@ A unit's reportables do not all have the same classification. If the product sho
 
 **Output**
 - Each reportable has a predefined classification, and its status changes have the same one. The reporter cannot change either.
-- Each report has its own classification, which the reporter sets as one of the report fields. It cannot be lower than its reportable's.
-- The product shows a reportable, its status changes, drafts and reports only to users allowed to see its classification: on unit pages and in the history, and in the published dataset.
+- Each report has its own classification, which the reporter sets as one of the report fields. It may be lower than its reportable's (see Epic 29, *Warn me before I classify a report lower than its reportable*).
+- The product shows a reportable, its status changes and its drafts only to users allowed to see its classification, and each report only to users allowed to see the report's classification: on unit pages and in the history, and in the published dataset.
 
 **User outcome**
 The reporter reports every reportable through the product, including the restricted ones, and stops reporting those out of band.
@@ -415,15 +415,15 @@ Everyone cleared for a reportable gets the full picture from one place, and no r
 |---|---|---|---|---|---|
 | 9.V1 | Outcome reached | The reportables from Item 30, *Do reporters keep restricted reportables out of normal channels?* | After launch, over the sample period, we check which of them have reports in the product, and ask their reporters again | Every one is reported through the product, and none outside it | Ask the reporters why, and add an epic to the roadmap for it |
 
-Measured before work starts, as items in [backlog.md](backlog.md): Item 30 (Problem is real) · Item 31, *Do Warp Core markings hide a restricted reportable?* (A17) · Item 32, *Can a report's classification be lower than its reportable's?* (A18).
+Measured before work starts, as items in [backlog.md](backlog.md): Item 30 (Problem is real) · Item 31, *Do Warp Core markings hide a restricted reportable?* (A17).
 
 **Test cases**
 
 | ID | State | Given | When | Then |
 |---|---|---|---|---|
 | 9.1 | Success | System 3 of Unit A has a more restricted classification, and the user is allowed to see it | They open Unit A's page or Unit A's history | System 3 and its reports are shown |
-| 9.2 | Failure | The user is not allowed to see System 3's classification | They open Unit A's page or Unit A's history, or read the published dataset (one case each) | System 3, its status changes and its reports are not shown |
-| 9.3 | Failure | A draft for System 3 has a report classification lower than System 3's | The reporter submits | Submission is blocked with the lowest classification allowed. Nothing is published |
+| 9.2 | Failure | The user is not allowed to see System 3's classification, and System 3's reports have its classification | They open Unit A's page or Unit A's history, or read the published dataset (one case each) | System 3, its status changes and its reports are not shown |
+| 9.3 | Success | A draft for System 3 has a report classification lower than System 3's | The reporter submits, and a user allowed to see only the report's classification reads the published dataset | The report is published. The user sees its report fields but not System 3 or its status change |
 | 9.4 | Failure | A draft for System 3 | The reporter tries to change the classification of System 3 or of its status change | It cannot be edited |
 | 9.5 | Empty | The user is not allowed to see the classification of any of Unit A's reportables | They open Unit A's page | The page says there is nothing on Unit A they are allowed to see |
 | 9.6 | In progress | A draft for System 3 is waiting, and a user with unit permission for Unit A is not allowed to see System 3's classification | They open Unit A's page | The System 3 draft is not shown to them |
