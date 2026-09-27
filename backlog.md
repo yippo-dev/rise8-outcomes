@@ -23,7 +23,7 @@ Score = (Stake × Doubt) ÷ Effort. Stake (1–5) is how much of the epic's valu
 | Item 41 — Is the product team cleared for every reportable? | Epic 23 — Report a new reportable without waiting for a release • Epic 26 — Get the problems I report fixed after handoff | 5 | 3 | 2 | 7.50 | • *Stake:* restricted reportables cannot be kept up to date after handoff if not. Tests A30, *the product team is cleared for every reportable*. • *Doubt:* A30's uncertainty. • *Effort:* a comparison of clearances, once the team taking over is named. |
 | Item 43 — Does every part built with code have an owner after handoff? | Epic 26 — Get the problems I report fixed after handoff | 5 | 3 | 2 | 7.50 | • *Stake:* parts with no owner stop working after handoff, and the epics resting on them with them. Tests A36, *every part built with code has an owner after handoff*. • *Doubt:* A36's uncertainty. • *Effort:* agreement from several owners. |
 | Item 42 — Have dataset changes broken subscribers' products? | Epic 25 — Keep seeing unit status in my command's products when this product changes | 4 | 3 | 2 | 6.00 | • *Stake:* Epic 25 is deleted if it has never happened. • *Doubt:* only our belief. • *Effort:* a question to each subscriber's development team. |
-| Item 44 — Why are reports submitted days to months after the incident? | Epic 27 — Get reminded to submit a waiting draft | 4 | 3 | 2 | 6.00 | • *Stake:* Epic 27 is deleted or rewritten by the answer. • *Doubt:* the delay is in the product's data, but its cause is only our belief. • *Effort:* a query of the product's data, and questions to reporters at several units. |
+| Item 44 — Why are reports submitted days to months after the incident? | Epic 27 — See the drafts I left waiting | 4 | 3 | 2 | 6.00 | • *Stake:* Epic 27 is deleted or rewritten by the answer. • *Doubt:* the delay is in the product's data, but its cause is only our belief. • *Effort:* a query of the product's data, and questions to reporters at several units. |
 | Item 15 — Do any systems report their own status? | Epic 20 — Get a draft from a system's own status | 3 | 2 | 1 | 6.00 | • *Stake:* Epic 20 is deleted if none does. Tests A12, *reporters record status changes by hand*. • *Doubt:* A12's uncertainty. • *Effort:* one question to the product owner. |
 | Item 19 — Can a SYSCAP reportable belong to an OPSCAP one? | Epic 19 — Link a status change to the change that caused it | 3 | 2 | 1 | 6.00 | • *Stake:* Epic 19 is rewritten, and the glossary's model of reportables changes, if it can. Tests A24, *a unit may have any number of reportables*. • *Doubt:* A24's uncertainty. • *Effort:* one question to the product owner. |
 | Item 32 — Can a report's classification be lower than its reportable's? | Epic 9 — Show each reportable only to people cleared for it | 3 | 2 | 1 | 6.00 | • *Stake:* Epic 9 blocks correct reports or exposes a restricted reportable if the rule is wrong. Tests A18, *a report is classified no lower than its reportable*. • *Doubt:* A18's uncertainty. • *Effort:* one question to the product owner. |
@@ -401,15 +401,15 @@ Whether reporters record, hold, submit, invalidate and correct status changes th
 
 ## Item 44 — Why are reports submitted days to months after the incident?
 
-**Epic** Epic 27 — Get reminded to submit a waiting draft · **Kind** Value · **For** unit reporter · **Tests** Problem is real
+**Epic** Epic 27 — See the drafts I left waiting · **Kind** Value · **For** unit reporter · **Tests** Problem is real
 
-**We believe** the product's data shows reports submitted days, weeks and sometimes months after the incident, long after the call to the command with tactical control. Once the reporter has made the call, nothing brings them back to the draft, so it waits until someone asks for the report.
+**We believe** the product's data shows reports submitted days, weeks and sometimes months after the incident, long after the call to the command with tactical control. Drafts are listed newest first in a list that can be collapsed, so each new draft buries the older ones. We believe most old drafts are real changes the reporter lost sight of, not false positives nobody dismissed.
 
-**To find out** before Epic 27 is built, we take from the product's data, over the sample period, each report's time from incident to submission, and count how many were submitted within hours, days, weeks and months. Then we ask reporters at several units why the slowest ones waited.
+**To find out** before Epic 27 is built, we take from the product's data, over the sample period, each report's time from incident to submission, and count how many were submitted within hours, days, weeks and months. We also count the drafts that are stale today. Then we ask reporters at several units about their oldest drafts: whether each was a real change, and why it wasn't submitted.
 
-**We'll know** when reporters say the drafts waited because nothing reminded them. The times are the baseline for 27.V1, the epic's *Outcome reached* case.
+**We'll know** when reporters say old drafts were real changes they lost sight of under newer ones. The times and the count of stale drafts are the baselines for 27.V1 and 27.V2, the epic's *Outcome reached* cases.
 
-**If not** delete Epic 27 if most reports are submitted within hours. If they wait for another reason, such as report fields that aren't known until later, rewrite Epic 27 for that reason with the product owner.
+**If not** delete Epic 27 if most reports are submitted within hours and few drafts are stale. If old drafts are mostly false positives nobody dismissed, or wait for another reason, such as report fields that aren't known until later, rewrite Epic 27 for that reason with the product owner.
 
 ---
 
