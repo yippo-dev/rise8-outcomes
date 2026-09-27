@@ -85,7 +85,7 @@ Each epic has these parts:
 
 # Reporting a status change
 
-The unit reporter records a status change, holds it as a draft until it is confirmed, submits it once to every subscriber, and invalidates or corrects it if it was wrong.
+The unit reporter records a status change, holds it as a draft until it is confirmed, submits it once to every subscriber, reports several from one incident together, and invalidates or corrects it if it was wrong.
 
 ---
 
@@ -297,6 +297,46 @@ Measured before work starts, as items in [backlog.md](backlog.md): Item 13 (Prob
 | 8.6 | Reverted | The reporter has started correcting a published report | They cancel | No new version is saved, and the report is unchanged |
 | 8.7 | Failure | The reporter is correcting a published report | They try to change its reportable, status or time of incident (one case each) | The field cannot be edited |
 | 8.9 | Success | System 1's latest report is FMC. A report of NMC with an earlier time of incident is submitted after it | The current status is worked out | System 1's current status stays FMC, because the FMC report has the later time of incident |
+
+---
+
+## Epic 28 — Report an incident's status changes together
+
+**As a** unit reporter, **I want** to record and submit the status changes of one incident together, **so that** I report the incident in one pass instead of one reportable at a time.
+
+**Problem**
+One incident can change several reportables at once, often to the same status at the same time of incident. Recording and submitting each change on its own repeats the same choices for every reportable, while the reporter is still working the incident. The product owner confirmed that units report connected changes together (see A11, *each report holds one status change*).
+
+**Output**
+- On the unit page, the reporter may select several reportables and record one status and one time of incident for all of them. Only the statuses every selected reportable allows are presented. Each reportable gets its own status change, with its own classification, and each drafts its own report (see Epic 10, *Record a status change*, and Epic 7, *Hold a status change until it's confirmed*).
+- The reporter may select several drafts and submit them at once. Each is checked for its required report fields and published as its own report (see Epic 1, *Report once, reach every subscriber*).
+- The published dataset does not group the reports. Subscribers see each on its own (see Epic 19, *Link a status change to the change that caused it*).
+- Only a user with unit permission for the unit may record or submit them (see Epic 6, *Change only the units I have permission for*).
+
+**User outcome**
+The reporter records and submits an incident's status changes in one pass, instead of repeating each one.
+
+**Impact**
+Reporters spend less of an incident on reporting, and every change from it reaches subscribers at about the same time.
+
+**Validation signal**
+
+| ID | Signal | Given | When | Then | If not |
+|---|---|---|---|---|---|
+| 28.V1 | Outcome reached | Reporters at units whose incidents change several reportables, named by the product owner | After launch, over the sample period, we ask them, or shadow them during an exercise, how they report an incident that changes several reportables | They record and submit its changes together, not one at a time | Ask them what stops them, and rewrite the epic |
+
+Measured before work starts: nothing. The product owner confirmed the problem when closing A11.
+
+**Test cases**
+
+| ID | State | Given | When | Then |
+|---|---|---|---|---|
+| 28.1 | Success | Unit A, System 1 and System 2 at FMC | The reporter selects both, chooses NMC and one time of incident in the past, and records | Two status changes are recorded, each with its own reportable's classification, and each drafts its own report |
+| 28.2 | Success | Unit A has drafts for System 1 and System 2, each with every required report field filled in | The reporter selects both and submits | Each report appears in the published dataset once, on its own, with nothing that groups the two |
+| 28.3 | Failure | The reporter has selected System 1 and System 2, and the time of incident is later than now | They record | Recording is refused with a message that the time of incident cannot be in the future. No draft is made for either |
+| 28.4 | In progress | System 1 allows FMC, PMC and NMC, System 2 allows FMC and NMC, and the reporter has selected both | They choose the status | Only FMC and NMC are presented |
+| 28.5 | Reverted | The reporter has selected the drafts for System 1 and System 2 | They deselect System 2's draft and submit | Only the System 1 report is published. The System 2 draft stays unpublished |
+| 28.6 | Empty | The reporter has selected no reportables | They try to record a status change | Nothing can be recorded until a reportable is selected |
 
 ---
 
