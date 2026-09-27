@@ -18,7 +18,6 @@ Score = (Stake × Doubt) ÷ Effort. Stake (1–5) is how much of the epic's valu
 | Item 24 — Can the product detect and retry a failed publish? | Epic 13 — Know my report was published • Epic 14 — Get my report published even when publishing fails | 5 | 3 | 1 | 15.00 | • *Stake:* Epic 14 is rewritten and Epic 13 loses a state if not. Tests A14, *a failed publish can be detected and retried*. • *Doubt:* A14's uncertainty. • *Effort:* one question to the platform owners, asked with Item 25, *Does publishing fail often enough to handle?* |
 | Item 31 — Do Warp Core markings hide a restricted reportable? | Epic 9 — Show each reportable only to people cleared for it | 4 | 3 | 1 | 12.00 | • *Stake:* Epic 9 cannot be built as written if not. Tests A17, *the product can hide restricted reportables*. • *Doubt:* A17's uncertainty. • *Effort:* one question to the platform owners. |
 | Item 33 — How often is the identity service unreachable? | Epic 22 — Keep reporting when permissions can't be checked | 3 | 3 | 1 | 9.00 | • *Stake:* Epic 22 is deleted if outages are rare or its owners refuse a last-confirmed permission. • *Doubt:* only our belief. • *Effort:* one question to the identity service's owners. |
-| Item 22 — Does the reporting instruction set a waiting period? | Epic 17 — See how long a draft has been waiting | 3 | 3 | 1 | 9.00 | • *Stake:* Epic 17 is rewritten if it does. Tests A10, *the reporter sets the waiting period*. • *Doubt:* A10's uncertainty. • *Effort:* one question to the product owner. |
 | Item 39 — How often do units' reportables change? | Epic 23 — Report a new reportable without waiting for a release | 4 | 2 | 1 | 8.00 | • *Stake:* Epic 23 is deleted if reportables rarely change. • *Doubt:* the product owner says status-level changes come less than once a quarter, in batches, and take a few days, but not how often units gain or retire reportables. • *Effort:* one question to the product owner. |
 | Item 29 — Is there one unit permission for every change? | Epic 6 — Change only the units I have permission for | 4 | 2 | 1 | 8.00 | • *Stake:* Epic 6's permission check changes, and a user may publish status they shouldn't, if not. Tests A7, *one unit permission covers every change*. • *Doubt:* A7's uncertainty. • *Effort:* one question to the identity service's owners. |
 | Item 41 — Is the product team cleared for every reportable? | Epic 23 — Report a new reportable without waiting for a release • Epic 26 — Get the problems I report fixed after handoff | 5 | 3 | 2 | 7.50 | • *Stake:* restricted reportables cannot be kept up to date after handoff if not. Tests A30, *the product team is cleared for every reportable*. • *Doubt:* A30's uncertainty. • *Effort:* a comparison of clearances, once the team taking over is named. |
@@ -329,20 +328,6 @@ Whether reporters record, hold, submit, invalidate and correct status changes th
 
 ---
 
-## Item 22 — Does the reporting instruction set a waiting period?
-
-**Epic** Epic 17 — See how long a draft has been waiting · **Kind** Requirement · **For** unit reporter · **Tests** A10, *the reporter sets the waiting period*
-
-**We believe** the reporter decides how long each waiting period lasts. The product enforces none and never submits a draft on its own.
-
-**To find out** we ask the product owner whether the governing reporting instruction sets a waiting period for any reportable.
-
-**We'll know** when it sets none. Close A10 as confirmed.
-
-**If not** close A10 as disproved, and rewrite Epic 17 to show the time left in each reportable's waiting period.
-
----
-
 ## Item 23 — Do reporters call to check a report went through?
 
 **Epic** Epic 13 — Know my report was published · **Kind** Value · **For** unit reporter · **Tests** Problem is real
@@ -645,5 +630,6 @@ Whether the team taking over the product can keep it matching the units and fixe
 
 | Item | Date done | Result |
 |---|---|---|
+| Item 22 — Does the reporting instruction set a waiting period? | 2026-09-27 | The product owner: the governing reporting instruction sets a waiting period for certain reportables, and its length differs by reportable. Nobody has collected them all, and the government customer could supply them. The product enforces none, and that has not been a problem: the product's data shows reports submitted days, weeks and sometimes months after the incident, far beyond any waiting period. A10, *the reporter sets the waiting period*, closed as disproved, and the glossary's waiting period rewritten. Epic 17, *See how long a draft has been waiting*, is not rewritten to show the time left in the waiting period, since reporters are late, not early. It still rests on Item 21, *Do reporters misjudge the time since an incident?*, and its score is unchanged at 0.75. |
 | Item 2 — Are status levels unclassified and ours to keep? | 2026-09-27 | The product owner: the command with tactical control of each unit sets which status levels its reportables allow. The real levels are classified and kept only in Secret production, and the repo uses the placeholders FMC, PMC, NMC and Standby. When a command changes them it asks the product team, and the change has taken a few days. A2, *status levels are ours to configure*, closed as disproved. Epic 10, *Record a status change*, unchanged. The evidence moved to Epic 23, *Report a new reportable without waiting for a release*, and Item 39 rescored 12.00 -> 8.00. |
 | Item 7 — Does publishing count as reporting to the command? | 2026-09-27 | The product owner: a published report counts as reported to the command with tactical control, but not for the timing standard, so units still call the command to meet it. For now the product does not replace phone, email or chat. A19, *publishing counts as reporting to the command*, closed as disproved. Epic 1, *Report once, reach every subscriber*, rewritten to keep the call, and A37, *stakeholders stop asking for their own copy*, opened for the copies it still aims to replace. A3, *publishing takes little of the timing standard*, withdrawn, and Item 37, *How long does a report take to reach TOP SECRET?*, deleted with it. |
