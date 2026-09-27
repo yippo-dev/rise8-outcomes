@@ -10,7 +10,7 @@ This spec describes the product as delivered, plus any change to it that a deliv
 
 ## What subscribers build
 
-Subscribers' own development teams integrate the published dataset into their products and build their own dashboards on it. Choosing which units to follow, showing their status on a board, alerting when a unit degrades, flagging status that is overdue, and acknowledging a report are theirs to build, so this spec has no epics for them.
+Subscribers' own development teams integrate the published dataset into their products and build their own dashboards on it. Choosing which units to follow, showing their status on a board, alerting when a unit degrades, flagging status that is overdue, acknowledging a report, and building timelines or exports of reports for their own after-action reviews are theirs to build, so this spec has no epics for them.
 
 ## Users
 
@@ -194,7 +194,7 @@ Every subscriber acts on the same, consistent picture of unit capability, and re
 
 | ID | Signal | Given | When | Then | If not |
 |---|---|---|---|---|---|
-| 1.V1 | Outcome reached | The recipients and channels from Item 6, *Do reporters send the same status more than once?* | After launch, we shadow the same reporters again, and ask subscribers how much status still reaches them by email, chat or phone | Apart from the call to the command with tactical control, reporters submit once and send no copy of the report through a side channel | Ask reporters who they still send copies to and why, and add an epic to the roadmap |
+| 1.V1 | Outcome reached | The recipients and channels from Item 6, *Do reporters send the same status more than once?* | After launch, we shadow reporters at the same units, and ask subscribers how much status still reaches them by email, chat or phone | Apart from the call to the command with tactical control, reporters submit once and send no copy of the report through a side channel | Ask reporters who they still send copies to and why, and add an epic to the roadmap |
 | 1.V2 | Outcome reached | The times from Item 6 | After launch, over the sample period, we compare each report's submission time with its time of incident | The time from incident to submission is shorter than the baseline time to the last copy | Shadow reporters again to find what still takes the time |
 | 1.V3 | A37, *stakeholders stop asking for their own copy* | The stakeholders who got copies in Item 6 | After launch, over the sample period, we ask each of them that reads the published dataset whether they still ask units for their own copy | None does. Close A37 as confirmed | Close A37 as disproved, and rewrite Epic 1's user outcome with the product owner |
 
@@ -459,9 +459,9 @@ Each status change is reported once across shifts, so subscribers get neither re
 
 | ID | Signal | Given | When | Then | If not |
 |---|---|---|---|---|---|
-| 5.V1 | Outcome reached | The baseline from Item 34, *How do reporters learn at shift handover what was already reported?* | Over the sample period, we shadow shift handovers at the same units again | Incoming reporters learn what was reported from the history, and ask the outgoing reporter or search email and chat less often than the baseline | Watch what they still look up outside the product, and add an epic to the roadmap for it |
+| 5.V1 | Outcome reached | Shift handovers at several units named by the product owner | Over the sample period, we shadow the handovers | Incoming reporters learn what was reported from the history, without asking the outgoing reporter or searching email and chat | Ask them what they use instead, and why, and ask the product owner whether Epic 5 should stay |
 
-Tested by discovery items in [backlog.md](backlog.md): Item 34 (Problem is real).
+Tested by discovery items: none. Epic 5 was in use before its problem was measured, so 5.V1 measures handovers directly, without a baseline.
 
 **Test cases**
 
@@ -497,9 +497,9 @@ Commands and HQ get an exact answer about what the unit reported at each point, 
 
 | ID | Signal | Given | When | Then | If not |
 |---|---|---|---|---|---|
-| 12.V1 | Outcome reached | The baseline from Item 35, *How do reporters answer what their unit reported?* | Over the sample period, we ask the same reporters how they answered each question about what their unit reported | They answered from the product's versions, in less time than the baseline | Ask them what they used instead, and why |
+| 12.V1 | Outcome reached | Reporters at several units named by the product owner | Over the sample period, we ask them how they answered each question about what their unit reported | They answered from the product's versions, without searching email and chat | Ask them what they used instead, and why, and ask the product owner whether Epic 12 should stay, since subscribers have every version in the published dataset |
 
-Tested by discovery items in [backlog.md](backlog.md): Item 35 (Problem is real).
+Tested by discovery items: none. Epic 12 was in use before its problem was measured, so 12.V1 measures answers directly, without a baseline.
 
 **Test cases**
 

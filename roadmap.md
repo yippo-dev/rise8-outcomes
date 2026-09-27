@@ -21,8 +21,6 @@ Leadership is handing the product to another product team, which changes it only
 | Epic 17 — See how long a draft has been waiting | 3 | 50% | 2 | 0.75 | • *Value:* every reporter, on every draft, during the incidents where the strictest timing standard of about 5 minutes bites. • *Confidence:* problem unconfirmed. The reporting instruction sets a waiting period for some reportables, but reports are submitted long after it ends, so showing the time left in it would help nobody. • *Complexity:* one elapsed time per draft from the product's clock, but keeping it up to date without a reload may need a custom widget beyond the low-code tools. |
 | Epic 14 — Get my report published even when publishing fails | 5 | 50% | 5 | 0.50 | • *Value:* every report to every subscriber. A silent failure means no subscriber sees the change. Addresses A14, *a failed publish can be detected and retried*, and A33, *a failed publish can be fixed without code*. • *Confidence:* we don't know how often publishing fails, whether Warp Core Secret lets us detect and retry it (see A14), or whether the product team can fix a fault without code (see A33). • *Complexity:* retry, notification with steps a non-engineer can follow, and exactly-once publishing in submission order, all on a platform whose failure behaviour we don't know. |
 | Epic 13 — Know my report was published | 3 | 50% | 3 | 0.50 | • *Value:* every reporter after every submission, and fewer duplicate reports for subscribers. Addresses A14, *a failed publish can be detected and retried*. • *Confidence:* problem unconfirmed, and rests on A14 like Epic 14, *Get my report published even when publishing fails*. • *Complexity:* reads publish state back from the published dataset, and its "Not published yet" state needs the retry from Epic 14. |
-| Epic 15 — See when each report was published | 2 | 50% | 2 | 0.50 | • *Value:* watch officers, only during after-action reviews. The command hears of each change by phone within the timing standard, so the publish time shows only when other subscribers could see it. • *Confidence:* problem unconfirmed. • *Complexity:* one more time in the history, read from the published dataset the same way as in Epic 13, *Know my report was published*. |
-| Epic 16 — Export a unit's history | 2 | 50% | 2 | 0.50 | • *Value:* watch officers, only during after-action reviews, saving copying time rather than enabling something new. • *Confidence:* problem unconfirmed. • *Complexity:* we believe Warp Core's built-in table export and markings give the file and the clearance filtering (see Epic 9, *Show each reportable only to people cleared for it*) without code. Progress for large exports may not be. |
 | Epic 19 — Link a status change to the change that caused it | 2 | 50% | 3 | 0.33 | • *Value:* only a subscriber who needs to see which reports share an incident, perhaps for later analyses. Subscribers haven't asked for it, and watch officers need each reportable's latest status, not the incident. Addresses A24, *a unit may have any number of reportables*. • *Confidence:* we don't know who would use the link, or why (see Item 17, *Does any subscriber need to see which reports share an incident?*), or whether SYSCAP reportables belong to OPSCAP ones (see A24). • *Complexity:* a link between status changes, published with each report, on a model of reportables that changes if A24 is false. |
 | Epic 22 — Keep reporting when permissions can't be checked | 3 | 50% | 5 | 0.30 | • *Value:* every reporter, but only during an identity service outage, when the alternative is phone or email. Addresses A9, *refusing changes during an identity outage is acceptable*. • *Confidence:* we don't know how often the shared identity service is unreachable, or whether its owners accept a last-confirmed permission. • *Complexity:* keeping permissions safely, recording which changes used them, and agreement from the identity service's owners. We know of no low-code way to keep a permission from an outside service, so the product team could not maintain it. |
 | Epic 20 — Get a draft from a system's own status | 3 | 50% | 5 | 0.30 | • *Value:* reporters on systems that report their own status, on every change. Addresses A12, *no system reports its own status*, and A34, *systems can be connected without code*. • *Confidence:* we don't know whether any system reports its own status (see A12), or whether one can be connected without code (see A34). • *Complexity:* an integration for each system, on data and interfaces we haven't seen, that the product team must keep working after handoff. |
@@ -417,86 +415,6 @@ Tested by a discovery item in [backlog.md](backlog.md): Item 45 (Problem is real
 | 29.4 | Empty | A draft for System 3 | The reporter sets a report classification the same as or higher than System 3's | No warning is shown |
 | 29.5 | In progress | The reporter has selected drafts for System 1 and System 3, and System 3 is classified higher than System 1 | They set one report classification at System 1's | The warning names System 3's draft only |
 | 29.6 | Reverted | A draft for System 3 shows the warning | The reporter raises the report classification to System 3's | The warning goes away, and the draft keeps its other report fields |
-
----
-
-# Looking back
-
-More from a unit's history than Epic 5, *Look back at what was reported*, gives.
-
----
-
-## Epic 15 — See when each report was published
-
-**As a** watch officer, **I want** each report in a unit's history to show when it was published as well as when it was submitted, **so that** I can tell when subscribers could actually see each change.
-
-**Problem**
-The history shows each report's submission time (see Epic 5, *Look back at what was reported*), but a report is not always published when it is submitted. In an after-action review, the watch officer cannot tell when a change became visible to subscribers. We believe this, but haven't confirmed it with users.
-
-**Output**
-- Each report in the history shows its publish time next to its submission time.
-- A report that is not yet published says so, instead of showing a publish time.
-- If the history can be exported (see Epic 16, *Export a unit's history*), the export includes both times.
-
-**User outcome**
-The watch officer builds a timeline of when subscribers could see each change, not only when the unit sent it.
-
-**Impact**
-After-action reviews show when subscribers could act on each change, and expose publishing delays.
-
-**Validation signal**
-
-| ID | Signal | Given | When | Then | If not |
-|---|---|---|---|---|---|
-| 15.V1 | Outcome reached | The after-action reviews written after launch | Over the sample period, we read them | They cite publish times from the history | Ask watch officers what they used instead, and why |
-
-Tested by discovery items in [backlog.md](backlog.md): Item 36, *Do after-action reviews need when a report became visible?* (Problem is real).
-
-**Test cases**
-
-| ID | State | Given | When | Then |
-|---|---|---|---|---|
-| 15.1 | Success | Unit A's report was submitted and published at the same moment | The watch officer opens Unit A's history | The report shows the same submission time and publish time |
-| 15.2 | Success | Unit A's report was published some time after it was submitted | The watch officer opens Unit A's history | The report shows both times, and they differ |
-| 15.3 | In progress | Unit A's report has been submitted but not yet published | The watch officer opens Unit A's history | The report shows its submission time and says it is not yet published |
-| 15.4 | Failure | The publish time cannot be read from the published dataset | The watch officer opens Unit A's history | The report shows its submission time and says the publish time is unavailable, not a wrong time |
-| 15.5 | Empty | Unit A has never reported | The watch officer opens Unit A's history | The page says there are no reports for Unit A |
-
----
-
-## Epic 16 — Export a unit's history
-
-**As a** watch officer, **I want** to export a unit's history for a chosen date range, **so that** I can use it in an after-action review without retyping it.
-
-**Problem**
-The history can be read in the product (see Epic 5, *Look back at what was reported*), but an after-action review is written and briefed elsewhere. Copying reports out by hand is slow and error-prone. We believe this, but haven't confirmed it with users.
-
-**Output**
-- The watch officer chooses a unit and a date range, and gets a file holding exactly the reports in that range, with the same fields as the history.
-- The export shows only the reportables the watch officer is cleared to see (see Epic 9, *Show each reportable only to people cleared for it*).
-
-**User outcome**
-The watch officer takes the history into their after-action review in one step, instead of copying reports by hand.
-
-**Impact**
-After-action reviews are faster and quote the record exactly.
-
-**Validation signal**
-
-| ID | Signal | Given | When | Then | If not |
-|---|---|---|---|---|---|
-| 16.V1 | Outcome reached | The baseline from Item 38, *Does copying reports into reviews hold them up?*, Warp Core's record of exports, and the after-action reviews written after launch | Over the sample period, we count the exports and read the reviews | Reviews use exported histories instead of hand-copied ones | Ask watch officers why they still copy by hand, and change the epic |
-
-Tested by discovery items in [backlog.md](backlog.md): Item 38 (Problem is real).
-
-**Test cases**
-
-| ID | State | Given | When | Then |
-|---|---|---|---|---|
-| 16.1 | Success | Unit A has reports inside and outside a chosen date range | The watch officer exports that range | The file holds exactly the reports in the range |
-| 16.2 | Failure | The export cannot be generated | The watch officer asks for it | They are told it failed and can try again. No partial file is offered |
-| 16.3 | In progress | A large export is being generated | The watch officer waits | Progress is shown, and the file is offered when it is ready |
-| 16.4 | Empty | Unit A has no reports in the chosen date range | The watch officer exports that range | They are told there are no reports in the range, and no empty file is offered |
 
 ---
 

@@ -73,6 +73,12 @@ file:
      watch officers, the product owner or the platform owners.
    - An *Outcome reached* case compares with the baseline its *Problem is
      real* item took ("The baseline from Item 4").
+   - A baseline measures reporting before the product, so once users work
+     with the product it can only come from records made before then. A
+     delivered epic whose baseline can't be taken that way has no *Problem is
+     real* item. Its *Outcome reached* case measures what users do directly,
+     without a baseline, and its *If not* asks the product owner whether the
+     epic should stay.
    - Don't invent targets. A case compares with its baseline, or names the
      target ("the target the product owner sets", "the sample period").
 7. **Test cases.** A table with the columns `ID | State | Given | When | Then`.
@@ -203,7 +209,9 @@ names. When a delivery item or probe is done, its covered test cases pass and
 it has been verified in the running product. A probe then records its result
 as a discovery item does. Remove a done item from the *Blocked by* of every
 item that lists it. Then move it to a `## Done` table at the end of backlog.md
-with the columns `Item | Date done | Result`, most recent first.
+with the columns `Item | Date done | Result`, most recent first. An item
+withdrawn because it can no longer be done, or its epic was deleted, moves
+there too, and its result says why.
 
 ## Jira formatting
 
