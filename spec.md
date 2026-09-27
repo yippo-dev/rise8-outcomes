@@ -4,7 +4,7 @@
 
 Combat Forces Command (CFC) units report their operational capability (OPSCAP) and system capability (SYSCAP). Today each unit sends its status to the command that has tactical control of it, either the Combined Space Operations Center (CSpOC) or the National Space Defense Center (NSDC), and to other stakeholders such as its headquarters (HQ).
 
-The product changes that. A unit publishes its status once, to the published dataset in Warp Core Secret. Commands and other stakeholders read it in their own products. The dataset can go anywhere Warp Core data can go, and anyone cleared to see it may use it, so the product never needs to know who has tactical control of a unit or who else wants its status.
+The product changes that. A unit publishes its status once, to the published dataset in Warp Core Secret. Commands and other stakeholders read it in their own products. The dataset can go anywhere Warp Core data can go, and anyone cleared to see it may use it, so the product never needs to know who has tactical control of a unit or who else wants its status. For now the unit still calls the command with tactical control as well, to meet the timing standard, so the product does not yet replace phone, email or chat.
 
 This spec says who sends and receives those reports, and what gets in their way today. For each epic, it says what problem it solves, why that's worth solving, how we know the output works (its test cases), and how we'll know it changed what users do (its validation signal).
 
@@ -51,7 +51,7 @@ Each epic has these parts:
 - **ETRO.** Estimated time to return operational: when the unit expects the capability to be restored.
 - **Draft.** A status report that has not been submitted. It is never published, so subscribers never see it. The reporter submits or dismisses it.
 - **Waiting period.** The time a unit may deliberately wait between a status change and submitting its report, so that a change that turns out to be a false positive never reaches a subscriber.
-- **Timing standard.** How soon after an incident a unit must report a status change to the command that has tactical control of it. It varies by reportable, and the strictest is about 5 minutes. It applies only to that command, not to other subscribers.
+- **Timing standard.** How soon after an incident a unit must report a status change to the command that has tactical control of it. It varies by reportable, and the strictest is about 5 minutes. It applies only to that command, not to other subscribers. The unit meets it by calling the command. A report in the published dataset also counts as reported to the command, but not for the timing standard.
 - **Version.** One submitted state of a report. Submitting a draft saves the first version, and each correction or invalidation saves a new one. Every version is kept in the private and published datasets, mistakes included, and stays attached to the report's status change. No version is ever changed or hidden, so operators cannot cover a mistake. The latest version is the report as subscribers see it.
 - **Submission time.** When the reporter submitted a version. A report's submission time is that of its first version, so a correction does not change it. It is not always the publish time, because publishing can happen later.
 - **Correction.** An edit to the report fields of a published report. Submitting it saves a new version. The reportable, status and time of incident cannot be corrected, because they belong to the status change. A wrong one is fixed by invalidation.
@@ -153,7 +153,7 @@ The commands get fewer false alarms, so they can trust and act on each report th
 | ID | Signal | Given | When | Then | If not |
 |---|---|---|---|---|---|
 | 7.V1 | Outcome reached | The baseline from Item 4, *Do false positives reach the commands?* | After launch, over the sample period, we count the drafts dismissed (see case 7.7), and the published reports that reporters say were false positives | Drafts are dismissed, and the share of published reports that were false positives is lower than the baseline | Ask reporters why false positives still get submitted, and add an epic to the roadmap for what they need |
-| 7.V2 | Outcome reached | Each reportable's timing standard, from the product owner, and the share of reports that missed it before launch, from the units' records | After launch, over the sample period, we compare each report's submission time with its time of incident | No larger a share of reports misses its timing standard than before launch | Ask reporters whether drafts make them wait too long, and rescore Epic 17, *See how long a draft has been waiting* |
+| 7.V2 | Outcome reached | Each reportable's timing standard, from the product owner, and the share of calls to the command with tactical control that missed it before launch, from the units' records | After launch, over the sample period, we compare the time of each call, from the units' records, with the time of incident of its status change | No larger a share of calls misses its timing standard than before launch | Ask reporters whether drafts make them wait too long, and rescore Epic 17, *See how long a draft has been waiting* |
 
 Measured before work starts, as items in [backlog.md](backlog.md): Item 4 (Problem is real) · Item 5, *Must dismissed drafts be kept?* (A20).
 
@@ -176,7 +176,7 @@ Measured before work starts, as items in [backlog.md](backlog.md): Item 4 (Probl
 **As a** unit reporter, **I want** to submit each report once, **so that** every command and stakeholder that reads the published dataset gets the same report without my re-sending it.
 
 **Problem**
-Today the reporter may re-send the same status to the command that has tactical control of the unit and then to each other stakeholder, such as HQ, each in its own format, by email, chat or phone. The report to the command with tactical control must meet the timing standard, at its strictest about 5 minutes, and every other copy uses some of that time. The copies can also disagree with each other.
+Today the reporter calls the command that has tactical control of the unit to meet the timing standard, at its strictest about 5 minutes. They may then send the same status again, to that command and to each other stakeholder, such as HQ, each in its own format, by email, chat or phone. Every copy takes them away from the incident, and the copies can disagree with each other.
 
 **Output**
 - The reporter submits a draft (see Epic 7, *Hold a status change until it's confirmed*). Every required report field must be filled in before it can be submitted. The ETRO is required only when the new status is not FMC. Optional fields may be left empty.
@@ -184,7 +184,7 @@ Today the reporter may re-send the same status to the command that has tactical 
 - Only a user with unit permission for the unit may submit (see Epic 6, *Change only the units I have permission for*).
 
 **User outcome**
-The reporter submits one report and returns to the incident. They stop re-typing the same status into several channels.
+After calling the command with tactical control, the reporter submits one report and returns to the incident. They stop re-typing the same status into other channels.
 
 **Impact**
 Every subscriber acts on the same, consistent picture of unit capability, and reporting takes fewer operator hours.
@@ -193,10 +193,11 @@ Every subscriber acts on the same, consistent picture of unit capability, and re
 
 | ID | Signal | Given | When | Then | If not |
 |---|---|---|---|---|---|
-| 1.V1 | Outcome reached | The recipients and channels from Item 6, *Do reporters send the same status more than once?* | After launch, we shadow the same reporters again, and ask subscribers how much status still reaches them by email, chat or phone | Reporters submit once and send no copy of the report through a side channel | If the command with tactical control still asks for a side channel, publishing may not count as reporting for the timing standard: reopen A19, *publishing counts as reporting to the command*, and take it to the product owner. Otherwise ask reporters why, and add an epic to the roadmap |
+| 1.V1 | Outcome reached | The recipients and channels from Item 6, *Do reporters send the same status more than once?* | After launch, we shadow the same reporters again, and ask subscribers how much status still reaches them by email, chat or phone | Apart from the call to the command with tactical control, reporters submit once and send no copy of the report through a side channel | Ask reporters who they still send copies to and why, and add an epic to the roadmap |
 | 1.V2 | Outcome reached | The times from Item 6 | After launch, over the sample period, we compare each report's submission time with its time of incident | The time from incident to submission is shorter than the baseline time to the last copy | Shadow reporters again to find what still takes the time |
+| 1.V3 | A37, *stakeholders stop asking for their own copy* | The stakeholders who got copies in Item 6 | After launch, over the sample period, we ask each of them that reads the published dataset whether they still ask units for their own copy | None does. Close A37 as confirmed | Close A37 as disproved, and rewrite Epic 1's user outcome with the product owner |
 
-Measured before work starts, as items in [backlog.md](backlog.md): Item 6 (Problem is real) · Item 7, *Does publishing count as reporting to the command?* (A19) · Item 8, *Are required fields needed only to submit?* (A13) · Item 9, *Do any optional report fields have rules?* (A22) · Item 10, *Should the ETRO be offered at FMC?* (A28).
+Measured before work starts, as items in [backlog.md](backlog.md): Item 6 (Problem is real) · Item 8, *Are required fields needed only to submit?* (A13) · Item 9, *Do any optional report fields have rules?* (A22) · Item 10, *Should the ETRO be offered at FMC?* (A28).
 
 **Test cases**
 
@@ -328,7 +329,7 @@ Subscribers can trust every report in the published dataset, because each one wa
 | ID | Signal | Given | When | Then | If not |
 |---|---|---|---|---|---|
 | 6.V1 | Outcome reached | The users from Item 28, *Do subscribers need to know who may submit?* | After launch, over the sample period, we count the reports disowned as made without permission, and ask those users whether they needed help to change any of their units | No report is disowned, and no user needed help | Ask the users what stopped them, and add an epic to the roadmap for it |
-| 6.V2 | A9, *refusing changes during an identity outage is acceptable* | The changes refused because the identity service could not be reached (see case 6.5) | After launch, over the sample period, we compare each refused report's eventual submission time with its time of incident and timing standard | No refusal kept a report past its timing standard. Close A9 as confirmed, and rescore Epic 22, *Keep reporting when permissions can't be checked* | Close A9 as disproved, and rescore Epic 22 |
+| 6.V2 | A9, *refusing changes during an identity outage is acceptable* | The changes refused because the identity service could not be reached (see case 6.5) | After launch, over the sample period, we compare each refused report's eventual submission time with the time it was refused, and ask its reporter whether they sent it by phone or email instead | No refusal kept a report from subscribers for longer than the product owner accepts, or sent it by phone or email. Close A9 as confirmed, and rescore Epic 22, *Keep reporting when permissions can't be checked* | Close A9 as disproved, and rescore Epic 22 |
 
 Measured before work starts, as items in [backlog.md](backlog.md): Item 28 (Problem is real) · Item 29, *Is there one unit permission for every change?* (A7).
 
