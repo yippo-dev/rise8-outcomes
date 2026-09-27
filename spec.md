@@ -21,7 +21,7 @@ Developers and the customer (the program office and leadership who fund the work
 
 ## Using this spec
 
-Stories are grouped by theme, and within a theme they follow the order the user meets them. A story keeps its number wherever it sits, so the numbers are not in sequence. Each story is self-contained: paste one story per Jira ticket, starting from its `##` heading. Stories that are not yet planned are in [backlog.md](backlog.md), under the same themes, and what the spec takes as true without proof is in [assumptions.md](assumptions.md).
+Stories are grouped by theme, and within a theme they follow the order the user meets them. A story keeps its number wherever it sits, so the numbers are not in sequence. Each story is self-contained: paste one story per Jira ticket, starting from its `##` heading. Stories that are not yet planned are in [backlog.md](backlog.md), under the same themes, and the assumptions and risks that backlog stories address are in [assumptions.md](assumptions.md).
 
 Each story has these parts:
 
@@ -47,15 +47,15 @@ Each story has these parts:
 - **Status change.** A change in one reportable's status, recorded by the unit reporter. It holds the reportable, the new status level (one the reportable allows) and the time of incident. It has the same classification as its reportable.
 - **Time of incident.** When the status actually changed. It cannot be in the future.
 - **Status report.** One status change as the unit reports it. Its reportable, status and time of incident come from the status change and cannot be edited. The reporter adds the report fields, and every required one is needed to submit. The flow is always status change, then draft, then submission: recording a status change drafts a report, and submitting the report publishes its first version. A report has one or more versions, and subscribers see its latest version.
-- **Report fields.** What the reporter adds to a status report. Five are required: the status reason (why the reportable is at its status), the mission impact (how that affects the unit's mission), the actions taken (what the unit has done about it), the ETRO, and the report's classification. The ETRO is required only when the status is not FMC. At FMC it is optional (see A28). Any other report field is optional and may be left empty.
+- **Report fields.** What the reporter adds to a status report. Five are required: the status reason (why the reportable is at its status), the mission impact (how that affects the unit's mission), the actions taken (what the unit has done about it), the ETRO, and the report's classification. The ETRO is required only when the status is not FMC. At FMC it is optional. Any other report field is optional and may be left empty.
 - **ETRO.** Estimated time to return operational: when the unit expects the capability to be restored.
 - **Draft.** A status report that has not been submitted. It is never published, so subscribers never see it. The reporter submits or dismisses it.
 - **Waiting period.** The time a unit may deliberately wait between a status change and submitting its report, so that a change that turns out to be a false positive never reaches a subscriber.
 - **Timing standard.** How soon after an incident a unit must report a status change to the command that has tactical control of it. It varies by reportable, and the strictest is about 5 minutes. It applies only to that command, not to other subscribers.
 - **Version.** One submitted state of a report. Submitting a draft saves the first version, and each correction or invalidation saves a new one. Every version is kept in the private and published datasets, mistakes included, and stays attached to the report's status change. No version is ever changed or hidden, so operators cannot cover a mistake. The latest version is the report as subscribers see it.
-- **Submission time.** When the reporter submitted a version. A report's submission time is that of its first version, so a correction does not change it (see A27). It is not always the publish time, because publishing can happen later.
+- **Submission time.** When the reporter submitted a version. A report's submission time is that of its first version, so a correction does not change it. It is not always the publish time, because publishing can happen later.
 - **Correction.** An edit to the report fields of a published report. Submitting it saves a new version. The reportable, status and time of incident cannot be corrected, because they belong to the status change. A wrong one is fixed by invalidation.
-- **Invalidation.** Marking a published report as wrong because its reportable, status or time of incident is wrong. It saves a last version of the report, marked invalid. The report stays visible, but no longer counts toward current status, and it cannot be corrected or restored (see A26). The reporter then records the right status change.
+- **Invalidation.** Marking a published report as wrong because its reportable, status or time of incident is wrong. It saves a last version of the report, marked invalid. The report stays visible, but no longer counts toward current status, and it cannot be corrected or restored. The reporter then records the right status change.
 - **Current status.** A reportable's status from its valid report with the latest time of incident. A report counts by its latest version, and an invalidated report does not count. When two valid reports have the same time of incident, the one with the later submission time wins.
 
 ### Platform and data
@@ -203,7 +203,7 @@ A report's reportable, status and time of incident come from its status change, 
 - On the unit page, the reporter invalidates a published report, and confirms before it takes effect.
 - Invalidating saves a last version of the report, marked invalid, and publishes it (see Story 1). Every earlier version is kept, so the mistake stays visible.
 - An invalidated report no longer counts toward current status. The reportable's current status comes from its remaining valid reports.
-- An invalidated report cannot be corrected or restored (see A26).
+- An invalidated report cannot be corrected or restored.
 - The reporter then records the right status change (see Story 10) and submits its report.
 - Only a user with unit permission for the unit may invalidate its reports (see Story 6).
 
@@ -324,7 +324,7 @@ A unit's reportables do not all have the same classification. If the product sho
 
 **Output**
 - Each reportable has a predefined classification, and its status changes have the same one. The reporter cannot change either.
-- Each report has its own classification, which the reporter sets as one of the report fields. It cannot be lower than its reportable's (see A18).
+- Each report has its own classification, which the reporter sets as one of the report fields. It cannot be lower than its reportable's.
 - The product shows a reportable, its status changes, drafts and reports only to users allowed to see its classification: on unit pages and in the history, and in the published dataset.
 
 **User outcome**

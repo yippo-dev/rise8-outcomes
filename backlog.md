@@ -8,18 +8,90 @@ Score = (Value × Confidence) ÷ Complexity. Value (1–5) is reach and impact t
 
 | Story | Value | Confidence | Complexity | Score | Notes |
 |---|---|---|---|---|---|
-| Backlog 8 — See how long a draft has been waiting | 3 | 50% | 1 | 1.50 | • *Value:* every reporter, on every draft, during the incidents where the strictest timing standard of about 5 minutes bites. • *Confidence:* problem unconfirmed, and its worth depends on the reporter choosing the waiting period (see A10). • *Complexity:* one elapsed time per draft from the product's clock, with no new data. |
+| Backlog 8 — See how long a draft has been waiting | 3 | 50% | 1 | 1.50 | • *Value:* every reporter, on every draft, during the incidents where the strictest timing standard of about 5 minutes bites. Addresses A10. • *Confidence:* problem unconfirmed, and its worth depends on the reporter choosing the waiting period (see A10). • *Complexity:* one elapsed time per draft from the product's clock, with no new data. |
 | Backlog 9 — Show me how to fix a wrong status change on a draft | 2 | 50% | 1 | 1.00 | • *Value:* only reporters who get a status change wrong, before submitting. Mistakes still get fixed without it, only more slowly. • *Confidence:* problem unconfirmed. • *Complexity:* guidance and a warning on top of the dismiss and record actions that Stories 7 and 10 already give. |
-| Backlog 5 — Get my report published even when publishing fails | 5 | 50% | 5 | 0.50 | • *Value:* every report to every subscriber. A silent failure means the command never sees the change. • *Confidence:* we don't know how often publishing fails, or whether Warp Core Secret lets us detect and retry it (see A14). • *Complexity:* retry, notification, and exactly-once publishing in submission order, all on a platform whose failure behaviour we don't know. |
-| Backlog 3 — Know my report was published | 3 | 50% | 3 | 0.50 | • *Value:* every reporter after every submission, and fewer duplicate reports for subscribers. • *Confidence:* problem unconfirmed, and rests on A14 like Backlog 5. • *Complexity:* reads publish state back from the published dataset, and its "Not published yet" state needs the retry from Backlog 5. |
-| Backlog 6 — See when each report was published | 2 | 50% | 2 | 0.50 | • *Value:* watch officers, only during after-action reviews. • *Confidence:* problem unconfirmed. • *Complexity:* one more time in the history, read from the published dataset the same way as in Backlog 3. |
-| Backlog 7 — Export a unit's history | 2 | 50% | 3 | 0.33 | • *Value:* watch officers, only during after-action reviews, saving copying time rather than enabling something new. • *Confidence:* problem unconfirmed. • *Complexity:* file generation, progress for large exports, and clearance filtering (see Story 9 and A17). |
+| Backlog 12 — Say why I invalidated a report | 2 | 50% | 1 | 1.00 | • *Value:* only reporters who invalidate a report, which should be rare, and the calls it saves them. Addresses A25. • *Confidence:* problem unconfirmed. • *Complexity:* one required field on the invalid version that Story 11 already saves and publishes. |
+| Backlog 6 — See when each report was published | 3 | 50% | 2 | 0.75 | • *Value:* watch officers, only during after-action reviews, but it also shows whether publishing takes a large part of the timing standard, on SECRET at least. Addresses A3. • *Confidence:* problem unconfirmed. • *Complexity:* one more time in the history, read from the published dataset the same way as in Backlog 3. |
+| Backlog 5 — Get my report published even when publishing fails | 5 | 50% | 5 | 0.50 | • *Value:* every report to every subscriber. A silent failure means the command never sees the change. Addresses A14. • *Confidence:* we don't know how often publishing fails, or whether Warp Core Secret lets us detect and retry it (see A14). • *Complexity:* retry, notification, and exactly-once publishing in submission order, all on a platform whose failure behaviour we don't know. |
+| Backlog 3 — Know my report was published | 3 | 50% | 3 | 0.50 | • *Value:* every reporter after every submission, and fewer duplicate reports for subscribers. Addresses A14. • *Confidence:* problem unconfirmed, and rests on A14 like Backlog 5. • *Complexity:* reads publish state back from the published dataset, and its "Not published yet" state needs the retry from Backlog 5. |
+| Backlog 10 — Link a status change to the change that caused it | 3 | 50% | 3 | 0.50 | • *Value:* every incident where one change causes another, which subscribers then see as one incident. Addresses A11 and A24. • *Confidence:* we don't know how often changes are connected, or whether SYSCAP reportables belong to OPSCAP ones (see A24). • *Complexity:* a link between status changes, published with each report, on a model of reportables that changes if A24 is false. |
+| Backlog 13 — Keep reporting when permissions can't be checked | 3 | 50% | 4 | 0.38 | • *Value:* every reporter, but only during an identity service outage, when the alternative is phone or email. Addresses A9. • *Confidence:* we don't know how often the shared identity service is unreachable, or whether its owners accept a last-confirmed permission. • *Complexity:* keeping permissions safely, recording which changes used them, and agreement from the identity service's owners. |
+| Backlog 7 — Export a unit's history | 2 | 50% | 3 | 0.33 | • *Value:* watch officers, only during after-action reviews, saving copying time rather than enabling something new. • *Confidence:* problem unconfirmed. • *Complexity:* file generation, progress for large exports, and clearance filtering (see Story 9). |
+| Backlog 11 — Get a draft from a system's own status | 3 | 50% | 5 | 0.30 | • *Value:* reporters on systems that report their own status, on every change. Addresses A12. • *Confidence:* we don't know which systems report their own status, or whether the product can receive it (see A12). • *Complexity:* an integration for each system, on data and interfaces we haven't seen. |
 
 ---
 
 # Reporting a status change
 
-Help while a draft waits, and confidence that a submitted report reached the published dataset.
+Fewer changes typed by hand, related changes linked, help while a draft waits, confidence that a submitted report reached the published dataset, and a reason for each invalidation.
+
+---
+
+## Backlog 11 — Get a draft from a system's own status
+
+**As a** unit reporter, **I want** a status change that a system reports about itself to arrive as a draft, **so that** I confirm it instead of typing it in.
+
+**Problem**
+Some systems may already report their own status. If they do, the reporter types into the product a change it could have received, which uses time against the timing standard and lets mistakes in. We don't know which systems report their own status, or whether the product can receive it (see A12).
+
+**Output**
+- For a system that reports its own status, the product receives each status change and records it, with its reportable, status and time of incident, which drafts a report (see Story 7).
+- The reporter fills in the report fields and submits or dismisses the draft like any other. Nothing is published until the reporter submits.
+
+**User outcome**
+The reporter confirms the status changes that systems report, instead of typing them in.
+
+**Impact**
+Status changes reach the command sooner, with fewer mistakes.
+
+**Validation signal**
+- *Problem is real:* find out from the product owner which systems report their own status, and time how long reporters take to record a change by hand.
+- *Output works:* every status change a connected system reports becomes one draft with the same reportable, status and time of incident.
+- *Outcome reached:* the time from incident to submission falls for connected systems.
+
+**Test cases**
+
+| ID | State | Given | When | Then |
+|---|---|---|---|---|
+| B11.1 | Success | System 1 of Unit A reports its own status, and goes from FMC to NMC | The product receives the change | A draft for System 1 at NMC is made, with the time of incident System 1 reported. Nothing is published |
+| B11.2 | Failure | System 1 reports a status it does not allow | The product receives it | No draft is made, and the product team is notified |
+| B11.3 | In progress | A draft from System 1 is waiting | System 1 reports another change | A second draft is made. Each is submitted or dismissed on its own |
+| B11.4 | Reverted | A draft from System 1 is waiting, and the change was a false positive | The reporter dismisses it | Nothing is published, and System 1's current status is unchanged |
+| B11.5 | Empty | System 2 does not report its own status | Its status changes | No draft is made. The reporter records the change by hand (see Story 10) |
+
+---
+
+## Backlog 10 — Link a status change to the change that caused it
+
+**As a** unit reporter, **I want** to link a status change to the one that caused it, **so that** subscribers see one incident instead of unrelated reports.
+
+**Problem**
+One incident can change several reportables, for example when an OPSCAP reportable drops because a SYSCAP one did. Each status change drafts its own report, so the incident reaches subscribers as separate reports, and the reporter explains the connection in each status reason or by phone. We believe this, but haven't confirmed it with users (see A11 and A24).
+
+**Output**
+- When recording a status change, the reporter may choose another status change of the same unit as its cause. Only one whose report has been submitted can be chosen.
+- Each report is still drafted, submitted and published on its own (see Story 1), and the link is published with it.
+
+**User outcome**
+The reporter links related changes once, instead of explaining the connection in each report or by phone.
+
+**Impact**
+Subscribers see which degradations share a cause, and act on the incident rather than on each report.
+
+**Validation signal**
+- *Problem is real:* count the reports whose status reason refers to another reportable's change, and ask reporters how they tell subscribers that changes are connected.
+- *Output works:* every link in the published dataset points to a submitted status change of the same unit.
+- *Outcome reached:* calls and status reasons that explain a connection between reports fall.
+
+**Test cases**
+
+| ID | State | Given | When | Then |
+|---|---|---|---|---|
+| B10.1 | Success | Unit A has submitted a report of System 1 at NMC, and its OPSCAP reportable drops to PMC because of it | The reporter records the OPSCAP change with System 1's change as its cause, and submits its report | The OPSCAP report is published with a link to System 1's status change |
+| B10.2 | Failure | Unit A and Unit B both have submitted reports | The reporter chooses a cause for a status change of Unit A | Only Unit A's status changes are offered |
+| B10.3 | In progress | System 1's status change is still a draft | The reporter chooses a cause for the OPSCAP change | System 1's change is not offered until its report is submitted |
+| B10.4 | Reverted | The reporter has chosen System 1's change as the cause of the OPSCAP change, before submitting | They remove the cause | The OPSCAP draft has no cause and keeps its report fields |
+| B10.5 | Empty | Unit A has no submitted reports | The reporter records a status change | No cause is offered, and the change is recorded without one |
 
 ---
 
@@ -155,6 +227,81 @@ A publishing fault doesn't stop a status change reaching the command, and it is 
 | B5.4 | In progress | An earlier report for System 1 is being retried | A later report for System 1 is submitted | Both are published in the order they were submitted, and the later one stays the latest |
 | B5.5 | Success | The product team has fixed a publishing fault | Publishing resumes | Every waiting report appears in the published dataset exactly once, in submission order |
 | B5.6 | Empty | Every report has been published | No publish fails | The product team gets no notification |
+
+---
+
+## Backlog 12 — Say why I invalidated a report
+
+**As a** unit reporter, **I want** to give a reason when I invalidate a report, **so that** subscribers know why without calling me.
+
+**Problem**
+An invalidated report shows only that it is invalid (see Story 11). Subscribers cannot tell why, or whether a replacement is coming, and may call the unit to ask in the middle of the incident. We believe this, but haven't confirmed it with users (see A25).
+
+**Output**
+- Invalidating a report asks for a reason, and cannot be confirmed without one.
+- The reason is saved in the invalid version and published with it (see Story 1).
+
+**User outcome**
+The reporter explains an invalidation once, in the product, instead of answering calls about it.
+
+**Impact**
+Subscribers know at once whether to wait for a replacement report, and the reason stays on the record.
+
+**Validation signal**
+- *Problem is real:* count the calls and messages units get asking about a report they took back.
+- *Output works:* every invalid version in the published dataset has a reason.
+- *Outcome reached:* calls about invalidated reports fall.
+
+**Test cases**
+
+| ID | State | Given | When | Then |
+|---|---|---|---|---|
+| B12.1 | Success | Unit A published System 1 at NMC, but it was System 2 that changed | The reporter invalidates the report with the reason "Reported against the wrong system" and confirms | The invalid version is published with the reason |
+| B12.2 | Failure | The reporter has chosen to invalidate a report and left the reason empty | They confirm | Invalidation is blocked and the reason is asked for. Nothing is published |
+| B12.3 | In progress | The reporter has typed a reason but not confirmed | A subscriber reads the published dataset | The report still counts toward current status, and no reason is shown |
+| B12.4 | Reverted | The reporter has typed a reason | They cancel | Nothing is saved or published, and the report still counts toward current status |
+| B12.5 | Empty | A report has never been invalidated | A subscriber reads it | It has no invalidation reason |
+
+---
+
+# Who may change and see a unit's data
+
+Keeping units able to report when their permissions cannot be checked.
+
+---
+
+## Backlog 13 — Keep reporting when permissions can't be checked
+
+**As a** unit reporter, **I want** to keep changing my units' data when the shared identity service cannot be reached, **so that** an outage doesn't stop me reporting within the timing standard.
+
+**Problem**
+If the shared identity service cannot be reached, every change is refused (see Story 6). An outage during an incident stops the reporter recording and submitting, and they fall back to phone or email. We don't know how often or for how long the service is unreachable (see A9).
+
+**Output**
+- If the identity service cannot be reached, the product uses the unit permission it last confirmed for the user, for a limited time that the product owner sets. After that time, or when no permission was ever confirmed, every change is refused as in Story 6.
+- Each change made this way is recorded as made without a live check, so it can be traced later.
+- Once the service can be reached again, every change is checked live.
+
+**User outcome**
+The reporter keeps reporting through an identity service outage, instead of falling back to phone or email.
+
+**Impact**
+Status changes still reach the command within the timing standard during an outage, and every change can still be traced to a user who was permitted for the unit.
+
+**Validation signal**
+- *Problem is real:* ask the owners of the shared identity service how often and for how long it is unreachable.
+- *Output works:* every change made during an outage was made by a user whose permission was confirmed within the set time, and is recorded as made without a live check.
+- *Outcome reached:* no report goes by phone or email because permissions could not be checked.
+
+**Test cases**
+
+| ID | State | Given | When | Then |
+|---|---|---|---|---|
+| B13.1 | Success | The user's unit permission for Unit A was confirmed within the set time, and the identity service cannot be reached | They submit a draft on Unit A's page | The report is published, and recorded as made without a live check |
+| B13.2 | Failure | The user's unit permission for Unit A was last confirmed longer ago than the set time, and the identity service cannot be reached | They submit | The submission is refused as in Story 6. The draft is kept |
+| B13.3 | Empty | The user's unit permission for Unit A has never been confirmed, and the identity service cannot be reached | They open Unit A's page | The page is read-only |
+| B13.4 | In progress | The user is changing Unit A's data on a last-confirmed permission | The identity service can be reached again | Their next change is checked live |
+| B13.5 | Reverted | The identity service can be reached again, and says the user no longer has unit permission for Unit A | They open Unit A's page | The page is read-only. Changes they made during the outage stay, recorded as made without a live check |
 
 ---
 

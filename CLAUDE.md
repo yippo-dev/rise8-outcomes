@@ -12,12 +12,13 @@ products. The user stories in spec.md come first. Code follows them.
 |---|---|
 | [spec.md](spec.md) | users, glossary, and the planned stories with their test cases. Read it first |
 | [backlog.md](backlog.md) | stories we may build later, in the same format, ranked by score. Not planned, and not tested |
-| [assumptions.md](assumptions.md) | what the spec takes as true without proof, scored by priority, and how each one was closed |
+| [assumptions.md](assumptions.md) | the assumptions and risks that backlog stories address, scored by priority, and how each one was closed |
 | README.md | how a person sets up and runs the repo, once there is code |
 | CLAUDE.md | how we write stories, code and tests (this file) |
 
-A story lives in exactly one of spec.md or backlog.md. Anything the spec rests
-on that nobody has confirmed goes in assumptions.md, not in a story.
+A story lives in exactly one of spec.md or backlog.md. An unconfirmed belief
+goes in assumptions.md only when a backlog story addresses its risk, never in a
+story.
 
 Say each thing once, in the file that owns it. Define a term in the spec.md
 glossary and nowhere else. Never copy a number that the code or its fixtures
@@ -92,21 +93,28 @@ markdown that Jira's editor converts on paste:
   Say so once, under **What subscribers build** in spec.md.
 - **Don't invent numbers.** Time limits and targets come from the governing
   reporting instruction or from the product owner. Until one is known, name it
-  (for example "the timing standard") and add the gap to assumptions.md.
-- **Frame assumptions as things to validate.** A problem we believe but haven't
+  (for example "the timing standard").
+- **Tie every assumption to the backlog.** A problem we believe but haven't
   confirmed with users gets a *Problem is real* signal that would prove or
-  disprove it. Every other unconfirmed belief the spec rests on, including a
-  default we chose ourselves, gets a row in assumptions.md.
+  disprove it. Any other unconfirmed belief gets a row in assumptions.md only
+  when the product team can do something worth doing about its risk. That
+  action is a backlog story, and the row names it. A belief with no such
+  action gets no row: it is a question for the product owner, or the
+  validation signal of the story that rests on it tests it.
 
 ## Assumptions format
 
 assumptions.md has one table per theme under its own `## <theme>` heading,
-then a `## Closed` table. Every table has the columns `ID | Date opened |
-Assumption | Risk | Severity | Uncertainty | Priority | Date closed |
-Disposition`. The file's header defines each column.
+then a `## Closed` table. The themes are backlog.md's, and a row sits under the
+theme of the story that addresses it. Every table has the columns `ID | Date
+opened | Assumption | Risk | Addressed by | Severity | Uncertainty | Priority |
+Date closed | Disposition`. The file's header defines each column.
 
 - Write the assumption as a statement of what we currently take as true, not as
   a question, and the risk as what goes wrong if it is false.
+- *Addressed by* names the backlog story that would reduce the risk, or tests
+  whether it is real. That story's priority notes name the assumption back.
+  Once the story is planned, the column names the spec.md story it became.
 - Priority is Severity × Uncertainty. Sort each theme's table by priority,
   highest first. Ties go to the higher severity, then the older date.
 - Never delete a row. Close it with the date and a disposition that says who
@@ -125,7 +133,8 @@ The stories themselves stay grouped by theme, in the order the user meets them,
 so the table is the only place the ranking lives.
 
 - **Value (1–5).** Reach and impact together: how many users it helps, how
-  often, and how much it moves them toward their goal or the mission.
+  often, and how much it moves them toward their goal or the mission,
+  including the risk it removes from the open assumptions it addresses.
 - **Confidence (50%, 80% or 100%).** How sure we are of the Value and
   Complexity. 100% when users or the product owner have confirmed the problem
   and the platform owners the approach, 80% with indirect evidence such as
@@ -136,7 +145,8 @@ so the table is the only place the ranking lives.
 - Sort by score, highest first. Ties go to the higher value, then the lower
   complexity.
 - Each bullet is a sentence or two, and names the open assumptions and backlog
-  stories its number depends on.
+  stories its number depends on. The *Value* bullet names every open
+  assumption the story addresses.
 - Scores are our judgement, not measurements. Rescore a row when its
   *Problem is real* signal is checked, when an assumption it depends on closes,
   or when a story it depends on is planned, and re-sort.
@@ -168,6 +178,8 @@ so the table is the only place the ranking lives.
    - Merge repeats, and cut history except the case that motivated a rule.
    - Reread assumptions.md. Close any row that has been confirmed, disproved or
      withdrawn, and move the answer into the glossary or the story it affects.
+     Withdraw any row whose backlog story was deleted, unless another story
+     now addresses it.
      Rescore open rows the change affected, and re-sort. Do the same for
      backlog.md's priority table.
    - Check every story in spec.md and backlog.md still has all seven parts, all
