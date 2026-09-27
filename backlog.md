@@ -4,7 +4,7 @@ Stories we may build later. None of them is planned yet. Terms are defined in th
 
 ## Priority
 
-Score = (Value × Confidence) ÷ Complexity. Value (1–5) is reach and impact together, Confidence (50%, 80% or 100%) is how sure we are of the other two numbers, and Complexity (1–5) is how hard or risky the story is to build. Highest score first. Every backlog problem is still unconfirmed with users, so every confidence is 50% until its *Problem is real* signal is checked.
+Score = (Value × Confidence) ÷ Complexity. Value (1–5) is reach and impact together, Confidence (50%, 80% or 100%) is how sure we are of the other two numbers, and Complexity (1–5) is how hard or risky the story is to build. Highest score first. Every backlog problem is still unconfirmed with users, so every confidence is 50% until its *Problem is real* validation case is measured. Measure it, and each assumption case that can be measured before planning, before a story is planned. A story whose *Problem is real* case fails is deleted.
 
 Leadership is handing the product to another product team, which changes it only with Warp Core's low-code tools (see A29). Complexity therefore also counts anything a story needs beyond those tools, because after handoff nobody can maintain it.
 
@@ -51,9 +51,14 @@ The reporter confirms the status changes that systems report, instead of typing 
 Status changes reach the command sooner, with fewer mistakes.
 
 **Validation signal**
-- *Problem is real:* find out from the product owner which systems report their own status, and time how long reporters take to record a change by hand. Ask the platform owners whether each system can be connected with Warp Core's low-code data tools.
-- *Output works:* every status change a connected system reports becomes one draft with the same reportable, status and time of incident.
-- *Outcome reached:* the time from incident to submission falls for connected systems.
+
+| ID | Signal | Given | When | Then | If not |
+|---|---|---|---|---|---|
+| B11.V1 | Problem is real | Reporters of the systems found in B11.V4, before planning | We time how long they take to record a status change by hand | The product owner judges the time a large enough part of the timing standard to cut. It is the baseline for B11.V3 | Delete the story |
+| B11.V2 | Output works | The status changes each connected system reports, and the drafts made from them | After launch, at each release, we compare the two | Every reported change became one draft with the same reportable, status and time of incident | A defect: tell the product team which system's drafts are missing, and fix it |
+| B11.V3 | Outcome reached | Each connected system's time from incident to submission before it was connected, from the product's data | After launch, over the sample period, we compare it with the time after | The time falls for every connected system | Ask reporters what they still do by hand, and change the story |
+| B11.V4 | A12 | The product owner's list of each unit's systems | Before planning, we ask the product owner which of them report their own status | None does. Close A12 as confirmed, and delete the story | Close A12 as disproved, and rescore the story for the systems that do |
+| B11.V5 | A34 | Each system found in B11.V4 | Before planning, we ask the platform owners whether it can be connected with Warp Core's low-code data tools | Every one can. Close A34 as confirmed | Close A34 as disproved, raise the story's complexity, and connect only the systems that can be |
 
 **Test cases**
 
@@ -85,9 +90,14 @@ The reporter links related changes once, instead of explaining the connection in
 Subscribers see which degradations share a cause, and act on the incident rather than on each report.
 
 **Validation signal**
-- *Problem is real:* count the reports whose status reason refers to another reportable's change, and ask reporters how they tell subscribers that changes are connected.
-- *Output works:* every link in the published dataset points to a submitted status change of the same unit.
-- *Outcome reached:* calls and status reasons that explain a connection between reports fall.
+
+| ID | Signal | Given | When | Then | If not |
+|---|---|---|---|---|---|
+| B10.V1 | Problem is real | The status reasons in the published dataset over the sample period, before planning | We count those that refer to another reportable's change, and ask reporters how they tell subscribers that changes are connected | Some do, or reporters phone to explain. The count is the baseline for B10.V3 | Delete the story |
+| B10.V2 | Output works | Every link in the published dataset | After launch, at each release, we check what each one points to | Every link points to a submitted status change of the same unit | A defect: add the missing test case and fix it |
+| B10.V3 | Outcome reached | The baseline from B10.V1 | After launch, over the sample period, we count the status reasons that refer to another reportable's change, and ask reporters again | Fewer status reasons explain a connection, and reporters no longer phone to explain one | Ask reporters why, and change the story |
+| B10.V4 | A11 | The connected changes found in B10.V1 | Before planning, we ask reporters and the product owner whether separate reports with a link are enough, or units must report connected changes together | Separate reports with a link are enough. Close A11 as confirmed | Close A11 as disproved, and rewrite the story to report connected changes together |
+| B10.V5 | A24 | Each unit's reportables | Before planning, we ask the product owner whether a SYSCAP reportable can belong to an OPSCAP one | It cannot. Close A24 as confirmed | Close A24 as disproved, and rewrite the story so the link comes from which OPSCAP reportable a SYSCAP one belongs to |
 
 **Test cases**
 
@@ -111,6 +121,7 @@ A draft's reportable, status and time of incident cannot be edited (see Story 7)
 **Output**
 - When the reporter tries to change a draft's reportable, status or time of incident, the draft tells them to dismiss it and record a new status change, and offers both.
 - Before dismissing, it warns that the report fields already filled in will be lost.
+- Each time the guidance is shown, the product records it with its unit and time, and whether the reporter then dismissed the draft.
 
 **User outcome**
 The reporter fixes a wrong status change on a draft themselves, first time, instead of asking someone how.
@@ -119,15 +130,18 @@ The reporter fixes a wrong status change on a draft themselves, first time, inst
 Wrong status changes are fixed before they are submitted, so fewer mistakes reach subscribers.
 
 **Validation signal**
-- *Problem is real:* count how often reporters ask for help, or submit a draft they know is wrong, because they could not change its status change.
-- *Output works:* every attempt to change a locked field shows the guidance.
-- *Outcome reached:* reporters dismiss and re-record wrong drafts without help.
+
+| ID | Signal | Given | When | Then | If not |
+|---|---|---|---|---|---|
+| B9.V1 | Problem is real | The product team's help requests and reporters, over the sample period, before planning | We count the requests for help with a locked field, and ask reporters whether they submitted a draft they knew was wrong because they could not change it | Some are found. The count of requests is the baseline for B9.V3 | Delete the story |
+| B9.V2 | Output works | A test draft on each release | At each release, we try to change its reportable, status and time of incident | Every attempt shows the guidance, and is recorded (see case B9.1) | A defect: add the missing test case and fix it |
+| B9.V3 | Outcome reached | The baseline from B9.V1 | After launch, over the sample period, we count the times the guidance was followed by a dismissal, and the requests for help with a locked field | Reporters dismiss and re-record after the guidance, and requests for help fall below the baseline | Ask reporters what was unclear, and change the guidance |
 
 **Test cases**
 
 | ID | State | Given | When | Then |
 |---|---|---|---|---|
-| B9.1 | Success | A draft for a status change of System 1 to NMC | The reporter tries to change its reportable, status or time of incident (one case each) | The draft says to dismiss it and record a new status change, and offers both |
+| B9.1 | Success | A draft for a status change of System 1 to NMC | The reporter tries to change its reportable, status or time of incident (one case each) | The draft says to dismiss it and record a new status change, and offers both. The guidance being shown is recorded with Unit A and the time |
 | B9.2 | In progress | The reporter has filled in some report fields on the draft | They choose to dismiss it from the guidance | They are warned that the report fields will be lost before the draft is dismissed |
 | B9.3 | Reverted | The guidance is showing | The reporter closes it | The draft is unchanged |
 | B9.4 | Failure | The user has no unit permission for Unit A | They view one of Unit A's drafts | No guidance or change controls are offered (see Story 6) |
@@ -152,9 +166,13 @@ The reporter submits each confirmed change in time, without working out the elap
 More reports reach the command with tactical control within the timing standard.
 
 **Validation signal**
-- *Problem is real:* ask reporters how they track the time since an incident today, and how often they misjudge it.
-- *Output works:* the elapsed time on every draft matches the time since its time of incident.
-- *Outcome reached:* fewer reports miss the timing standard.
+
+| ID | Signal | Given | When | Then | If not |
+|---|---|---|---|---|---|
+| B8.V1 | Problem is real | Reporters at several units, before planning | We ask how they track the time since an incident, and how often they misjudge it | They misjudge it, or track it by hand during incidents | Delete the story |
+| B8.V2 | Output works | A test draft on each release | At each release, we compare the elapsed time it shows with the product's clock, and again after time passes | They match, without a page reload | A defect: add the missing test case and fix it |
+| B8.V3 | Outcome reached | Each reportable's timing standard, from the product owner, and the share of reports that missed it over the sample period before launch, from the product's data | After launch, over the sample period, we compare each report's submission time with its time of incident | A smaller share of reports misses its timing standard | Ask reporters why they still miss it, and change the story |
+| B8.V4 | A10 | The governing reporting instruction | Before planning, we ask the product owner whether it sets a waiting period for any reportable | It sets none. Close A10 as confirmed | Close A10 as disproved, and rewrite the story to show the time left in each reportable's waiting period |
 
 **Test cases**
 
@@ -185,9 +203,13 @@ The reporter checks the report's state instead of calling or re-submitting, and 
 Fewer confirmation calls and duplicate reports, so subscribers see each change once.
 
 **Validation signal**
-- *Problem is real:* count how often reporters call a command or re-submit to check that a report went through, over a sample period.
-- *Output works:* every submitted report shows the state that matches the published dataset.
-- *Outcome reached:* confirmation calls and duplicate submissions fall after launch.
+
+| ID | Signal | Given | When | Then | If not |
+|---|---|---|---|---|---|
+| B3.V1 | Problem is real | Reporters, the commands they call, and the published dataset, over the sample period, before planning | We count the calls to check that a report went through, and the reports submitted twice for the same reportable, status and time of incident | Some are found. The counts are the baseline for B3.V3 | Delete the story |
+| B3.V2 | Output works | Every submitted report, and the published dataset | After launch, at each release, we compare each report's publishing state with the dataset | Every state matches the dataset | A defect: add the missing test case and fix it |
+| B3.V3 | Outcome reached | The baseline from B3.V1 | After launch, over the sample period, we count the same again | Both counts fall below the baseline | Ask reporters why they still check, and change the story |
+| B3.V4 | A14 | Warp Core Secret's publishing | Before planning, we ask the platform owners whether the product can tell when publishing a report fails, retry it and notify the product team | It can. Close A14 as confirmed | Close A14 as disproved, and drop the "Not published yet" state from the story |
 
 **Test cases**
 
@@ -219,9 +241,14 @@ The reporter submits once and returns to the incident, even when publishing fail
 A publishing fault doesn't stop a status change reaching the command, and it is fixed sooner.
 
 **Validation signal**
-- *Problem is real:* find out from the platform owners how and how often publishing to a Warp Core Secret dataset fails, and whether a fault can be fixed without code.
-- *Output works:* every submitted report reaches the published dataset exactly once, or the product team is notified.
-- *Outcome reached:* no report is re-submitted or sent through a side channel because publishing failed.
+
+| ID | Signal | Given | When | Then | If not |
+|---|---|---|---|---|---|
+| B5.V1 | Problem is real | Warp Core Secret's publishing, before planning | We ask the platform owners how, and how often, publishing to a dataset fails | It fails often enough that the product owner wants it handled | Delete the story |
+| B5.V2 | Output works | The private and published datasets, and the notifications sent to the product team | After launch, at each release, we compare them | Every submitted report reached the published dataset exactly once, or the product team was notified | A defect: tell subscribers which reports are missing, and fix it |
+| B5.V3 | Outcome reached | The published dataset and reporters | After launch, over the sample period, we count the reports submitted twice for the same status change, and ask reporters whether they sent a report another way because publishing failed | None was re-submitted or sent another way because publishing failed | Ask reporters why, and change the story |
+| B5.V4 | A14 | Warp Core Secret's publishing | Before planning, we ask the platform owners whether the product can tell when publishing a report fails, retry it and notify the product team | It can. Close A14 as confirmed | Close A14 as disproved, and rewrite the story around what the platform does give |
+| B5.V5 | A33 | A publishing fault staged during the handover period | The product team fixes it from the notification's steps, with Warp Core's own tools | They fix it without code or Rise8. Close A33 as confirmed | Close A33 as disproved, and name who fixes publishing faults after handoff (see Backlog 17) |
 
 **Test cases**
 
@@ -254,9 +281,13 @@ The reporter explains an invalidation once, in the product, instead of answering
 Subscribers know at once whether to wait for a replacement report, and the reason stays on the record.
 
 **Validation signal**
-- *Problem is real:* count the calls and messages units get asking about a report they took back.
-- *Output works:* every invalid version in the published dataset has a reason.
-- *Outcome reached:* calls about invalidated reports fall.
+
+| ID | Signal | Given | When | Then | If not |
+|---|---|---|---|---|---|
+| B12.V1 | Problem is real | Units that invalidated a report (see Story 11), over the sample period, before planning | We count the calls and messages they got asking about a report they took back | Some are found. The count is the baseline for B12.V3 | Delete the story |
+| B12.V2 | Output works | Every invalid version in the published dataset | After launch, at each release, we check it | Every one has a reason | A defect: add the missing test case and fix it |
+| B12.V3 | Outcome reached | The baseline from B12.V1 | After launch, over the sample period, we count the same again | Calls and messages about invalidated reports fall below the baseline | Ask subscribers what the reason leaves out, and change the story |
+| B12.V4 | A25 | Invalidated reports published without a reason | Before planning, we ask watch officers whether they can tell why a report was invalidated, and whether a replacement is coming | They can. Close A25 as confirmed, and delete the story | Close A25 as disproved, and rescore the story |
 
 **Test cases**
 
@@ -295,9 +326,13 @@ The reporter keeps reporting through an identity service outage, instead of fall
 Status changes still reach the command within the timing standard during an outage, and every change can still be traced to a user who was permitted for the unit.
 
 **Validation signal**
-- *Problem is real:* ask the owners of the shared identity service how often and for how long it is unreachable.
-- *Output works:* every change made during an outage was made by a user whose permission was confirmed within the set time, and is recorded as made without a live check.
-- *Outcome reached:* no report goes by phone or email because permissions could not be checked.
+
+| ID | Signal | Given | When | Then | If not |
+|---|---|---|---|---|---|
+| B13.V1 | Problem is real | The shared identity service, before planning | We ask its owners how often and for how long it is unreachable, and whether they accept a last-confirmed permission | It is unreachable often enough that the product owner wants it handled, and the owners accept it | Delete the story |
+| B13.V2 | Output works | The changes made during each outage | After launch, after each outage, we check each change's last confirmed permission | Every change was made on a permission confirmed within the set time, and is recorded as made without a live check | A defect: tell the identity service's owners which changes were made, and fix it |
+| B13.V3 | Outcome reached | Reporters of the units that tried to change data during an outage | After launch, after each outage, we ask whether they sent any report by phone or email instead | None did because permissions could not be checked | Ask reporters why, and change the story |
+| B13.V4 | A9 | The changes Story 6 refused because the identity service could not be reached | Before planning, we compare each refused report's eventual submission time with its time of incident and timing standard | No refusal kept a report past its timing standard. Close A9 as confirmed, and delete the story | Close A9 as disproved, and rescore the story |
 
 **Test cases**
 
@@ -336,9 +371,13 @@ The watch officer builds a timeline of when subscribers could see each change, n
 After-action reviews measure the timing standard against when the command could see a report, and expose publishing delays.
 
 **Validation signal**
-- *Problem is real:* ask watch officers whether their after-action reviews need the time a report became visible, and how they find it today.
-- *Output works:* every published report in the history shows a publish time that matches the published dataset.
-- *Outcome reached:* after-action reviews cite publish times from the history.
+
+| ID | Signal | Given | When | Then | If not |
+|---|---|---|---|---|---|
+| B6.V1 | Problem is real | Watch officers who write after-action reviews, before planning | We ask whether their reviews need the time a report became visible, and how they find it today | They need it | Delete the story |
+| B6.V2 | Output works | Every published report in the history | After launch, at each release, we compare its publish time with the published dataset | Every publish time matches | A defect: warn watch officers not to rely on publish times until it is fixed |
+| B6.V3 | Outcome reached | The after-action reviews written after launch | Over the sample period, we read them | They cite publish times from the history | Ask watch officers what they used instead, and why |
+| B6.V4 | A3 | Each report's submission time, and when a subscriber on TOP SECRET receives it | Before planning, over the sample period, a subscriber's development team on TOP SECRET records when each report arrives, and we compare the times | The time from submission to arrival is within the part of the timing standard the product owner accepts. Close A3 as confirmed | Close A3 as disproved, rescore the story, and take the delay to the platform owners |
 
 **Test cases**
 
@@ -370,9 +409,12 @@ The watch officer takes the history into their after-action review in one step, 
 After-action reviews are faster and quote the record exactly.
 
 **Validation signal**
-- *Problem is real:* time how long it takes to copy one event's reports into an after-action review today.
-- *Output works:* every export holds exactly the reports in its range, with none missing or altered.
-- *Outcome reached:* after-action reviews use exported histories instead of hand-copied ones.
+
+| ID | Signal | Given | When | Then | If not |
+|---|---|---|---|---|---|
+| B7.V1 | Problem is real | One event's reports, before planning | We time a watch officer copying them into an after-action review, and count the copying mistakes | Watch officers say the time or the mistakes hold up their reviews. The time is the baseline for B7.V3 | Delete the story |
+| B7.V2 | Output works | A test export of a unit's history for a date range | After launch, at each release, we compare it with the history for the same range | It holds exactly the reports in the range, with none missing or altered, and only the reportables the user is cleared to see | A defect: warn watch officers not to rely on exports until it is fixed |
+| B7.V3 | Outcome reached | The baseline from B7.V1, Warp Core's record of exports, and the after-action reviews written after launch | Over the sample period, we count the exports and read the reviews | Reviews use exported histories instead of hand-copied ones | Ask watch officers why they still copy by hand, and change the story |
 
 **Test cases**
 
@@ -410,9 +452,14 @@ The reporter reports a new reportable through the product from the day it is add
 The product keeps matching the units it serves after handoff, so the published dataset stays the one place subscribers find unit status.
 
 **Validation signal**
-- *Problem is real:* count how often units gain, retire or change reportables, and ask the team taking over the product whether they can make those changes in Warp Core without code.
-- *Output works:* every change the product team saves in the form is offered on the unit page, with no code change.
-- *Outcome reached:* no reportable is reported outside the product because the product did not have it yet.
+
+| ID | Signal | Given | When | Then | If not |
+|---|---|---|---|---|---|
+| B14.V1 | Problem is real | Units' reportables, before planning | We ask the product owner how often units gain, retire or change a reportable | Often enough that waiting for a release would leave reportables out of the product | Delete the story |
+| B14.V2 | Output works | Every change saved in the form | After launch, at each release, we compare them with the unit pages | Every change is offered on its unit page, with no code change | A defect: add the missing test case and fix it |
+| B14.V3 | Outcome reached | The reportables added through the form | After launch, over the sample period, we ask reporters whether they reported any reportable outside the product because the product did not have it yet | None was | Ask the product team what slowed the change, and change the story |
+| B14.V4 | A29 | The team taking over, before handoff | They add a reportable to a test copy of the product with only Warp Core's low-code tools and their own permissions | They add it without code or help. Close A29 as confirmed | Close A29 as disproved, and give them the permissions or tools they lack before handoff (see Backlog 17) |
+| B14.V5 | A30 | The product team's clearances, and every reportable's classification | Before handoff, we compare them | Someone on the team is cleared for every classification. Close A30 as confirmed | Close A30 as disproved, and name who adds restricted reportables after handoff (see Backlog 17) |
 
 **Test cases**
 
@@ -447,9 +494,13 @@ The reporter reports a problem with the product from inside it, and keeps report
 Problems reach the product team after handoff, instead of being lost or reaching people who have left. Getting them fixed is Backlog 17.
 
 **Validation signal**
-- *Problem is real:* after handoff, count the calls and messages about the product that go to Rise8 or the program office instead of the product team.
-- *Output works:* every problem reported reaches the product team with its unit, page, reporter and time.
-- *Outcome reached:* fewer reports go by phone or email because the product went wrong.
+
+| ID | Signal | Given | When | Then | If not |
+|---|---|---|---|---|---|
+| B15.V1 | Problem is real | Rise8 and the program office, after handoff | Over the sample period, we count the calls and messages about the product that reach them instead of the product team | Some do. The count is the baseline for B15.V3 | Delete the story |
+| B15.V2 | Output works | Every problem reported, and the notifications sent | After launch, at each release, we compare them | Every problem reached the product team with its unit, page, reporter and time | A defect: add the missing test case and fix it |
+| B15.V3 | Outcome reached | The baseline from B15.V1 | After launch, over the sample period, we count the problems reported through the product and the calls and messages that reach Rise8 or the program office, and ask reporters how many status reports went by phone or email because the product went wrong | Problems arrive through the product, calls and messages fall below the baseline, and fewer reports go by phone or email | Ask reporters why they didn't use the form, and change the story |
+| B15.V4 | A32 | Reporters at each unit, after handoff | We ask who runs the product and how to reach them | They name the product team and how to reach it. Close A32 as confirmed, and rescore the story | Close A32 as disproved, and rescore the story |
 
 **Test cases**
 
@@ -482,9 +533,13 @@ The watch officer keeps seeing unit status in their command's products through e
 Commands keep one reliable source of unit status across the handoff and after it.
 
 **Validation signal**
-- *Problem is real:* ask subscribers' development teams how often a change to a Warp Core dataset they build on has broken their products, and how they found out.
-- *Output works:* no field in the published dataset is ever removed, renamed or changed in type.
-- *Outcome reached:* no watch officer loses unit status in their command's products because this product changed.
+
+| ID | Signal | Given | When | Then | If not |
+|---|---|---|---|---|---|
+| B16.V1 | Problem is real | Subscribers' development teams, before planning | We ask how often a change to a Warp Core dataset they build on has broken their products, and how they found out | It has happened | Delete the story |
+| B16.V2 | Output works | The published dataset's fields at launch | After launch, at each change that goes live, we compare its fields with them | No field was removed, renamed or changed in type | A defect: tell subscribers' development teams which field changed, and restore it |
+| B16.V3 | Outcome reached | Subscribers' development teams | After launch, after each change that goes live, we ask whether their products lost unit status | None did | Ask them what broke, and change the story |
+| B16.V4 | A31 | The product team's changes during the handover period | We review each one in Warp Core's change history | None removed, renamed or changed the type of a field in the published dataset. Close A31 as confirmed, and rescore the story | Close A31 as disproved, and rescore the story |
 
 **Test cases**
 
@@ -519,9 +574,17 @@ The reporter's problems keep getting fixed after handoff, so they keep reporting
 The product outlives Rise8's part in it. Units keep publishing once, and commands keep one source of unit status.
 
 **Validation signal**
-- *Problem is real:* during the handover period, count the problems the product team could not fix without Rise8, and why.
-- *Output works:* every kind of problem reporters have reported has an entry in the triage guide, and everything the product team cannot fix has a named owner.
-- *Outcome reached:* after handoff, the time from a problem being reported to being fixed (from Backlog 15) stays within the target the product owner sets, and reports by phone or email because the product went wrong do not rise.
+
+| ID | Signal | Given | When | Then | If not |
+|---|---|---|---|---|---|
+| B17.V1 | Problem is real | The problems reported during the handover period (see Backlog 15) | We count those the product team could not fix without Rise8, and why (see case B17.4) | Some needed Rise8 | Shorten the handover period, and rescore the story |
+| B17.V2 | Output works | The triage guide, the escalation list, and every kind of problem reported | At handoff, we compare them | Every kind of problem has an entry in the triage guide, and everything the product team cannot fix has a named owner | Add the missing entries and owners before the handover period ends |
+| B17.V3 | Outcome reached | Each problem's reported and fixed times (see Backlog 15), and reporters' count of reports sent by phone or email because the product went wrong, before handoff | After handoff, over the sample period, we measure both again | The time from reported to fixed stays within the target the product owner sets, and reports by phone or email do not rise | Extend the handover period for the kinds of problem that miss the target |
+| B17.V4 | A35 | The fixes recorded during the handover period (see case B17.4) | At the end of the handover period, we check each kind of problem | The product team fixed every kind on its own at least once. Close A35 as confirmed | Close A35 as disproved, and extend the handover period or name an owner for the kinds they cannot fix |
+| B17.V5 | A36 | Every part of the product built with code | Before handoff, we ask each part's named owner to agree to fix it | Every part has an owner who agrees. Close A36 as confirmed | Close A36 as disproved, and take each part with no owner to the product owner, to rebuild with low-code tools or keep Rise8 on |
+| B17.V6 | A29 | The product team, during the handover period | They make one change in each part of the product the map shows, alone, with Warp Core's low-code tools and their own permissions | Every change is made without code or help. Close A29 as confirmed | Close A29 as disproved, and add the missing permissions to their access or name an owner in the escalation list |
+| B17.V7 | A33 | A publishing fault staged during the handover period | The product team fixes it from the notification's steps, with Warp Core's own tools | They fix it without code or Rise8. Close A33 as confirmed | Close A33 as disproved, and name who fixes publishing faults in the escalation list |
+| B17.V8 | A30 | The product team's markings, and every reportable's classification | Before handoff, we compare them | Someone on the team holds the markings for every classification. Close A30 as confirmed | Close A30 as disproved, and name who keeps restricted reportables up to date in the escalation list |
 
 **Test cases**
 

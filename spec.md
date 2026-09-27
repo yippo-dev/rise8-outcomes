@@ -29,7 +29,7 @@ Each story has these parts:
 - **Output.** What we build and ship.
 - **User outcome.** How the user's behaviour or ability changes once they use the output.
 - **Impact.** The mission result.
-- **Validation signal.** The data that shows whether the problem is real and the output is working.
+- **Validation signal.** Validation cases that say how we measure whether the problem is real, the output works, the user outcome is reached and each assumption the story tests holds, what result confirms it, and what we do if it doesn't.
 - **Test cases.** Inputs and expected results for the success, failure, empty and in-progress states, and the reverted state when something can be undone.
 
 ## Glossary
@@ -73,6 +73,12 @@ Each story has these parts:
 - **Shared identity service.** The identity service, run outside this product and shared with other products, that says which units a user may change. Its spec is not in this repo.
 - **Unit permission.** A user's permission to change one unit's data on its unit page: recording status changes, changing, dismissing and submitting drafts, and correcting and invalidating published reports. The shared identity service grants it unit by unit. A user may have it for several units, or for none. Reading a unit's data needs no unit permission.
 
+### Validation
+
+- **Validation case.** One row of a story's validation signal: what we measure, how and when, the result that confirms a signal or an assumption, and what we do if it doesn't. Test cases check the output on fixtures before launch. Validation cases check with real data and real users whether the story was worth building.
+- **Baseline.** A validation case's measure before the story ships, taken from today's reporting or from the product's data, that its result after launch is compared with.
+- **Sample period.** The period over which a validation case counts. The product owner sets it.
+
 ---
 
 # Reporting a status change
@@ -102,9 +108,12 @@ The reporter records a valid status change the first time, instead of recording 
 Subscribers never see a status a reportable cannot have, or a time of incident in the future.
 
 **Validation signal**
-- *Problem is real:* count the reports sent today with a status their reportable doesn't have, or a wrong time of incident.
-- *Output works:* every recorded status change has a reportable, a status that reportable allows, and a time of incident that is not in the future.
-- *Outcome reached:* fewer reports are invalidated because their status change was invalid.
+
+| ID | Signal | Given | When | Then | If not |
+|---|---|---|---|---|---|
+| 10.V1 | Problem is real | The reports units sent by email, chat or phone over the sample period, before launch | We count those with a status their reportable doesn't allow or a time of incident after the report was sent, and those later put right because their reportable, status or time of incident was wrong, each as a share of all reports | Some are found. The share put right is the baseline for 10.V3 | Keep the output, which recording a status change needs anyway, and drop 10.V3 |
+| 10.V2 | Output works | Every status change recorded since launch | At each release, we check each one against its reportable's status levels and the time it was recorded | Every status change has a status its reportable allows, and none has a time of incident later than when it was recorded | A defect: add the missing test case and fix it |
+| 10.V3 | Outcome reached | The baseline from 10.V1 | After launch, over the sample period, we count the published reports later invalidated (see Story 11), as a share of all published reports | The share is lower than the baseline | Read the invalidated reports to find which mistakes still get through, and add a backlog story for them |
 
 **Test cases**
 
@@ -129,6 +138,7 @@ Reporting every change the moment it happens floods the commands with changes th
 - The reporter fills in the report fields while they wait.
 - The draft's reportable, status and time of incident come from the status change and cannot be edited. To change them, the reporter dismisses the draft and records a new status change.
 - If the change proves to be a false positive, the reporter dismisses the draft and nothing is sent.
+- Each dismissal is recorded with its unit, reportable and time, so the false positives stopped before publishing can be counted. Nothing else of a dismissed draft is kept, and it is never shown or published.
 - Only a user with unit permission for the unit may change or dismiss a draft (see Story 6).
 
 **User outcome**
@@ -138,9 +148,13 @@ The reporter holds each change until they have confirmed it, and submits only th
 The commands get fewer false alarms, so they can trust and act on each report they receive.
 
 **Validation signal**
-- *Problem is real:* count the reports sent today that were later reversed as false positives, and ask watch officers how often they acted on one.
-- *Output works:* nothing in a draft is published before it is submitted, and a dismissed draft is never published.
-- *Outcome reached:* fewer published reports are reversed as false positives, and the time from incident to published report stays within the timing standard.
+
+| ID | Signal | Given | When | Then | If not |
+|---|---|---|---|---|---|
+| 7.V1 | Problem is real | The reports units sent over the sample period, before launch | We count those later reversed as false positives, and ask watch officers how often they acted on one | Some were reversed, or watch officers acted on some. The share reversed is the baseline for 7.V3 | Ask the product owner whether reporters should submit a status change as they record it, without a draft |
+| 7.V2 | Output works | The published dataset and the submissions recorded since launch | At each release, we check every report in the published dataset against the submissions | Every published report has a submission, with its reporter and submission time | A defect: add the missing test case and fix it at once, because subscribers saw a draft |
+| 7.V3 | Outcome reached | The baseline from 7.V1 | After launch, over the sample period, we count the drafts dismissed (see case 7.7), and the published reports that reporters say were false positives | Drafts are dismissed, and the share of published reports that were false positives is lower than the baseline | Ask reporters why false positives still get submitted, and add a backlog story for what they need |
+| 7.V4 | Outcome reached | Each reportable's timing standard, from the product owner, and the share of reports that missed it before launch, from the units' records | After launch, over the sample period, we compare each report's submission time with its time of incident | No larger a share of reports misses its timing standard than before launch | Ask reporters whether drafts make them wait too long, and rescore Backlog 8 |
 
 **Test cases**
 
@@ -152,6 +166,7 @@ The commands get fewer false alarms, so they can trust and act on each report th
 | 7.4 | In progress | A draft for System 1 is waiting | The reporter records a status change for System 2 | A second draft is made. Each is submitted or dismissed on its own |
 | 7.5 | Failure | A draft for a status change of System 1 to NMC | The reporter tries to change its reportable, status or time of incident (one case each) | The field cannot be edited |
 | 7.6 | Empty | Every draft of Unit A has been submitted or dismissed | The reporter opens Unit A's page | The page says no drafts are waiting |
+| 7.7 | Success | A draft sets System 1 of Unit A to NMC | The reporter dismisses it | The dismissal is recorded with Unit A, System 1 and the time. Nothing else of the draft is kept, and nothing is published |
 
 ---
 
@@ -174,9 +189,13 @@ The reporter submits one report and returns to the incident. They stop re-typing
 Every subscriber acts on the same, consistent picture of unit capability, and reporting takes fewer operator hours.
 
 **Validation signal**
-- *Problem is real:* shadow reporters during a status change, and record how many recipients and channels they use and the time from the incident to the last copy sent.
-- *Output works:* every submitted report appears in the published dataset once, with identical content on both networks.
-- *Outcome reached:* reporters stop sending status through side channels such as email and chat.
+
+| ID | Signal | Given | When | Then | If not |
+|---|---|---|---|---|---|
+| 1.V1 | Problem is real | Reporters at several units, before launch | We shadow them during status changes, and record how many recipients and channels they send each status to, and the time from the incident to the last copy sent | They send the same status to more than one recipient or channel. The counts and times are the baseline for 1.V3 and 1.V4 | Ask the product owner whether one published dataset is still worth it for subscribers alone, and rewrite the user outcome |
+| 1.V2 | Output works | The private dataset, the published dataset on SECRET, and the copy a subscriber reads on TOP SECRET | At each release, we check that every submitted version appears in the published dataset once, and a subscriber's development team on TOP SECRET compares its copy with the reports published on SECRET | Every version appears once, with the same content on both networks | A defect: tell subscribers which reports differ, and fix it |
+| 1.V3 | Outcome reached | The recipients and channels from 1.V1 | After launch, we shadow the same reporters again, and ask subscribers how much status still reaches them by email, chat or phone | Reporters submit once and send no copy of the report through a side channel | If the command with tactical control still asks for a side channel, publishing may not count as reporting for the timing standard: reopen A19 and take it to the product owner. Otherwise ask reporters why, and add a backlog story |
+| 1.V4 | Outcome reached | The times from 1.V1 | After launch, over the sample period, we compare each report's submission time with its time of incident | The time from incident to submission is shorter than the baseline time to the last copy | Shadow reporters again to find what still takes the time |
 
 **Test cases**
 
@@ -214,9 +233,12 @@ The reporter takes a wrong status change out of the picture in the product, inst
 No subscriber acts on a status reported against the wrong reportable or at the wrong time, and the mistake stays on the record.
 
 **Validation signal**
-- *Problem is real:* count the reports sent today against the wrong reportable, or with the wrong status or time of incident, and how each was put right.
-- *Output works:* no invalidated report ever counts toward current status, and every invalidated report keeps all its versions.
-- *Outcome reached:* messages telling subscribers to ignore a report stop.
+
+| ID | Signal | Given | When | Then | If not |
+|---|---|---|---|---|---|
+| 11.V1 | Problem is real | The reports units sent over the sample period, before launch | We count those against the wrong reportable, or with the wrong status or time of incident, and the messages that told subscribers to ignore them | Some are found. The count of messages is the baseline for 11.V3 | Keep the output, because a wrong status change has no other fix, and drop 11.V3 |
+| 11.V2 | Output works | Every report invalidated since launch | At each release, we check its versions in the private and published datasets, and the current status on its unit page | Every invalidated report keeps all its versions, and none counts toward current status | A defect: tell subscribers which reportables showed a wrong current status, and fix it |
+| 11.V3 | Outcome reached | The baseline from 11.V1 | After launch, over the sample period, we count the invalidations in the product, and ask subscribers how many messages told them to ignore a report | Reporters invalidate wrong reports in the product, and messages to ignore a report fall below the baseline | Ask reporters why they still send them, and add a backlog story for it, such as Backlog 12 |
 
 **Test cases**
 
@@ -253,9 +275,12 @@ The reporter fixes a wrong report in the product instead of sending follow-up me
 Subscribers' picture of capability is put right quickly, and every mistake and its fix stay on the record.
 
 **Validation signal**
-- *Problem is real:* count the follow-up messages that correct an earlier report over a sample period.
-- *Output works:* every correction adds a new version under the same status change, no earlier version is ever changed or hidden, and each reportable's current status matches the latest time of incident and then the latest submission time.
-- *Outcome reached:* corrections sent through email, chat or phone stop.
+
+| ID | Signal | Given | When | Then | If not |
+|---|---|---|---|---|---|
+| 8.V1 | Problem is real | The follow-up messages units sent over the sample period, before launch | We count those that correct an earlier report, and ask watch officers whether they missed a correction or acted on the wrong version | Some are found. The count is the baseline for 8.V3 | Ask the product owner whether corrections are rare enough to leave to invalidation and a new report (see Story 11) |
+| 8.V2 | Output works | Every report corrected since launch | At each release, we compare its versions in the private and published datasets, and check each reportable's current status against the latest time of incident and then the latest submission time | Every correction added a version under the same status change, no version was changed or hidden, and every current status follows the rule | A defect: tell subscribers which reports or reportables were affected, and fix it |
+| 8.V3 | Outcome reached | The baseline from 8.V1 | After launch, over the sample period, we count the corrections in the product, and the follow-up messages that correct a report | Reporters correct reports in the product, and correcting messages fall below the baseline | Ask reporters why they still send them, and add a backlog story for it |
 
 **Test cases**
 
@@ -289,6 +314,7 @@ If anyone who can see a unit's status could also change it, subscribers could no
 - On each unit page, the product asks the shared identity service whether the user has unit permission before letting them record a status change, change or dismiss a draft, submit a report, or correct or invalidate a published report. The product keeps no permissions of its own.
 - On a unit page where the user lacks unit permission, the data is read-only and the change controls are not offered.
 - If the identity service cannot be reached, every change is refused, and the data can still be read.
+- Each allowed change is recorded with the user who made it and when the identity service permitted it. Each change refused because the identity service could not be reached is recorded with its unit, user and time.
 
 **User outcome**
 Users act for each of their units without asking someone else to do it. On other units' pages they read the data and cannot change it by mistake.
@@ -297,19 +323,23 @@ Users act for each of their units without asking someone else to do it. On other
 Subscribers can trust every report in the published dataset, because each one was made by someone permitted for that unit.
 
 **Validation signal**
-- *Problem is real:* ask subscribers whether they would act on a status without knowing who may submit it, and count the users who act for more than one unit.
-- *Output works:* every change in the published dataset was made by a user whom the identity service permitted for that unit at that time.
-- *Outcome reached:* no report is later disowned as made by someone without permission, and users with several units change each of them without help.
+
+| ID | Signal | Given | When | Then | If not |
+|---|---|---|---|---|---|
+| 6.V1 | Problem is real | Watch officers at subscribers, and the shared identity service's grants, before launch | We ask watch officers whether they would act on a status without knowing who may submit it, and count the users permitted for more than one unit | Watch officers say they would not, and some users are permitted for more than one unit. Those users are the baseline for 6.V3 | Ask the product owner whether any check is needed beyond the identity service's own |
+| 6.V2 | Output works | The record of each allowed change, with its user and when the identity service permitted it (see case 6.1) | At each release, the owners of the shared identity service compare a sample of it with their own records | Every change was made by a user the identity service permitted for that unit at that time | A defect: tell subscribers which reports were made without permission, and fix it |
+| 6.V3 | Outcome reached | The users from 6.V1 | After launch, over the sample period, we count the reports disowned as made without permission, and ask those users whether they needed help to change any of their units | No report is disowned, and no user needed help | Ask the users what stopped them, and add a backlog story for it |
+| 6.V4 | A9 | The changes refused because the identity service could not be reached (see case 6.5) | After launch, over the sample period, we compare each refused report's eventual submission time with its time of incident and timing standard | No refusal kept a report past its timing standard. Close A9 as confirmed, and rescore Backlog 13 | Close A9 as disproved, and rescore Backlog 13 |
 
 **Test cases**
 
 | ID | State | Given | When | Then |
 |---|---|---|---|---|
-| 6.1 | Success | The user has unit permission for Unit A and is on Unit A's page | They record a status change, change a draft, dismiss a draft, submit, correct a published report or invalidate one (one case each) | The action is allowed |
+| 6.1 | Success | The user has unit permission for Unit A and is on Unit A's page | They record a status change, change a draft, dismiss a draft, submit, correct a published report or invalidate one (one case each) | The action is allowed, and recorded with the user and when the identity service permitted it |
 | 6.2 | Success | The user has unit permission for Units A and B | They open each unit's page | Both pages offer the change controls |
 | 6.3 | Failure | The user has unit permission for Unit A only and is on Unit B's page | They try each change (one case each) | The change controls are not offered, a change sent anyway is refused, and Unit B's data is unchanged but still readable |
 | 6.4 | Empty | The user has no unit permission for any unit | They open any unit page | The page is read-only and says they have no unit permissions and how to request them from the identity service |
-| 6.5 | Failure | The identity service cannot be reached | The user tries to submit on Unit A's page | The submission is refused with a message that permissions cannot be checked. The draft is kept, and the data is still readable |
+| 6.5 | Failure | The identity service cannot be reached | The user tries to submit on Unit A's page | The submission is refused with a message that permissions cannot be checked, and the refusal is recorded with Unit A, the user and the time. The draft is kept, and the data is still readable |
 | 6.6 | In progress | The user's unit permission for Unit A is removed while they have a draft open on Unit A's page | They submit | The submission is refused. The draft is kept and nothing is published |
 | 6.7 | Reverted | The user had unit permission for Unit A, and it has been removed | They open Unit A's page again | The page is read-only and offers no change controls |
 
@@ -334,9 +364,13 @@ The reporter reports every reportable through the product, including the restric
 Everyone cleared for a reportable gets the full picture from one place, and no reportable is exposed to someone not cleared for it.
 
 **Validation signal**
-- *Problem is real:* count the reportables that units report outside their normal channels today because of their classification.
-- *Output works:* no user ever sees a reportable, status change, draft or report whose classification they are not allowed to see.
-- *Outcome reached:* restricted reportables are reported through the product.
+
+| ID | Signal | Given | When | Then | If not |
+|---|---|---|---|---|---|
+| 9.V1 | Problem is real | Reporters at units whose reportables have more than one classification, before launch | We ask them which reportables they report outside their normal channels because of their classification | Some are. Those reportables are the baseline for 9.V3 | Ask the product owner whether Story 9 is still needed |
+| 9.V2 | Output works | A test user for each classification the product owner names, each allowed to see only that one | At each release, each test user opens every unit page and history, and reads the published dataset | No one sees a reportable, status change, draft or report whose classification they are not allowed to see | A security incident: report it as the platform's rules require, and fix it before any more reports are published |
+| 9.V3 | Outcome reached | The reportables from 9.V1 | After launch, over the sample period, we check which of them have reports in the product, and ask their reporters again | Every one is reported through the product, and none outside it | Ask the reporters why, and add a backlog story for it |
+| 9.V4 | A17 | Warp Core markings | Before Story 9 is built, we ask the platform owners whether markings hide a reportable from users not allowed to see its classification, on the product's pages and in the published dataset | They do | Story 9 cannot be built as written: reopen A17 and take it to the product owner before any restricted reportable goes in the product |
 
 **Test cases**
 
@@ -377,9 +411,13 @@ The watch officer builds an event timeline from the product in minutes and stops
 Faster, better-supported after-action reviews, and trends that expose systems that keep degrading.
 
 **Validation signal**
-- *Problem is real:* time how long it takes to reconstruct one past event's status timeline today.
-- *Output works:* each unit's history holds every published report, in order, with none missing or altered.
-- *Outcome reached:* after-action reviews cite the product's history as their source.
+
+| ID | Signal | Given | When | Then | If not |
+|---|---|---|---|---|---|
+| 5.V1 | Problem is real | One past event, chosen by watch officers, before launch | A watch officer reconstructs its status timeline from email, chat and spreadsheets while we time it, and we note what they could not find | Watch officers say the time or the gaps hold up their after-action reviews. The time and gaps are the baseline for 5.V3 | Ask watch officers whether the history is still worth building for trends alone |
+| 5.V2 | Output works | Every unit's history, and the published dataset | At each release, we compare each history with the published dataset | Every published report is listed once, in order, with none missing or altered | A defect: warn watch officers not to rely on the history until it is fixed |
+| 5.V3 | Outcome reached | The baseline from 5.V1 | After launch, a watch officer reconstructs a new event's timeline from the product while we time it | It takes less time than the baseline, with no gaps | Watch what they still look up outside the product, and add a backlog story for it |
+| 5.V4 | Outcome reached | The after-action reviews written after launch | Over the sample period, we read them | They cite the product's history as their source | Ask watch officers what they used instead, and why |
 
 **Test cases**
 
@@ -412,9 +450,12 @@ The watch officer explains a decision made on an earlier version of a report fro
 After-action reviews judge decisions against what was known at the time, not against the corrected record.
 
 **Validation signal**
-- *Problem is real:* ask watch officers how often an after-action review needs what a report said before it was corrected.
-- *Output works:* every version of every report is listed, in order, with none missing or altered.
-- *Outcome reached:* after-action reviews cite earlier versions from the product.
+
+| ID | Signal | Given | When | Then | If not |
+|---|---|---|---|---|---|
+| 12.V1 | Problem is real | Watch officers who write after-action reviews, before launch | We ask how often a review needs what a report said before it was corrected | Some reviews need it | Ask the product owner whether Story 12 is still needed, since every version is in the published dataset anyway |
+| 12.V2 | Output works | Every corrected or invalidated report, and the published dataset | At each release, we compare the versions each report lists with the published dataset | Every version is listed, in order, with none missing or altered | A defect: warn watch officers not to rely on the versions until it is fixed |
+| 12.V3 | Outcome reached | The after-action reviews written after launch about corrected reports | Over the sample period, we read them | They cite earlier versions from the product | Ask watch officers what they used instead, and why |
 
 **Test cases**
 

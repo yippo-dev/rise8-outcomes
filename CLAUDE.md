@@ -40,9 +40,32 @@ heading (`## Backlog N — <title>` in backlog.md, with case IDs such as `B1.3`)
    customer (the program office or leadership who funds the work).
 5. **Impact.** The mission or business result that follows from the user
    outcome. How does it help CFC, CSpOC, NSDC or Rise8 succeed?
-6. **Validation signal.** The data or feedback that shows we are on the right
-   track. Give one line each for *Problem is real*, *Output works* and
-   *Outcome reached*.
+6. **Validation signal.** How we will measure that we are on the right track,
+   as a table of validation cases with the columns
+   `ID | Signal | Given | When | Then | If not` and IDs such as `7.V1`
+   (`B7.V1` in backlog.md). A story we cannot measure is a story we cannot
+   validate, so we never ship one without these cases.
+   - Give at least one case each for *Problem is real*, *Output works* and
+     *Outcome reached*. Give one more for each open assumption that the story
+     names or that names the story, and for each closed one whose disposition
+     says this story tests it, with the assumption's ID as the signal (for
+     example `A14`).
+   - *Given* is the data source or the baseline, and whose it is. *When* is
+     how and when we measure: a count from the product's data, a check across
+     the datasets, a question to named users or owners, or shadowing. *Then* is
+     the observable result that confirms the signal, or the assumption.
+     *If not* is what we do when it doesn't: delete or rewrite the story,
+     rescore it, close the assumption, or add a backlog story.
+   - Every measure must exist by the time we need it. When it comes from the
+     product's own data, the story's Output records that data and a test case
+     asserts it. Otherwise *Given* names who supplies it, such as reporters,
+     watch officers, the product owner or the platform owners.
+   - A *Problem is real* case is measured before the story is planned, where
+     it can be. Its result is the baseline for the *Outcome reached* case,
+     which is measured again after launch. A failed *Output works* case is a
+     defect.
+   - Don't invent targets. A case compares with its baseline, or names the
+     target ("the target the product owner sets", "the sample period").
 7. **Test cases.** A table with the columns `ID | State | Given | When | Then`.
    Cover at least one **Success**, **Failure**, **Empty** and **In progress**
    case. When the story has a state the user can undo, such as a draft that is
@@ -99,8 +122,8 @@ markdown that Jira's editor converts on paste:
   disprove it. Any other unconfirmed belief gets a row in assumptions.md only
   when the product team can do something worth doing about its risk. That
   action is a backlog story, and the row names it. A belief with no such
-  action gets no row: it is a question for the product owner, or the
-  validation signal of the story that rests on it tests it.
+  action gets no row: it is a question for the product owner, or a
+  validation case of the story that rests on it tests it.
 
 ## Assumptions format
 
@@ -113,8 +136,10 @@ Date closed | Disposition`. The file's header defines each column.
 - Write the assumption as a statement of what we currently take as true, not as
   a question, and the risk as what goes wrong if it is false.
 - *Addressed by* names the backlog story that would reduce the risk, or tests
-  whether it is real. That story's priority notes name the assumption back.
-  Once the story is planned, the column names the spec.md story it became.
+  whether it is real, and in brackets the validation case that tests the
+  assumption (for example "Backlog 5 (B5.V4)"). That story's priority notes
+  name the assumption back. Once the story is planned, the column names the
+  spec.md story and case it became.
 - Priority is Severity × Uncertainty. Sort each theme's table by priority,
   highest first. Ties go to the higher severity, then the older date.
 - Never delete a row. Close it with the date and a disposition that says who
@@ -148,29 +173,39 @@ so the table is the only place the ranking lives.
   stories its number depends on. The *Value* bullet names every open
   assumption the story addresses.
 - Scores are our judgement, not measurements. Rescore a row when its
-  *Problem is real* signal is checked, when an assumption it depends on closes,
-  or when a story it depends on is planned, and re-sort.
+  *Problem is real* or assumption validation case is measured, when an
+  assumption it depends on closes, or when a story it depends on is planned,
+  and re-sort. A *Problem is real* case that fails deletes the story.
 
 ## Workflow
 
 1. **spec.md → failing test → code.** If a request conflicts with the spec,
    change the spec first. Build only stories in spec.md. To plan a backlog
    story, start from the top of backlog.md's priority table unless the product
-   owner says otherwise. Move the story to the end of its theme in spec.md as
-   the next `Story N`, renumber its cases, and delete its priority row.
+   owner says otherwise. First measure its *Problem is real* and assumption
+   validation cases that can be measured before planning, and rescore it with
+   the results. Move the story to the end of its theme in spec.md as the next
+   `Story N`, renumber its test and validation cases, and delete its priority
+   row.
 2. **Watch each new test fail on its own assertion**, against a stub that
    returns a wrong answer. An import error or a missing file doesn't count. A
    test that passes against the stub asserts nothing.
 3. **Write the smallest code that passes.** Add no fields, options or sources
    that the spec doesn't ask for.
 4. **Verify it in the running product**, not only in the suite, before calling
-   a story done.
+   a story done. A story is not done until the baseline of every one of its
+   validation cases has been taken, and every measure they need is recorded
+   in the running product.
 5. **Keep the full suite green before every commit.** Settle every failure:
    repair it, delete it (and say why), or mark it as an expected failure with a
    reason.
-6. **Update the README** only when something a person types or sees changes,
+6. **Measure each validation case after launch**, over its sample period, and
+   act on the result where it changes something: close the assumption in
+   assumptions.md, rescore the backlog, or add or rewrite a story as its
+   *If not* says.
+7. **Update the README** only when something a person types or sees changes,
    and run every command you put in it.
-7. **Clean up every document before committing**: spec.md, backlog.md,
+8. **Clean up every document before committing**: spec.md, backlog.md,
    assumptions.md, README.md, this file, and the tests' names, docstrings and
    comments.
    - Grep all of them for the terms the change touched, and fix every sentence
@@ -184,10 +219,13 @@ so the table is the only place the ranking lives.
      backlog.md's priority table.
    - Check every story in spec.md and backlog.md still has all seven parts, all
      four test states, a Reverted case for every state that can be undone, and
-     exactly one problem and one user outcome.
+     exactly one problem and one user outcome. Check it has a validation case
+     for each of the three signals and for each assumption it must test, and
+     that every measure those cases need is recorded by the product or
+     supplied by someone the case names.
    - Delete tests that the change made redundant, or that no longer assert
      anything, and say why in the commit message.
-8. **Commit without being asked.** The message cites the story and test-case
+9. **Commit without being asked.** The message cites the story and test-case
    IDs (for example "Story 1, cases 1.3–1.4") and says what is unfinished.
    Never commit secrets, local environments or build output.
 
@@ -196,6 +234,10 @@ so the table is the only place the ranking lives.
 - Every test-case row in spec.md becomes at least one automated test, and the
   test cites its ID (for example `Story 7 — 7.2`). Backlog cases get no tests
   until their story moves into spec.md.
+- Validation cases are measured in the running product or with users, not in
+  the suite. When a validation case counts something from the product's own
+  data, a test case proves the product records it, so the measure exists at
+  launch.
 - Names are sentences about one behaviour, and assertion messages say in plain
   English what went wrong.
 - Use Arrange / Act / Assert. For several inputs, use a parametrized
