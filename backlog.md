@@ -1,23 +1,28 @@
 # Backlog
 
-Stories we may build later. None of them is planned yet. Terms are defined in the [spec.md](spec.md) glossary. Stories are grouped under the same themes as spec.md, and keep their numbers wherever they sit. To plan one, move it into spec.md under its theme as the next numbered story.
+Stories we may build later. None of them is planned yet. Terms are defined in the [spec.md](spec.md) glossary. Stories are grouped under the same themes as spec.md, plus themes that have no planned story yet, and keep their numbers wherever they sit. To plan one, move it into spec.md under its theme as the next numbered story.
 
 ## Priority
 
 Score = (Value × Confidence) ÷ Complexity. Value (1–5) is reach and impact together, Confidence (50%, 80% or 100%) is how sure we are of the other two numbers, and Complexity (1–5) is how hard or risky the story is to build. Highest score first. Every backlog problem is still unconfirmed with users, so every confidence is 50% until its *Problem is real* signal is checked.
 
+Leadership is handing the product to another product team, which changes it only with Warp Core's low-code tools (see A29). Complexity therefore also counts anything a story needs beyond those tools, because after handoff nobody can maintain it.
+
 | Story | Value | Confidence | Complexity | Score | Notes |
 |---|---|---|---|---|---|
-| Backlog 8 — See how long a draft has been waiting | 3 | 50% | 1 | 1.50 | • *Value:* every reporter, on every draft, during the incidents where the strictest timing standard of about 5 minutes bites. Addresses A10. • *Confidence:* problem unconfirmed, and its worth depends on the reporter choosing the waiting period (see A10). • *Complexity:* one elapsed time per draft from the product's clock, with no new data. |
+| Backlog 15 — Tell the team that runs the product when something is wrong | 3 | 50% | 1 | 1.50 | • *Value:* every reporter who hits a problem after handoff, when the people they knew at Rise8 are gone and the alternative is giving up on the product. Addresses A32. • *Confidence:* problem unconfirmed until after handoff. • *Complexity:* a form that records a problem and notifies the product team, which Warp Core's low-code tools give without code. |
+| Backlog 14 — Report a new reportable without waiting for a release | 4 | 50% | 2 | 1.00 | • *Value:* every unit whenever it gains, retires or changes a reportable, for as long as the product runs. Without it the product falls behind the units after handoff. Addresses A29 and A30. • *Confidence:* we don't know how often reportables change, or whether the product team taking over can edit them (see A29). • *Complexity:* units and reportables kept as data with a form to edit them, which Stories 9 and 10 then read. Restricted reportables need someone cleared for them (see A30). |
+| Backlog 16 — Keep seeing unit status in my command's products when this product changes | 4 | 50% | 2 | 1.00 | • *Value:* every watch officer at every subscriber, on every change to the product after handoff. One bad change blanks every product built on the published dataset. Addresses A31. • *Confidence:* we don't know how often the product will change after handoff, or how subscribers' products react to a changed field. • *Complexity:* a check on the published dataset's fields before a change goes live, which we believe Warp Core's pipeline checks give without code. |
 | Backlog 9 — Show me how to fix a wrong status change on a draft | 2 | 50% | 1 | 1.00 | • *Value:* only reporters who get a status change wrong, before submitting. Mistakes still get fixed without it, only more slowly. • *Confidence:* problem unconfirmed. • *Complexity:* guidance and a warning on top of the dismiss and record actions that Stories 7 and 10 already give. |
 | Backlog 12 — Say why I invalidated a report | 2 | 50% | 1 | 1.00 | • *Value:* only reporters who invalidate a report, which should be rare, and the calls it saves them. Addresses A25. • *Confidence:* problem unconfirmed. • *Complexity:* one required field on the invalid version that Story 11 already saves and publishes. |
+| Backlog 8 — See how long a draft has been waiting | 3 | 50% | 2 | 0.75 | • *Value:* every reporter, on every draft, during the incidents where the strictest timing standard of about 5 minutes bites. Addresses A10. • *Confidence:* problem unconfirmed, and its worth depends on the reporter choosing the waiting period (see A10). • *Complexity:* one elapsed time per draft from the product's clock, but keeping it up to date without a reload may need a custom widget beyond the low-code tools. |
 | Backlog 6 — See when each report was published | 3 | 50% | 2 | 0.75 | • *Value:* watch officers, only during after-action reviews, but it also shows whether publishing takes a large part of the timing standard, on SECRET at least. Addresses A3. • *Confidence:* problem unconfirmed. • *Complexity:* one more time in the history, read from the published dataset the same way as in Backlog 3. |
-| Backlog 5 — Get my report published even when publishing fails | 5 | 50% | 5 | 0.50 | • *Value:* every report to every subscriber. A silent failure means the command never sees the change. Addresses A14. • *Confidence:* we don't know how often publishing fails, or whether Warp Core Secret lets us detect and retry it (see A14). • *Complexity:* retry, notification, and exactly-once publishing in submission order, all on a platform whose failure behaviour we don't know. |
+| Backlog 5 — Get my report published even when publishing fails | 5 | 50% | 5 | 0.50 | • *Value:* every report to every subscriber. A silent failure means the command never sees the change. Addresses A14 and A33. • *Confidence:* we don't know how often publishing fails, whether Warp Core Secret lets us detect and retry it (see A14), or whether the product team can fix a fault without code (see A33). • *Complexity:* retry, notification with steps a non-engineer can follow, and exactly-once publishing in submission order, all on a platform whose failure behaviour we don't know. |
 | Backlog 3 — Know my report was published | 3 | 50% | 3 | 0.50 | • *Value:* every reporter after every submission, and fewer duplicate reports for subscribers. Addresses A14. • *Confidence:* problem unconfirmed, and rests on A14 like Backlog 5. • *Complexity:* reads publish state back from the published dataset, and its "Not published yet" state needs the retry from Backlog 5. |
 | Backlog 10 — Link a status change to the change that caused it | 3 | 50% | 3 | 0.50 | • *Value:* every incident where one change causes another, which subscribers then see as one incident. Addresses A11 and A24. • *Confidence:* we don't know how often changes are connected, or whether SYSCAP reportables belong to OPSCAP ones (see A24). • *Complexity:* a link between status changes, published with each report, on a model of reportables that changes if A24 is false. |
-| Backlog 13 — Keep reporting when permissions can't be checked | 3 | 50% | 4 | 0.38 | • *Value:* every reporter, but only during an identity service outage, when the alternative is phone or email. Addresses A9. • *Confidence:* we don't know how often the shared identity service is unreachable, or whether its owners accept a last-confirmed permission. • *Complexity:* keeping permissions safely, recording which changes used them, and agreement from the identity service's owners. |
-| Backlog 7 — Export a unit's history | 2 | 50% | 3 | 0.33 | • *Value:* watch officers, only during after-action reviews, saving copying time rather than enabling something new. • *Confidence:* problem unconfirmed. • *Complexity:* file generation, progress for large exports, and clearance filtering (see Story 9). |
-| Backlog 11 — Get a draft from a system's own status | 3 | 50% | 5 | 0.30 | • *Value:* reporters on systems that report their own status, on every change. Addresses A12. • *Confidence:* we don't know which systems report their own status, or whether the product can receive it (see A12). • *Complexity:* an integration for each system, on data and interfaces we haven't seen. |
+| Backlog 7 — Export a unit's history | 2 | 50% | 2 | 0.50 | • *Value:* watch officers, only during after-action reviews, saving copying time rather than enabling something new. • *Confidence:* problem unconfirmed. • *Complexity:* we believe Warp Core's built-in table export and markings give the file and the clearance filtering (see Story 9) without code. Progress for large exports may not be. |
+| Backlog 13 — Keep reporting when permissions can't be checked | 3 | 50% | 5 | 0.30 | • *Value:* every reporter, but only during an identity service outage, when the alternative is phone or email. Addresses A9. • *Confidence:* we don't know how often the shared identity service is unreachable, or whether its owners accept a last-confirmed permission. • *Complexity:* keeping permissions safely, recording which changes used them, and agreement from the identity service's owners. We know of no low-code way to keep a permission from an outside service, so the product team could not maintain it. |
+| Backlog 11 — Get a draft from a system's own status | 3 | 50% | 5 | 0.30 | • *Value:* reporters on systems that report their own status, on every change. Addresses A12 and A34. • *Confidence:* we don't know which systems report their own status, whether the product can receive it (see A12), or whether it can be connected without code (see A34). • *Complexity:* an integration for each system, on data and interfaces we haven't seen, that the product team must keep working after handoff. |
 
 ---
 
@@ -32,7 +37,7 @@ Fewer changes typed by hand, related changes linked, help while a draft waits, c
 **As a** unit reporter, **I want** a status change that a system reports about itself to arrive as a draft, **so that** I confirm it instead of typing it in.
 
 **Problem**
-Some systems may already report their own status. If they do, the reporter types into the product a change it could have received, which uses time against the timing standard and lets mistakes in. We don't know which systems report their own status, or whether the product can receive it (see A12).
+Some systems may already report their own status. If they do, the reporter types into the product a change it could have received, which uses time against the timing standard and lets mistakes in. We don't know which systems report their own status, whether the product can receive it (see A12), or whether the product team can connect a system without code (see A34).
 
 **Output**
 - For a system that reports its own status, the product receives each status change and records it, with its reportable, status and time of incident, which drafts a report (see Story 7).
@@ -45,7 +50,7 @@ The reporter confirms the status changes that systems report, instead of typing 
 Status changes reach the command sooner, with fewer mistakes.
 
 **Validation signal**
-- *Problem is real:* find out from the product owner which systems report their own status, and time how long reporters take to record a change by hand.
+- *Problem is real:* find out from the product owner which systems report their own status, and time how long reporters take to record a change by hand. Ask the platform owners whether each system can be connected with Warp Core's low-code data tools.
 - *Output works:* every status change a connected system reports becomes one draft with the same reportable, status and time of incident.
 - *Outcome reached:* the time from incident to submission falls for connected systems.
 
@@ -199,11 +204,11 @@ Fewer confirmation calls and duplicate reports, so subscribers see each change o
 **As a** unit reporter, **I want** the product to keep trying to publish my report if publishing fails, and to get it fixed if it keeps failing, **so that** my report still reaches subscribers, especially the command, without my submitting it again.
 
 **Problem**
-A submitted report is saved in the private dataset and then published to the published dataset. If publishing fails, the reporter has no way to know it or fix it, so the command may never see the change. We don't know how publishing fails today, or whether the platform lets us detect and retry a failure (see A14).
+A submitted report is saved in the private dataset and then published to the published dataset. If publishing fails, the reporter has no way to know it or fix it, so the command may never see the change. We don't know how publishing fails today, or whether the platform lets us detect and retry a failure (see A14). After handoff, the product team fixing it will not write code (see A33).
 
 **Output**
 - If a submitted report cannot be published, the product keeps retrying on the reporter's behalf. The report stays in the private dataset and is never lost.
-- If retrying keeps failing, the product team is notified with the report and the failure, so they can fix it and get the report to subscribers as soon as possible.
+- If retrying keeps failing, the product team is notified with the report, the failure and the steps to fix it in Warp Core's own tools, so they can get the report to subscribers as soon as possible.
 - Reports for the same reportable are published in the order they were submitted, so a retried report never replaces a later one.
 
 **User outcome**
@@ -213,7 +218,7 @@ The reporter submits once and returns to the incident, even when publishing fail
 A publishing fault doesn't stop a status change reaching the command, and it is fixed sooner.
 
 **Validation signal**
-- *Problem is real:* find out from the platform owners how and how often publishing to a Warp Core Secret dataset fails.
+- *Problem is real:* find out from the platform owners how and how often publishing to a Warp Core Secret dataset fails, and whether a fault can be fixed without code.
 - *Output works:* every submitted report reaches the published dataset exactly once, or the product team is notified.
 - *Outcome reached:* no report is re-submitted or sent through a side channel because publishing failed.
 
@@ -222,7 +227,7 @@ A publishing fault doesn't stop a status change reaching the command, and it is 
 | ID | State | Given | When | Then |
 |---|---|---|---|---|
 | B5.1 | Success | Publishing Unit A's report fails once | The product retries | The report appears in the published dataset exactly once. The reporter does nothing |
-| B5.2 | Failure | Publishing Unit A's report keeps failing | Retrying does not succeed | The product team is notified with the report and the failure. The report stays in the private dataset |
+| B5.2 | Failure | Publishing Unit A's report keeps failing | Retrying does not succeed | The product team is notified with the report, the failure and the steps to fix it. The report stays in the private dataset |
 | B5.3 | In progress | Unit A's report is being retried | A subscriber reads the published dataset | The report is not there yet, and Unit A's last published report is still shown |
 | B5.4 | In progress | An earlier report for System 1 is being retried | A later report for System 1 is submitted | Both are published in the order they were submitted, and the later one stays the latest |
 | B5.5 | Success | The product team has fixed a publishing fault | Publishing resumes | Every waiting report appears in the published dataset exactly once, in submission order |
@@ -376,3 +381,116 @@ After-action reviews are faster and quote the record exactly.
 | B7.2 | Failure | The export cannot be generated | The watch officer asks for it | They are told it failed and can try again. No partial file is offered |
 | B7.3 | In progress | A large export is being generated | The watch officer waits | Progress is shown, and the file is offered when it is ready |
 | B7.4 | Empty | Unit A has no reports in the chosen date range | The watch officer exports that range | They are told there are no reports in the range, and no empty file is offered |
+
+---
+
+# Keeping the product working after handoff
+
+The product keeps matching the units it serves, problems reach the team that runs it, and subscribers' products keep working, once the product is handed to a team that changes it without code.
+
+---
+
+## Backlog 14 — Report a new reportable without waiting for a release
+
+**As a** unit reporter, **I want** a reportable my unit gains, or a change to the status levels a reportable allows, to be in the product as soon as it is real, **so that** I report it through the product instead of by phone or email.
+
+**Problem**
+A unit's reportables change over time: it takes on a new system, retires one, or a reportable's status levels change. If they are set in the product's code, only an engineer can change them, and after handoff the product team changes the product without writing code (see A29). Until someone changes it, the reporter cannot report the new reportable through the product and reports it the old way. A restricted reportable also needs someone cleared for its classification to add it (see A30). We believe this, but haven't confirmed it with users.
+
+**Output**
+- Units, their reportables, and each reportable's kind (OPSCAP or SYSCAP), status levels and classification are kept as data in Warp Core Secret, not in code.
+- The product team adds, changes and retires them through a form in the product, with no code change or release. Only the product team may use the form.
+- A retired reportable is no longer offered for new status changes. Its reports stay in the history and the published dataset.
+
+**User outcome**
+The reporter reports a new reportable through the product from the day it is added, instead of reporting it the old way until the product catches up.
+
+**Impact**
+The product keeps matching the units it serves after handoff, so the published dataset stays the one place subscribers find unit status.
+
+**Validation signal**
+- *Problem is real:* count how often units gain, retire or change reportables, and ask the team taking over the product whether they can make those changes in Warp Core without code.
+- *Output works:* every change the product team saves in the form is offered on the unit page, with no code change.
+- *Outcome reached:* no reportable is reported outside the product because the product did not have it yet.
+
+**Test cases**
+
+| ID | State | Given | When | Then |
+|---|---|---|---|---|
+| B14.1 | Success | Unit A gains System 4, which allows FMC and NMC | The product team adds System 4 to Unit A as SYSCAP, with its status levels and classification, and the reporter then records a status change | System 4 is offered, with only FMC and NMC |
+| B14.2 | Success | System 1 no longer allows PMC | The product team removes PMC from System 1 | PMC is no longer offered for System 1. Its earlier PMC reports are unchanged |
+| B14.3 | Failure | The product team adds a reportable without a kind, status levels or classification (one case each) | They save it | Saving is refused and the missing value is named. Nothing new is offered to the reporter |
+| B14.4 | Failure | A user who is not on the product team | They open the form | No change is offered, and a change sent anyway is refused |
+| B14.5 | In progress | The reporter has a draft for System 1 waiting | The product team adds System 4 to Unit A | The draft is unchanged, and System 4 is offered for the next status change |
+| B14.6 | Reverted | System 4 has published reports | The product team retires it | System 4 is no longer offered for new status changes. Its reports stay in Unit A's history and in the published dataset |
+| B14.7 | Empty | Unit B has no reportables | The product team opens Unit B in the form | The form says Unit B has no reportables, and offers to add one |
+
+---
+
+## Backlog 15 — Tell the team that runs the product when something is wrong
+
+**As a** unit reporter, **I want** to tell the team that runs the product about a problem from the page where I found it, **so that** it gets fixed without my finding out who to call.
+
+**Problem**
+When the product goes wrong, for example a reportable is missing or a submission fails, the reporter has to find out who runs it. After handoff, the people they knew at Rise8 are gone, and they may not know who the new product team is (see A32). They report status by phone or email instead, and the problem stays unfixed. We believe this, but haven't confirmed it with users.
+
+**Output**
+- Every unit page offers "Report a problem". The reporter describes it, and the product records it with the unit, the page, the reporter and the time, and notifies the product team.
+- The reporter sees each problem they reported, and whether it is open, fixed or withdrawn.
+- Reporting a problem never changes the unit's data, and needs no unit permission.
+
+**User outcome**
+The reporter reports a problem with the product from inside it, and keeps reporting status through it, instead of hunting for someone to call.
+
+**Impact**
+Problems reach the product team after handoff and are fixed before units give up on the product.
+
+**Validation signal**
+- *Problem is real:* after handoff, count the calls and messages about the product that go to Rise8 or the program office instead of the product team.
+- *Output works:* every problem reported reaches the product team with its unit, page, reporter and time.
+- *Outcome reached:* fewer reports go by phone or email because the product went wrong.
+
+**Test cases**
+
+| ID | State | Given | When | Then |
+|---|---|---|---|---|
+| B15.1 | Success | The reporter is on Unit A's page, and System 4 is missing | They report the problem "System 4 is missing" | The problem is recorded with Unit A, the page, the reporter and the time, and the product team is notified |
+| B15.2 | Success | The reporter's problem is open | The product team marks it fixed | The reporter sees it as fixed |
+| B15.3 | Failure | The reporter has left the description empty | They send the problem | Sending is refused and the description is asked for. Nothing is recorded |
+| B15.4 | In progress | The reporter's problem is open | They open their problems | It shows as open, with when they reported it |
+| B15.5 | Reverted | The reporter's problem is open, and they find it was their own mistake | They withdraw it | It shows as withdrawn, and the product team no longer sees it as open |
+| B15.6 | Empty | The reporter has never reported a problem | They open their problems | The page says they have reported none |
+
+---
+
+## Backlog 16 — Keep seeing unit status in my command's products when this product changes
+
+**As a** watch officer, **I want** the published dataset to keep the fields my command's products read, whatever changes are made to this product, **so that** I keep seeing unit status without calling units.
+
+**Problem**
+Subscribers' own products read the published dataset's fields (see "What subscribers build" in spec.md). After handoff, the product team changes the product with Warp Core's low-code tools. A change that removes, renames or changes the type of a field in the published dataset breaks every product built on it, and the watch officer's view goes stale or empty, so they call units for status. The private dataset keeps most changes away from the published one, but nothing stops a change reaching it (see A31). We believe this, but haven't confirmed it with users.
+
+**Output**
+- A change to the product that would remove, rename or change the type of a field in the published dataset cannot go live, and the product team is told which field it touches. Reports keep publishing with the current fields.
+- A change that adds a field, or leaves the published dataset alone, goes live as usual.
+
+**User outcome**
+The watch officer keeps seeing unit status in their command's products through every change to this product, instead of calling units when those products break.
+
+**Impact**
+Commands keep one reliable source of unit status across the handoff and after it.
+
+**Validation signal**
+- *Problem is real:* ask subscribers' development teams how often a change to a Warp Core dataset they build on has broken their products, and how they found out.
+- *Output works:* no field in the published dataset is ever removed, renamed or changed in type.
+- *Outcome reached:* no watch officer loses unit status in their command's products because this product changed.
+
+**Test cases**
+
+| ID | State | Given | When | Then |
+|---|---|---|---|---|
+| B16.1 | Success | The product team adds an optional report field | They make the change live | The published dataset gains the field, and every existing field is unchanged |
+| B16.2 | Failure | A change removes the status reason, renames it or changes its type (one case each) | The product team tries to make it live | It does not go live, and they are told it touches the status reason. The published dataset is unchanged |
+| B16.3 | In progress | A change that would remove a field has been stopped | Unit A submits a report | The report is published with the current fields |
+| B16.4 | Reverted | A change has been stopped | The product team withdraws it | The product and the published dataset are as they were before the change |
+| B16.5 | Empty | A change touches only a unit page, not the published dataset | The product team makes it live | It goes live, and the published dataset is unchanged |

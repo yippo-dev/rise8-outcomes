@@ -18,8 +18,10 @@ Open assumptions are grouped under backlog.md's themes, each under the theme of 
 | ID | Date opened | Assumption | Risk | Addressed by | Severity | Uncertainty | Priority | Date closed | Disposition |
 |---|---|---|---|---|---|---|---|---|---|
 | A14 | 2026-09-25 | The product can tell when publishing a report from the private dataset to the published dataset fails, retry it, and notify the product team. | Warp Core Secret gives no way to detect or retry a failed publish, so a report sits unpublished, nobody knows, and the command never sees the change. | Backlog 5, Backlog 3 | 3 | 3 | 9 |  |  |
+| A33 | 2026-09-27 | After handoff, the product team can find and fix a failed publish with Warp Core's own tools, without writing code. | A publishing fault needs an engineer the product team doesn't have, so reports sit unpublished until one is found and the command never sees the change. | Backlog 5 | 3 | 3 | 9 |  |  |
 | A10 | 2026-09-25 | The reporter decides how long each waiting period lasts. The product enforces none and never submits a draft on its own. | The waiting period is a rule for each reportable that the product should apply, or reporters wait too long and miss the timing standard. | Backlog 8 | 2 | 3 | 6 |  |  |
 | A11 | 2026-09-25 | Each status change drafts its own report, holding just that change. | Units need to report several changes together, such as an OPSCAP reportable dropping because of a SYSCAP one, and separate reports split one incident into several reports. | Backlog 10 | 2 | 3 | 6 |  |  |
+| A34 | 2026-09-27 | A system that reports its own status can be connected to the product with Warp Core's low-code data tools, without writing code. | Each connection needs code the product team cannot maintain after handoff, so it breaks when the system's data changes and drafts stop arriving without anyone noticing. | Backlog 11 | 2 | 3 | 6 |  |  |
 | A12 | 2026-09-25 | The unit reporter records each status change by hand. | Status changes come from the systems themselves, so manual entry duplicates data the product could receive automatically. | Backlog 11 | 2 | 2 | 4 |  |  |
 | A24 | 2026-09-25 | A unit may have any number of OPSCAP and SYSCAP reportables, including none of either. | Every unit has exactly one OPSCAP reportable, or each SYSCAP reportable belongs to an OPSCAP one, and the product models units the wrong way. | Backlog 10 | 2 | 2 | 4 |  |  |
 | A25 | 2026-09-25 | Invalidating a report needs no reason from the reporter. | Subscribers cannot tell why a report was invalidated, or whether a replacement is coming, and keep calling the unit to ask. | Backlog 12 | 2 | 2 | 4 |  |  |
@@ -35,6 +37,15 @@ Open assumptions are grouped under backlog.md's themes, each under the theme of 
 | ID | Date opened | Assumption | Risk | Addressed by | Severity | Uncertainty | Priority | Date closed | Disposition |
 |---|---|---|---|---|---|---|---|---|---|
 | A3 | 2026-09-25 | The product takes only a small part of the timing standard, from submission to the command with tactical control seeing the report, including the trip across the diode. | Publishing through Warp Core Secret and the diode takes long enough that units miss the strictest timing standard of about 5 minutes. | Backlog 6 | 3 | 3 | 9 |  |  |
+
+## Keeping the product working after handoff
+
+| ID | Date opened | Assumption | Risk | Addressed by | Severity | Uncertainty | Priority | Date closed | Disposition |
+|---|---|---|---|---|---|---|---|---|---|
+| A29 | 2026-09-27 | The team taking over the product are Warp Core users, not engineers. They hold the permissions to change the product's data, forms, pages and pipelines in Warp Core Secret, and change it only with Warp Core's low-code tools. | They cannot make the changes the product needs, such as adding a unit's new reportable, because those need code or permissions they lack, so the product falls behind the units and reporters go back to phone and email. | Backlog 14 | 3 | 2 | 6 |  |  |
+| A31 | 2026-09-27 | Changes the product team makes after handoff never remove, rename or change the type of a field in the published dataset, because the private dataset keeps the product's changes away from it. | A low-code change reaches the published dataset and breaks the products subscribers built on it, and watch officers lose unit status without warning. | Backlog 16 | 3 | 2 | 6 |  |  |
+| A30 | 2026-09-27 | The product team is cleared for every reportable's classification, so it can add and change restricted reportables. | Nobody on the product team can see a restricted reportable, so it cannot be added or kept up to date, and units report it outside the product (see Story 9). | Backlog 14 | 2 | 3 | 6 |  |  |
+| A32 | 2026-09-27 | After handoff, reporters know who the product team is and how to reach them. | Reporters take problems with the product to people who have left, the problems go unfixed, and units go back to reporting by phone and email. | Backlog 15 | 2 | 3 | 6 |  |  |
 
 ## Closed
 

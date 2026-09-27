@@ -69,7 +69,7 @@ Each story has these parts:
 ### People and permissions
 
 - **Subscriber.** A command or other stakeholder that reads the published dataset and builds its own products on it, such as dashboards. Commands such as CSpOC and NSDC are the main subscribers, and others include HQ. Anyone cleared to see the data may use it.
-- **Product team.** The Rise8 team that builds and runs the product.
+- **Product team.** The team that builds and runs the product. It is Rise8 until leadership hands the product to another team, which changes it only with Warp Core's low-code tools (see A29).
 - **Shared identity service.** The identity service, run outside this product and shared with other products, that says which units a user may change. Its spec is not in this repo.
 - **Unit permission.** A user's permission to change one unit's data on its unit page: recording status changes, changing, dismissing and submitting drafts, and correcting and invalidating published reports. The shared identity service grants it unit by unit. A user may have it for several units, or for none. Reading a unit's data needs no unit permission.
 
