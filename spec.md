@@ -39,7 +39,7 @@ Each epic has these parts:
 - **Reportable.** Anything whose status a unit reports. Every reportable is either OPSCAP or SYSCAP, and a unit may have several of each (see A24, *a unit may have any number of reportables*). Each reportable has its own status levels, timing standard and classification.
 - **OPSCAP.** Operational capability: a kind of reportable for a unit's ability to perform an assigned mission.
 - **SYSCAP.** System capability: a kind of reportable for the condition of a system the unit operates.
-- **Status level.** One of Fully Mission Capable (FMC), Partially Mission Capable (PMC), Not Mission Capable (NMC) or Standby. Each reportable allows its own set: some have no Standby, some have no PMC, and some have no NMC. The criteria for each level are classified. The reporter applies them, and they never appear in this repo.
+- **Status level.** A level of capability that a reportable's status can take. The command with tactical control of the unit sets which levels each reportable allows, and may change them. The real levels and their criteria are classified and are kept only in the product's configuration in Secret production. The reporter applies the criteria. This repo uses four unclassified placeholders that roughly match them, Fully Mission Capable (FMC), Partially Mission Capable (PMC), Not Mission Capable (NMC) and Standby, and each placeholder reportable allows its own set: some have no Standby, some have no PMC, and some have no NMC.
 - **Classification.** Every reportable has a predefined classification, and its status changes have the same one. It controls who may see the reportable, its status changes and its reports. A report also has its own classification, which the reporter sets as one of the report fields.
 
 ### Reporting a status change
@@ -114,7 +114,7 @@ Subscribers never see a status a reportable cannot have, or a time of incident i
 |---|---|---|---|---|---|
 | 10.V1 | Outcome reached | The baseline from Item 1, *Do reporters send statuses a reportable can't have?* | After launch, over the sample period, we count the published reports later invalidated (see Epic 11), as a share of all published reports | The share is lower than the baseline | Read the invalidated reports to find which mistakes still get through, and add an epic to the roadmap for them |
 
-Measured before work starts, as items in [backlog.md](backlog.md): Item 1 (Problem is real) · Item 2, *Are status levels unclassified and ours to keep?* (A2) · Item 3, *Does the time of incident have a default?* (A23).
+Measured before work starts, as items in [backlog.md](backlog.md): Item 1 (Problem is real) · Item 3, *Does the time of incident have a default?* (A23).
 
 **Test cases**
 

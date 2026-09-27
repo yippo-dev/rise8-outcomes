@@ -16,10 +16,10 @@ Score = (Stake × Doubt) ÷ Effort. Stake (1–5) is how much of the epic's valu
 |---|---|---|---|---|---|---|
 | Item 25 — Does publishing fail often enough to handle? | Epic 14 — Get my report published even when publishing fails | 5 | 3 | 1 | 15.00 | • *Stake:* Epic 14 is deleted if publishing rarely fails. • *Doubt:* nobody has asked the platform owners. • *Effort:* one question to the platform owners, asked with Item 24, *Can the product detect and retry a failed publish?* |
 | Item 24 — Can the product detect and retry a failed publish? | Epic 13 — Know my report was published • Epic 14 — Get my report published even when publishing fails | 5 | 3 | 1 | 15.00 | • *Stake:* Epic 14 is rewritten and Epic 13 loses a state if not. Tests A14, *a failed publish can be detected and retried*. • *Doubt:* A14's uncertainty. • *Effort:* one question to the platform owners, asked with Item 25, *Does publishing fail often enough to handle?* |
-| Item 39 — How often do units' reportables change? | Epic 23 — Report a new reportable without waiting for a release | 4 | 3 | 1 | 12.00 | • *Stake:* Epic 23 is deleted if reportables rarely change. • *Doubt:* only our belief. • *Effort:* one question to the product owner. |
 | Item 31 — Do Warp Core markings hide a restricted reportable? | Epic 9 — Show each reportable only to people cleared for it | 4 | 3 | 1 | 12.00 | • *Stake:* Epic 9 cannot be built as written if not. Tests A17, *the product can hide restricted reportables*. • *Doubt:* A17's uncertainty. • *Effort:* one question to the platform owners. |
 | Item 33 — How often is the identity service unreachable? | Epic 22 — Keep reporting when permissions can't be checked | 3 | 3 | 1 | 9.00 | • *Stake:* Epic 22 is deleted if outages are rare or its owners refuse a last-confirmed permission. • *Doubt:* only our belief. • *Effort:* one question to the identity service's owners. |
 | Item 22 — Does the reporting instruction set a waiting period? | Epic 17 — See how long a draft has been waiting | 3 | 3 | 1 | 9.00 | • *Stake:* Epic 17 is rewritten if it does. Tests A10, *the reporter sets the waiting period*. • *Doubt:* A10's uncertainty. • *Effort:* one question to the product owner. |
+| Item 39 — How often do units' reportables change? | Epic 23 — Report a new reportable without waiting for a release | 4 | 2 | 1 | 8.00 | • *Stake:* Epic 23 is deleted if reportables rarely change. • *Doubt:* the product owner says commands have changed a reportable's status levels and each change took a few days to reach the product, but not how often reportables change. • *Effort:* one question to the product owner. |
 | Item 29 — Is there one unit permission for every change? | Epic 6 — Change only the units I have permission for | 4 | 2 | 1 | 8.00 | • *Stake:* Epic 6's permission check changes, and a user may publish status they shouldn't, if not. Tests A7, *one unit permission covers every change*. • *Doubt:* A7's uncertainty. • *Effort:* one question to the identity service's owners. |
 | Item 41 — Is the product team cleared for every reportable? | Epic 23 — Report a new reportable without waiting for a release • Epic 26 — Get the problems I report fixed after handoff | 5 | 3 | 2 | 7.50 | • *Stake:* restricted reportables cannot be kept up to date after handoff if not. Tests A30, *the product team is cleared for every reportable*. • *Doubt:* A30's uncertainty. • *Effort:* a comparison of clearances, once the team taking over is named. |
 | Item 43 — Does every part built with code have an owner after handoff? | Epic 26 — Get the problems I report fixed after handoff | 5 | 3 | 2 | 7.50 | • *Stake:* parts with no owner stop working after handoff, and the epics resting on them with them. Tests A36, *every part built with code has an owner after handoff*. • *Doubt:* A36's uncertainty. • *Effort:* agreement from several owners. |
@@ -27,7 +27,6 @@ Score = (Stake × Doubt) ÷ Effort. Stake (1–5) is how much of the epic's valu
 | Item 15 — Do any systems report their own status? | Epic 20 — Get a draft from a system's own status | 3 | 2 | 1 | 6.00 | • *Stake:* Epic 20 is deleted if none does. Tests A12, *reporters record status changes by hand*. • *Doubt:* A12's uncertainty. • *Effort:* one question to the product owner. |
 | Item 19 — Can a SYSCAP reportable belong to an OPSCAP one? | Epic 19 — Link a status change to the change that caused it | 3 | 2 | 1 | 6.00 | • *Stake:* Epic 19 is rewritten, and the glossary's model of reportables changes, if it can. Tests A24, *a unit may have any number of reportables*. • *Doubt:* A24's uncertainty. • *Effort:* one question to the product owner. |
 | Item 32 — Can a report's classification be lower than its reportable's? | Epic 9 — Show each reportable only to people cleared for it | 3 | 2 | 1 | 6.00 | • *Stake:* Epic 9 blocks correct reports or exposes a restricted reportable if the rule is wrong. Tests A18, *a report is classified no lower than its reportable*. • *Doubt:* A18's uncertainty. • *Effort:* one question to the product owner. |
-| Item 2 — Are status levels unclassified and ours to keep? | Epic 10 — Record a status change | 2 | 3 | 1 | 6.00 | • *Stake:* Epic 10 reads the levels from elsewhere if not. Tests A2, *status levels are ours to configure*. • *Doubt:* A2's uncertainty. • *Effort:* one question to the product owner. |
 | Item 21 — Do reporters misjudge the time since an incident? | Epic 17 — See how long a draft has been waiting | 3 | 3 | 2 | 4.50 | • *Stake:* Epic 17 is deleted if they don't. • *Doubt:* only our belief. • *Effort:* questions to reporters at several units. |
 | Item 16 — Can a system be connected without code? | Epic 20 — Get a draft from a system's own status | 3 | 3 | 2 | 4.50 | • *Stake:* Epic 20's complexity rises, and it shrinks to the systems that can be connected, if not. Tests A34, *systems can be connected without code*. • *Doubt:* A34's uncertainty. • *Effort:* a question to the platform owners for each system that Item 15, *Do any systems report their own status?*, finds. |
 | Item 18 — Are separate reports with a link enough for connected changes? | Epic 19 — Link a status change to the change that caused it | 3 | 3 | 2 | 4.50 | • *Stake:* Epic 19 is rewritten to report connected changes together if not. Tests A11, *each report holds one status change*. • *Doubt:* A11's uncertainty. • *Effort:* questions to reporters and the product owner. |
@@ -75,20 +74,6 @@ Whether reporters record, hold, submit, invalidate and correct status changes th
 **We'll know** when some are found. The share put right is the baseline for 10.V1, the epic's *Outcome reached* case.
 
 **If not** keep the output, which recording a status change needs anyway, and drop 10.V1.
-
----
-
-## Item 2 — Are status levels unclassified and ours to keep?
-
-**Epic** Epic 10 — Record a status change · **Kind** Requirement · **For** unit reporter · **Tests** A2, *status levels are ours to configure*
-
-**We believe** the set of status levels each reportable allows is unclassified and can be kept in the product's own configuration.
-
-**To find out** we ask the product owner whether each reportable's set of status levels is unclassified, and whether anyone else owns it.
-
-**We'll know** when the product owner says the sets are unclassified and owned by nobody else. Close A2 as confirmed.
-
-**If not** close A2 as disproved, and rewrite Epic 10 to read the sets from their owner.
 
 ---
 
@@ -590,7 +575,7 @@ Whether the team taking over the product can keep it matching the units and fixe
 
 **Epic** Epic 23 — Report a new reportable without waiting for a release · **Kind** Value · **For** unit reporter · **Tests** Problem is real
 
-**We believe** units gain, retire and change reportables often enough that waiting for a release would leave some out of the product.
+**We believe** units gain, retire and change reportables often enough that waiting for a release would leave some out of the product. The product owner says the command with tactical control of a unit sets which status levels its reportables allow, has changed them before, and that each change took a few days to reach the product.
 
 **To find out** we ask the product owner how often units gain, retire or change a reportable.
 
@@ -660,4 +645,5 @@ Whether the team taking over the product can keep it matching the units and fixe
 
 | Item | Date done | Result |
 |---|---|---|
+| Item 2 — Are status levels unclassified and ours to keep? | 2026-09-27 | The product owner: the command with tactical control of each unit sets which status levels its reportables allow. The real levels are classified and kept only in Secret production, and the repo uses the placeholders FMC, PMC, NMC and Standby. When a command changes them it asks the product team, and the change has taken a few days. A2, *status levels are ours to configure*, closed as disproved. Epic 10, *Record a status change*, unchanged. The evidence moved to Epic 23, *Report a new reportable without waiting for a release*, and Item 39 rescored 12.00 -> 8.00. |
 | Item 7 — Does publishing count as reporting to the command? | 2026-09-27 | The product owner: a published report counts as reported to the command with tactical control, but not for the timing standard, so units still call the command to meet it. For now the product does not replace phone, email or chat. A19, *publishing counts as reporting to the command*, closed as disproved. Epic 1, *Report once, reach every subscriber*, rewritten to keep the call, and A37, *stakeholders stop asking for their own copy*, opened for the copies it still aims to replace. A3, *publishing takes little of the timing standard*, withdrawn, and Item 37, *How long does a report take to reach TOP SECRET?*, deleted with it. |
