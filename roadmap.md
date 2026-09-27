@@ -13,6 +13,7 @@ Leadership is handing the product to another product team, which changes it only
 | Epic 24 — Tell the team that runs the product when something is wrong | 3 | 50% | 1 | 1.50 | • *Value:* every reporter who hits a problem after handoff, when the people they knew at Rise8 are gone and the alternative is giving up on the product. Addresses A32, *reporters know how to reach the product team*. • *Confidence:* problem unconfirmed until after handoff. • *Complexity:* a form that records a problem and notifies the product team, which Warp Core's low-code tools give without code. |
 | Epic 23 — Report a new reportable without waiting for a release | 4 | 50% | 2 | 1.00 | • *Value:* every unit whenever it gains, retires or changes a reportable, or its command changes a reportable's status levels, for as long as the product runs. Without it the product falls behind the units after handoff. Addresses A29, *the team taking over uses only low-code tools*, and A30, *the product team is cleared for every reportable*. • *Confidence:* the product owner says commands have changed status levels, but we don't know how often reportables change, or whether the product team taking over can edit them (see A29). • *Complexity:* units and reportables kept as data with a form to edit them, which Epics 9 and 10, *Show each reportable only to people cleared for it* and *Record a status change*, then read. Restricted reportables need someone cleared for them (see A30). |
 | Epic 25 — Keep seeing unit status in my command's products when this product changes | 4 | 50% | 2 | 1.00 | • *Value:* every watch officer at every subscriber, on every change to the product after handoff. One bad change blanks every product built on the published dataset. Addresses A31, *changes after handoff don't break the published dataset*. • *Confidence:* we don't know how often the product will change after handoff, or how subscribers' products react to a changed field. • *Complexity:* a check on the published dataset's fields before a change goes live, which we believe Warp Core's pipeline checks give without code. |
+| Epic 27 — Get reminded to submit a waiting draft | 4 | 50% | 2 | 1.00 | • *Value:* every report, for every subscriber other than the command with tactical control. A report submitted weeks late leaves them an old status, and a reason to ask the unit for their own copy (see A37, *stakeholders stop asking for their own copy*). • *Confidence:* the product's data shows the delay, but why drafts wait, and so whether a reminder shortens it, is only our belief until Item 44, *Why are reports submitted days to months after the incident?* • *Complexity:* a scheduled notification to the users that Epics 6 and 9, *Change only the units I have permission for* and *Show each reportable only to people cleared for it*, already find, which we believe Warp Core's low-code tools give without code. |
 | Epic 18 — Show me how to fix a wrong status change on a draft | 2 | 50% | 1 | 1.00 | • *Value:* only reporters who get a status change wrong, before submitting. Mistakes still get fixed without it, only more slowly. • *Confidence:* problem unconfirmed. • *Complexity:* guidance and a warning on top of the dismiss and record actions that Epics 7 and 10, *Hold a status change until it's confirmed* and *Record a status change*, already give. |
 | Epic 21 — Say why I invalidated a report | 2 | 50% | 1 | 1.00 | • *Value:* only reporters who invalidate a report, which should be rare, and the calls it saves them. Addresses A25, *invalidating needs no reason*. • *Confidence:* problem unconfirmed. • *Complexity:* one required field on the invalid version that Epic 11, *Invalidate a report whose status change was wrong*, already saves and publishes. |
 | Epic 26 — Get the problems I report fixed after handoff | 5 | 50% | 3 | 0.83 | • *Value:* every reporter, on every problem, for as long as the product runs after handoff. Without it, Epic 24, *Tell the team that runs the product when something is wrong*, reports problems nobody can fix. Addresses A35, *the product team can learn to fix problems without Rise8*, A36, *every part built with code has an owner after handoff*, A29, *the team taking over uses only low-code tools*, and A33, *a failed publish can be fixed without code*. • *Confidence:* leadership has asked for the handoff, but whether the product team can fix problems without Rise8 is only our belief. • *Complexity:* no feature code, but the triage guide needs real problems from Epic 24, access and escalation need agreement from several owners, and the handover period's length rests on A35. |
@@ -29,7 +30,7 @@ Leadership is handing the product to another product team, which changes it only
 
 # Reporting a status change
 
-Fewer changes typed by hand, related changes linked, help while a draft waits, confidence that a submitted report reached the published dataset, and a reason for each invalidation.
+Fewer changes typed by hand, related changes linked, help while a draft waits, confidence that a submitted report reached the published dataset, a reason for each invalidation, and a reminder for a draft left waiting.
 
 ---
 
@@ -290,6 +291,44 @@ Measured before work starts, as items in [backlog.md](backlog.md): Item 26 (Prob
 | 21.3 | In progress | The reporter has typed a reason but not confirmed | A subscriber reads the published dataset | The report still counts toward current status, and no reason is shown |
 | 21.4 | Reverted | The reporter has typed a reason | They cancel | Nothing is saved or published, and the report still counts toward current status |
 | 21.5 | Empty | A report has never been invalidated | A subscriber reads it | It has no invalidation reason |
+
+---
+
+## Epic 27 — Get reminded to submit a waiting draft
+
+**As a** unit reporter, **I want** the product to remind me of a draft I haven't submitted, **so that** I submit its report soon after I call the command, not days or months later.
+
+**Problem**
+Once the reporter has called the command with tactical control, the timing standard is met, and the draft in the product has no deadline of its own (see Epic 7, *Hold a status change until it's confirmed*). The product's data shows reports submitted days, weeks and sometimes months after the incident. By then the reporter has to rebuild the report from memory, and stakeholders who read the published dataset, such as HQ, have seen an old status all along and asked the unit for their own copy. We believe drafts wait because nothing brings the reporter back to them, but haven't confirmed it with users.
+
+**Output**
+- When a draft has waited unsubmitted for the reminder time, the product notifies every user with unit permission for its unit who may see its reportable (see Epic 6, *Change only the units I have permission for*, and Epic 9, *Show each reportable only to people cleared for it*), and notifies them again after each further reminder time until the draft is submitted or dismissed.
+
+**User outcome**
+The reporter submits each report soon after the call, instead of leaving the draft until someone asks for it.
+
+**Impact**
+The published dataset shows each unit's current status, so stakeholders other than the command with tactical control can rely on it instead of asking the unit.
+
+**Validation signal**
+
+| ID | Signal | Given | When | Then | If not |
+|---|---|---|---|---|---|
+| 27.V1 | Outcome reached | The baseline from Item 44, *Why are reports submitted days to months after the incident?* | After launch, over the sample period, we compare each report's submission time with its time of incident, from the product's data | A smaller share of reports is submitted after the reminder time than in the baseline | Ask reporters why reminded drafts still wait, and change the epic |
+
+Measured before work starts, as an item in [backlog.md](backlog.md): Item 44 (Problem is real).
+
+**Test cases**
+
+| ID | State | Given | When | Then |
+|---|---|---|---|---|
+| 27.1 | Success | A draft for System 1 of Unit A has not been submitted | The reminder time passes | Every user with unit permission for Unit A who may see System 1 is notified of the draft |
+| 27.2 | In progress | A draft for System 1 has waited less than the reminder time | The reporter leaves it | No one is notified yet |
+| 27.3 | In progress | A reporter was notified of a draft and has not submitted it | Another reminder time passes | They are notified again |
+| 27.4 | Failure | A draft for System 3 of Unit A is waiting, and one user with unit permission for Unit A is not allowed to see System 3's classification | The reminder time passes | That user is not notified, and the users who may see System 3 are |
+| 27.5 | Success | A reporter was notified of a draft | They submit it | The report is published, and no more notifications are sent for it |
+| 27.6 | Reverted | A reporter was notified of a draft | They dismiss it | Nothing is published, and no more notifications are sent for it |
+| 27.7 | Empty | Unit A has no drafts | The reminder time passes | No one is notified |
 
 ---
 
