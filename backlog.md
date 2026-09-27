@@ -24,7 +24,7 @@ Score = (Stake × Doubt) ÷ Effort. Stake (1–5) is how much of the epic's valu
 | Item 43 — Does every part built with code have an owner after handoff? | Epic 26 — Get the problems I report fixed after handoff | 5 | 3 | 2 | 7.50 | • *Stake:* parts with no owner stop working after handoff, and the epics resting on them with them. Tests A36, *every part built with code has an owner after handoff*. • *Doubt:* A36's uncertainty. • *Effort:* agreement from several owners. |
 | Item 42 — Have dataset changes broken subscribers' products? | Epic 25 — Keep seeing unit status in my command's products when this product changes | 4 | 3 | 2 | 6.00 | • *Stake:* Epic 25 is deleted if it has never happened. • *Doubt:* only our belief. • *Effort:* a question to each subscriber's development team. |
 | Item 44 — Why are reports submitted days to months after the incident? | Epic 27 — See the drafts I left waiting | 4 | 3 | 2 | 6.00 | • *Stake:* Epic 27 is deleted or rewritten by the answer. • *Doubt:* the delay is in the product's data, but its cause is only our belief. • *Effort:* a query of the product's data, and questions to reporters at several units. |
-| Item 15 — Do any systems report their own status? | Epic 20 — Get a draft from a system's own status | 3 | 2 | 1 | 6.00 | • *Stake:* Epic 20 is deleted if none does. Tests A12, *reporters record status changes by hand*. • *Doubt:* A12's uncertainty. • *Effort:* one question to the product owner. |
+| Item 15 — Do any systems report their own status? | Epic 20 — Get a draft from a system's own status | 3 | 2 | 1 | 6.00 | • *Stake:* Epic 20 is deleted if none does. Tests A12, *no system reports its own status*. • *Doubt:* A12's uncertainty. • *Effort:* one question to the product owner. |
 | Item 21 — Do reporters misjudge the time since an incident? | Epic 17 — See how long a draft has been waiting | 3 | 3 | 2 | 4.50 | • *Stake:* Epic 17 is deleted if they don't. • *Doubt:* only our belief. • *Effort:* questions to reporters at several units. |
 | Item 16 — Can a system be connected without code? | Epic 20 — Get a draft from a system's own status | 3 | 3 | 2 | 4.50 | • *Stake:* Epic 20's complexity rises, and it shrinks to the systems that can be connected, if not. Tests A34, *systems can be connected without code*. • *Doubt:* A34's uncertainty. • *Effort:* a question to the platform owners for each system that Item 15, *Do any systems report their own status?*, finds. |
 | Item 30 — Do reporters keep restricted reportables out of normal channels? | Epic 9 — Show each reportable only to people cleared for it | 4 | 2 | 2 | 4.00 | • *Stake:* the product owner may drop Epic 9 if they don't. • *Doubt:* only our belief. • *Effort:* questions to reporters at units with more than one classification. |
@@ -232,9 +232,9 @@ Whether reporters record, hold, submit, invalidate and correct status changes th
 
 ## Item 15 — Do any systems report their own status?
 
-**Epic** Epic 20 — Get a draft from a system's own status · **Kind** Feasibility · **For** unit reporter · **Tests** A12, *reporters record status changes by hand*
+**Epic** Epic 20 — Get a draft from a system's own status · **Kind** Feasibility · **For** unit reporter · **Tests** A12, *no system reports its own status*
 
-**We believe** the unit reporter records each status change by hand, because no system reports its own status to the product.
+**We believe** no system sends a machine-readable signal of its own status, such as a fault or health message, that the product could receive. Every status change reaches the product because the reporter notices it and records it.
 
 **To find out** we ask the product owner which of the systems on their list of each unit's systems report their own status.
 
