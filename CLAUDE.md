@@ -115,7 +115,11 @@ Disposition`. The file's header defines each column.
 ## Backlog priority format
 
 backlog.md opens with a `## Priority` table that ranks every backlog story,
-with the columns `Story | Value | Confidence | Complexity | Score | Notes`.
+with the columns `Story | Value | Confidence | Complexity | Score`. Below the
+table, in the same order, each story gets a `### Backlog N — <title>` heading
+with three bullets, *Value*, *Confidence* and *Complexity*, that justify its
+numbers. Jira drops line breaks inside table cells, so notes never go in the
+table.
 The stories themselves stay grouped by theme, in the order the user meets them,
 so the table is the only place the ranking lives.
 
@@ -130,8 +134,8 @@ so the table is the only place the ranking lives.
 - **Score.** (Value × Confidence) ÷ Complexity, to two decimal places.
 - Sort by score, highest first. Ties go to the higher value, then the lower
   complexity.
-- Notes justify all three numbers in a sentence or two each, and name the open
-  assumptions and backlog stories the score depends on.
+- Each bullet is a sentence or two, and names the open assumptions and backlog
+  stories its number depends on.
 - Scores are our judgement, not measurements. Rescore a row when its
   *Problem is real* signal is checked, when an assumption it depends on closes,
   or when a story it depends on is planned, and re-sort.
@@ -142,7 +146,8 @@ so the table is the only place the ranking lives.
    change the spec first. Build only stories in spec.md. To plan a backlog
    story, start from the top of backlog.md's priority table unless the product
    owner says otherwise. Move the story to the end of its theme in spec.md as
-   the next `Story N`, renumber its cases, and delete its priority row.
+   the next `Story N`, renumber its cases, and delete its priority row and
+   notes.
 2. **Watch each new test fail on its own assertion**, against a stub that
    returns a wrong answer. An import error or a missing file doesn't count. A
    test that passes against the stub asserts nothing.
