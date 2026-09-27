@@ -49,13 +49,13 @@ Score = (Stake × Doubt) ÷ Effort. Stake (1–5) is how much of the epic's valu
 | Item 10 — Should the ETRO be offered at FMC? | Epic 1 | 1 | 2 | 1 | 2.00 | • *Stake:* one test case of Epic 1 changes if not. Tests A28. • *Doubt:* A28's uncertainty. • *Effort:* one question to the product owner. |
 | Item 17 — Do connected changes reach subscribers as separate reports? | Epic 19 | 3 | 3 | 5 | 1.80 | • *Stake:* Epic 19 is deleted if not. • *Doubt:* only our belief. • *Effort:* waits for Epic 1 to go live. |
 | Item 23 — Do reporters call to check a report went through? | Epic 13 | 3 | 3 | 5 | 1.80 | • *Stake:* Epic 13 is deleted if not. • *Doubt:* only our belief. • *Effort:* waits for Epic 1 to go live. |
-| Item 37 — How long does a report take to reach TOP SECRET? | Epic 15 | 3 | 3 | 5 | 1.80 | • *Stake:* Epic 15 is rescored, and a slow diode also threatens Epic 1's outcome (1.V3). Tests A3. • *Doubt:* A3's uncertainty. • *Effort:* waits for Epic 1 to go live, and needs a subscriber's development team on TOP SECRET. |
-| Item 6 — Do reporters send the same status more than once? | Epic 1 | 5 | 1 | 3 | 1.67 | • *Stake:* Epic 1 is the product. • *Doubt:* the product owner has described the re-sending, so the answer is unlikely to change the epic, but it gives 1.V2 and 1.V3 their baselines. • *Effort:* shadowing reporters at several units. |
+| Item 37 — How long does a report take to reach TOP SECRET? | Epic 15 | 3 | 3 | 5 | 1.80 | • *Stake:* Epic 15 is rescored, and a slow diode also threatens Epic 1's outcome (1.V2). Tests A3. • *Doubt:* A3's uncertainty. • *Effort:* waits for Epic 1 to go live, and needs a subscriber's development team on TOP SECRET. |
+| Item 6 — Do reporters send the same status more than once? | Epic 1 | 5 | 1 | 3 | 1.67 | • *Stake:* Epic 1 is the product. • *Doubt:* the product owner has described the re-sending, so the answer is unlikely to change the epic, but it gives 1.V1 and 1.V2 their baselines. • *Effort:* shadowing reporters at several units. |
 | Item 20 — Do reporters get stuck on a locked draft field? | Epic 18 | 2 | 3 | 5 | 1.20 | • *Stake:* Epic 18 is deleted if not. • *Doubt:* only our belief. • *Effort:* waits for Epic 7 to go live. |
 | Item 26 — Do subscribers call about invalidated reports? | Epic 21 | 2 | 3 | 5 | 1.20 | • *Stake:* Epic 21 is deleted if not. • *Doubt:* only our belief. • *Effort:* waits for Epic 11 to go live. |
-| Item 1 — Do reporters send statuses a reportable can't have? | Epic 10 | 3 | 1 | 3 | 1.00 | • *Stake:* gives 10.V2 its baseline. • *Doubt:* the output is kept whatever the answer. • *Effort:* counting a sample period of units' records. |
-| Item 11 — Do wrong reports make reporters message subscribers? | Epic 11 | 3 | 1 | 3 | 1.00 | • *Stake:* gives 11.V2 its baseline. • *Doubt:* the output is kept whatever the answer, because a wrong status change has no other fix. • *Effort:* counting a sample period of units' records. |
-| Item 34 — How long does rebuilding a timeline take today? | Epic 5 | 3 | 1 | 3 | 1.00 | • *Stake:* gives 5.V2 its baseline. • *Doubt:* the product owner has described the slow rebuilding. • *Effort:* a timed reconstruction of one past event. |
+| Item 1 — Do reporters send statuses a reportable can't have? | Epic 10 | 3 | 1 | 3 | 1.00 | • *Stake:* gives 10.V1 its baseline. • *Doubt:* the output is kept whatever the answer. • *Effort:* counting a sample period of units' records. |
+| Item 11 — Do wrong reports make reporters message subscribers? | Epic 11 | 3 | 1 | 3 | 1.00 | • *Stake:* gives 11.V1 its baseline. • *Doubt:* the output is kept whatever the answer, because a wrong status change has no other fix. • *Effort:* counting a sample period of units' records. |
+| Item 34 — How long does rebuilding a timeline take today? | Epic 5 | 3 | 1 | 3 | 1.00 | • *Stake:* gives 5.V1 its baseline. • *Doubt:* the product owner has described the slow rebuilding. • *Effort:* a timed reconstruction of one past event. |
 | Item 27 — Can watch officers tell why a report was invalidated? | Epic 21 | 2 | 2 | 5 | 0.80 | • *Stake:* Epic 21 is deleted if they can. Tests A25. • *Doubt:* A25's uncertainty. • *Effort:* waits for Epic 11 to go live. |
 
 ---
@@ -74,9 +74,9 @@ Whether reporters record, hold, submit, invalidate and correct status changes th
 
 **To find out** before Epic 10 is built, we take the reports units sent by email, chat or phone over the sample period, from the units' own records. We count those with a status their reportable doesn't allow or a time of incident after the report was sent, and those later put right because their reportable, status or time of incident was wrong, each as a share of all reports.
 
-**We'll know** when some are found. The share put right is the baseline for 10.V2.
+**We'll know** when some are found. The share put right is the baseline for 10.V1.
 
-**If not** keep the output, which recording a status change needs anyway, and drop 10.V2.
+**If not** keep the output, which recording a status change needs anyway, and drop 10.V1.
 
 ---
 
@@ -116,7 +116,7 @@ Whether reporters record, hold, submit, invalidate and correct status changes th
 
 **To find out** before Epic 7 is built, we count the reports units sent over the sample period that were later reversed as false positives, from the units' own records, and ask watch officers how often they acted on one.
 
-**We'll know** when some were reversed, or watch officers acted on some. The share reversed is the baseline for 7.V2.
+**We'll know** when some were reversed, or watch officers acted on some. The share reversed is the baseline for 7.V1.
 
 **If not** ask the product owner whether reporters should submit a status change as they record it, without a draft, and rewrite Epic 7.
 
@@ -144,7 +144,7 @@ Whether reporters record, hold, submit, invalidate and correct status changes th
 
 **To find out** before Epic 1 is built, we shadow reporters at several units during status changes, and record how many recipients and channels they send each status to, and the time from the incident to the last copy sent.
 
-**We'll know** when they send the same status to more than one recipient or channel. The counts and times are the baselines for 1.V2 and 1.V3.
+**We'll know** when they send the same status to more than one recipient or channel. The counts and times are the baselines for 1.V1 and 1.V2.
 
 **If not** ask the product owner whether one published dataset is still worth it for subscribers alone, and rewrite Epic 1's user outcome.
 
@@ -214,9 +214,9 @@ Whether reporters record, hold, submit, invalidate and correct status changes th
 
 **To find out** before Epic 11 is built, we take the reports units sent over the sample period, from the units' own records, and count those that were wrong in one of these ways, and the messages that told subscribers to ignore them.
 
-**We'll know** when some are found. The count of messages is the baseline for 11.V2.
+**We'll know** when some are found. The count of messages is the baseline for 11.V1.
 
-**If not** keep the output, because a wrong status change has no other fix, and drop 11.V2.
+**If not** keep the output, because a wrong status change has no other fix, and drop 11.V1.
 
 ---
 
@@ -242,7 +242,7 @@ Whether reporters record, hold, submit, invalidate and correct status changes th
 
 **To find out** before Epic 8 is built, we count the follow-up messages units sent over the sample period that correct an earlier report, and ask watch officers whether they missed a correction or acted on the wrong version.
 
-**We'll know** when some are found. The count is the baseline for 8.V2.
+**We'll know** when some are found. The count is the baseline for 8.V1.
 
 **If not** ask the product owner whether corrections are rare enough to leave to invalidation and a new report (see Epic 11), and delete Epic 8 if they are.
 
@@ -256,7 +256,7 @@ Whether reporters record, hold, submit, invalidate and correct status changes th
 
 **To find out** once Item 15 has named the systems that report their own status, we time their reporters recording a status change by hand.
 
-**We'll know** when the product owner judges the time a large enough part of the timing standard to cut. The time is the baseline for 20.V2.
+**We'll know** when the product owner judges the time a large enough part of the timing standard to cut. The time is the baseline for 20.V1.
 
 **If not** delete Epic 20.
 
@@ -298,7 +298,7 @@ Whether reporters record, hold, submit, invalidate and correct status changes th
 
 **To find out** once Epic 1 is live, we count the status reasons in the published dataset over the sample period that refer to another reportable's change, and ask reporters how they tell subscribers that changes are connected.
 
-**We'll know** when some do, or reporters phone to explain. The count is the baseline for 19.V2.
+**We'll know** when some do, or reporters phone to explain. The count is the baseline for 19.V1.
 
 **If not** delete Epic 19.
 
@@ -340,7 +340,7 @@ Whether reporters record, hold, submit, invalidate and correct status changes th
 
 **To find out** once Epic 7 is live, we count the product team's requests for help with a locked field over the sample period, and ask reporters whether they submitted a draft they knew was wrong because they could not change it.
 
-**We'll know** when some are found. The count of requests is the baseline for 18.V2.
+**We'll know** when some are found. The count of requests is the baseline for 18.V1.
 
 **If not** delete Epic 18.
 
@@ -382,7 +382,7 @@ Whether reporters record, hold, submit, invalidate and correct status changes th
 
 **To find out** once Epic 1 is live, we count over the sample period the calls reporters make to commands to check that a report went through, and the reports in the published dataset submitted twice for the same reportable, status and time of incident.
 
-**We'll know** when some are found. The counts are the baselines for 13.V2.
+**We'll know** when some are found. The counts are the baselines for 13.V1.
 
 **If not** delete Epic 13.
 
@@ -424,7 +424,7 @@ Whether reporters record, hold, submit, invalidate and correct status changes th
 
 **To find out** once Epic 11 is live, we count over the sample period the calls and messages that units which invalidated a report got asking about it.
 
-**We'll know** when some are found. The count is the baseline for 21.V2.
+**We'll know** when some are found. The count is the baseline for 21.V1.
 
 **If not** delete Epic 21.
 
@@ -458,7 +458,7 @@ Whether subscribers need the trust that unit permission and classification give,
 
 **To find out** before Epic 6 is built, we ask watch officers whether they would act on a status without knowing who may submit it, and the owners of the shared identity service how many users it permits for more than one unit.
 
-**We'll know** when watch officers say they would not, and some users are permitted for more than one unit. Those users are the baseline for 6.V2.
+**We'll know** when watch officers say they would not, and some users are permitted for more than one unit. Those users are the baseline for 6.V1.
 
 **If not** ask the product owner whether any check is needed beyond the identity service's own.
 
@@ -486,7 +486,7 @@ Whether subscribers need the trust that unit permission and classification give,
 
 **To find out** before Epic 9 is built, we ask reporters at units whose reportables have more than one classification which reportables they report outside their normal channels because of their classification.
 
-**We'll know** when some are. Those reportables are the baseline for 9.V2.
+**We'll know** when some are. Those reportables are the baseline for 9.V1.
 
 **If not** ask the product owner whether Epic 9 is still needed.
 
@@ -548,7 +548,7 @@ Whether watch officers' after-action reviews need what the history epics give.
 
 **To find out** before Epic 5 is built, a watch officer reconstructs the status timeline of one past event, chosen by watch officers, from email, chat and spreadsheets while we time it, and we note what they could not find.
 
-**We'll know** when watch officers say the time or the gaps hold up their after-action reviews. The time and gaps are the baseline for 5.V2.
+**We'll know** when watch officers say the time or the gaps hold up their after-action reviews. The time and gaps are the baseline for 5.V1.
 
 **If not** ask watch officers whether the history is still worth building for trends alone.
 
@@ -604,7 +604,7 @@ Whether watch officers' after-action reviews need what the history epics give.
 
 **To find out** we time a watch officer copying one event's reports into an after-action review, and count the copying mistakes.
 
-**We'll know** when watch officers say the time or the mistakes hold up their reviews. The time is the baseline for 16.V2.
+**We'll know** when watch officers say the time or the mistakes hold up their reviews. The time is the baseline for 16.V1.
 
 **If not** delete Epic 16.
 

@@ -49,14 +49,17 @@ file:
    An epic we cannot measure is an epic we cannot validate, so we never ship
    one without these.
    - Between its validation cases and its items, an epic covers *Problem is
-     real*, *Output works* and *Outcome reached*, and each open assumption it
+     real* and *Outcome reached*, and each open assumption it
      names or that names it, with the assumption's ID as the signal (for
      example `A14`).
    - A case that can be measured before the epic's work starts is an item in
      backlog.md, not a validation case. That is usually *Problem is real*, and
      an assumption that the product owner, the platform owners or users can
-     answer. The epic keeps *Output works*, *Outcome reached*, and the
-     assumption cases that need the running product or the handover.
+     answer. The epic keeps *Outcome reached* and the assumption cases that
+     need the running product or the handover.
+   - Whether the output works is the test cases' job, never a validation
+     case's. A validation case asks whether the output changed what users
+     do.
    - *Given* is the data source or the baseline, and whose it is. *When* is
      how and when we measure: a count from the product's data, a check across
      the datasets, a question to named users or owners, or shadowing. *Then* is
@@ -68,8 +71,7 @@ file:
      asserts it. Otherwise *Given* names who supplies it, such as reporters,
      watch officers, the product owner or the platform owners.
    - An *Outcome reached* case compares with the baseline its *Problem is
-     real* item took ("The baseline from Item 4"). A failed *Output works*
-     case is a defect.
+     real* item took ("The baseline from Item 4").
    - Don't invent targets. A case compares with its baseline, or names the
      target ("the target the product owner sets", "the sample period").
 7. **Test cases.** A table with the columns `ID | State | Given | When | Then`.
@@ -291,7 +293,7 @@ no-go decision soonest.
    - Check every epic in spec.md and roadmap.md still has all seven parts, all
      four test states, a Reverted case for every state that can be undone, and
      exactly one problem and one user outcome. Check that its validation cases
-     and items cover the three signals and each assumption it must test, and
+     and items cover both signals and each assumption it must test, and
      that every measure they need is recorded by the product or supplied by
      someone the case or item names.
    - Check every open item has all five parts, and a priority row.

@@ -54,8 +54,7 @@ Status changes reach the command sooner, with fewer mistakes.
 
 | ID | Signal | Given | When | Then | If not |
 |---|---|---|---|---|---|
-| 20.V1 | Output works | The status changes each connected system reports, and the drafts made from them | After launch, at each release, we compare the two | Every reported change became one draft with the same reportable, status and time of incident | A defect: tell the product team which system's drafts are missing, and fix it |
-| 20.V2 | Outcome reached | Each connected system's time from incident to submission before it was connected, from the product's data | After launch, over the sample period, we compare it with the time after | The time falls for every connected system | Ask reporters what they still do by hand, and change the epic |
+| 20.V1 | Outcome reached | Each connected system's time from incident to submission before it was connected, from the product's data | After launch, over the sample period, we compare it with the time after | The time falls for every connected system | Ask reporters what they still do by hand, and change the epic |
 
 Measured before work starts, as items in [backlog.md](backlog.md): Item 14 (Problem is real), Item 15 (A12), Item 16 (A34).
 
@@ -92,8 +91,7 @@ Subscribers see which degradations share a cause, and act on the incident rather
 
 | ID | Signal | Given | When | Then | If not |
 |---|---|---|---|---|---|
-| 19.V1 | Output works | Every link in the published dataset | After launch, at each release, we check what each one points to | Every link points to a submitted status change of the same unit | A defect: add the missing test case and fix it |
-| 19.V2 | Outcome reached | The baseline from Item 17 | After launch, over the sample period, we count the status reasons that refer to another reportable's change, and ask reporters again | Fewer status reasons explain a connection, and reporters no longer phone to explain one | Ask reporters why, and change the epic |
+| 19.V1 | Outcome reached | The baseline from Item 17 | After launch, over the sample period, we count the status reasons that refer to another reportable's change, and ask reporters again | Fewer status reasons explain a connection, and reporters no longer phone to explain one | Ask reporters why, and change the epic |
 
 Measured before work starts, as items in [backlog.md](backlog.md): Item 17 (Problem is real), Item 18 (A11), Item 19 (A24).
 
@@ -131,8 +129,7 @@ Wrong status changes are fixed before they are submitted, so fewer mistakes reac
 
 | ID | Signal | Given | When | Then | If not |
 |---|---|---|---|---|---|
-| 18.V1 | Output works | A test draft on each release | At each release, we try to change its reportable, status and time of incident | Every attempt shows the guidance, and is recorded (see case 18.1) | A defect: add the missing test case and fix it |
-| 18.V2 | Outcome reached | The baseline from Item 20 | After launch, over the sample period, we count the times the guidance was followed by a dismissal, and the requests for help with a locked field | Reporters dismiss and re-record after the guidance, and requests for help fall below the baseline | Ask reporters what was unclear, and change the guidance |
+| 18.V1 | Outcome reached | The baseline from Item 20 | After launch, over the sample period, we count the times the guidance was followed by a dismissal, and the requests for help with a locked field | Reporters dismiss and re-record after the guidance, and requests for help fall below the baseline | Ask reporters what was unclear, and change the guidance |
 
 Measured before work starts, as items in [backlog.md](backlog.md): Item 20 (Problem is real).
 
@@ -168,8 +165,7 @@ More reports reach the command with tactical control within the timing standard.
 
 | ID | Signal | Given | When | Then | If not |
 |---|---|---|---|---|---|
-| 17.V1 | Output works | A test draft on each release | At each release, we compare the elapsed time it shows with the product's clock, and again after time passes | They match, without a page reload | A defect: add the missing test case and fix it |
-| 17.V2 | Outcome reached | Each reportable's timing standard, from the product owner, and the share of reports that missed it over the sample period before launch, from the product's data | After launch, over the sample period, we compare each report's submission time with its time of incident | A smaller share of reports misses its timing standard | Ask reporters why they still miss it, and change the epic |
+| 17.V1 | Outcome reached | Each reportable's timing standard, from the product owner, and the share of reports that missed it over the sample period before launch, from the product's data | After launch, over the sample period, we compare each report's submission time with its time of incident | A smaller share of reports misses its timing standard | Ask reporters why they still miss it, and change the epic |
 
 Measured before work starts, as items in [backlog.md](backlog.md): Item 21 (Problem is real), Item 22 (A10).
 
@@ -205,8 +201,7 @@ Fewer confirmation calls and duplicate reports, so subscribers see each change o
 
 | ID | Signal | Given | When | Then | If not |
 |---|---|---|---|---|---|
-| 13.V1 | Output works | Every submitted report, and the published dataset | After launch, at each release, we compare each report's publishing state with the dataset | Every state matches the dataset | A defect: add the missing test case and fix it |
-| 13.V2 | Outcome reached | The baseline from Item 23 | After launch, over the sample period, we count the same again | Both counts fall below the baseline | Ask reporters why they still check, and change the epic |
+| 13.V1 | Outcome reached | The baseline from Item 23 | After launch, over the sample period, we count the same again | Both counts fall below the baseline | Ask reporters why they still check, and change the epic |
 
 Measured before work starts, as items in [backlog.md](backlog.md): Item 23 (Problem is real), Item 24 (A14).
 
@@ -243,9 +238,8 @@ A publishing fault doesn't stop a status change reaching the command, and it is 
 
 | ID | Signal | Given | When | Then | If not |
 |---|---|---|---|---|---|
-| 14.V1 | Output works | The private and published datasets, and the notifications sent to the product team | After launch, at each release, we compare them | Every submitted report reached the published dataset exactly once, or the product team was notified | A defect: tell subscribers which reports are missing, and fix it |
-| 14.V2 | Outcome reached | The published dataset and reporters | After launch, over the sample period, we count the reports submitted twice for the same status change, and ask reporters whether they sent a report another way because publishing failed | None was re-submitted or sent another way because publishing failed | Ask reporters why, and change the epic |
-| 14.V3 | A33 | A publishing fault staged during the handover period | The product team fixes it from the notification's steps, with Warp Core's own tools | They fix it without code or Rise8. Close A33 as confirmed | Close A33 as disproved, and name who fixes publishing faults after handoff (see Epic 26) |
+| 14.V1 | Outcome reached | The published dataset and reporters | After launch, over the sample period, we count the reports submitted twice for the same status change, and ask reporters whether they sent a report another way because publishing failed | None was re-submitted or sent another way because publishing failed | Ask reporters why, and change the epic |
+| 14.V2 | A33 | A publishing fault staged during the handover period | The product team fixes it from the notification's steps, with Warp Core's own tools | They fix it without code or Rise8. Close A33 as confirmed | Close A33 as disproved, and name who fixes publishing faults after handoff (see Epic 26) |
 
 Measured before work starts, as items in [backlog.md](backlog.md): Item 25 (Problem is real), Item 24 (A14).
 
@@ -283,8 +277,7 @@ Subscribers know at once whether to wait for a replacement report, and the reaso
 
 | ID | Signal | Given | When | Then | If not |
 |---|---|---|---|---|---|
-| 21.V1 | Output works | Every invalid version in the published dataset | After launch, at each release, we check it | Every one has a reason | A defect: add the missing test case and fix it |
-| 21.V2 | Outcome reached | The baseline from Item 26 | After launch, over the sample period, we count the same again | Calls and messages about invalidated reports fall below the baseline | Ask subscribers what the reason leaves out, and change the epic |
+| 21.V1 | Outcome reached | The baseline from Item 26 | After launch, over the sample period, we count the same again | Calls and messages about invalidated reports fall below the baseline | Ask subscribers what the reason leaves out, and change the epic |
 
 Measured before work starts, as items in [backlog.md](backlog.md): Item 26 (Problem is real), Item 27 (A25).
 
@@ -328,10 +321,9 @@ Status changes still reach the command within the timing standard during an outa
 
 | ID | Signal | Given | When | Then | If not |
 |---|---|---|---|---|---|
-| 22.V1 | Output works | The changes made during each outage | After launch, after each outage, we check each change's last confirmed permission | Every change was made on a permission confirmed within the set time, and is recorded as made without a live check | A defect: tell the identity service's owners which changes were made, and fix it |
-| 22.V2 | Outcome reached | Reporters of the units that tried to change data during an outage | After launch, after each outage, we ask whether they sent any report by phone or email instead | None did because permissions could not be checked | Ask reporters why, and change the epic |
+| 22.V1 | Outcome reached | Reporters of the units that tried to change data during an outage | After launch, after each outage, we ask whether they sent any report by phone or email instead | None did because permissions could not be checked | Ask reporters why, and change the epic |
 
-Measured before work starts, as items in [backlog.md](backlog.md): Item 33 (Problem is real). A9 is measured once Epic 6 is live (6.V3).
+Measured before work starts, as items in [backlog.md](backlog.md): Item 33 (Problem is real). A9 is measured once Epic 6 is live (6.V2).
 
 **Test cases**
 
@@ -373,8 +365,7 @@ After-action reviews measure the timing standard against when the command could 
 
 | ID | Signal | Given | When | Then | If not |
 |---|---|---|---|---|---|
-| 15.V1 | Output works | Every published report in the history | After launch, at each release, we compare its publish time with the published dataset | Every publish time matches | A defect: warn watch officers not to rely on publish times until it is fixed |
-| 15.V2 | Outcome reached | The after-action reviews written after launch | Over the sample period, we read them | They cite publish times from the history | Ask watch officers what they used instead, and why |
+| 15.V1 | Outcome reached | The after-action reviews written after launch | Over the sample period, we read them | They cite publish times from the history | Ask watch officers what they used instead, and why |
 
 Measured before work starts, as items in [backlog.md](backlog.md): Item 36 (Problem is real), Item 37 (A3).
 
@@ -411,8 +402,7 @@ After-action reviews are faster and quote the record exactly.
 
 | ID | Signal | Given | When | Then | If not |
 |---|---|---|---|---|---|
-| 16.V1 | Output works | A test export of a unit's history for a date range | After launch, at each release, we compare it with the history for the same range | It holds exactly the reports in the range, with none missing or altered, and only the reportables the user is cleared to see | A defect: warn watch officers not to rely on exports until it is fixed |
-| 16.V2 | Outcome reached | The baseline from Item 38, Warp Core's record of exports, and the after-action reviews written after launch | Over the sample period, we count the exports and read the reviews | Reviews use exported histories instead of hand-copied ones | Ask watch officers why they still copy by hand, and change the epic |
+| 16.V1 | Outcome reached | The baseline from Item 38, Warp Core's record of exports, and the after-action reviews written after launch | Over the sample period, we count the exports and read the reviews | Reviews use exported histories instead of hand-copied ones | Ask watch officers why they still copy by hand, and change the epic |
 
 Measured before work starts, as items in [backlog.md](backlog.md): Item 38 (Problem is real).
 
@@ -455,8 +445,7 @@ The product keeps matching the units it serves after handoff, so the published d
 
 | ID | Signal | Given | When | Then | If not |
 |---|---|---|---|---|---|
-| 23.V1 | Output works | Every change saved in the form | After launch, at each release, we compare them with the unit pages | Every change is offered on its unit page, with no code change | A defect: add the missing test case and fix it |
-| 23.V2 | Outcome reached | The reportables added through the form | After launch, over the sample period, we ask reporters whether they reported any reportable outside the product because the product did not have it yet | None was | Ask the product team what slowed the change, and change the epic |
+| 23.V1 | Outcome reached | The reportables added through the form | After launch, over the sample period, we ask reporters whether they reported any reportable outside the product because the product did not have it yet | None was | Ask the product team what slowed the change, and change the epic |
 
 Measured before work starts, as items in [backlog.md](backlog.md): Item 39 (Problem is real), Item 40 (A29), Item 41 (A30).
 
@@ -496,10 +485,9 @@ Problems reach the product team after handoff, instead of being lost or reaching
 
 | ID | Signal | Given | When | Then | If not |
 |---|---|---|---|---|---|
-| 24.V1 | Problem is real | Rise8 and the program office, after handoff | Over the sample period, we count the calls and messages about the product that reach them instead of the product team | Some do. The count is the baseline for 24.V3 | Delete the epic |
-| 24.V2 | Output works | Every problem reported, and the notifications sent | After launch, at each release, we compare them | Every problem reached the product team with its unit, page, reporter and time | A defect: add the missing test case and fix it |
-| 24.V3 | Outcome reached | The baseline from 24.V1 | After launch, over the sample period, we count the problems reported through the product and the calls and messages that reach Rise8 or the program office, and ask reporters how many status reports went by phone or email because the product went wrong | Problems arrive through the product, calls and messages fall below the baseline, and fewer reports go by phone or email | Ask reporters why they didn't use the form, and change the epic |
-| 24.V4 | A32 | Reporters at each unit, after handoff | We ask who runs the product and how to reach them | They name the product team and how to reach it. Close A32 as confirmed, and rescore the epic | Close A32 as disproved, and rescore the epic |
+| 24.V1 | Problem is real | Rise8 and the program office, after handoff | Over the sample period, we count the calls and messages about the product that reach them instead of the product team | Some do. The count is the baseline for 24.V2 | Delete the epic |
+| 24.V2 | Outcome reached | The baseline from 24.V1 | After launch, over the sample period, we count the problems reported through the product and the calls and messages that reach Rise8 or the program office, and ask reporters how many status reports went by phone or email because the product went wrong | Problems arrive through the product, calls and messages fall below the baseline, and fewer reports go by phone or email | Ask reporters why they didn't use the form, and change the epic |
+| 24.V3 | A32 | Reporters at each unit, after handoff | We ask who runs the product and how to reach them | They name the product team and how to reach it. Close A32 as confirmed, and rescore the epic | Close A32 as disproved, and rescore the epic |
 
 Nothing is measured before work starts: every case above needs the product handed over.
 
@@ -537,9 +525,8 @@ Commands keep one reliable source of unit status across the handoff and after it
 
 | ID | Signal | Given | When | Then | If not |
 |---|---|---|---|---|---|
-| 25.V1 | Output works | The published dataset's fields at launch | After launch, at each change that goes live, we compare its fields with them | No field was removed, renamed or changed in type | A defect: tell subscribers' development teams which field changed, and restore it |
-| 25.V2 | Outcome reached | Subscribers' development teams | After launch, after each change that goes live, we ask whether their products lost unit status | None did | Ask them what broke, and change the epic |
-| 25.V3 | A31 | The product team's changes during the handover period | We review each one in Warp Core's change history | None removed, renamed or changed the type of a field in the published dataset. Close A31 as confirmed, and rescore the epic | Close A31 as disproved, and rescore the epic |
+| 25.V1 | Outcome reached | Subscribers' development teams | After launch, after each change that goes live, we ask whether their products lost unit status | None did | Ask them what broke, and change the epic |
+| 25.V2 | A31 | The product team's changes during the handover period | We review each one in Warp Core's change history | None removed, renamed or changed the type of a field in the published dataset. Close A31 as confirmed, and rescore the epic | Close A31 as disproved, and rescore the epic |
 
 Measured before work starts, as items in [backlog.md](backlog.md): Item 42 (Problem is real).
 
@@ -580,11 +567,10 @@ The product outlives Rise8's part in it. Units keep publishing once, and command
 | ID | Signal | Given | When | Then | If not |
 |---|---|---|---|---|---|
 | 26.V1 | Problem is real | The problems reported during the handover period (see Epic 24) | We count those the product team could not fix without Rise8, and why (see case 26.4) | Some needed Rise8 | Shorten the handover period, and rescore the epic |
-| 26.V2 | Output works | The triage guide, the escalation list, and every kind of problem reported | At handoff, we compare them | Every kind of problem has an entry in the triage guide, and everything the product team cannot fix has a named owner | Add the missing entries and owners before the handover period ends |
-| 26.V3 | Outcome reached | Each problem's reported and fixed times (see Epic 24), and reporters' count of reports sent by phone or email because the product went wrong, before handoff | After handoff, over the sample period, we measure both again | The time from reported to fixed stays within the target the product owner sets, and reports by phone or email do not rise | Extend the handover period for the kinds of problem that miss the target |
-| 26.V4 | A35 | The fixes recorded during the handover period (see case 26.4) | At the end of the handover period, we check each kind of problem | The product team fixed every kind on its own at least once. Close A35 as confirmed | Close A35 as disproved, and extend the handover period or name an owner for the kinds they cannot fix |
-| 26.V5 | A29 | The product team, during the handover period | They make one change in each part of the product the map shows, alone, with Warp Core's low-code tools and their own permissions | Every change is made without code or help. Close A29 as confirmed | Close A29 as disproved, and add the missing permissions to their access or name an owner in the escalation list |
-| 26.V6 | A33 | A publishing fault staged during the handover period | The product team fixes it from the notification's steps, with Warp Core's own tools | They fix it without code or Rise8. Close A33 as confirmed | Close A33 as disproved, and name who fixes publishing faults in the escalation list |
+| 26.V2 | Outcome reached | Each problem's reported and fixed times (see Epic 24), and reporters' count of reports sent by phone or email because the product went wrong, before handoff | After handoff, over the sample period, we measure both again | The time from reported to fixed stays within the target the product owner sets, and reports by phone or email do not rise | Extend the handover period for the kinds of problem that miss the target |
+| 26.V3 | A35 | The fixes recorded during the handover period (see case 26.4) | At the end of the handover period, we check each kind of problem | The product team fixed every kind on its own at least once. Close A35 as confirmed | Close A35 as disproved, and extend the handover period or name an owner for the kinds they cannot fix |
+| 26.V4 | A29 | The product team, during the handover period | They make one change in each part of the product the map shows, alone, with Warp Core's low-code tools and their own permissions | Every change is made without code or help. Close A29 as confirmed | Close A29 as disproved, and add the missing permissions to their access or name an owner in the escalation list |
+| 26.V5 | A33 | A publishing fault staged during the handover period | The product team fixes it from the notification's steps, with Warp Core's own tools | They fix it without code or Rise8. Close A33 as confirmed | Close A33 as disproved, and name who fixes publishing faults in the escalation list |
 
 Measured before work starts, as items in [backlog.md](backlog.md): Item 43 (A36), Item 41 (A30).
 
