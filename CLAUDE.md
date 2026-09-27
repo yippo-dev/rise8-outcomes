@@ -4,30 +4,32 @@ Rise8 is building a product in which Combat Forces Command (CFC) units publish
 their OPSCAP and SYSCAP status once. Commands such as the Combined Space
 Operations Center (CSpOC) and the National Space Defense Center (NSDC), and
 other stakeholders such as HQ, read the published dataset in their own
-products. The user stories in spec.md come first. Code follows them.
+products. The epics in spec.md come first. Code follows them.
 
 ## Where things go
 
 | file | holds |
 |---|---|
-| [spec.md](spec.md) | users, glossary, and the planned stories with their test cases. Read it first |
-| [backlog.md](backlog.md) | stories we may build later, in the same format, ranked by score. Not planned, and not tested |
-| [assumptions.md](assumptions.md) | the assumptions and risks that backlog stories address, scored by priority, and how each one was closed |
+| [spec.md](spec.md) | users, glossary, and the planned epics with their test cases. Read it first |
+| [roadmap.md](roadmap.md) | epics we may build later, in the same format, ranked by score. Not planned, and not tested |
+| [backlog.md](backlog.md) | items: the work that settles, before an epic's work starts, whether its problem is real, whether it can be built and what it must do. Ranked by how fast each settles its epic |
+| [assumptions.md](assumptions.md) | the assumptions and risks that items or epics' validation cases test, scored by priority, and how each one was closed |
 | README.md | how a person sets up and runs the repo, once there is code |
-| CLAUDE.md | how we write stories, code and tests (this file) |
+| CLAUDE.md | how we write epics, items, code and tests (this file) |
 
-A story lives in exactly one of spec.md or backlog.md. An unconfirmed belief
-goes in assumptions.md only when a backlog story addresses its risk, never in a
-story.
+An epic lives in exactly one of spec.md or roadmap.md. An unconfirmed belief
+goes in assumptions.md only when an item or a validation case tests it, never
+in an epic.
 
 Say each thing once, in the file that owns it. Define a term in the spec.md
 glossary and nowhere else. Never copy a number that the code or its fixtures
 decide into spec.md or the README. A test works it out instead.
 
-## Story format
+## Epic format
 
-Every story has these parts, in this order, under its own `## Story N — <title>`
-heading (`## Backlog N — <title>` in backlog.md, with case IDs such as `B1.3`):
+Every epic has these parts, in this order, under its own `## Epic N — <title>`
+heading, with case IDs such as `7.3`. Epic numbers are never reused, in either
+file:
 
 1. **As a / I want / so that**, in one sentence.
 2. **Problem.** The specific pain point, frustration or friction the user has.
@@ -42,53 +44,96 @@ heading (`## Backlog N — <title>` in backlog.md, with case IDs such as `B1.3`)
    outcome. How does it help CFC, CSpOC, NSDC or Rise8 succeed?
 6. **Validation signal.** How we will measure that we are on the right track,
    as a table of validation cases with the columns
-   `ID | Signal | Given | When | Then | If not` and IDs such as `7.V1`
-   (`B7.V1` in backlog.md). A story we cannot measure is a story we cannot
-   validate, so we never ship one without these cases.
-   - Give at least one case each for *Problem is real*, *Output works* and
-     *Outcome reached*. Give one more for each open assumption that the story
-     names or that names the story, and for each closed one whose disposition
-     says this story tests it, with the assumption's ID as the signal (for
+   `ID | Signal | Given | When | Then | If not` and IDs such as `7.V1`,
+   followed by one line naming the backlog items measured before work starts.
+   An epic we cannot measure is an epic we cannot validate, so we never ship
+   one without these.
+   - Between its validation cases and its items, an epic covers *Problem is
+     real*, *Output works* and *Outcome reached*, and each open assumption it
+     names or that names it, with the assumption's ID as the signal (for
      example `A14`).
+   - A case that can be measured before the epic's work starts is an item in
+     backlog.md, not a validation case. That is usually *Problem is real*, and
+     an assumption that the product owner, the platform owners or users can
+     answer. The epic keeps *Output works*, *Outcome reached*, and the
+     assumption cases that need the running product or the handover.
    - *Given* is the data source or the baseline, and whose it is. *When* is
      how and when we measure: a count from the product's data, a check across
      the datasets, a question to named users or owners, or shadowing. *Then* is
      the observable result that confirms the signal, or the assumption.
-     *If not* is what we do when it doesn't: delete or rewrite the story,
-     rescore it, close the assumption, or add a backlog story.
+     *If not* is what we do when it doesn't: delete or rewrite the epic,
+     rescore it, close the assumption, or add an epic to the roadmap.
    - Every measure must exist by the time we need it. When it comes from the
-     product's own data, the story's Output records that data and a test case
+     product's own data, the epic's Output records that data and a test case
      asserts it. Otherwise *Given* names who supplies it, such as reporters,
      watch officers, the product owner or the platform owners.
-   - A *Problem is real* case is measured before the story is planned, where
-     it can be. Its result is the baseline for the *Outcome reached* case,
-     which is measured again after launch. A failed *Output works* case is a
-     defect.
+   - An *Outcome reached* case compares with the baseline its *Problem is
+     real* item took ("The baseline from Item 4"). A failed *Output works*
+     case is a defect.
    - Don't invent targets. A case compares with its baseline, or names the
      target ("the target the product owner sets", "the sample period").
 7. **Test cases.** A table with the columns `ID | State | Given | When | Then`.
    Cover at least one **Success**, **Failure**, **Empty** and **In progress**
-   case. When the story has a state the user can undo, such as a draft that is
+   case. When the epic has a state the user can undo, such as a draft that is
    dismissed, a subscription that is removed or a status that returns to FMC,
    also cover a **Reverted** case: *Then* shows what is left once it is undone.
    Give the inputs in *Given* and the observable output in *Then*.
 
-**Group stories by theme.** spec.md and backlog.md group their stories under
-the same `# <theme>` headings, each with a one-line intro. Within a theme,
-stories follow the order the user meets them, so their numbers are not in
-sequence. A theme with no stories in a file is left out of that file.
+**Group epics by theme.** spec.md, roadmap.md and backlog.md group their
+epics and items under the same `# <theme>` headings, each with a one-line
+intro. Within a theme, epics follow the order the user meets them, so their
+numbers are not in sequence, and items follow their epics. A theme with nothing
+in a file is left out of that file.
 
-**One story, one outcome.** A story has one user, one problem and one user
+**One epic, one outcome.** An epic has one user, one problem and one user
 outcome. If its output solves a second problem, or its user outcome has a
 second change in behaviour, or it serves a second kind of user, split it into
-its own story. Put the new story at the end of its theme with the next number,
-so the numbers of existing stories never change, and link the two with "see
-Story N".
+its own epic. Give the new epic the next unused number, put it at the end of
+its theme, and link the two with "see Epic N".
+
+## Backlog item format
+
+An item is one piece of work that settles something about one epic, or about
+several that share the same question, before its work starts. Every item
+proves something about that epic's value to the unit reporter or the watch
+officer. Each has these parts, in this order, under its own `## Item N —
+<question>` heading. Item numbers are never reused:
+
+1. A line with **Epic** (the epic's number and title), **Kind**, **For** (unit
+   reporter or watch officer) and **Tests** (*Problem is real*, or the
+   assumption's ID), separated by `·`.
+2. **We believe.** The problem or the assumption, as a statement of what we
+   currently take as true.
+3. **To find out.** Who we ask, count or watch, from what source, and when,
+   such as "before Epic 7 is built" or "once Epic 1 is live".
+4. **We'll know.** The observable result that confirms it, and what that
+   closes. A *Problem is real* item names the validation case its result is the
+   baseline for.
+5. **If not.** What we do to the epic: delete it, rewrite it, rescore it, or
+   ask the product owner whether it is still needed.
+
+Kinds:
+
+- **Value.** Whether the epic's problem is real, measured against today's
+  reporting.
+- **Feasibility.** Whether the epic can be built and kept working, asked of the
+  platform owners, the owners of the shared identity service or the product
+  team.
+- **Requirement.** What the epic must do, asked of the product owner or read
+  from the governing reporting instruction.
+- **Delivery.** One slice of a spec.md epic that we build: *We ship* what, and
+  *Covers* which of its test cases, instead of parts 2–5. Added when work on
+  the epic starts.
+
+When an item is done, record its result where it belongs: close its
+assumption, rescore its epic, and keep a baseline where its validation case
+names. Then move the item to a `## Done` table at the end of backlog.md with the
+columns `Item | Date done | Result`, most recent first.
 
 ## Jira formatting
 
-The user pastes one story at a time into a Jira Cloud text field. Keep to the
-markdown that Jira's editor converts on paste:
+The user pastes one epic or item at a time into a Jira Cloud text field. Keep
+to the markdown that Jira's editor converts on paste:
 
 - `#`, `##` and `###` headings, `**bold**`, `*italic*`, `` `code` ``, bullet and
   numbered lists, `---` rules, and simple pipe tables.
@@ -97,64 +142,63 @@ markdown that Jira's editor converts on paste:
 - Keep every table row on one line. A line break ends the row, so the table
   breaks in the markdown preview. To list several points in one cell, start
   each with `•` on the same line.
-- Each story must read on its own, starting from its `##` heading. A story may
-  point at another one ("see Story 7") but never depends on text outside it.
+- Each epic or item must read on its own, starting from its `##` heading. It
+  may point at another one ("see Epic 7", "Item 15") but never depends on text
+  outside it.
 
 ## Writing rules
 
-- **Keep it unclassified.** In stories, code, fixtures and commits, use generic
-  unit and system names ("Unit A", "System 1"). Never write real unit
+- **Keep it unclassified.** In epics, items, code, fixtures and commits, use
+  generic unit and system names ("Unit A", "System 1"). Never write real unit
   designators, system names, locations, frequencies, vulnerabilities or real
   status data.
 - **Keep classified values out of the repo.** The criteria for each status
   level and which command has tactical control of a unit are classified. The
   product needs neither: the reporter applies the criteria, and subscribers
   read the published dataset. Tests and fixtures use placeholder values.
-- **Write stories only for work we do.** Subscribers' own development teams
+- **Write epics only for work we do.** Subscribers' own development teams
   build their dashboards and products on the published dataset. A problem they
-  solve with their own tools gets no story here, even when the problem is real.
+  solve with their own tools gets no epic here, even when the problem is real.
   Say so once, under **What subscribers build** in spec.md.
 - **Don't invent numbers.** Time limits and targets come from the governing
   reporting instruction or from the product owner. Until one is known, name it
   (for example "the timing standard").
-- **Tie every assumption to the backlog.** A problem we believe but haven't
-  confirmed with users gets a *Problem is real* signal that would prove or
-  disprove it. Any other unconfirmed belief gets a row in assumptions.md only
-  when the product team can do something worth doing about its risk. That
-  action is a backlog story, and the row names it. A belief with no such
-  action gets no row: it is a question for the product owner, or a
-  validation case of the story that rests on it tests it.
+- **Tie every assumption to the work that tests it.** A problem we believe but
+  haven't confirmed with users gets a *Problem is real* item that would prove
+  or disprove it. Any other unconfirmed belief gets a row in assumptions.md
+  when an item or a validation case would settle it, including a question for
+  the product owner, which is a Requirement item. A belief nothing we do would
+  settle gets no row.
 
 ## Assumptions format
 
 assumptions.md has one table per theme under its own `## <theme>` heading,
-then a `## Closed` table. The themes are backlog.md's, and a row sits under the
-theme of the story that addresses it. Every table has the columns `ID | Date
+then a `## Closed` table. The themes are spec.md's, and a row sits under the
+theme of the epic whose risk it carries. Every table has the columns `ID | Date
 opened | Assumption | Risk | Addressed by | Severity | Uncertainty | Priority |
 Date closed | Disposition`. The file's header defines each column.
 
 - Write the assumption as a statement of what we currently take as true, not as
   a question, and the risk as what goes wrong if it is false.
-- *Addressed by* names the backlog story that would reduce the risk, or tests
-  whether it is real, and in brackets the validation case that tests the
-  assumption (for example "Backlog 5 (B5.V4)"). That story's priority notes
-  name the assumption back. Once the story is planned, the column names the
-  spec.md story and case it became.
+- *Addressed by* names the item that tests it, with its epic in brackets (for
+  example "Item 24 (Epics 13, 14)"), or, when the test needs the running
+  product, the epic and validation case (for example "Epic 6 (6.V3)"). That
+  item or epic names the assumption back.
 - Priority is Severity × Uncertainty. Sort each theme's table by priority,
   highest first. Ties go to the higher severity, then the older date.
 - Never delete a row. Close it with the date and a disposition that says who
   settled it and where the answer went, and move it to the Closed table, most
   recently closed first.
 - IDs (`A1`, `A2`, …) are never reused or renumbered, so the tables' order and
-  the IDs differ. Point at an assumption by ID ("see A3") from a story.
+  the IDs differ. Point at an assumption by ID ("see A3") from an epic or item.
 
-## Backlog priority format
+## Roadmap priority format
 
-backlog.md opens with a `## Priority` table that ranks every backlog story,
-with the columns `Story | Value | Confidence | Complexity | Score | Notes`.
+roadmap.md opens with a `## Priority` table that ranks every roadmap epic,
+with the columns `Epic | Value | Confidence | Complexity | Score | Notes`.
 Notes are three `•` points on one line, *Value*, *Confidence* and
 *Complexity*, that justify the row's numbers.
-The stories themselves stay grouped by theme, in the order the user meets them,
+The epics themselves stay grouped by theme, in the order the user meets them,
 so the table is the only place the ranking lives.
 
 - **Value (1–5).** Reach and impact together: how many users it helps, how
@@ -163,79 +207,108 @@ so the table is the only place the ranking lives.
 - **Confidence (50%, 80% or 100%).** How sure we are of the Value and
   Complexity. 100% when users or the product owner have confirmed the problem
   and the platform owners the approach, 80% with indirect evidence such as
-  usage data or platform documentation, 50% when it is only our belief.
+  usage data or platform documentation, 50% when it is only our belief. It
+  rises as the epic's items are done.
 - **Complexity (1–5).** How hard or risky it is to build, including how much
-  rests on open assumptions or on work in another backlog story.
+  rests on open assumptions or on another epic.
 - **Score.** (Value × Confidence) ÷ Complexity, to two decimal places.
 - Sort by score, highest first. Ties go to the higher value, then the lower
   complexity.
-- Each bullet is a sentence or two, and names the open assumptions and backlog
-  stories its number depends on. The *Value* bullet names every open
-  assumption the story addresses.
-- Scores are our judgement, not measurements. Rescore a row when its
-  *Problem is real* or assumption validation case is measured, when an
-  assumption it depends on closes, or when a story it depends on is planned,
-  and re-sort. A *Problem is real* case that fails deletes the story.
+- Each bullet is a sentence or two, and names the open assumptions and epics
+  its number depends on. The *Value* bullet names every open assumption the
+  epic addresses.
+- Scores are our judgement, not measurements. Rescore a row when one of its
+  items is done, when an assumption it depends on closes, or when an epic it
+  depends on is planned, and re-sort. A *Problem is real* item that fails
+  deletes the epic.
+
+## Backlog priority format
+
+backlog.md opens with a `## Priority` table that ranks every open item except
+Delivery items, with the columns `Item | Epic | Stake | Doubt | Effort | Score
+| Notes`. Notes are three `•` points on one line, *Stake*, *Doubt* and
+*Effort*, that justify the row's numbers. The table is the only place the
+ranking lives. The point is to work first on whatever settles an epic's go or
+no-go decision soonest.
+
+- **Stake (1–5).** How much of the epic's value rides on the answer: the
+  epic's Value when the answer could delete or rewrite it, less when it
+  changes only part of it. A spec.md epic has no Value row, so judge it the
+  same way.
+- **Doubt (1–3).** How likely the answer is to change what we do. For an
+  assumption it is the assumption's Uncertainty. It is low when the epic is
+  kept whatever the answer.
+- **Effort (1–5).** How long and how many people it takes to get the answer.
+  It is 5 for an item that has to wait for another epic to go live.
+- **Score.** (Stake × Doubt) ÷ Effort, to two decimal places.
+- Sort by score, highest first. Ties go to the item that can delete its epic,
+  then the higher stake, then the lower effort.
+- Delivery items get no score. They follow in a `## Delivery order` table,
+  in the order of their epics in spec.md and their dependencies.
+- Rescore an item when an item it depends on is done or its epic is rescored.
 
 ## Workflow
 
-1. **spec.md → failing test → code.** If a request conflicts with the spec,
-   change the spec first. Build only stories in spec.md. To plan a backlog
-   story, start from the top of backlog.md's priority table unless the product
-   owner says otherwise. First measure its *Problem is real* and assumption
-   validation cases that can be measured before planning, and rescore it with
-   the results. Move the story to the end of its theme in spec.md as the next
-   `Story N`, renumber its test and validation cases, and delete its priority
-   row.
+1. **backlog.md → spec.md → failing test → code.** If a request conflicts with
+   the spec, change the spec first. Build only epics in spec.md. Work
+   backlog.md's items from the top of its priority table unless the product
+   owner says otherwise. Each done item rescores its epic in roadmap.md. Plan
+   the roadmap epic at the top of roadmap.md's table once its Value and
+   Feasibility items are done: move it to the end of its theme in spec.md,
+   keep its number and case IDs, and delete its priority row. Then add its
+   Delivery items.
 2. **Watch each new test fail on its own assertion**, against a stub that
    returns a wrong answer. An import error or a missing file doesn't count. A
    test that passes against the stub asserts nothing.
 3. **Write the smallest code that passes.** Add no fields, options or sources
    that the spec doesn't ask for.
 4. **Verify it in the running product**, not only in the suite, before calling
-   a story done. A story is not done until the baseline of every one of its
-   validation cases has been taken, and every measure they need is recorded
-   in the running product.
+   an epic done. An epic is not done until every item it names is done, every
+   baseline its validation cases need has been taken, and every measure they
+   need is recorded in the running product.
 5. **Keep the full suite green before every commit.** Settle every failure:
    repair it, delete it (and say why), or mark it as an expected failure with a
    reason.
 6. **Measure each validation case after launch**, over its sample period, and
    act on the result where it changes something: close the assumption in
-   assumptions.md, rescore the backlog, or add or rewrite a story as its
-   *If not* says.
+   assumptions.md, rescore the roadmap and backlog, or add or rewrite an epic
+   as its *If not* says. An item that waits for this epic to go live becomes
+   workable now, so rescore it.
 7. **Update the README** only when something a person types or sees changes,
    and run every command you put in it.
-8. **Clean up every document before committing**: spec.md, backlog.md,
-   assumptions.md, README.md, this file, and the tests' names, docstrings and
-   comments.
+8. **Clean up every document before committing**: spec.md, roadmap.md,
+   backlog.md, assumptions.md, README.md, this file, and the tests' names,
+   docstrings and comments.
    - Grep all of them for the terms the change touched, and fix every sentence
      it made false.
    - Merge repeats, and cut history except the case that motivated a rule.
    - Reread assumptions.md. Close any row that has been confirmed, disproved or
-     withdrawn, and move the answer into the glossary or the story it affects.
-     Withdraw any row whose backlog story was deleted, unless another story
-     now addresses it.
+     withdrawn, and move the answer into the glossary or the epic it affects.
+     Withdraw any row whose item and epic were deleted, unless something else
+     now tests it.
      Rescore open rows the change affected, and re-sort. Do the same for
-     backlog.md's priority table.
-   - Check every story in spec.md and backlog.md still has all seven parts, all
+     roadmap.md's and backlog.md's priority tables.
+   - Check every epic in spec.md and roadmap.md still has all seven parts, all
      four test states, a Reverted case for every state that can be undone, and
-     exactly one problem and one user outcome. Check it has a validation case
-     for each of the three signals and for each assumption it must test, and
-     that every measure those cases need is recorded by the product or
-     supplied by someone the case names.
+     exactly one problem and one user outcome. Check that its validation cases
+     and items cover the three signals and each assumption it must test, and
+     that every measure they need is recorded by the product or supplied by
+     someone the case or item names.
+   - Check every open item has all five parts, and a priority row.
    - Delete tests that the change made redundant, or that no longer assert
      anything, and say why in the commit message.
-9. **Commit without being asked.** The message cites the story and test-case
-   IDs (for example "Story 1, cases 1.3–1.4") and says what is unfinished.
-   Never commit secrets, local environments or build output.
+9. **Commit without being asked.** The message cites the epic, item and
+   test-case IDs (for example "Epic 1, cases 1.3–1.4" or "Item 7") and says
+   what is unfinished. Never commit secrets, local environments or build
+   output.
 
 ## Tests
 
 - Every test-case row in spec.md becomes at least one automated test, and the
-  test cites its ID (for example `Story 7 — 7.2`). Backlog cases get no tests
-  until their story moves into spec.md.
-- Validation cases are measured in the running product or with users, not in
-  the suite. When a validation case counts something from the product's own
+  test cites its ID (for example `Epic 7 — 7.2`). Roadmap cases get no tests
+  until their epic moves into spec.md.
+- Validation cases and items are measured in the running product or with
+  users, not in the suite. When one counts something from the product's own
   data, a test case proves the product records it, so the measure exists at
   launch.
 - Names are sentences about one behaviour, and assertion messages say in plain
