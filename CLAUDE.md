@@ -68,8 +68,11 @@ markdown that Jira's editor converts on paste:
 
 - `#`, `##` and `###` headings, `**bold**`, `*italic*`, `` `code` ``, bullet and
   numbered lists, `---` rules, and simple pipe tables.
-- Don't use HTML, checkboxes (`- [ ]`), nested lists, footnotes, or line
-  breaks and pipes inside table cells.
+- Don't use HTML, checkboxes (`- [ ]`), nested lists, footnotes, or pipes
+  inside table cells.
+- A table cell may hold a bullet list, one bullet per line, with single line
+  breaks and never a blank line. Jira keeps the bullets in the cell. Markdown
+  previews in VS Code and GitHub show such a table broken, which is expected.
 - Each story must read on its own, starting from its `##` heading. A story may
   point at another one ("see Story 7") but never depends on text outside it.
 
@@ -115,11 +118,9 @@ Disposition`. The file's header defines each column.
 ## Backlog priority format
 
 backlog.md opens with a `## Priority` table that ranks every backlog story,
-with the columns `Story | Value | Confidence | Complexity | Score`. Below the
-table, in the same order, each story gets a `### Backlog N — <title>` heading
-with three bullets, *Value*, *Confidence* and *Complexity*, that justify its
-numbers. Jira drops line breaks inside table cells, so notes never go in the
-table.
+with the columns `Story | Value | Confidence | Complexity | Score | Notes`.
+Notes are three bullets in the cell, *Value*, *Confidence* and *Complexity*,
+that justify the row's numbers (see Jira formatting for bullets in a cell).
 The stories themselves stay grouped by theme, in the order the user meets them,
 so the table is the only place the ranking lives.
 
@@ -146,8 +147,7 @@ so the table is the only place the ranking lives.
    change the spec first. Build only stories in spec.md. To plan a backlog
    story, start from the top of backlog.md's priority table unless the product
    owner says otherwise. Move the story to the end of its theme in spec.md as
-   the next `Story N`, renumber its cases, and delete its priority row and
-   notes.
+   the next `Story N`, renumber its cases, and delete its priority row.
 2. **Watch each new test fail on its own assertion**, against a stub that
    returns a wrong answer. An import error or a missing file doesn't count. A
    test that passes against the stub asserts nothing.
