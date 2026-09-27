@@ -6,7 +6,7 @@ Combat Forces Command (CFC) units report their operational capability (OPSCAP) a
 
 The product changes that. A unit publishes its status once, to the published dataset in Warp Core Secret. Commands and other stakeholders read it in their own products. The dataset can go anywhere Warp Core data can go, and anyone cleared to see it may use it, so the product never needs to know who has tactical control of a unit or who else wants its status.
 
-This spec says who sends and receives those reports, what gets in their way today, what we will ship, and how we will know it worked.
+This spec says who sends and receives those reports, and what gets in their way today. For each epic, it says what problem it solves, why that's worth solving, how we know the output works (its test cases), and how we'll know it changed what users do (its validation signal).
 
 ## What subscribers build
 
