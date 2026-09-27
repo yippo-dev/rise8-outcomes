@@ -6,7 +6,7 @@ Combat Forces Command (CFC) units report their operational capability (OPSCAP) a
 
 The product changes that. A unit publishes its status once, to the published dataset in Warp Core Secret. Commands and other stakeholders read it in their own products. The dataset can go anywhere Warp Core data can go, and anyone cleared to see it may use it, so the product never needs to know who has tactical control of a unit or who else wants its status. For now the unit still calls the command with tactical control as well, to meet the timing standard, so the product does not yet replace phone, email or chat. Whether a published report may one day meet the timing standard is decided by an authority above the government customer, who is pursuing it. It is not product work, so this spec has no epic for it.
 
-This spec says who sends and receives those reports, and what gets in their way today. For each epic, it says what problem it solves, why that's worth solving, how we know the output works (its test cases), and how we'll know it changed what users do (its validation signal).
+This spec describes the product as delivered, plus any change to it that a delivery item in [backlog.md](backlog.md) is building. It says who sends and receives those reports, and what gets in their way today. For each epic, it says what problem it solves, why that's worth solving, how we know the output works (its test cases), and how we'll know it changed what users do (its validation signal).
 
 ## What subscribers build
 
@@ -21,7 +21,7 @@ Developers and the customer (the program office and leadership who fund the work
 
 ## Using this spec
 
-Epics are grouped by theme, and within a theme they follow the order the user meets them. An epic keeps its number wherever it sits, so the numbers are not in sequence. Each epic is self-contained: paste one epic per Jira ticket, starting from its `##` heading. Epics that are not yet planned are in [roadmap.md](roadmap.md), under the same themes. The work that decides whether and how to build each epic, and the slices that build the planned ones, is in [backlog.md](backlog.md), and the assumptions that work tests are in [assumptions.md](assumptions.md).
+Epics are grouped by theme, and within a theme they follow the order the user meets them. An epic keeps its number wherever it sits, so the numbers are not in sequence. Each epic is self-contained: paste one epic per Jira ticket, starting from its `##` heading. Every epic here is delivered. Epics not yet delivered, including those being built, are in [roadmap.md](roadmap.md), under the same themes. The work that decides whether and how to build each epic, and the slices that build or change them, is in [backlog.md](backlog.md), and the assumptions that work tests are in [assumptions.md](assumptions.md).
 
 Each epic has these parts:
 
@@ -77,7 +77,7 @@ Each epic has these parts:
 ### Validation
 
 - **Validation case.** One row of an epic's validation signal: what we measure, how and when, the result that confirms a signal or an assumption, and what we do if it doesn't. Test cases check the output on fixtures before launch. Validation cases check with real data and real users whether the epic was worth building.
-- **Backlog item.** One piece of work in backlog.md. A discovery item settles whether an epic's problem is real, whether it can be built, or what it must do, and its result rescores the epic, closes an assumption, or gives a validation case its baseline. A delivery item builds one slice of a planned epic. A probe is a delivery item built to answer a discovery question.
+- **Backlog item.** One piece of work in backlog.md. A discovery item settles whether an epic's problem is real, whether it can be built, or what it must do, and its result rescores the epic, closes an assumption, or gives a validation case its baseline. A delivery item builds one slice of a roadmap epic, or a change to a delivered one. A probe is a delivery item built to answer a discovery question.
 - **Baseline.** A validation case's measure before the epic ships, taken by a backlog item from today's reporting or from the product's data, that its result after launch is compared with.
 - **Sample period.** The period over which a validation case counts. The product owner sets it.
 
@@ -439,10 +439,10 @@ Every published report, and every version of it, is kept, so what was reported a
 
 ## Epic 5 — Look back at what was reported
 
-**As a** watch officer, **I want** the full history of each unit's reports, **so that** I can reconstruct what we knew and when, for after-action reviews and trends.
+**As a** unit reporter, **I want** the full history of my unit's reports, **so that** when I take over a shift I know what the unit has already reported.
 
 **Problem**
-Past status lives in inboxes, chat logs and overwritten spreadsheets. Rebuilding a timeline after an event is slow and incomplete.
+At shift handover, what the unit has reported lives in the outgoing reporter's inbox, chat and memory. The incoming reporter has to ask them or search for it, and may report a change again or not know a reportable's reported status. We believe this, but haven't confirmed it with users.
 
 **Output**
 - A history for each unit, listing every report newest submission first. Each report is shown as its latest version, with its reportable, status, time of incident, report fields, reporter and submission time.
@@ -450,17 +450,16 @@ Past status lives in inboxes, chat logs and overwritten spreadsheets. Rebuilding
 - Selecting a report shows every version of it (see Epic 12, *See every version of a report*).
 
 **User outcome**
-The watch officer builds an event timeline from the product in minutes and stops searching email and chat.
+At handover, the incoming reporter reads what the unit has reported from its history, instead of asking the outgoing reporter or searching email and chat.
 
 **Impact**
-Faster, better-supported after-action reviews, and trends that expose systems that keep degrading.
+Each status change is reported once across shifts, so subscribers get neither repeats nor gaps at shift changes.
 
 **Validation signal**
 
 | ID | Signal | Given | When | Then | If not |
 |---|---|---|---|---|---|
-| 5.V1 | Outcome reached | The baseline from Item 34, *How long does rebuilding a timeline take today?* | After launch, a watch officer reconstructs a new event's timeline from the product while we time it | It takes less time than the baseline, with no gaps | Watch what they still look up outside the product, and add an epic to the roadmap for it |
-| 5.V2 | Outcome reached | The after-action reviews written after launch | Over the sample period, we read them | They cite the product's history as their source | Ask watch officers what they used instead, and why |
+| 5.V1 | Outcome reached | The baseline from Item 34, *How do reporters learn at shift handover what was already reported?* | Over the sample period, we shadow shift handovers at the same units again | Incoming reporters learn what was reported from the history, and ask the outgoing reporter or search email and chat less often than the baseline | Watch what they still look up outside the product, and add an epic to the roadmap for it |
 
 Tested by discovery items in [backlog.md](backlog.md): Item 34 (Problem is real).
 
@@ -468,46 +467,46 @@ Tested by discovery items in [backlog.md](backlog.md): Item 34 (Problem is real)
 
 | ID | State | Given | When | Then |
 |---|---|---|---|---|
-| 5.1 | Success | Unit A has submitted several reports | The watch officer opens Unit A's history | Every report is listed newest submission first, with reportable, status, time of incident, report fields, reporter and submission time |
+| 5.1 | Success | Unit A has submitted several reports | The reporter opens Unit A's history | Every report is listed newest submission first, with reportable, status, time of incident, report fields, reporter and submission time |
 | 5.2 | Success | A reporter has corrected an earlier report | The history is viewed | The report is listed once, showing its latest version, in the place its submission time gives it |
 | 5.3 | Empty | Unit B has never reported | Its history is opened | The page says there are no reports for Unit B |
-| 5.4 | Failure | Unit A's history cannot be loaded | The watch officer opens it | They are told it could not be loaded. Nothing is shown as if it were the full history |
-| 5.5 | In progress | Unit A's history is still loading | The watch officer is waiting | It is shown as loading, not as having no reports |
-| 5.6 | Success | A reporter has invalidated one of Unit A's reports | The watch officer opens Unit A's history | The report is still listed, marked invalid |
+| 5.4 | Failure | Unit A's history cannot be loaded | The reporter opens it | They are told it could not be loaded. Nothing is shown as if it were the full history |
+| 5.5 | In progress | Unit A's history is still loading | The reporter is waiting | It is shown as loading, not as having no reports |
+| 5.6 | Success | A reporter has invalidated one of Unit A's reports | The reporter opens Unit A's history | The report is still listed, marked invalid |
 
 ---
 
 ## Epic 12 — See every version of a report
 
-**As a** watch officer, **I want** to see every version of a report, **so that** I know what a unit had reported before each correction, and when.
+**As a** unit reporter, **I want** to see every version of a report, **so that** when a command or HQ asks what my unit reported, I can tell them what each version said and when.
 
 **Problem**
-A unit's history shows each report as its latest version (see Epic 5, *Look back at what was reported*). When a report was corrected, an after-action review needs what it said before, because decisions were made on the earlier version. We believe this, but haven't confirmed it with users.
+A unit's history shows each report as its latest version (see Epic 5, *Look back at what was reported*). A command or HQ asks the unit what it reported and when, often about a decision made on a version that was later corrected. The reporter has to search email and chat for what the report said at the time. We believe this, but haven't confirmed it with users.
 
 **Output**
 - Selecting a report in a unit's history lists every version of it, newest submission first, each with its report fields, reporter and submission time.
 - The latest version is marked as the one subscribers see. An invalidation shows as the latest version (see Epic 11, *Invalidate a report whose status change was wrong*).
 
 **User outcome**
-The watch officer explains a decision made on an earlier version of a report from the product, instead of searching email and chat for what was said at the time.
+The reporter answers what the unit reported from the report's versions in the product, instead of searching email and chat.
 
 **Impact**
-After-action reviews judge decisions against what was known at the time, not against the corrected record.
+Commands and HQ get an exact answer about what the unit reported at each point, so questions about what was known are settled from the record.
 
 **Validation signal**
 
 | ID | Signal | Given | When | Then | If not |
 |---|---|---|---|---|---|
-| 12.V1 | Outcome reached | The after-action reviews written after launch about corrected reports | Over the sample period, we read them | They cite earlier versions from the product | Ask watch officers what they used instead, and why |
+| 12.V1 | Outcome reached | The baseline from Item 35, *How do reporters answer what their unit reported?* | Over the sample period, we ask the same reporters how they answered each question about what their unit reported | They answered from the product's versions, in less time than the baseline | Ask them what they used instead, and why |
 
-Tested by discovery items in [backlog.md](backlog.md): Item 35, *Do reviews need a report's earlier versions?* (Problem is real).
+Tested by discovery items in [backlog.md](backlog.md): Item 35 (Problem is real).
 
 **Test cases**
 
 | ID | State | Given | When | Then |
 |---|---|---|---|---|
-| 12.1 | Success | A report in Unit A's history has been corrected twice | The watch officer selects it | Three versions are listed newest submission first, each with its report fields, reporter and submission time, and the latest is marked as the one subscribers see |
-| 12.2 | Success | A report in Unit A's history has been invalidated | The watch officer selects it | The invalidation is listed first, as the latest version, with every earlier version below it |
-| 12.3 | Empty | A report has never been corrected | The watch officer selects it | One version is listed, and the report says it has not been corrected |
-| 12.4 | Failure | A report's versions cannot be loaded | The watch officer selects it | They are told the versions could not be loaded. Nothing is shown as if the report had only one version |
-| 12.5 | In progress | A report's versions are still loading | The watch officer is waiting | They are shown as loading |
+| 12.1 | Success | A report in Unit A's history has been corrected twice | The reporter selects it | Three versions are listed newest submission first, each with its report fields, reporter and submission time, and the latest is marked as the one subscribers see |
+| 12.2 | Success | A report in Unit A's history has been invalidated | The reporter selects it | The invalidation is listed first, as the latest version, with every earlier version below it |
+| 12.3 | Empty | A report has never been corrected | The reporter selects it | One version is listed, and the report says it has not been corrected |
+| 12.4 | Failure | A report's versions cannot be loaded | The reporter selects it | They are told the versions could not be loaded. Nothing is shown as if the report had only one version |
+| 12.5 | In progress | A report's versions are still loading | The reporter is waiting | They are shown as loading |

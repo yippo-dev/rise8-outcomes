@@ -1,6 +1,6 @@
 # Backlog
 
-The work on each epic, side by side: the discovery that settles whether its problem is real, whether it can be built and what it must do, and the delivery that builds it in slices once it is planned. Discovery doesn't all have to finish before delivery starts, and sometimes a delivered slice is the discovery. The epics are in [spec.md](spec.md) and [roadmap.md](roadmap.md), terms are defined in the spec.md glossary, and the assumptions the items test are in [assumptions.md](assumptions.md). Items are grouped under spec.md's themes, in the order of their epics, and keep their numbers wherever they sit.
+The work on each epic, side by side: the discovery that settles whether its problem is real, whether it can be built and what it must do, and the delivery that builds a roadmap epic in slices or changes a delivered one. Discovery doesn't all have to finish before delivery starts, and sometimes a delivered slice is the discovery. The epics are in [spec.md](spec.md) and [roadmap.md](roadmap.md), terms are defined in the spec.md glossary, and the assumptions the items test are in [assumptions.md](assumptions.md). Items are grouped under spec.md's themes, in the order of their epics, and keep their numbers wherever they sit.
 
 Discovery items prove something about an epic's value to the unit reporter or the watch officer. Each has a kind:
 
@@ -10,13 +10,13 @@ Discovery items prove something about an epic's value to the unit reporter or th
 
 Each discovery item also has a gate, which says what waits for it:
 
-- **Before delivery.** The delivery items its answer could change are blocked by it, because a wrong guess would be costly or unsafe to undo once built, or because asking costs less than rework. A roadmap epic's items are all gated here, because the epic isn't planned.
-- **Before launch.** Delivery goes ahead alongside it, but the epic doesn't launch until it is done. Baselines are gated here, because they must be taken before the product changes today's reporting.
-- **Anytime.** Nothing waits for it, because its answer changes another epic, not this one.
+- **Before delivery.** The delivery items its answer could change are blocked by it, because a wrong guess would be costly or unsafe to undo once built, or because asking costs less than rework. A roadmap epic's Value and Feasibility items are gated here until its delivery starts.
+- **Before launch.** Delivery goes ahead alongside it, but the epic isn't released to users until it is done. Baselines are gated here, because they must be taken before the product changes today's reporting.
+- **Anytime.** Nothing waits for it, because its epic is already delivered, or its answer changes another epic. An answer that changes a delivered epic adds a delivery item.
 
-Delivery items build one slice of a spec.md epic each, and every test case of a planned epic is covered by exactly one of them. Each has a kind:
+Delivery items build one slice each: part of a roadmap epic being delivered, or a change to a delivered epic in spec.md. Every test case of a roadmap epic in delivery is covered by exactly one of them. Each has a kind:
 
-- **Delivery.** A slice we build because the epic is planned.
+- **Delivery.** A slice we build because the epic is being delivered, or a change to a delivered epic.
 - **Probe.** A slice we ship because building it answers a question more cheaply or safely than discovery could. It says what it tests, and how the running product shows the answer.
 
 ## Discovery priority
@@ -27,10 +27,10 @@ Score = (Stake × Doubt) ÷ Effort. Stake (1–5) is how much of the epic's valu
 |---|---|---|---|---|---|---|---|
 | Item 25 — Does publishing fail often enough to handle? | Epic 14 — Get my report published even when publishing fails | Before delivery | 5 | 3 | 1 | 15.00 | • *Stake:* Epic 14 is deleted if publishing rarely fails. • *Doubt:* nobody has asked the platform owners. • *Effort:* one question to the platform owners, asked with Item 24, *Can the product detect and retry a failed publish?* |
 | Item 24 — Can the product detect and retry a failed publish? | Epic 13 — Know my report was published • Epic 14 — Get my report published even when publishing fails | Before delivery | 5 | 3 | 1 | 15.00 | • *Stake:* Epic 14 is rewritten and Epic 13 loses a state if not. Tests A14, *a failed publish can be detected and retried*. • *Doubt:* A14's uncertainty. • *Effort:* one question to the platform owners, asked with Item 25, *Does publishing fail often enough to handle?* |
-| Item 31 — Do Warp Core markings hide a restricted reportable? | Epic 9 — Show each reportable only to people cleared for it | Before delivery | 4 | 3 | 1 | 12.00 | • *Stake:* Epic 9 cannot be built as written if not. Tests A17, *the product can hide restricted reportables*. • *Doubt:* A17's uncertainty. • *Effort:* one question to the platform owners. |
+| Item 31 — Do Warp Core markings hide a restricted reportable? | Epic 9 — Show each reportable only to people cleared for it | Anytime | 4 | 3 | 1 | 12.00 | • *Stake:* Epic 9 cannot be built as written if not. Tests A17, *the product can hide restricted reportables*. • *Doubt:* A17's uncertainty. • *Effort:* one question to the platform owners. |
 | Item 33 — How often is the identity service unreachable? | Epic 22 — Keep reporting when permissions can't be checked | Before delivery | 3 | 3 | 1 | 9.00 | • *Stake:* Epic 22 is deleted if outages are rare or its owners refuse a last-confirmed permission. • *Doubt:* only our belief. • *Effort:* one question to the identity service's owners. |
-| Item 29 — Is there one unit permission for every change? | Epic 6 — Change only the units I have permission for | Before delivery | 4 | 2 | 1 | 8.00 | • *Stake:* Epic 6's permission check changes, and a user may publish status they shouldn't, if not. Tests A7, *one unit permission covers every change*. • *Doubt:* A7's uncertainty. • *Effort:* one question to the identity service's owners. |
 | Item 39 — How often do units' reportables change? | Epic 23 — Report a new reportable without waiting for a release | Before delivery | 4 | 2 | 1 | 8.00 | • *Stake:* Epic 23 is deleted if reportables rarely change. • *Doubt:* the product owner says status-level changes come less than once a quarter, in batches, and take a few days, but not how often units gain or retire reportables. • *Effort:* one question to the product owner. |
+| Item 29 — Is there one unit permission for every change? | Epic 6 — Change only the units I have permission for | Anytime | 4 | 2 | 1 | 8.00 | • *Stake:* Epic 6's permission check changes, and a user may publish status they shouldn't, if not. Tests A7, *one unit permission covers every change*. • *Doubt:* A7's uncertainty. • *Effort:* one question to the identity service's owners. |
 | Item 41 — Is the product team cleared for every reportable? | Epic 23 — Report a new reportable without waiting for a release • Epic 26 — Get the problems I report fixed after handoff | Before delivery | 5 | 3 | 2 | 7.50 | • *Stake:* restricted reportables cannot be kept up to date after handoff if not. Tests A30, *the product team is cleared for every reportable*. • *Doubt:* A30's uncertainty. • *Effort:* a comparison of clearances, once the team taking over is named. |
 | Item 43 — Does every part built with code have an owner after handoff? | Epic 26 — Get the problems I report fixed after handoff | Before delivery | 5 | 3 | 2 | 7.50 | • *Stake:* parts with no owner stop working after handoff, and the epics resting on them with them. Tests A36, *every part built with code has an owner after handoff*. • *Doubt:* A36's uncertainty. • *Effort:* agreement from several owners. |
 | Item 42 — Have dataset changes broken subscribers' products? | Epic 25 — Keep seeing unit status in my command's products when this product changes | Before delivery | 4 | 3 | 2 | 6.00 | • *Stake:* Epic 25 is deleted if it has never happened. • *Doubt:* only our belief. • *Effort:* a question to each subscriber's development team. |
@@ -38,67 +38,55 @@ Score = (Stake × Doubt) ÷ Effort. Stake (1–5) is how much of the epic's valu
 | Item 15 — Do any systems report their own status? | Epic 20 — Get a draft from a system's own status | Before delivery | 3 | 2 | 1 | 6.00 | • *Stake:* Epic 20 is deleted if none does. Tests A12, *no system reports its own status*. • *Doubt:* A12's uncertainty. • *Effort:* one question to the product owner. |
 | Item 21 — Do reporters misjudge the time since an incident? | Epic 17 — See how long a draft has been waiting | Before delivery | 3 | 3 | 2 | 4.50 | • *Stake:* Epic 17 is deleted if they don't. • *Doubt:* only our belief. • *Effort:* questions to reporters at several units. |
 | Item 16 — Can a system be connected without code? | Epic 20 — Get a draft from a system's own status | Before delivery | 3 | 3 | 2 | 4.50 | • *Stake:* Epic 20's complexity rises, and it shrinks to the systems that can be connected, if not. Tests A34, *systems can be connected without code*. • *Doubt:* A34's uncertainty. • *Effort:* a question to the platform owners for each system that Item 15, *Do any systems report their own status?*, finds. |
-| Item 30 — Do reporters keep restricted reportables out of normal channels? | Epic 9 — Show each reportable only to people cleared for it | Before delivery | 4 | 2 | 2 | 4.00 | • *Stake:* the product owner may drop Epic 9 if they don't. • *Doubt:* only our belief. • *Effort:* questions to reporters at units with more than one classification. |
-| Item 3 — Does the time of incident have a default? | Epic 10 — Record a status change | Before delivery | 2 | 2 | 1 | 4.00 | • *Stake:* Epic 10's form and test cases change if it does. Tests A23, *the time of incident has no default*. • *Doubt:* A23's uncertainty. • *Effort:* one question to the product owner. |
-| Item 9 — Do any optional report fields have rules? | Epic 1 — Report once, reach every subscriber | Before delivery | 2 | 2 | 1 | 4.00 | • *Stake:* Epic 1 gains a rule if so. Tests A22, *optional fields have no rules*. • *Doubt:* A22's uncertainty. • *Effort:* one question to the product owner. |
+| Item 30 — Do reporters keep restricted reportables out of normal channels? | Epic 9 — Show each reportable only to people cleared for it | Anytime | 4 | 2 | 2 | 4.00 | • *Stake:* the product owner may drop Epic 9 if they don't. • *Doubt:* only our belief. • *Effort:* questions to reporters at units with more than one classification. |
+| Item 3 — Does the time of incident have a default? | Epic 10 — Record a status change | Anytime | 2 | 2 | 1 | 4.00 | • *Stake:* Epic 10's form and test cases change if it does. Tests A23, *the time of incident has no default*. • *Doubt:* A23's uncertainty. • *Effort:* one question to the product owner. |
+| Item 9 — Do any optional report fields have rules? | Epic 1 — Report once, reach every subscriber | Anytime | 2 | 2 | 1 | 4.00 | • *Stake:* Epic 1 gains a rule if so. Tests A22, *optional fields have no rules*. • *Doubt:* A22's uncertainty. • *Effort:* one question to the product owner. |
 | Item 12 — Must an invalidation be undoable? | Epic 11 — Invalidate a report whose status change was wrong | Anytime | 2 | 2 | 1 | 4.00 | • *Stake:* a new roadmap epic if so. Tests A26, *an invalidation cannot be undone*. • *Doubt:* A26's uncertainty. • *Effort:* one question to the product owner. |
 | Item 19 — Can a SYSCAP reportable belong to an OPSCAP one? | Epic 19 — Link a status change to the change that caused it | Before delivery | 2 | 2 | 1 | 4.00 | • *Stake:* Epic 19 is rewritten, and the glossary's model of reportables changes, if it can, but Epic 19's value is small. Tests A24, *a unit may have any number of reportables*. • *Doubt:* A24's uncertainty. • *Effort:* one question to the product owner. |
 | Item 14 — How long does typing a self-reported change take? | Epic 20 — Get a draft from a system's own status | Before delivery | 3 | 3 | 3 | 3.00 | • *Stake:* Epic 20 is deleted if the time is small. • *Doubt:* only our belief. • *Effort:* timing reporters, only once Item 15, *Do any systems report their own status?*, names the systems. |
 | Item 36 — Do after-action reviews need when a report became visible? | Epic 15 — See when each report was published | Before delivery | 2 | 3 | 2 | 3.00 | • *Stake:* Epic 15 is deleted if not. • *Doubt:* only our belief. • *Effort:* questions to watch officers who write reviews. |
 | Item 45 — Why would a report be classified lower than its reportable? | Epic 29 — Warn me before I classify a report lower than its reportable | Before delivery | 2 | 3 | 2 | 3.00 | • *Stake:* Epic 29 is deleted if no report is classified lower by mistake. • *Doubt:* nobody has named a use for it. • *Effort:* a query of the product's data, and questions to its reporters and the product owner. |
-| Item 4 — Do false positives reach the commands? | Epic 7 — Hold a status change until it's confirmed | Before launch | 4 | 2 | 3 | 2.67 | • *Stake:* Epic 7 may drop drafts altogether if not. Gated before launch, because Epic 1 needs a draft to gather the report fields either way, so its slices get built whatever the answer. • *Doubt:* the product owner has described the flooding, but it hasn't been counted. • *Effort:* counting a sample period of units' records, and questions to watch officers. |
-| Item 13 — Do wrong reports get fixed by follow-up messages? | Epic 8 — Correct a report I got wrong | Before delivery | 3 | 2 | 3 | 2.00 | • *Stake:* the product owner may leave corrections to invalidation if they are rare. • *Doubt:* only our belief. • *Effort:* counting a sample period of units' messages, and questions to watch officers. |
-| Item 35 — Do reviews need a report's earlier versions? | Epic 12 — See every version of a report | Before delivery | 2 | 2 | 2 | 2.00 | • *Stake:* the product owner may drop Epic 12, since the published dataset keeps every version anyway. • *Doubt:* only our belief. • *Effort:* questions to watch officers who write reviews. |
-| Item 8 — Are required fields needed only to submit? | Epic 1 — Report once, reach every subscriber | Before delivery | 1 | 2 | 1 | 2.00 | • *Stake:* Epic 1 asks for the fields earlier if not. Tests A13, *required fields are needed only to submit*. • *Doubt:* A13's uncertainty. • *Effort:* one question to the product owner. |
-| Item 10 — Should the ETRO be offered at FMC? | Epic 1 — Report once, reach every subscriber | Before delivery | 1 | 2 | 1 | 2.00 | • *Stake:* one test case of Epic 1 changes if not. Tests A28, *the ETRO is optional at FMC*. • *Doubt:* A28's uncertainty. • *Effort:* one question to the product owner. |
+| Item 4 — Do false positives reach the commands? | Epic 7 — Hold a status change until it's confirmed | Anytime | 4 | 2 | 3 | 2.67 | • *Stake:* Epic 7 may drop drafts altogether if not. • *Doubt:* the product owner has described the flooding, but it hasn't been counted. • *Effort:* counting a sample period of units' records, and questions to watch officers. |
+| Item 13 — Do wrong reports get fixed by follow-up messages? | Epic 8 — Correct a report I got wrong | Anytime | 3 | 2 | 3 | 2.00 | • *Stake:* the product owner may leave corrections to invalidation if they are rare. • *Doubt:* only our belief. • *Effort:* counting a sample period of units' messages, and questions to watch officers. |
+| Item 34 — How do reporters learn at shift handover what was already reported? | Epic 5 — Look back at what was reported | Anytime | 3 | 2 | 3 | 2.00 | • *Stake:* Epic 5 may be dropped if handovers don't need it, and it gives 5.V1, the epic's *Outcome reached* case, its baseline. • *Doubt:* only our belief. • *Effort:* shadowing handovers at several units. |
+| Item 35 — How do reporters answer what their unit reported? | Epic 12 — See every version of a report | Anytime | 2 | 2 | 2 | 2.00 | • *Stake:* the product owner may drop Epic 12 if reporters are rarely asked, and it gives 12.V1, the epic's *Outcome reached* case, its baseline. • *Doubt:* only our belief. • *Effort:* questions to reporters at several units. |
 | Item 38 — Does copying reports into reviews hold them up? | Epic 16 — Export a unit's history | Before delivery | 2 | 3 | 3 | 2.00 | • *Stake:* Epic 16 is deleted if not. • *Doubt:* only our belief. • *Effort:* timing a watch officer copying one event's reports. |
 | Item 17 — Does any subscriber need to see which reports share an incident? | Epic 19 — Link a status change to the change that caused it | Before delivery | 2 | 3 | 3 | 2.00 | • *Stake:* Epic 19 is deleted if no subscriber does, and its value is small, because subscribers haven't asked for reports to be grouped. • *Doubt:* only our belief. • *Effort:* questions to watch officers and other subscribers, and a count that waits for Epic 1, *Report once, reach every subscriber*, to go live. |
-| Item 28 — Do subscribers need to know who may submit? | Epic 6 — Change only the units I have permission for | Before launch | 4 | 1 | 2 | 2.00 | • *Stake:* the product owner may cut Epic 6 back to the identity service's own check if not. • *Doubt:* a permission check is almost certainly needed either way. • *Effort:* questions to watch officers, and a count from the identity service's owners. |
+| Item 28 — Do subscribers need to know who may submit? | Epic 6 — Change only the units I have permission for | Anytime | 4 | 1 | 2 | 2.00 | • *Stake:* the product owner may cut Epic 6 back to the identity service's own check if not. • *Doubt:* a permission check is almost certainly needed either way. • *Effort:* questions to watch officers, and a count from the identity service's owners. |
 | Item 40 — Can the team taking over add a reportable without code? | Epic 23 — Report a new reportable without waiting for a release | Before delivery | 4 | 2 | 4 | 2.00 | • *Stake:* the product falls behind the units after handoff if not. Tests A29, *the team taking over uses only low-code tools*. • *Doubt:* A29's uncertainty. • *Effort:* a test copy of the product and the team taking over, before handoff. |
+| Item 8 — Are required fields needed only to submit? | Epic 1 — Report once, reach every subscriber | Anytime | 1 | 2 | 1 | 2.00 | • *Stake:* Epic 1 asks for the fields earlier if not. Tests A13, *required fields are needed only to submit*. • *Doubt:* A13's uncertainty. • *Effort:* one question to the product owner. |
+| Item 10 — Should the ETRO be offered at FMC? | Epic 1 — Report once, reach every subscriber | Anytime | 1 | 2 | 1 | 2.00 | • *Stake:* one test case of Epic 1 changes if not. Tests A28, *the ETRO is optional at FMC*. • *Doubt:* A28's uncertainty. • *Effort:* one question to the product owner. |
 | Item 23 — Do reporters call to check a report went through? | Epic 13 — Know my report was published | Before delivery | 3 | 3 | 5 | 1.80 | • *Stake:* Epic 13 is deleted if not. • *Doubt:* only our belief. • *Effort:* waits for Epic 1, *Report once, reach every subscriber*, to go live. |
-| Item 6 — Do reporters send the same status more than once? | Epic 1 — Report once, reach every subscriber | Before launch | 5 | 1 | 3 | 1.67 | • *Stake:* Epic 1 is the product. • *Doubt:* the product owner has described the re-sending, so the answer is unlikely to change the epic, but it gives 1.V1 and 1.V2, the epic's *Outcome reached* cases, their baselines. • *Effort:* shadowing reporters at several units. |
+| Item 6 — Do reporters send the same status more than once? | Epic 1 — Report once, reach every subscriber | Anytime | 5 | 1 | 3 | 1.67 | • *Stake:* Epic 1 is the product. • *Doubt:* the product owner has described the re-sending, so the answer is unlikely to change the epic, but it gives 1.V1 and 1.V2, the epic's *Outcome reached* cases, their baselines. • *Effort:* shadowing reporters at several units. |
 | Item 20 — Do reporters get stuck on a locked draft field? | Epic 18 — Show me how to fix a wrong status change on a draft | Before delivery | 2 | 3 | 5 | 1.20 | • *Stake:* Epic 18 is deleted if not. • *Doubt:* only our belief. • *Effort:* waits for Epic 7, *Hold a status change until it's confirmed*, to go live. |
 | Item 26 — Do subscribers call about invalidated reports? | Epic 21 — Say why I invalidated a report | Before delivery | 2 | 3 | 5 | 1.20 | • *Stake:* Epic 21 is deleted if not. • *Doubt:* only our belief. • *Effort:* waits for Epic 11, *Invalidate a report whose status change was wrong*, to go live. |
-| Item 1 — Do reporters send statuses a reportable can't have? | Epic 10 — Record a status change | Before launch | 3 | 1 | 3 | 1.00 | • *Stake:* gives 10.V1, the epic's *Outcome reached* case, its baseline. • *Doubt:* the output is kept whatever the answer. • *Effort:* counting a sample period of units' records. |
-| Item 11 — Do wrong reports make reporters message subscribers? | Epic 11 — Invalidate a report whose status change was wrong | Before launch | 3 | 1 | 3 | 1.00 | • *Stake:* gives 11.V1, the epic's *Outcome reached* case, its baseline. • *Doubt:* the output is kept whatever the answer, because a wrong status change has no other fix. • *Effort:* counting a sample period of units' records. |
-| Item 34 — How long does rebuilding a timeline take today? | Epic 5 — Look back at what was reported | Before launch | 3 | 1 | 3 | 1.00 | • *Stake:* gives 5.V1, the epic's *Outcome reached* case, its baseline. • *Doubt:* the product owner has described the slow rebuilding. • *Effort:* a timed reconstruction of one past event. |
+| Item 1 — Do reporters send statuses a reportable can't have? | Epic 10 — Record a status change | Anytime | 3 | 1 | 3 | 1.00 | • *Stake:* gives 10.V1, the epic's *Outcome reached* case, its baseline. • *Doubt:* the output is kept whatever the answer. • *Effort:* counting a sample period of units' records. |
+| Item 11 — Do wrong reports make reporters message subscribers? | Epic 11 — Invalidate a report whose status change was wrong | Anytime | 3 | 1 | 3 | 1.00 | • *Stake:* gives 11.V1, the epic's *Outcome reached* case, its baseline. • *Doubt:* the output is kept whatever the answer, because a wrong status change has no other fix. • *Effort:* counting a sample period of units' records. |
 | Item 27 — Can watch officers tell why a report was invalidated? | Epic 21 — Say why I invalidated a report | Before delivery | 2 | 2 | 5 | 0.80 | • *Stake:* Epic 21 is deleted if they can. Tests A25, *invalidating needs no reason*. • *Doubt:* A25's uncertainty. • *Effort:* waits for Epic 11, *Invalidate a report whose status change was wrong*, to go live. |
 
 ## Delivery order
 
-The slices that build spec.md's epics, in the order we build them. Probes come first, then items follow their epics' order in spec.md, and no item comes before one it is blocked by. An item is ready when everything it is blocked by is done. The team works the discovery priority from the top and, at the same time, the first ready item here.
+The slices we build, in order. Probes come first, then changes to delivered epics, then slices of roadmap epics in the order of roadmap.md's priority table, and no item comes before one it is blocked by. An item is ready when everything it is blocked by is done. The team works the discovery priority from the top and, at the same time, the first ready item here.
 
 | Item | Epic | Kind | Covers | Blocked by |
 |---|---|---|---|---|
-| Item 46 — Record a valid status change | Epic 10 — Record a status change | Delivery | 10.1–10.4 | Item 3 |
-| Item 47 — Keep a draft waiting until I submit it | Epic 7 — Hold a status change until it's confirmed | Delivery | 7.1, 7.3, 7.5 | Item 46 |
-| Item 48 — Dismiss a draft and keep it on record | Epic 7 — Hold a status change until it's confirmed | Delivery | 7.2, 7.4, 7.6, 7.7 | Item 47 |
-| Item 49 — Submit a draft once to every subscriber | Epic 1 — Report once, reach every subscriber | Delivery | 1.1, 1.3–1.7 | Item 47 • Item 8 • Item 9 • Item 10 |
-| Item 50 — Carry published reports across the diode | Epic 1 — Report once, reach every subscriber | Delivery | 1.2 | Item 49 |
-| Item 51 — Check unit permission before every change | Epic 6 — Change only the units I have permission for | Delivery | 6.1–6.7 (6.1 and 6.3 for recording and drafts) | Item 29 • Item 49 |
-| Item 52 — Invalidate a wrong report | Epic 11 — Invalidate a report whose status change was wrong | Delivery | 11.1–11.7 • 6.1 and 6.3 for invalidating | Item 51 |
-| Item 53 — Correct a published report | Epic 8 — Correct a report I got wrong | Delivery | 8.1–8.7, 8.9 • 6.1 and 6.3 for correcting | Item 13 • Item 51 |
-| Item 54 — Record several reportables' status changes at once | Epic 28 — Report an incident's status changes together | Delivery | 28.1, 28.3, 28.4, 28.6 | Item 51 |
-| Item 55 — Submit several drafts at once | Epic 28 — Report an incident's status changes together | Delivery | 28.2, 28.5, 28.7 | Item 54 |
-| Item 56 — See a unit's history | Epic 5 — Look back at what was reported | Delivery | 5.1–5.6 | Item 52 • Item 53 |
-| Item 57 — Show each reportable only to people cleared for it | Epic 9 — Show each reportable only to people cleared for it | Delivery | 9.1–9.7 | Item 30 • Item 31 • Item 56 |
-| Item 58 — See every version of a report | Epic 12 — See every version of a report | Delivery | 12.1–12.5 | Item 35 • Item 56 |
+| Item 48 — Keep a dismissed draft on record | Epic 7 — Hold a status change until it's confirmed | Delivery | 7.7 | nothing |
 
 ---
 
 # Reporting a status change
 
-Whether reporters record, hold, submit, invalidate and correct status changes the way the epics say, what each must do, and the slices that build the planned ones.
+Whether reporters record, hold, submit, invalidate and correct status changes the way the epics say, and what each must do.
 
 ---
 
 ## Item 1 — Do reporters send statuses a reportable can't have?
 
-**Epic** Epic 10 — Record a status change · **Kind** Value · **For** unit reporter · **Tests** Problem is real · **Gate** Before launch
+**Epic** Epic 10 — Record a status change · **Kind** Value · **For** unit reporter · **Tests** Problem is real · **Gate** Anytime
 
 **We believe** reporters sometimes send a status their reportable doesn't allow, or a time of incident that cannot be right, and have to put it right later.
 
-**To find out** alongside Epic 10's delivery, before it launches, we take the reports units sent by email, chat or phone over the sample period, from the units' own records. We count those with a status their reportable doesn't allow or a time of incident after the report was sent, and those later put right because their reportable, status or time of incident was wrong, each as a share of all reports.
+**To find out** we take the reports units sent by email, chat or phone over the sample period, from the units' own records. We count those with a status their reportable doesn't allow or a time of incident after the report was sent, and those later put right because their reportable, status or time of incident was wrong, each as a share of all reports.
 
 **We'll know** when some are found. The share put right is the baseline for 10.V1, the epic's *Outcome reached* case.
 
@@ -108,7 +96,7 @@ Whether reporters record, hold, submit, invalidate and correct status changes th
 
 ## Item 3 — Does the time of incident have a default?
 
-**Epic** Epic 10 — Record a status change · **Kind** Requirement · **For** unit reporter · **Tests** A23, *the time of incident has no default* · **Gate** Before delivery
+**Epic** Epic 10 — Record a status change · **Kind** Requirement · **For** unit reporter · **Tests** A23, *the time of incident has no default* · **Gate** Anytime
 
 **We believe** a status change cannot be recorded until the reporter has chosen both a status and a time of incident.
 
@@ -120,21 +108,13 @@ Whether reporters record, hold, submit, invalidate and correct status changes th
 
 ---
 
-## Item 46 — Record a valid status change
-
-**Epic** Epic 10 — Record a status change · **Kind** Delivery · **For** unit reporter · **Covers** 10.1–10.4 · **Blocked by** Item 3, *Does the time of incident have a default?*
-
-**We ship** the reporter selects a reportable on the unit page, then one of the statuses it allows, then a time of incident that cannot be in the future, and records the status change with the reportable's classification. Recording makes a draft, which Item 47, *Keep a draft waiting until I submit it*, holds. The unit permission check comes with Item 51, *Check unit permission before every change*.
-
----
-
 ## Item 4 — Do false positives reach the commands?
 
-**Epic** Epic 7 — Hold a status change until it's confirmed · **Kind** Value · **For** unit reporter · **Tests** Problem is real · **Gate** Before launch
+**Epic** Epic 7 — Hold a status change until it's confirmed · **Kind** Value · **For** unit reporter · **Tests** Problem is real · **Gate** Anytime
 
 **We believe** reporting every change the moment it happens floods the commands with changes that turn out to be false positives.
 
-**To find out** alongside Epic 7's delivery, before it launches, we count the reports units sent over the sample period that were later reversed as false positives, from the units' own records, and ask watch officers how often they acted on one.
+**To find out** we count the reports units sent over the sample period that were later reversed as false positives, from the units' own records, and ask watch officers how often they acted on one.
 
 **We'll know** when some were reversed, or watch officers acted on some. The share reversed is the baseline for 7.V1, the epic's *Outcome reached* case.
 
@@ -142,29 +122,21 @@ Whether reporters record, hold, submit, invalidate and correct status changes th
 
 ---
 
-## Item 47 — Keep a draft waiting until I submit it
+## Item 48 — Keep a dismissed draft on record
 
-**Epic** Epic 7 — Hold a status change until it's confirmed · **Kind** Delivery · **For** unit reporter · **Covers** 7.1, 7.3, 7.5 · **Blocked by** Item 46, *Record a valid status change*
+**Epic** Epic 7 — Hold a status change until it's confirmed · **Kind** Delivery · **For** unit reporter · **Covers** 7.7 · **Blocked by** nothing
 
-**We ship** each recorded status change waits on the unit page as a draft, unpublished, with its reportable, status and time of incident locked, while the reporter fills in the report fields. It is still there when the reporter comes back. Dismissing comes with Item 48, *Dismiss a draft and keep it on record*, and submitting with Item 49, *Submit a draft once to every subscriber*.
-
----
-
-## Item 48 — Dismiss a draft and keep it on record
-
-**Epic** Epic 7 — Hold a status change until it's confirmed · **Kind** Delivery · **For** unit reporter · **Covers** 7.2, 7.4, 7.6, 7.7 · **Blocked by** Item 47, *Keep a draft waiting until I submit it*
-
-**We ship** the reporter dismisses a draft that proved a false positive, or whose status change was wrong, and each draft is dismissed on its own. Nothing is published and the draft leaves the unit page, which says when no drafts are waiting. The dismissed draft is kept in the private dataset as it was when dismissed, with its status change, its report fields, who dismissed it and when, because government data is not deleted. Epic 7's case 7.V1, *fewer false positives reach the commands*, counts dismissals from this record.
+**We ship** a dismissed draft is kept in the private dataset as it was when dismissed, with its status change, its report fields, who dismissed it and when, because government data is not deleted. Today only its unit, reportable and time are kept. It is still never shown or published. This delivers what Item 5, *Must dismissed drafts be kept?*, settled.
 
 ---
 
 ## Item 6 — Do reporters send the same status more than once?
 
-**Epic** Epic 1 — Report once, reach every subscriber · **Kind** Value · **For** unit reporter · **Tests** Problem is real · **Gate** Before launch
+**Epic** Epic 1 — Report once, reach every subscriber · **Kind** Value · **For** unit reporter · **Tests** Problem is real · **Gate** Anytime
 
 **We believe** reporters re-send the same status to several recipients and channels after calling the command with tactical control, and each copy takes them away from the incident.
 
-**To find out** alongside Epic 1's delivery, before it launches, we shadow reporters at several units during status changes, and record how many recipients and channels they send each status to, and the time from the incident to the last copy sent.
+**To find out** we shadow reporters at several units during status changes, and record how many recipients and channels they send each status to, and the time from the incident to the last copy sent.
 
 **We'll know** when they send the same status to more than one recipient or channel. The counts and times are the baselines for 1.V1 and 1.V2, the epic's *Outcome reached* cases.
 
@@ -174,7 +146,7 @@ Whether reporters record, hold, submit, invalidate and correct status changes th
 
 ## Item 8 — Are required fields needed only to submit?
 
-**Epic** Epic 1 — Report once, reach every subscriber · **Kind** Requirement · **For** unit reporter · **Tests** A13, *required fields are needed only to submit* · **Gate** Before delivery
+**Epic** Epic 1 — Report once, reach every subscriber · **Kind** Requirement · **For** unit reporter · **Tests** A13, *required fields are needed only to submit* · **Gate** Anytime
 
 **We believe** the required report fields are filled in on the draft, and are needed only to submit, not to record the status change.
 
@@ -188,7 +160,7 @@ Whether reporters record, hold, submit, invalidate and correct status changes th
 
 ## Item 9 — Do any optional report fields have rules?
 
-**Epic** Epic 1 — Report once, reach every subscriber · **Kind** Requirement · **For** unit reporter · **Tests** A22, *optional fields have no rules* · **Gate** Before delivery
+**Epic** Epic 1 — Report once, reach every subscriber · **Kind** Requirement · **For** unit reporter · **Tests** A22, *optional fields have no rules* · **Gate** Anytime
 
 **We believe** optional report fields have no rules of their own. Any of them may be left empty at any status.
 
@@ -202,7 +174,7 @@ Whether reporters record, hold, submit, invalidate and correct status changes th
 
 ## Item 10 — Should the ETRO be offered at FMC?
 
-**Epic** Epic 1 — Report once, reach every subscriber · **Kind** Requirement · **For** unit reporter · **Tests** A28, *the ETRO is optional at FMC* · **Gate** Before delivery
+**Epic** Epic 1 — Report once, reach every subscriber · **Kind** Requirement · **For** unit reporter · **Tests** A28, *the ETRO is optional at FMC* · **Gate** Anytime
 
 **We believe** at FMC the ETRO is optional: it is offered, and may be left empty.
 
@@ -214,29 +186,13 @@ Whether reporters record, hold, submit, invalidate and correct status changes th
 
 ---
 
-## Item 49 — Submit a draft once to every subscriber
-
-**Epic** Epic 1 — Report once, reach every subscriber · **Kind** Delivery · **For** unit reporter · **Covers** 1.1, 1.3–1.7 · **Blocked by** Item 47, *Keep a draft waiting until I submit it* · Item 8, *Are required fields needed only to submit?* · Item 9, *Do any optional report fields have rules?* · Item 10, *Should the ETRO be offered at FMC?*
-
-**We ship** the reporter submits a draft once every required report field is filled in, with the ETRO required only when the status is not FMC, and the report is saved in the private dataset and published once to the published dataset on SECRET. Other drafts stay unpublished. Carrying it to the TOP SECRET network comes with Item 50, *Carry published reports across the diode*.
-
----
-
-## Item 50 — Carry published reports across the diode
-
-**Epic** Epic 1 — Report once, reach every subscriber · **Kind** Delivery · **For** unit reporter · **Covers** 1.2 · **Blocked by** Item 49, *Submit a draft once to every subscriber*
-
-**We ship** each report published on SECRET reaches the TOP SECRET network through the one-way diode with the same content, so subscribers there read the same report.
-
----
-
 ## Item 11 — Do wrong reports make reporters message subscribers?
 
-**Epic** Epic 11 — Invalidate a report whose status change was wrong · **Kind** Value · **For** unit reporter · **Tests** Problem is real · **Gate** Before launch
+**Epic** Epic 11 — Invalidate a report whose status change was wrong · **Kind** Value · **For** unit reporter · **Tests** Problem is real · **Gate** Anytime
 
 **We believe** reports go out against the wrong reportable, or with the wrong status or time of incident, and reporters then message subscribers to ignore them.
 
-**To find out** alongside Epic 11's delivery, before it launches, we take the reports units sent over the sample period, from the units' own records, and count those that were wrong in one of these ways, and the messages that told subscribers to ignore them.
+**To find out** we take the reports units sent over the sample period, from the units' own records, and count those that were wrong in one of these ways, and the messages that told subscribers to ignore them.
 
 **We'll know** when some are found. The count of messages is the baseline for 11.V1, the epic's *Outcome reached* case.
 
@@ -258,49 +214,17 @@ Whether reporters record, hold, submit, invalidate and correct status changes th
 
 ---
 
-## Item 52 — Invalidate a wrong report
-
-**Epic** Epic 11 — Invalidate a report whose status change was wrong · **Kind** Delivery · **For** unit reporter · **Covers** 11.1–11.7, and Epic 6's cases 6.1 and 6.3, *a change is allowed or refused by unit permission*, for invalidating · **Blocked by** Item 51, *Check unit permission before every change*
-
-**We ship** the reporter invalidates a published report after confirming, which saves and publishes a last version marked invalid. The report no longer counts toward current status, cannot be corrected or restored, and stays visible with every earlier version.
-
----
-
 ## Item 13 — Do wrong reports get fixed by follow-up messages?
 
-**Epic** Epic 8 — Correct a report I got wrong · **Kind** Value · **For** unit reporter · **Tests** Problem is real · **Gate** Before delivery
+**Epic** Epic 8 — Correct a report I got wrong · **Kind** Value · **For** unit reporter · **Tests** Problem is real · **Gate** Anytime
 
 **We believe** a wrong report can only be fixed today with another email or call, and subscribers miss the fix or don't know which version is right.
 
-**To find out** before Epic 8 is delivered, we count the follow-up messages units sent over the sample period that correct an earlier report, and ask watch officers whether they missed a correction or acted on the wrong version.
+**To find out** we count the follow-up messages units sent over the sample period that correct an earlier report, and ask watch officers whether they missed a correction or acted on the wrong version.
 
 **We'll know** when some are found. The count is the baseline for 8.V1, the epic's *Outcome reached* case.
 
 **If not** ask the product owner whether corrections are rare enough to leave to invalidation and a new report (see Epic 11, *Invalidate a report whose status change was wrong*), and delete Epic 8 if they are.
-
----
-
-## Item 53 — Correct a published report
-
-**Epic** Epic 8 — Correct a report I got wrong · **Kind** Delivery · **For** unit reporter · **Covers** 8.1–8.7, 8.9, and Epic 6's cases 6.1 and 6.3, *a change is allowed or refused by unit permission*, for correcting · **Blocked by** Item 13, *Do wrong reports get fixed by follow-up messages?* · Item 51, *Check unit permission before every change*
-
-**We ship** the reporter edits a published report's fields, but not its reportable, status or time of incident, and submits a new version. Every earlier version is kept under the same status change, and current status comes from the latest version of the report with the latest time of incident.
-
----
-
-## Item 54 — Record several reportables' status changes at once
-
-**Epic** Epic 28 — Report an incident's status changes together · **Kind** Delivery · **For** unit reporter · **Covers** 28.1, 28.3, 28.4, 28.6 · **Blocked by** Item 51, *Check unit permission before every change*
-
-**We ship** the reporter selects several reportables, chooses one status that all of them allow and one time of incident, and records a status change and a draft for each, each with its own classification. It checks unit permission as Item 51 does. Submitting them together comes with Item 55, *Submit several drafts at once*.
-
----
-
-## Item 55 — Submit several drafts at once
-
-**Epic** Epic 28 — Report an incident's status changes together · **Kind** Delivery · **For** unit reporter · **Covers** 28.2, 28.5, 28.7 · **Blocked by** Item 54, *Record several reportables' status changes at once*
-
-**We ship** the reporter selects several drafts, fills in the report fields once, and submits them together. Each is published as its own report with the same report field values, and nothing in the published dataset groups them.
 
 ---
 
@@ -478,7 +402,7 @@ Whether reporters record, hold, submit, invalidate and correct status changes th
 
 **We believe** the product's data shows reports submitted days, weeks and sometimes months after the incident, long after the call to the command with tactical control. Drafts are listed newest first in a list that can be collapsed, so each new draft buries the older ones. We believe most old drafts are real changes the reporter lost sight of, not false positives nobody dismissed.
 
-**To find out** before Epic 27 is planned, we take from the product's data, over the sample period, each report's time from incident to submission, and count how many were submitted within hours, days, weeks and months. We also count the drafts that are stale today. Then we ask reporters at several units about their oldest drafts: whether each was a real change, and why it wasn't submitted.
+**To find out** before Epic 27's delivery starts, we take from the product's data, over the sample period, each report's time from incident to submission, and count how many were submitted within hours, days, weeks and months. We also count the drafts that are stale today. Then we ask reporters at several units about their oldest drafts: whether each was a real change, and why it wasn't submitted.
 
 **We'll know** when reporters say old drafts were real changes they lost sight of under newer ones. The times and the count of stale drafts are the baselines for 27.V1 and 27.V2, the epic's *Outcome reached* cases.
 
@@ -488,17 +412,17 @@ Whether reporters record, hold, submit, invalidate and correct status changes th
 
 # Who may change and see a unit's data
 
-Whether subscribers need the trust that unit permission and classification give, whether the platform and the identity service can give it, and the slices that build it.
+Whether subscribers need the trust that unit permission and classification give, and whether the platform and the identity service can give it.
 
 ---
 
 ## Item 28 — Do subscribers need to know who may submit?
 
-**Epic** Epic 6 — Change only the units I have permission for · **Kind** Value · **For** unit reporter · **Tests** Problem is real · **Gate** Before launch
+**Epic** Epic 6 — Change only the units I have permission for · **Kind** Value · **For** unit reporter · **Tests** Problem is real · **Gate** Anytime
 
 **We believe** subscribers could not trust a report if anyone who can see a unit could change it, and some people act for several units.
 
-**To find out** alongside Epic 6's delivery, before it launches, we ask watch officers whether they would act on a status without knowing who may submit it, and the owners of the shared identity service how many users it permits for more than one unit.
+**To find out** we ask watch officers whether they would act on a status without knowing who may submit it, and the owners of the shared identity service how many users it permits for more than one unit.
 
 **We'll know** when watch officers say they would not, and some users are permitted for more than one unit. Those users are the baseline for 6.V1, the epic's *Outcome reached* case.
 
@@ -508,7 +432,7 @@ Whether subscribers need the trust that unit permission and classification give,
 
 ## Item 29 — Is there one unit permission for every change?
 
-**Epic** Epic 6 — Change only the units I have permission for · **Kind** Feasibility · **For** unit reporter · **Tests** A7, *one unit permission covers every change* · **Gate** Before delivery
+**Epic** Epic 6 — Change only the units I have permission for · **Kind** Feasibility · **For** unit reporter · **Tests** A7, *one unit permission covers every change* · **Gate** Anytime
 
 **We believe** the shared identity service grants one unit permission per unit, covering every change: recording status changes, changing, dismissing and submitting drafts, and correcting and invalidating published reports.
 
@@ -520,21 +444,13 @@ Whether subscribers need the trust that unit permission and classification give,
 
 ---
 
-## Item 51 — Check unit permission before every change
-
-**Epic** Epic 6 — Change only the units I have permission for · **Kind** Delivery · **For** unit reporter · **Covers** 6.1–6.7, with 6.1 and 6.3 for recording a status change and changing, dismissing and submitting a draft · **Blocked by** Item 29, *Is there one unit permission for every change?* · Item 49, *Submit a draft once to every subscriber*
-
-**We ship** before each change on a unit page, the product asks the shared identity service whether the user has unit permission. Each allowed change is recorded with the user and when it was permitted. On a unit the user has no permission for, the page is read-only. While the identity service cannot be reached, every change is refused and the refusal recorded, and the data can still be read. Every later slice that adds a change checks permission the same way: Item 52, *Invalidate a wrong report*, and Item 53, *Correct a published report*, add their own cases of 6.1 and 6.3.
-
----
-
 ## Item 30 — Do reporters keep restricted reportables out of normal channels?
 
-**Epic** Epic 9 — Show each reportable only to people cleared for it · **Kind** Value · **For** unit reporter · **Tests** Problem is real · **Gate** Before delivery
+**Epic** Epic 9 — Show each reportable only to people cleared for it · **Kind** Value · **For** unit reporter · **Tests** Problem is real · **Gate** Anytime
 
 **We believe** reporters keep their more restricted reportables out of their normal channels and report them some other way.
 
-**To find out** before Epic 9 is delivered, we ask reporters at units whose reportables have more than one classification which reportables they report outside their normal channels because of their classification.
+**To find out** we ask reporters at units whose reportables have more than one classification which reportables they report outside their normal channels because of their classification.
 
 **We'll know** when some are. Those reportables are the baseline for 9.V1, the epic's *Outcome reached* case.
 
@@ -544,23 +460,15 @@ Whether subscribers need the trust that unit permission and classification give,
 
 ## Item 31 — Do Warp Core markings hide a restricted reportable?
 
-**Epic** Epic 9 — Show each reportable only to people cleared for it · **Kind** Feasibility · **For** unit reporter · **Tests** A17, *the product can hide restricted reportables* · **Gate** Before delivery
+**Epic** Epic 9 — Show each reportable only to people cleared for it · **Kind** Feasibility · **For** unit reporter · **Tests** A17, *the product can hide restricted reportables* · **Gate** Anytime
 
 **We believe** the product can find out which classifications each user may see, and can hide reportables from users on its own pages and in the published dataset, for example through Warp Core markings.
 
-**To find out** before Epic 9 is delivered, we ask the platform owners whether markings hide a reportable from users not allowed to see its classification, on the product's pages and in the published dataset.
+**To find out** we ask the platform owners whether markings hide a reportable from users not allowed to see its classification, on the product's pages and in the published dataset.
 
 **We'll know** when they do. Close A17 as confirmed.
 
 **If not** close A17 as disproved. Epic 9 cannot be built as written, so take it to the product owner before any restricted reportable goes in the product.
-
----
-
-## Item 57 — Show each reportable only to people cleared for it
-
-**Epic** Epic 9 — Show each reportable only to people cleared for it · **Kind** Delivery · **For** unit reporter · **Covers** 9.1–9.7 · **Blocked by** Item 30, *Do reporters keep restricted reportables out of normal channels?* · Item 31, *Do Warp Core markings hide a restricted reportable?* · Item 56, *See a unit's history*
-
-**We ship** reportables, their status changes and drafts are shown only to users allowed to see their classification, and each report only to users allowed to see the report's, on unit pages, in the history and in the published dataset. Neither classification can be edited by the reporter. Until this ships, no restricted reportable goes in the product.
 
 ---
 
@@ -584,7 +492,7 @@ Whether subscribers need the trust that unit permission and classification give,
 
 **We believe** no reporter means to classify a report lower than its reportable, so each one that is was a mistake, and left subscribers allowed to see only the report's classification with the report text but not the status change.
 
-**To find out** before Epic 29 is planned, we count the published reports in the product's data that are classified lower than their reportable, ask the reporters who submitted them whether they meant it and why, and ask the product owner whether the governing reporting instruction calls for it.
+**To find out** before Epic 29's delivery starts, we count the published reports in the product's data that are classified lower than their reportable, ask the reporters who submitted them whether they meant it and why, and ask the product owner whether the governing reporting instruction calls for it.
 
 **We'll know** when some were submitted and none was meant. The count is the baseline for 29.V1, the epic's *Outcome reached* case.
 
@@ -594,51 +502,35 @@ Whether subscribers need the trust that unit permission and classification give,
 
 # Looking back
 
-Whether watch officers' after-action reviews need what the history epics give, and the slices that build the history.
+Whether reporters need the unit's history at shift handover and to answer what their unit reported, and whether watch officers need more from it.
 
 ---
 
-## Item 34 — How long does rebuilding a timeline take today?
+## Item 34 — How do reporters learn at shift handover what was already reported?
 
-**Epic** Epic 5 — Look back at what was reported · **Kind** Value · **For** watch officer · **Tests** Problem is real · **Gate** Before launch
+**Epic** Epic 5 — Look back at what was reported · **Kind** Value · **For** unit reporter · **Tests** Problem is real · **Gate** Anytime
 
-**We believe** rebuilding a timeline after an event from inboxes, chat logs and spreadsheets is slow and incomplete.
+**We believe** at shift handover the incoming reporter learns what the unit has reported by asking the outgoing reporter or searching email and chat, and may report a change again or not know a reportable's reported status.
 
-**To find out** alongside Epic 5's delivery, before it launches, a watch officer reconstructs the status timeline of one past event, chosen by watch officers, from email, chat and spreadsheets while we time it, and we note what they could not find.
+**To find out** we shadow shift handovers at several units, and count how often the incoming reporter has to ask the outgoing reporter or search email and chat to learn what was reported, and how often a change is reported twice.
 
-**We'll know** when watch officers say the time or the gaps hold up their after-action reviews. The time and gaps are the baseline for 5.V1, the epic's *Outcome reached* case.
+**We'll know** when they do. The counts are the baseline for 5.V1, the epic's *Outcome reached* case.
 
-**If not** ask watch officers whether the history is still worth building for trends alone.
-
----
-
-## Item 56 — See a unit's history
-
-**Epic** Epic 5 — Look back at what was reported · **Kind** Delivery · **For** watch officer · **Covers** 5.1–5.6 · **Blocked by** Item 52, *Invalidate a wrong report* · Item 53, *Correct a published report*
-
-**We ship** a history for each unit lists every report newest submission first, each as its latest version, with invalidated reports still listed and marked invalid. It says when there are none, while it is loading, and when it could not be loaded. Selecting a report to see its versions comes with Item 58, *See every version of a report*.
+**If not** ask the product owner whether Epic 5 is still worth keeping for answering what the unit reported (see Epic 12, *See every version of a report*).
 
 ---
 
-## Item 35 — Do reviews need a report's earlier versions?
+## Item 35 — How do reporters answer what their unit reported?
 
-**Epic** Epic 12 — See every version of a report · **Kind** Value · **For** watch officer · **Tests** Problem is real · **Gate** Before delivery
+**Epic** Epic 12 — See every version of a report · **Kind** Value · **For** unit reporter · **Tests** Problem is real · **Gate** Anytime
 
-**We believe** when a report was corrected, an after-action review needs what it said before, because decisions were made on the earlier version.
+**We believe** commands and HQ ask a unit what it reported and when, often about a report later corrected, and the reporter searches email and chat to answer.
 
-**To find out** before Epic 12 is delivered, we ask watch officers who write after-action reviews how often a review needs what a report said before it was corrected.
+**To find out** we ask reporters at several units how often they are asked what their unit reported, about which reports, and how long answering takes.
 
-**We'll know** when some reviews need it.
+**We'll know** when they are asked, and answering takes them time. The count and time are the baseline for 12.V1, the epic's *Outcome reached* case.
 
-**If not** ask the product owner whether Epic 12 is still needed, since every version is in the published dataset anyway.
-
----
-
-## Item 58 — See every version of a report
-
-**Epic** Epic 12 — See every version of a report · **Kind** Delivery · **For** watch officer · **Covers** 12.1–12.5 · **Blocked by** Item 35, *Do reviews need a report's earlier versions?* · Item 56, *See a unit's history*
-
-**We ship** selecting a report in a unit's history lists every version newest submission first, with the latest marked as the one subscribers see, and an invalidation as the latest version.
+**If not** ask the product owner whether Epic 12 is still needed, since subscribers already have every version in the published dataset.
 
 ---
 
@@ -750,7 +642,7 @@ Whether the team taking over the product can keep it matching the units and fixe
 
 | Item | Date done | Result |
 |---|---|---|
-| Item 5 — Must dismissed drafts be kept? | 2026-09-27 | The product owner: yes, kept but not shown. A dismissed draft stays in the private dataset, because government data is not deleted, and is never shown or published. Closed A20, *dismissed drafts need not be kept*, as disproved, and rewrote Epic 7's output and case 7.7. |
+| Item 5 — Must dismissed drafts be kept? | 2026-09-27 | The product owner: yes, kept but not shown. A dismissed draft stays in the private dataset, because government data is not deleted, and is never shown or published. Closed A20, *dismissed drafts need not be kept*, as disproved, rewrote Epic 7's output and case 7.7, and added Item 48, *Keep a dismissed draft on record*, to deliver it. |
 | Item 32 — Can a report's classification be lower than its reportable's? | 2026-09-27 | The product owner: yes, a report may have any classification. Its status change keeps the reportable's, so a subscriber allowed to see only the report's classification sees the report text but not the published status change. Closed A18, *a report is classified no lower than its reportable*, as disproved, changed Epic 9's rule and case 9.3, and added Epic 29, *Warn me before I classify a report lower than its reportable*, with Item 45, *Why would a report be classified lower than its reportable?* |
 | Item 18 — Are separate reports with a link enough for connected changes? | 2026-09-27 | The product owner: units do report an incident's changes together, and the product already lets them record one status and time of incident for several reportables and submit several drafts at once. Each is still its own report, and subscribers haven't asked for them to be grouped. Closed A11, *each report holds one status change*, as confirmed, added Epic 28, *Report an incident's status changes together*, to spec.md, rewrote Item 17 to find who would use grouping, and rescored Epic 19. |
 | Item 22 — Does the reporting instruction set a waiting period? | 2026-09-27 | The product owner: the governing reporting instruction sets a waiting period for certain reportables, and its length differs by reportable. Nobody has collected them all, and the government customer could supply them. The product enforces none, and that has not been a problem: the product's data shows reports submitted days, weeks and sometimes months after the incident, far beyond any waiting period. A10, *the reporter sets the waiting period*, closed as disproved, and the glossary's waiting period rewritten. Epic 17, *See how long a draft has been waiting*, is not rewritten to show the time left in the waiting period, since reporters are late, not early. It still rests on Item 21, *Do reporters misjudge the time since an incident?*, and its score is unchanged at 0.75. |

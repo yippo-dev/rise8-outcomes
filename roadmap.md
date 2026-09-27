@@ -1,6 +1,6 @@
 # Roadmap
 
-Epics we may build later. None of them is planned yet. Terms are defined in the [spec.md](spec.md) glossary. Epics are grouped under the same themes as spec.md, plus themes that have no planned epic yet, and keep their numbers wherever they sit. The work that decides whether to build each one, and how, is in [backlog.md](backlog.md). To plan one, move it into spec.md under its theme and add its delivery items to the backlog.
+Epics not yet delivered. Terms are defined in the [spec.md](spec.md) glossary. Epics are grouped under the same themes as spec.md, plus themes that have no planned epic yet, and keep their numbers wherever they sit. The work that decides whether to build each one, and how, is in [backlog.md](backlog.md). Delivering one starts when its delivery items are added to the backlog, and it moves into spec.md under its theme once they are all done.
 
 ## Priority
 
