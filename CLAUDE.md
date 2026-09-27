@@ -70,9 +70,9 @@ markdown that Jira's editor converts on paste:
   numbered lists, `---` rules, and simple pipe tables.
 - Don't use HTML, checkboxes (`- [ ]`), nested lists, footnotes, or pipes
   inside table cells.
-- A table cell may hold a bullet list, one bullet per line, with single line
-  breaks and never a blank line. Jira keeps the bullets in the cell. Markdown
-  previews in VS Code and GitHub show such a table broken, which is expected.
+- Keep every table row on one line. A line break ends the row, so the table
+  breaks in the markdown preview. To list several points in one cell, start
+  each with `•` on the same line.
 - Each story must read on its own, starting from its `##` heading. A story may
   point at another one ("see Story 7") but never depends on text outside it.
 
@@ -119,8 +119,8 @@ Disposition`. The file's header defines each column.
 
 backlog.md opens with a `## Priority` table that ranks every backlog story,
 with the columns `Story | Value | Confidence | Complexity | Score | Notes`.
-Notes are three bullets in the cell, *Value*, *Confidence* and *Complexity*,
-that justify the row's numbers (see Jira formatting for bullets in a cell).
+Notes are three `•` points on one line, *Value*, *Confidence* and
+*Complexity*, that justify the row's numbers.
 The stories themselves stay grouped by theme, in the order the user meets them,
 so the table is the only place the ranking lives.
 
