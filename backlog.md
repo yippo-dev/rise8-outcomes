@@ -15,6 +15,7 @@ Leadership is handing the product to another product team, which changes it only
 | Backlog 16 — Keep seeing unit status in my command's products when this product changes | 4 | 50% | 2 | 1.00 | • *Value:* every watch officer at every subscriber, on every change to the product after handoff. One bad change blanks every product built on the published dataset. Addresses A31. • *Confidence:* we don't know how often the product will change after handoff, or how subscribers' products react to a changed field. • *Complexity:* a check on the published dataset's fields before a change goes live, which we believe Warp Core's pipeline checks give without code. |
 | Backlog 9 — Show me how to fix a wrong status change on a draft | 2 | 50% | 1 | 1.00 | • *Value:* only reporters who get a status change wrong, before submitting. Mistakes still get fixed without it, only more slowly. • *Confidence:* problem unconfirmed. • *Complexity:* guidance and a warning on top of the dismiss and record actions that Stories 7 and 10 already give. |
 | Backlog 12 — Say why I invalidated a report | 2 | 50% | 1 | 1.00 | • *Value:* only reporters who invalidate a report, which should be rare, and the calls it saves them. Addresses A25. • *Confidence:* problem unconfirmed. • *Complexity:* one required field on the invalid version that Story 11 already saves and publishes. |
+| Backlog 17 — Get the problems I report fixed after handoff | 5 | 50% | 3 | 0.83 | • *Value:* every reporter, on every problem, for as long as the product runs after handoff. Without it, Backlog 15 reports problems nobody can fix. Addresses A35, A36, A29 and A33. • *Confidence:* leadership has asked for the handoff, but whether the product team can fix problems without Rise8 is only our belief. • *Complexity:* no feature code, but the triage guide needs real problems from Backlog 15, access and escalation need agreement from several owners, and the handover period's length rests on A35. |
 | Backlog 8 — See how long a draft has been waiting | 3 | 50% | 2 | 0.75 | • *Value:* every reporter, on every draft, during the incidents where the strictest timing standard of about 5 minutes bites. Addresses A10. • *Confidence:* problem unconfirmed, and its worth depends on the reporter choosing the waiting period (see A10). • *Complexity:* one elapsed time per draft from the product's clock, but keeping it up to date without a reload may need a custom widget beyond the low-code tools. |
 | Backlog 6 — See when each report was published | 3 | 50% | 2 | 0.75 | • *Value:* watch officers, only during after-action reviews, but it also shows whether publishing takes a large part of the timing standard, on SECRET at least. Addresses A3. • *Confidence:* problem unconfirmed. • *Complexity:* one more time in the history, read from the published dataset the same way as in Backlog 3. |
 | Backlog 5 — Get my report published even when publishing fails | 5 | 50% | 5 | 0.50 | • *Value:* every report to every subscriber. A silent failure means the command never sees the change. Addresses A14 and A33. • *Confidence:* we don't know how often publishing fails, whether Warp Core Secret lets us detect and retry it (see A14), or whether the product team can fix a fault without code (see A33). • *Complexity:* retry, notification with steps a non-engineer can follow, and exactly-once publishing in submission order, all on a platform whose failure behaviour we don't know. |
@@ -386,7 +387,7 @@ After-action reviews are faster and quote the record exactly.
 
 # Keeping the product working after handoff
 
-The product keeps matching the units it serves, problems reach the team that runs it, and subscribers' products keep working, once the product is handed to a team that changes it without code.
+The product keeps matching the units it serves, problems reach the team that runs it and get fixed, and subscribers' products keep working, once the product is handed to a team that changes it without code.
 
 ---
 
@@ -429,7 +430,7 @@ The product keeps matching the units it serves after handoff, so the published d
 
 ## Backlog 15 — Tell the team that runs the product when something is wrong
 
-**As a** unit reporter, **I want** to tell the team that runs the product about a problem from the page where I found it, **so that** it gets fixed without my finding out who to call.
+**As a** unit reporter, **I want** to tell the team that runs the product about a problem from the page where I found it, **so that** it reaches the people who can fix it without my finding out who to call.
 
 **Problem**
 When the product goes wrong, for example a reportable is missing or a submission fails, the reporter has to find out who runs it. After handoff, the people they knew at Rise8 are gone, and they may not know who the new product team is (see A32). They report status by phone or email instead, and the problem stays unfixed. We believe this, but haven't confirmed it with users.
@@ -443,7 +444,7 @@ When the product goes wrong, for example a reportable is missing or a submission
 The reporter reports a problem with the product from inside it, and keeps reporting status through it, instead of hunting for someone to call.
 
 **Impact**
-Problems reach the product team after handoff and are fixed before units give up on the product.
+Problems reach the product team after handoff, instead of being lost or reaching people who have left. Getting them fixed is Backlog 17.
 
 **Validation signal**
 - *Problem is real:* after handoff, count the calls and messages about the product that go to Rise8 or the program office instead of the product team.
@@ -494,3 +495,41 @@ Commands keep one reliable source of unit status across the handoff and after it
 | B16.3 | In progress | A change that would remove a field has been stopped | Unit A submits a report | The report is published with the current fields |
 | B16.4 | Reverted | A change has been stopped | The product team withdraws it | The product and the published dataset are as they were before the change |
 | B16.5 | Empty | A change touches only a unit page, not the published dataset | The product team makes it live | It goes live, and the published dataset is unchanged |
+
+---
+
+## Backlog 17 — Get the problems I report fixed after handoff
+
+**As a** unit reporter, **I want** the problems I report to be fixed by the team that runs the product after handoff, **so that** I keep reporting status through the product instead of going back to phone and email.
+
+**Problem**
+After handoff, a problem a reporter reports (see Backlog 15) reaches a product team that did not build the product and does not write code (see A29). If they don't know what the product is made of, how to find a problem's cause, what they must never change, or who fixes what they can't, the problem stays open. The reporter works around it by phone and email, and stops trusting the product. Some parts of the product may have nobody to fix them once Rise8 leaves (see A36). We believe this, but haven't confirmed it (see A35).
+
+**Output**
+- A map of the product, kept in Warp Core Secret next to it. For everything a reporter sees on a unit page, it shows the Warp Core resource behind it and what that resource does.
+- A triage guide, linked from every problem notification (see Backlog 15). For each kind of problem reporters send, it gives the likely cause, where to look and the fix. It also says what must never be changed: a submitted version, a field of the published dataset (see Backlog 16), or a reportable's classification.
+- An escalation list naming who fixes each thing the product team cannot: the platform owners, the owners of the shared identity service, and whoever owns each part built with code.
+- The product team's access, in place before handoff: edit rights on the product, markings for every reportable's classification (see A30), and the problem and publishing-fault notifications (see Backlog 5).
+- A handover period in which Rise8 and the product team fix reported problems together, until the product team fixes each kind on its own.
+
+**User outcome**
+The reporter's problems keep getting fixed after handoff, so they keep reporting status through the product instead of going back to phone and email.
+
+**Impact**
+The product outlives Rise8's part in it. Units keep publishing once, and commands keep one source of unit status.
+
+**Validation signal**
+- *Problem is real:* during the handover period, count the problems the product team could not fix without Rise8, and why.
+- *Output works:* every kind of problem reporters have reported has an entry in the triage guide, and everything the product team cannot fix has a named owner.
+- *Outcome reached:* after handoff, the time from a problem being reported to being fixed (from Backlog 15) stays within the target the product owner sets, and reports by phone or email because the product went wrong do not rise.
+
+**Test cases**
+
+| ID | State | Given | When | Then |
+|---|---|---|---|---|
+| B17.1 | Success | After handoff, a reporter reports "System 4 is missing" | The product team follows the triage guide from the notification | They add System 4 in the Backlog 14 form and mark the problem fixed, without Rise8. The reporter sees it fixed |
+| B17.2 | Failure | A reported problem is a permission the shared identity service refuses | The product team looks it up in the triage guide | The guide names the identity service's owners to pass it to, and the problem stays open until they fix it |
+| B17.3 | Failure | The quickest fix for a problem would change a submitted version or a field of the published dataset | The product team checks the triage guide | The guide says not to, and gives the safe fix instead, such as a correction, an invalidation or a new field |
+| B17.4 | In progress | During the handover period, a reporter reports a problem | Rise8 and the product team fix it together | The fix is recorded with whether the product team could have made it alone, and the triage guide gains an entry if it had none |
+| B17.5 | Reverted | The product team's fix breaks Unit A's page | They undo it from the change history in Warp Core | Unit A's page is as it was before the fix, and the problem shows as open again |
+| B17.6 | Empty | A problem of a kind the triage guide has no entry for | The product team looks it up | The guide names who to pass unknown problems to, and the team adds an entry once it is fixed |
