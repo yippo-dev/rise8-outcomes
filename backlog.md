@@ -2,6 +2,19 @@
 
 Stories we may build later. None of them is planned yet. Terms are defined in the [spec.md](spec.md) glossary. Stories are grouped under the same themes as spec.md, and keep their numbers wherever they sit. To plan one, move it into spec.md under its theme as the next numbered story.
 
+## Priority
+
+Score = (Value × Confidence) ÷ Complexity. Value (1–5) is reach and impact together, Confidence (50%, 80% or 100%) is how sure we are of the other two numbers, and Complexity (1–5) is how hard or risky the story is to build. Highest score first. Every backlog problem is still unconfirmed with users, so every confidence is 50% until its *Problem is real* signal is checked.
+
+| Story | Value | Confidence | Complexity | Score | Notes |
+|---|---|---|---|---|---|
+| Backlog 8 — See how long a draft has been waiting | 3 | 50% | 1 | 1.50 | *Value:* every reporter, on every draft, during the incidents where the strictest timing standard of about 5 minutes bites. *Complexity:* one elapsed time per draft from the product's clock, with no new data. *Confidence:* problem unconfirmed, and its worth depends on the reporter choosing the waiting period (see A10). |
+| Backlog 9 — Show me how to fix a wrong status change on a draft | 2 | 50% | 1 | 1.00 | *Value:* only reporters who get a status change wrong, before submitting. Mistakes still get fixed without it, only more slowly. *Complexity:* guidance and a warning on top of the dismiss and record actions that Stories 7 and 10 already give. *Confidence:* problem unconfirmed. |
+| Backlog 5 — Get my report published even when publishing fails | 5 | 50% | 5 | 0.50 | *Value:* every report to every subscriber. A silent failure means the command never sees the change. *Complexity:* retry, notification, and exactly-once publishing in submission order, all on a platform whose failure behaviour we don't know. *Confidence:* we don't know how often publishing fails, or whether Warp Core Secret lets us detect and retry it (see A14). |
+| Backlog 3 — Know my report was published | 3 | 50% | 3 | 0.50 | *Value:* every reporter after every submission, and fewer duplicate reports for subscribers. *Complexity:* reads publish state back from the published dataset, and its "Not published yet" state needs the retry from Backlog 5. *Confidence:* problem unconfirmed, and rests on A14 like Backlog 5. |
+| Backlog 6 — See when each report was published | 2 | 50% | 2 | 0.50 | *Value:* watch officers, only during after-action reviews. *Complexity:* one more time in the history, read from the published dataset the same way as in Backlog 3. *Confidence:* problem unconfirmed. |
+| Backlog 7 — Export a unit's history | 2 | 50% | 3 | 0.33 | *Value:* watch officers, only during after-action reviews, saving copying time rather than enabling something new. *Complexity:* file generation, progress for large exports, and clearance filtering (see Story 9 and A17). *Confidence:* problem unconfirmed. |
+
 ---
 
 # Reporting a status change

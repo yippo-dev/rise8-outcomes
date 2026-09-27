@@ -11,7 +11,7 @@ products. The user stories in spec.md come first. Code follows them.
 | file | holds |
 |---|---|
 | [spec.md](spec.md) | users, glossary, and the planned stories with their test cases. Read it first |
-| [backlog.md](backlog.md) | stories we may build later, in the same format. Not planned, and not tested |
+| [backlog.md](backlog.md) | stories we may build later, in the same format, ranked by score. Not planned, and not tested |
 | [assumptions.md](assumptions.md) | what the spec takes as true without proof, scored by priority, and how each one was closed |
 | README.md | how a person sets up and runs the repo, once there is code |
 | CLAUDE.md | how we write stories, code and tests (this file) |
@@ -112,12 +112,37 @@ Disposition`. The file's header defines each column.
 - IDs (`A1`, `A2`, …) are never reused or renumbered, so the tables' order and
   the IDs differ. Point at an assumption by ID ("see A3") from a story.
 
+## Backlog priority format
+
+backlog.md opens with a `## Priority` table that ranks every backlog story,
+with the columns `Story | Value | Confidence | Complexity | Score | Notes`.
+The stories themselves stay grouped by theme, in the order the user meets them,
+so the table is the only place the ranking lives.
+
+- **Value (1–5).** Reach and impact together: how many users it helps, how
+  often, and how much it moves them toward their goal or the mission.
+- **Confidence (50%, 80% or 100%).** How sure we are of the Value and
+  Complexity. 100% when users or the product owner have confirmed the problem
+  and the platform owners the approach, 80% with indirect evidence such as
+  usage data or platform documentation, 50% when it is only our belief.
+- **Complexity (1–5).** How hard or risky it is to build, including how much
+  rests on open assumptions or on work in another backlog story.
+- **Score.** (Value × Confidence) ÷ Complexity, to two decimal places.
+- Sort by score, highest first. Ties go to the higher value, then the lower
+  complexity.
+- Notes justify all three numbers in a sentence or two each, and name the open
+  assumptions and backlog stories the score depends on.
+- Scores are our judgement, not measurements. Rescore a row when its
+  *Problem is real* signal is checked, when an assumption it depends on closes,
+  or when a story it depends on is planned, and re-sort.
+
 ## Workflow
 
 1. **spec.md → failing test → code.** If a request conflicts with the spec,
    change the spec first. Build only stories in spec.md. To plan a backlog
-   story, move it to the end of its theme in spec.md as the next `Story N` and renumber its
-   cases.
+   story, start from the top of backlog.md's priority table unless the product
+   owner says otherwise. Move the story to the end of its theme in spec.md as
+   the next `Story N`, renumber its cases, and delete its priority row.
 2. **Watch each new test fail on its own assertion**, against a stub that
    returns a wrong answer. An import error or a missing file doesn't count. A
    test that passes against the stub asserts nothing.
@@ -138,7 +163,8 @@ Disposition`. The file's header defines each column.
    - Merge repeats, and cut history except the case that motivated a rule.
    - Reread assumptions.md. Close any row that has been confirmed, disproved or
      withdrawn, and move the answer into the glossary or the story it affects.
-     Rescore open rows the change affected, and re-sort.
+     Rescore open rows the change affected, and re-sort. Do the same for
+     backlog.md's priority table.
    - Check every story in spec.md and backlog.md still has all seven parts, all
      four test states, a Reverted case for every state that can be undone, and
      exactly one problem and one user outcome.
