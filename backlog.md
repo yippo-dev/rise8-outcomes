@@ -29,7 +29,6 @@ Score = (Stake × Doubt) ÷ Effort. Stake (1–5) is how much of the epic's valu
 | Item 16 — Can a system be connected without code? | Epic 20 — Get a draft from a system's own status | 3 | 3 | 2 | 4.50 | • *Stake:* Epic 20's complexity rises, and it shrinks to the systems that can be connected, if not. Tests A34, *systems can be connected without code*. • *Doubt:* A34's uncertainty. • *Effort:* a question to the platform owners for each system that Item 15, *Do any systems report their own status?*, finds. |
 | Item 30 — Do reporters keep restricted reportables out of normal channels? | Epic 9 — Show each reportable only to people cleared for it | 4 | 2 | 2 | 4.00 | • *Stake:* the product owner may drop Epic 9 if they don't. • *Doubt:* only our belief. • *Effort:* questions to reporters at units with more than one classification. |
 | Item 3 — Does the time of incident have a default? | Epic 10 — Record a status change | 2 | 2 | 1 | 4.00 | • *Stake:* Epic 10's form and test cases change if it does. Tests A23, *the time of incident has no default*. • *Doubt:* A23's uncertainty. • *Effort:* one question to the product owner. |
-| Item 5 — Must dismissed drafts be kept? | Epic 7 — Hold a status change until it's confirmed | 2 | 2 | 1 | 4.00 | • *Stake:* Epic 7 keeps and shows dismissed drafts if so. Tests A20, *dismissed drafts need not be kept*. • *Doubt:* A20's uncertainty. • *Effort:* one question to the product owner. |
 | Item 9 — Do any optional report fields have rules? | Epic 1 — Report once, reach every subscriber | 2 | 2 | 1 | 4.00 | • *Stake:* Epic 1 gains a rule if so. Tests A22, *optional fields have no rules*. • *Doubt:* A22's uncertainty. • *Effort:* one question to the product owner. |
 | Item 12 — Must an invalidation be undoable? | Epic 11 — Invalidate a report whose status change was wrong | 2 | 2 | 1 | 4.00 | • *Stake:* a new roadmap epic if so. Tests A26, *an invalidation cannot be undone*. • *Doubt:* A26's uncertainty. • *Effort:* one question to the product owner. |
 | Item 19 — Can a SYSCAP reportable belong to an OPSCAP one? | Epic 19 — Link a status change to the change that caused it | 2 | 2 | 1 | 4.00 | • *Stake:* Epic 19 is rewritten, and the glossary's model of reportables changes, if it can, but Epic 19's value is small. Tests A24, *a unit may have any number of reportables*. • *Doubt:* A24's uncertainty. • *Effort:* one question to the product owner. |
@@ -101,20 +100,6 @@ Whether reporters record, hold, submit, invalidate and correct status changes th
 **We'll know** when some were reversed, or watch officers acted on some. The share reversed is the baseline for 7.V1, the epic's *Outcome reached* case.
 
 **If not** ask the product owner whether reporters should submit a status change as they record it, without a draft, and rewrite Epic 7.
-
----
-
-## Item 5 — Must dismissed drafts be kept?
-
-**Epic** Epic 7 — Hold a status change until it's confirmed · **Kind** Requirement · **For** unit reporter · **Tests** A20, *dismissed drafts need not be kept*
-
-**We believe** a dismissed draft is never submitted, so it does not need to be kept or shown to anyone.
-
-**To find out** we ask the product owner whether the rule that every version stays visible, mistakes included, also covers dismissed drafts.
-
-**We'll know** when it doesn't. Close A20 as confirmed.
-
-**If not** close A20 as disproved, and rewrite Epic 7 to keep and show dismissed drafts.
 
 ---
 
@@ -630,6 +615,7 @@ Whether the team taking over the product can keep it matching the units and fixe
 
 | Item | Date done | Result |
 |---|---|---|
+| Item 5 — Must dismissed drafts be kept? | 2026-09-27 | The product owner: yes, kept but not shown. A dismissed draft stays in the private dataset, because government data is not deleted, and is never shown or published. Closed A20, *dismissed drafts need not be kept*, as disproved, and rewrote Epic 7's output and case 7.7. |
 | Item 32 — Can a report's classification be lower than its reportable's? | 2026-09-27 | The product owner: yes, a report may have any classification. Its status change keeps the reportable's, so a subscriber allowed to see only the report's classification sees the report text but not the published status change. Closed A18, *a report is classified no lower than its reportable*, as disproved, changed Epic 9's rule and case 9.3, and added Epic 29, *Warn me before I classify a report lower than its reportable*, with Item 45, *Why would a report be classified lower than its reportable?* |
 | Item 18 — Are separate reports with a link enough for connected changes? | 2026-09-27 | The product owner: units do report an incident's changes together, and the product already lets them record one status and time of incident for several reportables and submit several drafts at once. Each is still its own report, and subscribers haven't asked for them to be grouped. Closed A11, *each report holds one status change*, as confirmed, added Epic 28, *Report an incident's status changes together*, to spec.md, rewrote Item 17 to find who would use grouping, and rescored Epic 19. |
 | Item 22 — Does the reporting instruction set a waiting period? | 2026-09-27 | The product owner: the governing reporting instruction sets a waiting period for certain reportables, and its length differs by reportable. Nobody has collected them all, and the government customer could supply them. The product enforces none, and that has not been a problem: the product's data shows reports submitted days, weeks and sometimes months after the incident, far beyond any waiting period. A10, *the reporter sets the waiting period*, closed as disproved, and the glossary's waiting period rewritten. Epic 17, *See how long a draft has been waiting*, is not rewritten to show the time left in the waiting period, since reporters are late, not early. It still rests on Item 21, *Do reporters misjudge the time since an incident?*, and its score is unchanged at 0.75. |

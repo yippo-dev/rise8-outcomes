@@ -118,7 +118,7 @@ A draft's reportable, status and time of incident cannot be edited (see Epic 7, 
 
 **Output**
 - When the reporter tries to change a draft's reportable, status or time of incident, the draft tells them to dismiss it and record a new status change, and offers both.
-- Before dismissing, it warns that the report fields already filled in will be lost.
+- Before dismissing, it warns that the report fields already filled in won't carry over to the new status change.
 - Each time the guidance is shown, the product records it with its unit and time, and whether the reporter then dismissed the draft.
 
 **User outcome**
@@ -140,7 +140,7 @@ Measured before work starts, as items in [backlog.md](backlog.md): Item 20 (Prob
 | ID | State | Given | When | Then |
 |---|---|---|---|---|
 | 18.1 | Success | A draft for a status change of System 1 to NMC | The reporter tries to change its reportable, status or time of incident (one case each) | The draft says to dismiss it and record a new status change, and offers both. The guidance being shown is recorded with Unit A and the time |
-| 18.2 | In progress | The reporter has filled in some report fields on the draft | They choose to dismiss it from the guidance | They are warned that the report fields will be lost before the draft is dismissed |
+| 18.2 | In progress | The reporter has filled in some report fields on the draft | They choose to dismiss it from the guidance | They are warned that the report fields won't carry over before the draft is dismissed |
 | 18.3 | Reverted | The guidance is showing | The reporter closes it | The draft is unchanged |
 | 18.4 | Failure | The user has no unit permission for Unit A | They view one of Unit A's drafts | No guidance or change controls are offered (see Epic 6, *Change only the units I have permission for*) |
 | 18.5 | Empty | The reporter changes only report fields on the draft | They edit them | No guidance is shown |

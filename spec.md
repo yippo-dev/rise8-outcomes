@@ -49,7 +49,7 @@ Each epic has these parts:
 - **Status report.** One status change as the unit reports it. Its reportable, status and time of incident come from the status change and cannot be edited. The reporter adds the report fields, and every required one is needed to submit. The flow is always status change, then draft, then submission: recording a status change drafts a report, and submitting the report publishes its first version. A report has one or more versions, and subscribers see its latest version.
 - **Report fields.** What the reporter adds to a status report. Five are required: the status reason (why the reportable is at its status), the mission impact (how that affects the unit's mission), the actions taken (what the unit has done about it), the ETRO, and the report's classification. The ETRO is required only when the status is not FMC. At FMC it is optional. Any other report field is optional and may be left empty.
 - **ETRO.** Estimated time to return operational: when the unit expects the capability to be restored.
-- **Draft.** A status report that has not been submitted. It is never published, so subscribers never see it. The reporter submits or dismisses it.
+- **Draft.** A status report that has not been submitted. It is never published, so subscribers never see it. The reporter submits or dismisses it. A dismissed draft is kept in the private dataset, because government data is not deleted, but it is never shown or published.
 - **Waiting period.** For certain reportables, the time the governing reporting instruction makes a unit wait after a status change before it may submit its report. Its length differs by reportable. The product does not enforce it, because reports are submitted long after it ends.
 - **Stale draft.** A draft that has waited unsubmitted for longer than the time the product owner sets.
 - **Timing standard.** How soon after an incident a unit must report a status change to the command that has tactical control of it. It varies by reportable, and the strictest is about 5 minutes. It applies only to that command, not to other subscribers. The unit meets it by calling the command. A report in the published dataset also counts as reported to the command, but not for the timing standard.
@@ -140,7 +140,7 @@ Reporting every change the moment it happens floods the commands with changes th
 - The reporter fills in the report fields while they wait.
 - The draft's reportable, status and time of incident come from the status change and cannot be edited. To change them, the reporter dismisses the draft and records a new status change.
 - If the change proves to be a false positive, the reporter dismisses the draft and nothing is sent.
-- Each dismissal is recorded with its unit, reportable and time, so the false positives stopped before publishing can be counted. Nothing else of a dismissed draft is kept, and it is never shown or published.
+- A dismissed draft is kept in the private dataset as it was when dismissed: its status change, the report fields filled in so far, who dismissed it and when. Government data is not deleted, and the false positives stopped before publishing can be counted. A dismissed draft is never shown or published.
 - Only a user with unit permission for the unit may change or dismiss a draft (see Epic 6, *Change only the units I have permission for*).
 
 **User outcome**
@@ -156,7 +156,7 @@ The commands get fewer false alarms, so they can trust and act on each report th
 | 7.V1 | Outcome reached | The baseline from Item 4, *Do false positives reach the commands?* | After launch, over the sample period, we count the drafts dismissed (see case 7.7), and the published reports that reporters say were false positives | Drafts are dismissed, and the share of published reports that were false positives is lower than the baseline | Ask reporters why false positives still get submitted, and add an epic to the roadmap for what they need |
 | 7.V2 | Outcome reached | Each reportable's timing standard, from the product owner, and the share of calls to the command with tactical control that missed it before launch, from the units' records | After launch, over the sample period, we compare the time of each call, from the units' records, with the time of incident of its status change | No larger a share of calls misses its timing standard than before launch | Ask reporters whether drafts make them wait too long, and rescore Epic 17, *See how long a draft has been waiting* |
 
-Measured before work starts, as items in [backlog.md](backlog.md): Item 4 (Problem is real) · Item 5, *Must dismissed drafts be kept?* (A20).
+Measured before work starts, as items in [backlog.md](backlog.md): Item 4 (Problem is real).
 
 **Test cases**
 
@@ -168,7 +168,7 @@ Measured before work starts, as items in [backlog.md](backlog.md): Item 4 (Probl
 | 7.4 | In progress | A draft for System 1 is waiting | The reporter records a status change for System 2 | A second draft is made. Each is submitted or dismissed on its own |
 | 7.5 | Failure | A draft for a status change of System 1 to NMC | The reporter tries to change its reportable, status or time of incident (one case each) | The field cannot be edited |
 | 7.6 | Empty | Every draft of Unit A has been submitted or dismissed | The reporter opens Unit A's page | The page says no drafts are waiting |
-| 7.7 | Success | A draft sets System 1 of Unit A to NMC | The reporter dismisses it | The dismissal is recorded with Unit A, System 1 and the time. Nothing else of the draft is kept, and nothing is published |
+| 7.7 | Success | A draft sets System 1 of Unit A to NMC | The reporter dismisses it | The draft is kept in the private dataset with its status change, its report fields, who dismissed it and the time. It is no longer shown on Unit A's page, and nothing is published |
 
 ---
 
