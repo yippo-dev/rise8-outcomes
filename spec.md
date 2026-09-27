@@ -36,7 +36,7 @@ Each epic has these parts:
 
 ### Reportables
 
-- **Reportable.** Anything whose status a unit reports. Every reportable is either OPSCAP or SYSCAP, and a unit may have several of each (see A24). Each reportable has its own status levels, timing standard and classification.
+- **Reportable.** Anything whose status a unit reports. Every reportable is either OPSCAP or SYSCAP, and a unit may have several of each (see A24, *a unit may have any number of reportables*). Each reportable has its own status levels, timing standard and classification.
 - **OPSCAP.** Operational capability: a kind of reportable for a unit's ability to perform an assigned mission.
 - **SYSCAP.** System capability: a kind of reportable for the condition of a system the unit operates.
 - **Status level.** One of Fully Mission Capable (FMC), Partially Mission Capable (PMC), Not Mission Capable (NMC) or Standby. Each reportable allows its own set: some have no Standby, some have no PMC, and some have no NMC. The criteria for each level are classified. The reporter applies them, and they never appear in this repo.
@@ -69,7 +69,7 @@ Each epic has these parts:
 ### People and permissions
 
 - **Subscriber.** A command or other stakeholder that reads the published dataset and builds its own products on it, such as dashboards. Commands such as CSpOC and NSDC are the main subscribers, and others include HQ. Anyone cleared to see the data may use it.
-- **Product team.** The team that builds and runs the product. It is Rise8 until leadership hands the product to another team, which changes it only with Warp Core's low-code tools (see A29).
+- **Product team.** The team that builds and runs the product. It is Rise8 until leadership hands the product to another team, which changes it only with Warp Core's low-code tools (see A29, *the team taking over uses only low-code tools*).
 - **Shared identity service.** The identity service, run outside this product and shared with other products, that says which units a user may change. Its spec is not in this repo.
 - **Unit permission.** A user's permission to change one unit's data on its unit page: recording status changes, changing, dismissing and submitting drafts, and correcting and invalidating published reports. The shared identity service grants it unit by unit. A user may have it for several units, or for none. Reading a unit's data needs no unit permission.
 
@@ -93,14 +93,14 @@ The unit reporter records a status change, holds it as a draft until it is confi
 **As a** unit reporter, **I want** to record a status change by choosing its reportable, new status and time of incident from only the valid options, **so that** every status change I record is valid for that reportable.
 
 **Problem**
-Today a reporter can send a status a reportable doesn't have, or a time of incident that cannot be right, and nobody notices until someone reads the report. A status change cannot be edited once it is recorded, so a mistake that gets through means invalidating its report and recording a new status change (see Epic 11). We believe this, but haven't confirmed it with users.
+Today a reporter can send a status a reportable doesn't have, or a time of incident that cannot be right, and nobody notices until someone reads the report. A status change cannot be edited once it is recorded, so a mistake that gets through means invalidating its report and recording a new status change (see Epic 11, *Invalidate a report whose status change was wrong*). We believe this, but haven't confirmed it with users.
 
 **Output**
 - On the unit page, the reporter selects a reportable, then its new status, then the time of incident.
 - Only the statuses that reportable allows are presented, and the time of incident cannot be in the future.
-- The status change takes the reportable's classification (see Epic 9).
-- Recording a status change drafts a report (see Epic 7).
-- Only a user with unit permission for the unit may record a status change (see Epic 6).
+- The status change takes the reportable's classification (see Epic 9, *Show each reportable only to people cleared for it*).
+- Recording a status change drafts a report (see Epic 7, *Hold a status change until it's confirmed*).
+- Only a user with unit permission for the unit may record a status change (see Epic 6, *Change only the units I have permission for*).
 
 **User outcome**
 The reporter records a valid status change the first time, instead of recording another one to fix a mistake.
@@ -112,9 +112,9 @@ Subscribers never see a status a reportable cannot have, or a time of incident i
 
 | ID | Signal | Given | When | Then | If not |
 |---|---|---|---|---|---|
-| 10.V1 | Outcome reached | The baseline from Item 1 | After launch, over the sample period, we count the published reports later invalidated (see Epic 11), as a share of all published reports | The share is lower than the baseline | Read the invalidated reports to find which mistakes still get through, and add an epic to the roadmap for them |
+| 10.V1 | Outcome reached | The baseline from Item 1, *Do reporters send statuses a reportable can't have?* | After launch, over the sample period, we count the published reports later invalidated (see Epic 11), as a share of all published reports | The share is lower than the baseline | Read the invalidated reports to find which mistakes still get through, and add an epic to the roadmap for them |
 
-Measured before work starts, as items in [backlog.md](backlog.md): Item 1 (Problem is real), Item 2 (A2), Item 3 (A23).
+Measured before work starts, as items in [backlog.md](backlog.md): Item 1 (Problem is real) · Item 2, *Are status levels unclassified and ours to keep?* (A2) · Item 3, *Does the time of incident have a default?* (A23).
 
 **Test cases**
 
@@ -135,12 +135,12 @@ Measured before work starts, as items in [backlog.md](backlog.md): Item 1 (Probl
 Reporting every change the moment it happens floods the commands with changes that turn out to be false positives. But waiting too long risks missing the timing standard for the command with tactical control, which at its strictest is about 5 minutes. The reporter has no place to hold a change while they confirm it.
 
 **Output**
-- Recording a status change (see Epic 10) drafts a report. Nothing is published until the draft is submitted (see Epic 1).
+- Recording a status change (see Epic 10, *Record a status change*) drafts a report. Nothing is published until the draft is submitted (see Epic 1, *Report once, reach every subscriber*).
 - The reporter fills in the report fields while they wait.
 - The draft's reportable, status and time of incident come from the status change and cannot be edited. To change them, the reporter dismisses the draft and records a new status change.
 - If the change proves to be a false positive, the reporter dismisses the draft and nothing is sent.
 - Each dismissal is recorded with its unit, reportable and time, so the false positives stopped before publishing can be counted. Nothing else of a dismissed draft is kept, and it is never shown or published.
-- Only a user with unit permission for the unit may change or dismiss a draft (see Epic 6).
+- Only a user with unit permission for the unit may change or dismiss a draft (see Epic 6, *Change only the units I have permission for*).
 
 **User outcome**
 The reporter holds each change until they have confirmed it, and submits only the ones that are real.
@@ -152,10 +152,10 @@ The commands get fewer false alarms, so they can trust and act on each report th
 
 | ID | Signal | Given | When | Then | If not |
 |---|---|---|---|---|---|
-| 7.V1 | Outcome reached | The baseline from Item 4 | After launch, over the sample period, we count the drafts dismissed (see case 7.7), and the published reports that reporters say were false positives | Drafts are dismissed, and the share of published reports that were false positives is lower than the baseline | Ask reporters why false positives still get submitted, and add an epic to the roadmap for what they need |
-| 7.V2 | Outcome reached | Each reportable's timing standard, from the product owner, and the share of reports that missed it before launch, from the units' records | After launch, over the sample period, we compare each report's submission time with its time of incident | No larger a share of reports misses its timing standard than before launch | Ask reporters whether drafts make them wait too long, and rescore Epic 17 |
+| 7.V1 | Outcome reached | The baseline from Item 4, *Do false positives reach the commands?* | After launch, over the sample period, we count the drafts dismissed (see case 7.7), and the published reports that reporters say were false positives | Drafts are dismissed, and the share of published reports that were false positives is lower than the baseline | Ask reporters why false positives still get submitted, and add an epic to the roadmap for what they need |
+| 7.V2 | Outcome reached | Each reportable's timing standard, from the product owner, and the share of reports that missed it before launch, from the units' records | After launch, over the sample period, we compare each report's submission time with its time of incident | No larger a share of reports misses its timing standard than before launch | Ask reporters whether drafts make them wait too long, and rescore Epic 17, *See how long a draft has been waiting* |
 
-Measured before work starts, as items in [backlog.md](backlog.md): Item 4 (Problem is real), Item 5 (A20).
+Measured before work starts, as items in [backlog.md](backlog.md): Item 4 (Problem is real) · Item 5, *Must dismissed drafts be kept?* (A20).
 
 **Test cases**
 
@@ -179,9 +179,9 @@ Measured before work starts, as items in [backlog.md](backlog.md): Item 4 (Probl
 Today the reporter may re-send the same status to the command that has tactical control of the unit and then to each other stakeholder, such as HQ, each in its own format, by email, chat or phone. The report to the command with tactical control must meet the timing standard, at its strictest about 5 minutes, and every other copy uses some of that time. The copies can also disagree with each other.
 
 **Output**
-- The reporter submits a draft (see Epic 7). Every required report field must be filled in before it can be submitted. The ETRO is required only when the new status is not FMC. Optional fields may be left empty.
+- The reporter submits a draft (see Epic 7, *Hold a status change until it's confirmed*). Every required report field must be filled in before it can be submitted. The ETRO is required only when the new status is not FMC. Optional fields may be left empty.
 - On submission, the report is saved in the private dataset, published once to the published dataset, and carried across the diode to the TOP SECRET network. The reporter never addresses it to anyone.
-- Only a user with unit permission for the unit may submit (see Epic 6).
+- Only a user with unit permission for the unit may submit (see Epic 6, *Change only the units I have permission for*).
 
 **User outcome**
 The reporter submits one report and returns to the incident. They stop re-typing the same status into several channels.
@@ -193,10 +193,10 @@ Every subscriber acts on the same, consistent picture of unit capability, and re
 
 | ID | Signal | Given | When | Then | If not |
 |---|---|---|---|---|---|
-| 1.V1 | Outcome reached | The recipients and channels from Item 6 | After launch, we shadow the same reporters again, and ask subscribers how much status still reaches them by email, chat or phone | Reporters submit once and send no copy of the report through a side channel | If the command with tactical control still asks for a side channel, publishing may not count as reporting for the timing standard: reopen A19 and take it to the product owner. Otherwise ask reporters why, and add an epic to the roadmap |
+| 1.V1 | Outcome reached | The recipients and channels from Item 6, *Do reporters send the same status more than once?* | After launch, we shadow the same reporters again, and ask subscribers how much status still reaches them by email, chat or phone | Reporters submit once and send no copy of the report through a side channel | If the command with tactical control still asks for a side channel, publishing may not count as reporting for the timing standard: reopen A19, *publishing counts as reporting to the command*, and take it to the product owner. Otherwise ask reporters why, and add an epic to the roadmap |
 | 1.V2 | Outcome reached | The times from Item 6 | After launch, over the sample period, we compare each report's submission time with its time of incident | The time from incident to submission is shorter than the baseline time to the last copy | Shadow reporters again to find what still takes the time |
 
-Measured before work starts, as items in [backlog.md](backlog.md): Item 6 (Problem is real), Item 7 (A19), Item 8 (A13), Item 9 (A22), Item 10 (A28).
+Measured before work starts, as items in [backlog.md](backlog.md): Item 6 (Problem is real) · Item 7, *Does publishing count as reporting to the command?* (A19) · Item 8, *Are required fields needed only to submit?* (A13) · Item 9, *Do any optional report fields have rules?* (A22) · Item 10, *Should the ETRO be offered at FMC?* (A28).
 
 **Test cases**
 
@@ -217,15 +217,15 @@ Measured before work starts, as items in [backlog.md](backlog.md): Item 6 (Probl
 **As a** unit reporter, **I want** to invalidate a published report whose reportable, status or time of incident is wrong, **so that** subscribers stop acting on a status that was never true.
 
 **Problem**
-A report's reportable, status and time of incident come from its status change, and cannot be corrected (see Epic 8). Recording a new status change alone doesn't take the wrong one away. A report against the wrong reportable leaves that reportable at the wrong status. A report whose time of incident is later than the real one stays current, because it has the latest time of incident. Subscribers keep acting on the wrong status, and the reporter has to message them to ignore it. We believe this, but haven't confirmed it with users.
+A report's reportable, status and time of incident come from its status change, and cannot be corrected (see Epic 8, *Correct a report I got wrong*). Recording a new status change alone doesn't take the wrong one away. A report against the wrong reportable leaves that reportable at the wrong status. A report whose time of incident is later than the real one stays current, because it has the latest time of incident. Subscribers keep acting on the wrong status, and the reporter has to message them to ignore it. We believe this, but haven't confirmed it with users.
 
 **Output**
 - On the unit page, the reporter invalidates a published report, and confirms before it takes effect.
-- Invalidating saves a last version of the report, marked invalid, and publishes it (see Epic 1). Every earlier version is kept, so the mistake stays visible.
+- Invalidating saves a last version of the report, marked invalid, and publishes it (see Epic 1, *Report once, reach every subscriber*). Every earlier version is kept, so the mistake stays visible.
 - An invalidated report no longer counts toward current status. The reportable's current status comes from its remaining valid reports.
 - An invalidated report cannot be corrected or restored.
-- The reporter then records the right status change (see Epic 10) and submits its report.
-- Only a user with unit permission for the unit may invalidate its reports (see Epic 6).
+- The reporter then records the right status change (see Epic 10, *Record a status change*) and submits its report.
+- Only a user with unit permission for the unit may invalidate its reports (see Epic 6, *Change only the units I have permission for*).
 
 **User outcome**
 The reporter takes a wrong status change out of the picture in the product, instead of messaging subscribers to ignore a report.
@@ -237,9 +237,9 @@ No subscriber acts on a status reported against the wrong reportable or at the w
 
 | ID | Signal | Given | When | Then | If not |
 |---|---|---|---|---|---|
-| 11.V1 | Outcome reached | The baseline from Item 11 | After launch, over the sample period, we count the invalidations in the product, and ask subscribers how many messages told them to ignore a report | Reporters invalidate wrong reports in the product, and messages to ignore a report fall below the baseline | Ask reporters why they still send them, and add an epic to the roadmap for it, such as Epic 21 |
+| 11.V1 | Outcome reached | The baseline from Item 11, *Do wrong reports make reporters message subscribers?* | After launch, over the sample period, we count the invalidations in the product, and ask subscribers how many messages told them to ignore a report | Reporters invalidate wrong reports in the product, and messages to ignore a report fall below the baseline | Ask reporters why they still send them, and add an epic to the roadmap for it, such as Epic 21, *Say why I invalidated a report* |
 
-Measured before work starts, as items in [backlog.md](backlog.md): Item 11 (Problem is real), Item 12 (A26).
+Measured before work starts, as items in [backlog.md](backlog.md): Item 11 (Problem is real) · Item 12, *Must an invalidation be undoable?* (A26).
 
 **Test cases**
 
@@ -264,10 +264,10 @@ Today a wrong report can only be fixed with another email or call. Subscribers m
 
 **Output**
 - The reporter edits a published report directly, and can correct every report field. The reportable, status and time of incident cannot be edited, because they belong to the status change.
-- If the reportable, status or time of incident is wrong, the reporter invalidates the report instead (see Epic 11).
-- Submitting the edit publishes a new version of the report (see Epic 1). The earlier version is kept, and every version stays attached to the same status change. Nothing is ever changed or hidden, so the mistake stays visible next to its fix, and operators cannot cover a mistake.
+- If the reportable, status or time of incident is wrong, the reporter invalidates the report instead (see Epic 11, *Invalidate a report whose status change was wrong*).
+- Submitting the edit publishes a new version of the report (see Epic 1, *Report once, reach every subscriber*). The earlier version is kept, and every version stays attached to the same status change. Nothing is ever changed or hidden, so the mistake stays visible next to its fix, and operators cannot cover a mistake.
 - The current status of each reportable comes from the latest version of its report with the latest time of incident, and then the latest submission time, so a fix replaces the mistake.
-- Only a user with unit permission for the unit may correct its reports (see Epic 6).
+- Only a user with unit permission for the unit may correct its reports (see Epic 6, *Change only the units I have permission for*).
 
 **User outcome**
 The reporter fixes a wrong report in the product instead of sending follow-up messages.
@@ -279,7 +279,7 @@ Subscribers' picture of capability is put right quickly, and every mistake and i
 
 | ID | Signal | Given | When | Then | If not |
 |---|---|---|---|---|---|
-| 8.V1 | Outcome reached | The baseline from Item 13 | After launch, over the sample period, we count the corrections in the product, and the follow-up messages that correct a report | Reporters correct reports in the product, and correcting messages fall below the baseline | Ask reporters why they still send them, and add an epic to the roadmap for it |
+| 8.V1 | Outcome reached | The baseline from Item 13, *Do wrong reports get fixed by follow-up messages?* | After launch, over the sample period, we count the corrections in the product, and the follow-up messages that correct a report | Reporters correct reports in the product, and correcting messages fall below the baseline | Ask reporters why they still send them, and add an epic to the roadmap for it |
 
 Measured before work starts, as items in [backlog.md](backlog.md): Item 13 (Problem is real).
 
@@ -327,10 +327,10 @@ Subscribers can trust every report in the published dataset, because each one wa
 
 | ID | Signal | Given | When | Then | If not |
 |---|---|---|---|---|---|
-| 6.V1 | Outcome reached | The users from Item 28 | After launch, over the sample period, we count the reports disowned as made without permission, and ask those users whether they needed help to change any of their units | No report is disowned, and no user needed help | Ask the users what stopped them, and add an epic to the roadmap for it |
-| 6.V2 | A9 | The changes refused because the identity service could not be reached (see case 6.5) | After launch, over the sample period, we compare each refused report's eventual submission time with its time of incident and timing standard | No refusal kept a report past its timing standard. Close A9 as confirmed, and rescore Epic 22 | Close A9 as disproved, and rescore Epic 22 |
+| 6.V1 | Outcome reached | The users from Item 28, *Do subscribers need to know who may submit?* | After launch, over the sample period, we count the reports disowned as made without permission, and ask those users whether they needed help to change any of their units | No report is disowned, and no user needed help | Ask the users what stopped them, and add an epic to the roadmap for it |
+| 6.V2 | A9, *refusing changes during an identity outage is acceptable* | The changes refused because the identity service could not be reached (see case 6.5) | After launch, over the sample period, we compare each refused report's eventual submission time with its time of incident and timing standard | No refusal kept a report past its timing standard. Close A9 as confirmed, and rescore Epic 22, *Keep reporting when permissions can't be checked* | Close A9 as disproved, and rescore Epic 22 |
 
-Measured before work starts, as items in [backlog.md](backlog.md): Item 28 (Problem is real), Item 29 (A7).
+Measured before work starts, as items in [backlog.md](backlog.md): Item 28 (Problem is real) · Item 29, *Is there one unit permission for every change?* (A7).
 
 **Test cases**
 
@@ -368,9 +368,9 @@ Everyone cleared for a reportable gets the full picture from one place, and no r
 
 | ID | Signal | Given | When | Then | If not |
 |---|---|---|---|---|---|
-| 9.V1 | Outcome reached | The reportables from Item 30 | After launch, over the sample period, we check which of them have reports in the product, and ask their reporters again | Every one is reported through the product, and none outside it | Ask the reporters why, and add an epic to the roadmap for it |
+| 9.V1 | Outcome reached | The reportables from Item 30, *Do reporters keep restricted reportables out of normal channels?* | After launch, over the sample period, we check which of them have reports in the product, and ask their reporters again | Every one is reported through the product, and none outside it | Ask the reporters why, and add an epic to the roadmap for it |
 
-Measured before work starts, as items in [backlog.md](backlog.md): Item 30 (Problem is real), Item 31 (A17), Item 32 (A18).
+Measured before work starts, as items in [backlog.md](backlog.md): Item 30 (Problem is real) · Item 31, *Do Warp Core markings hide a restricted reportable?* (A17) · Item 32, *Can a report's classification be lower than its reportable's?* (A18).
 
 **Test cases**
 
@@ -401,8 +401,8 @@ Past status lives in inboxes, chat logs and overwritten spreadsheets. Rebuilding
 
 **Output**
 - A history for each unit, listing every report newest submission first. Each report is shown as its latest version, with its reportable, status, time of incident, report fields, reporter and submission time.
-- An invalidated report stays in the list, marked invalid (see Epic 11).
-- Selecting a report shows every version of it (see Epic 12).
+- An invalidated report stays in the list, marked invalid (see Epic 11, *Invalidate a report whose status change was wrong*).
+- Selecting a report shows every version of it (see Epic 12, *See every version of a report*).
 
 **User outcome**
 The watch officer builds an event timeline from the product in minutes and stops searching email and chat.
@@ -414,7 +414,7 @@ Faster, better-supported after-action reviews, and trends that expose systems th
 
 | ID | Signal | Given | When | Then | If not |
 |---|---|---|---|---|---|
-| 5.V1 | Outcome reached | The baseline from Item 34 | After launch, a watch officer reconstructs a new event's timeline from the product while we time it | It takes less time than the baseline, with no gaps | Watch what they still look up outside the product, and add an epic to the roadmap for it |
+| 5.V1 | Outcome reached | The baseline from Item 34, *How long does rebuilding a timeline take today?* | After launch, a watch officer reconstructs a new event's timeline from the product while we time it | It takes less time than the baseline, with no gaps | Watch what they still look up outside the product, and add an epic to the roadmap for it |
 | 5.V2 | Outcome reached | The after-action reviews written after launch | Over the sample period, we read them | They cite the product's history as their source | Ask watch officers what they used instead, and why |
 
 Measured before work starts, as items in [backlog.md](backlog.md): Item 34 (Problem is real).
@@ -437,11 +437,11 @@ Measured before work starts, as items in [backlog.md](backlog.md): Item 34 (Prob
 **As a** watch officer, **I want** to see every version of a report, **so that** I know what a unit had reported before each correction, and when.
 
 **Problem**
-A unit's history shows each report as its latest version (see Epic 5). When a report was corrected, an after-action review needs what it said before, because decisions were made on the earlier version. We believe this, but haven't confirmed it with users.
+A unit's history shows each report as its latest version (see Epic 5, *Look back at what was reported*). When a report was corrected, an after-action review needs what it said before, because decisions were made on the earlier version. We believe this, but haven't confirmed it with users.
 
 **Output**
 - Selecting a report in a unit's history lists every version of it, newest submission first, each with its report fields, reporter and submission time.
-- The latest version is marked as the one subscribers see. An invalidation shows as the latest version (see Epic 11).
+- The latest version is marked as the one subscribers see. An invalidation shows as the latest version (see Epic 11, *Invalidate a report whose status change was wrong*).
 
 **User outcome**
 The watch officer explains a decision made on an earlier version of a report from the product, instead of searching email and chat for what was said at the time.
@@ -455,7 +455,7 @@ After-action reviews judge decisions against what was known at the time, not aga
 |---|---|---|---|---|---|
 | 12.V1 | Outcome reached | The after-action reviews written after launch about corrected reports | Over the sample period, we read them | They cite earlier versions from the product | Ask watch officers what they used instead, and why |
 
-Measured before work starts, as items in [backlog.md](backlog.md): Item 35 (Problem is real).
+Measured before work starts, as items in [backlog.md](backlog.md): Item 35, *Do reviews need a report's earlier versions?* (Problem is real).
 
 **Test cases**
 

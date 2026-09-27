@@ -145,8 +145,8 @@ to the markdown that Jira's editor converts on paste:
   breaks in the markdown preview. To list several points in one cell, start
   each with `•` on the same line.
 - Each epic or item must read on its own, starting from its `##` heading. It
-  may point at another one ("see Epic 7", "Item 15") but never depends on text
-  outside it.
+  may point at another one ("see Epic 7, *Hold a status change until it's
+  confirmed*") but never depends on text outside it.
 
 ## Writing rules
 
@@ -171,6 +171,17 @@ to the markdown that Jira's editor converts on paste:
   when an item or a validation case would settle it, including a question for
   the product owner, which is a Requirement item. A belief nothing we do would
   settle gets no row.
+- **Name every ID for a human reader.** Keep each ID exactly as written, so
+  it can still be searched ("Epic 7", "Item 15", "A19", "case 7.7", "1.V2"). The
+  first time an epic or item mentions an epic, item or assumption, follow the
+  ID with its name in italics: the epic's title, the item's question, or the
+  assumption's name ("A19, *publishing counts as reporting to the command*").
+  Later mentions in the same epic or item may use the bare ID. A row of a table
+  that stands outside any epic or item, such as a priority table or
+  assumptions.md, counts as its own epic or item. A case in another epic gets a few words saying what it checks ("Epic 6's
+  case 6.5, *refused while the identity service is unreachable*"). A case in
+  its own epic, and a priority table's *Item* column, which already holds the
+  question, need no name.
 
 ## Assumptions format
 
@@ -180,19 +191,22 @@ theme of the epic whose risk it carries. Every table has the columns `ID | Date
 opened | Assumption | Risk | Addressed by | Severity | Uncertainty | Priority |
 Date closed | Disposition`. The file's header defines each column.
 
-- Write the assumption as a statement of what we currently take as true, not as
-  a question, and the risk as what goes wrong if it is false.
+- Start the assumption with its name in bold: a few words that other files
+  quote after its ID. Then write it as a statement of what we currently take as
+  true, not as a question, and the risk as what goes wrong if it is false.
 - *Addressed by* names the item that tests it, with its epic in brackets (for
-  example "Item 24 (Epics 13, 14)"), or, when the test needs the running
-  product, the epic and validation case (for example "Epic 6 (6.V3)"). That
-  item or epic names the assumption back.
+  example "Item 24, *Can the product detect and retry a failed publish?*
+  (Epics 13, 14)"), or, when the test needs the running product, the epic and
+  validation case (for example "Epic 6, *Change only the units I have
+  permission for* (6.V2)"). That item or epic names the assumption back.
 - Priority is Severity × Uncertainty. Sort each theme's table by priority,
   highest first. Ties go to the higher severity, then the older date.
 - Never delete a row. Close it with the date and a disposition that says who
   settled it and where the answer went, and move it to the Closed table, most
   recently closed first.
 - IDs (`A1`, `A2`, …) are never reused or renumbered, so the tables' order and
-  the IDs differ. Point at an assumption by ID ("see A3") from an epic or item.
+  the IDs differ. Point at an assumption by ID and name ("see A3, *publishing
+  takes little of the timing standard*") from an epic or item.
 
 ## Roadmap priority format
 
