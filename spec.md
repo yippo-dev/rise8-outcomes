@@ -21,7 +21,7 @@ Developers and the customer (the program office and leadership who fund the work
 
 ## Using this spec
 
-Epics are grouped by theme, and within a theme they follow the order the user meets them. An epic keeps its number wherever it sits, so the numbers are not in sequence. Each epic is self-contained: paste one epic per Jira ticket, starting from its `##` heading. Epics that are not yet planned are in [roadmap.md](roadmap.md), under the same themes. The work that decides whether and how to build each epic is in [backlog.md](backlog.md), and the assumptions that work tests are in [assumptions.md](assumptions.md).
+Epics are grouped by theme, and within a theme they follow the order the user meets them. An epic keeps its number wherever it sits, so the numbers are not in sequence. Each epic is self-contained: paste one epic per Jira ticket, starting from its `##` heading. Epics that are not yet planned are in [roadmap.md](roadmap.md), under the same themes. The work that decides whether and how to build each epic, and the slices that build the planned ones, is in [backlog.md](backlog.md), and the assumptions that work tests are in [assumptions.md](assumptions.md).
 
 Each epic has these parts:
 
@@ -29,7 +29,7 @@ Each epic has these parts:
 - **Output.** What we build and ship.
 - **User outcome.** How the user's behaviour or ability changes once they use the output.
 - **Impact.** The mission result.
-- **Validation signal.** Validation cases that say how we measure whether the user outcome is reached and each assumption that needs the running product holds, what result confirms it, and what we do if it doesn't. It then names the backlog items that measure, before work starts, whether the problem is real and each other assumption holds.
+- **Validation signal.** Validation cases that say how we measure whether the user outcome is reached and each assumption that needs the running product holds, what result confirms it, and what we do if it doesn't. It then names the discovery items in backlog.md that measure, without the running product, whether the problem is real and each other assumption holds.
 - **Test cases.** The single check that the output works: inputs and expected results for the success, failure, empty and in-progress states, and the reverted state when something can be undone.
 
 ## Glossary
@@ -77,7 +77,7 @@ Each epic has these parts:
 ### Validation
 
 - **Validation case.** One row of an epic's validation signal: what we measure, how and when, the result that confirms a signal or an assumption, and what we do if it doesn't. Test cases check the output on fixtures before launch. Validation cases check with real data and real users whether the epic was worth building.
-- **Backlog item.** One piece of work in backlog.md that settles, before an epic's work starts, whether its problem is real, whether it can be built, or what it must do. Its result rescores the epic, closes an assumption, or gives a validation case its baseline.
+- **Backlog item.** One piece of work in backlog.md. A discovery item settles whether an epic's problem is real, whether it can be built, or what it must do, and its result rescores the epic, closes an assumption, or gives a validation case its baseline. A delivery item builds one slice of a planned epic. A probe is a delivery item built to answer a discovery question.
 - **Baseline.** A validation case's measure before the epic ships, taken by a backlog item from today's reporting or from the product's data, that its result after launch is compared with.
 - **Sample period.** The period over which a validation case counts. The product owner sets it.
 
@@ -115,7 +115,7 @@ Subscribers never see a status a reportable cannot have, or a time of incident i
 |---|---|---|---|---|---|
 | 10.V1 | Outcome reached | The baseline from Item 1, *Do reporters send statuses a reportable can't have?* | After launch, over the sample period, we count the published reports later invalidated (see Epic 11), as a share of all published reports | The share is lower than the baseline | Read the invalidated reports to find which mistakes still get through, and add an epic to the roadmap for them |
 
-Measured before work starts, as items in [backlog.md](backlog.md): Item 1 (Problem is real) · Item 3, *Does the time of incident have a default?* (A23).
+Tested by discovery items in [backlog.md](backlog.md): Item 1 (Problem is real) · Item 3, *Does the time of incident have a default?* (A23).
 
 **Test cases**
 
@@ -156,7 +156,7 @@ The commands get fewer false alarms, so they can trust and act on each report th
 | 7.V1 | Outcome reached | The baseline from Item 4, *Do false positives reach the commands?* | After launch, over the sample period, we count the drafts dismissed (see case 7.7), and the published reports that reporters say were false positives | Drafts are dismissed, and the share of published reports that were false positives is lower than the baseline | Ask reporters why false positives still get submitted, and add an epic to the roadmap for what they need |
 | 7.V2 | Outcome reached | Each reportable's timing standard, from the product owner, and the share of calls to the command with tactical control that missed it before launch, from the units' records | After launch, over the sample period, we compare the time of each call, from the units' records, with the time of incident of its status change | No larger a share of calls misses its timing standard than before launch | Ask reporters whether drafts make them wait too long, and rescore Epic 17, *See how long a draft has been waiting* |
 
-Measured before work starts, as items in [backlog.md](backlog.md): Item 4 (Problem is real).
+Tested by discovery items in [backlog.md](backlog.md): Item 4 (Problem is real).
 
 **Test cases**
 
@@ -198,7 +198,7 @@ Every subscriber acts on the same, consistent picture of unit capability, and re
 | 1.V2 | Outcome reached | The times from Item 6 | After launch, over the sample period, we compare each report's submission time with its time of incident | The time from incident to submission is shorter than the baseline time to the last copy | Shadow reporters again to find what still takes the time |
 | 1.V3 | A37, *stakeholders stop asking for their own copy* | The stakeholders who got copies in Item 6 | After launch, over the sample period, we ask each of them that reads the published dataset whether they still ask units for their own copy | None does. Close A37 as confirmed | Close A37 as disproved, and rewrite Epic 1's user outcome with the product owner |
 
-Measured before work starts, as items in [backlog.md](backlog.md): Item 6 (Problem is real) · Item 8, *Are required fields needed only to submit?* (A13) · Item 9, *Do any optional report fields have rules?* (A22) · Item 10, *Should the ETRO be offered at FMC?* (A28).
+Tested by discovery items in [backlog.md](backlog.md): Item 6 (Problem is real) · Item 8, *Are required fields needed only to submit?* (A13) · Item 9, *Do any optional report fields have rules?* (A22) · Item 10, *Should the ETRO be offered at FMC?* (A28).
 
 **Test cases**
 
@@ -241,7 +241,7 @@ No subscriber acts on a status reported against the wrong reportable or at the w
 |---|---|---|---|---|---|
 | 11.V1 | Outcome reached | The baseline from Item 11, *Do wrong reports make reporters message subscribers?* | After launch, over the sample period, we count the invalidations in the product, and ask subscribers how many messages told them to ignore a report | Reporters invalidate wrong reports in the product, and messages to ignore a report fall below the baseline | Ask reporters why they still send them, and add an epic to the roadmap for it, such as Epic 21, *Say why I invalidated a report* |
 
-Measured before work starts, as items in [backlog.md](backlog.md): Item 11 (Problem is real) · Item 12, *Must an invalidation be undoable?* (A26).
+Tested by discovery items in [backlog.md](backlog.md): Item 11 (Problem is real) · Item 12, *Must an invalidation be undoable?* (A26).
 
 **Test cases**
 
@@ -283,7 +283,7 @@ Subscribers' picture of capability is put right quickly, and every mistake and i
 |---|---|---|---|---|---|
 | 8.V1 | Outcome reached | The baseline from Item 13, *Do wrong reports get fixed by follow-up messages?* | After launch, over the sample period, we count the corrections in the product, and the follow-up messages that correct a report | Reporters correct reports in the product, and correcting messages fall below the baseline | Ask reporters why they still send them, and add an epic to the roadmap for it |
 
-Measured before work starts, as items in [backlog.md](backlog.md): Item 13 (Problem is real).
+Tested by discovery items in [backlog.md](backlog.md): Item 13 (Problem is real).
 
 **Test cases**
 
@@ -325,7 +325,7 @@ Reporters spend less of an incident on reporting, and every change from it reach
 |---|---|---|---|---|---|
 | 28.V1 | Outcome reached | Reporters at units whose incidents change several reportables, named by the product owner | After launch, over the sample period, we ask them, or shadow them during an exercise, how they report an incident that changes several reportables | They record and submit its changes together, not one at a time | Ask them what stops them, and rewrite the epic |
 
-Measured before work starts: nothing. The product owner confirmed the problem when closing A11.
+Tested by discovery items: none. The product owner confirmed the problem when closing A11.
 
 28.V1 confirmed: operators at one unit told the product owner they reported incidents across several reportables with these features.
 
@@ -375,7 +375,7 @@ Subscribers can trust every report in the published dataset, because each one wa
 | 6.V1 | Outcome reached | The users from Item 28, *Do subscribers need to know who may submit?* | After launch, over the sample period, we count the reports disowned as made without permission, and ask those users whether they needed help to change any of their units | No report is disowned, and no user needed help | Ask the users what stopped them, and add an epic to the roadmap for it |
 | 6.V2 | A9, *refusing changes during an identity outage is acceptable* | The changes refused because the identity service could not be reached (see case 6.5) | After launch, over the sample period, we compare each refused report's eventual submission time with the time it was refused, and ask its reporter whether they sent it by phone or email instead | No refusal kept a report from subscribers for longer than the product owner accepts, or sent it by phone or email. Close A9 as confirmed, and rescore Epic 22, *Keep reporting when permissions can't be checked* | Close A9 as disproved, and rescore Epic 22 |
 
-Measured before work starts, as items in [backlog.md](backlog.md): Item 28 (Problem is real) · Item 29, *Is there one unit permission for every change?* (A7).
+Tested by discovery items in [backlog.md](backlog.md): Item 28 (Problem is real) · Item 29, *Is there one unit permission for every change?* (A7).
 
 **Test cases**
 
@@ -415,7 +415,7 @@ Everyone cleared for a reportable gets the full picture from one place, and no r
 |---|---|---|---|---|---|
 | 9.V1 | Outcome reached | The reportables from Item 30, *Do reporters keep restricted reportables out of normal channels?* | After launch, over the sample period, we check which of them have reports in the product, and ask their reporters again | Every one is reported through the product, and none outside it | Ask the reporters why, and add an epic to the roadmap for it |
 
-Measured before work starts, as items in [backlog.md](backlog.md): Item 30 (Problem is real) · Item 31, *Do Warp Core markings hide a restricted reportable?* (A17).
+Tested by discovery items in [backlog.md](backlog.md): Item 30 (Problem is real) · Item 31, *Do Warp Core markings hide a restricted reportable?* (A17).
 
 **Test cases**
 
@@ -462,7 +462,7 @@ Faster, better-supported after-action reviews, and trends that expose systems th
 | 5.V1 | Outcome reached | The baseline from Item 34, *How long does rebuilding a timeline take today?* | After launch, a watch officer reconstructs a new event's timeline from the product while we time it | It takes less time than the baseline, with no gaps | Watch what they still look up outside the product, and add an epic to the roadmap for it |
 | 5.V2 | Outcome reached | The after-action reviews written after launch | Over the sample period, we read them | They cite the product's history as their source | Ask watch officers what they used instead, and why |
 
-Measured before work starts, as items in [backlog.md](backlog.md): Item 34 (Problem is real).
+Tested by discovery items in [backlog.md](backlog.md): Item 34 (Problem is real).
 
 **Test cases**
 
@@ -500,7 +500,7 @@ After-action reviews judge decisions against what was known at the time, not aga
 |---|---|---|---|---|---|
 | 12.V1 | Outcome reached | The after-action reviews written after launch about corrected reports | Over the sample period, we read them | They cite earlier versions from the product | Ask watch officers what they used instead, and why |
 
-Measured before work starts, as items in [backlog.md](backlog.md): Item 35, *Do reviews need a report's earlier versions?* (Problem is real).
+Tested by discovery items in [backlog.md](backlog.md): Item 35, *Do reviews need a report's earlier versions?* (Problem is real).
 
 **Test cases**
 
