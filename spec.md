@@ -612,7 +612,7 @@ A fault that stops reports reaching a network is fixed before watch officers act
 
 Tested by discovery items: none. Epic 31 was in use before its problem was measured, so 31.V1 measures directly, without a baseline.
 
-31.V1 confirmed once: the Warp Core Top Secret dashboard showed that data had stopped publishing there, and the product team fixed it.
+31.V1 confirmed once: the Warp Core Top Secret dashboard showed that data had stopped publishing there, and the product team fixed it. The only command reading the published dataset there neither needed it nor looked at it while it was down.
 
 **Test cases**
 
