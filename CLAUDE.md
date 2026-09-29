@@ -14,7 +14,7 @@ products. The epics in spec.md come first. Code follows them.
 | [roadmap.md](roadmap.md) | epics not yet delivered, including those being delivered, in the same format, ranked by score. Untested until their delivery starts |
 | [backlog.md](backlog.md) | items: the discovery that settles whether an epic's problem is real, whether it can be built and what it must do, ranked by how fast each settles its epic, and the delivery slices that build roadmap epics or change delivered ones, in build order |
 | [assumptions.md](assumptions.md) | the assumptions and risks that items or epics' validation cases test, scored by priority, and how each one was closed |
-| reports/ | dated progress reports for leadership, one file per reporting period, under the headings Progress, Plans and Problems. They summarise the files above for leadership and point at their IDs, and never define anything the files above don't |
+| reports/ | progress reports for leadership, one file per reporting period (see *Leadership reports*) |
 | README.md | how a person sets up and runs the repo, once there is code |
 | CLAUDE.md | how we write epics, items, code and tests (this file) |
 
@@ -229,6 +229,27 @@ to the markdown that Jira's editor converts on paste:
 - Each epic or item must read on its own, starting from its `##` heading. It
   may point at another one ("see Epic 7, *Hold a status change until it's
   confirmed*") but never depends on text outside it.
+
+## Leadership reports
+
+Each reporting period gets one file in reports/, named for its last day
+(`reports/2026-09-28-leadership-report.md`), headed with the period's first
+and last dates. Leadership never sees this repo, so a report names no epic,
+item, assumption or case ID, and never mentions spec.md, the roadmap, the
+backlog or any other document. It says what happened in plain words. It has
+three parts:
+
+- **Progress.** What we finished during the period, including a decision
+  not to build something, and why.
+- **Plans.** What we will do next period, and why each matters to units
+  publishing once for anyone to subscribe. Take it from the top of the
+  priority tables, and leave out work whose answer we already know.
+- **Problems.** Challenges we ran into that may need help from others to
+  move forward, such as access, accounts or answers from the platform
+  owners. A decision not to build something is not a problem: it goes in
+  Progress, and any risk it leaves is an assumption. Work we haven't
+  started, or a risk we are only measuring, is not a problem either. If
+  there are none, say so.
 
 ## Writing rules
 

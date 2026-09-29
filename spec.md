@@ -63,9 +63,11 @@ Each epic has these parts:
 
 - **Network.** The product runs on SIPR, the SECRET network. A one-way diode carries the published dataset up to the TOP SECRET network. Nothing comes back down through it.
 - **Warp Core Secret.** The Palantir Foundry platform on SIPR where the product runs.
+- **Warp Core Top Secret.** The Palantir Foundry platform on the TOP SECRET network, where the published dataset arrives through the diode.
 - **Private dataset.** The product's internal dataset in Warp Core Secret. Every version of a report is saved here first. Subscribers never see it.
 - **Published dataset.** The external-facing dataset of status reports in Warp Core Secret that subscribers consume. The product publishes each version of a report into it from the private dataset, so that changes inside the product don't affect subscribers. It keeps every version, with the latest version of each report marked, so subscribers see the latest and can still use earlier ones. Units publish to it once, and never address a report to a particular command. It can go anywhere Warp Core data can go.
 - **Unit page.** The page in the product for one unit. Every change to a unit's data is made on its page and scoped to that unit.
+- **Activity dashboard.** A dashboard on each network that shows the product team the reporting activity for each command over rolling windows, so a stop in publishing can be seen (see Epic 31, *Keep reports reaching my command's network*).
 - **Feedback tool.** The "Report a problem" form offered on every unit page, through which a reporter tells the product team about a problem with the product. It records the problem with the reporter and the time, but not the unit or page, and notifies the product team only in the product. The reporter cannot see what became of it. Completing it is Epic 24, *Tell the team that runs the product when something is wrong*, in [roadmap.md](roadmap.md).
 
 ### People and permissions
@@ -86,7 +88,7 @@ Each epic has these parts:
 
 # Reporting a status change
 
-The unit reporter records a status change, holds it as a draft until it is confirmed, submits it once to every subscriber, reports several from one incident together, and invalidates or corrects it if it was wrong. A submission or correction that fails reaches the product team without the reporter reporting it.
+The unit reporter records a status change, holds it as a draft until it is confirmed, submits it once to every subscriber, reports several from one incident together, and invalidates or corrects it if it was wrong.
 
 ---
 
@@ -344,47 +346,6 @@ Tested by discovery items: none. The product owner confirmed the problem when cl
 
 ---
 
-## Epic 30 — Get a failed submission fixed without reporting it
-
-**As a** unit reporter, **I want** the product team to be told when submitting or correcting a report fails, **so that** it gets fixed without my having to report it.
-
-**Problem**
-When submitting a draft or correcting a published report fails, the report doesn't reach subscribers, and the product team finds out only if the reporter tells them. In the middle of an incident the reporter is more likely to fall back to phone or email than to report the fault, so it stays unfixed for the next report. We believe this, but haven't confirmed it with users.
-
-**Output**
-- When submitting a draft (see Epic 1, *Report once, reach every subscriber*) or correcting a published report (see Epic 8, *Correct a report I got wrong*) fails, the product team is notified of the failure and when it happened.
-- Recording a status change (see Epic 10, *Record a status change*) is not monitored. The product refuses a time of incident in the future only once the whole form is sent (case 10.2, *a time of incident in the future is refused*), and to monitoring that refusal looks like a failure, so the product team would be notified of every one. Telling them apart would take a first step that checks the time of incident before the rest of the form, which adds a step to every status change the reporter records. A reporter whose status change fails tells the product team through the feedback tool instead (see A38, *reporters report a failed status change through the feedback tool*).
-- Invalidating a report (see Epic 11, *Invalidate a report whose status change was wrong*) is not monitored.
-- A report that is saved but does not reach the published dataset is for Epic 14, *Get my report published even when publishing fails*, on the roadmap.
-
-**User outcome**
-When a submission or correction fails, the reporter leaves the fault to the product team and keeps reporting through the product, instead of reporting the fault or going back to phone and email.
-
-**Impact**
-Faults in submitting and correcting are fixed before most reporters meet them, so status keeps reaching subscribers through the published dataset.
-
-**Validation signal**
-
-| ID | Signal | Given | When | Then | If not |
-|---|---|---|---|---|---|
-| 30.V1 | Outcome reached | The product team's failure notifications (see cases 30.1 and 30.2), the feedback tool's problems, and reporters at units named by the product owner | Over the sample period, we match each problem reported about a failed submission or correction with a notification, and ask the reporters whether they sent any report by phone or email because submitting or correcting failed | Every such problem had already been notified, and no report went by phone or email because of a failure | Find the failures monitoring missed and add them, and ask the product owner whether Epic 30 should stay |
-| 30.V2 | A38 | The feedback tool's problems, and reporters at units named by the product owner | Over the sample period, we ask the reporters whether recording a status change ever failed for them, and look for each failure in the feedback tool | Every failure they name is in the feedback tool. Close A38 as confirmed | Close A38 as disproved, and add an epic to the roadmap that tells a refused time of incident from a fault when recording a status change |
-
-Tested by discovery items: none. Epic 30 was in use before its problem was measured, so 30.V1 measures failures directly, without a baseline.
-
-**Test cases**
-
-| ID | State | Given | When | Then |
-|---|---|---|---|---|
-| 30.1 | Success | A draft for System 1 of Unit A, with every required report field filled in | The reporter submits, and saving the report fails | The product team is notified that a submission failed, and when |
-| 30.2 | Success | A published report for System 1 of Unit A | The reporter submits a correction, and saving it fails | The product team is notified that a correction failed, and when |
-| 30.3 | Failure | The time of incident is later than now | The reporter records a status change, and it is refused (see case 10.2) | The product team is not notified |
-| 30.4 | Failure | Recording a status change fails for another reason | The reporter records it | The product team is not notified. The feedback tool is still offered on Unit A's page |
-| 30.5 | In progress | The reporter has submitted a draft, and saving it has not finished | The product waits for it | No notification is sent |
-| 30.6 | Empty | Every submission and correction on Unit A succeeds | The reporter submits and corrects reports | The product team gets no notification |
-
----
-
 # Who may change and see a unit's data
 
 Unit permission decides who may change a unit's data. Classification decides who may see each reportable.
@@ -552,3 +513,88 @@ Tested by discovery items: none. Epic 12 was in use before its problem was measu
 | 12.3 | Empty | A report has never been corrected | The reporter selects it | One version is listed, and the report says it has not been corrected |
 | 12.4 | Failure | A report's versions cannot be loaded | The reporter selects it | They are told the versions could not be loaded. Nothing is shown as if the report had only one version |
 | 12.5 | In progress | A report's versions are still loading | The reporter is waiting | They are shown as loading |
+
+---
+
+# Keeping the product working
+
+Faults that stop reports reaching subscribers reach the product team, from the product itself, before reporters or watch officers have to report them.
+
+---
+
+## Epic 30 — Get a failed submission fixed without reporting it
+
+**As a** unit reporter, **I want** the product team to be told when submitting or correcting a report fails, **so that** it gets fixed without my having to report it.
+
+**Problem**
+When submitting a draft or correcting a published report fails, the report doesn't reach subscribers, and the product team finds out only if the reporter tells them. When submitting broke before this epic, reporters did tell the product team through the feedback tool, but only one person with access to Warp Core Secret checked it, two days a week, so the fault took several days to find. Meanwhile each reporter who met it had to fall back to phone or email.
+
+**Output**
+- When submitting a draft (see Epic 1, *Report once, reach every subscriber*) or correcting a published report (see Epic 8, *Correct a report I got wrong*) fails, the product team is notified of the failure and when it happened.
+- Recording a status change (see Epic 10, *Record a status change*) is not monitored. The product refuses a time of incident in the future only once the whole form is sent (case 10.2, *a time of incident in the future is refused*), and to monitoring that refusal looks like a failure, so the product team would be notified of every one. Telling them apart would take a first step that checks the time of incident before the rest of the form, which adds a step to every status change the reporter records. A reporter whose status change fails tells the product team through the feedback tool instead (see A38, *reporters report a failed status change through the feedback tool*).
+- Invalidating a report (see Epic 11, *Invalidate a report whose status change was wrong*) is not monitored.
+- A report that is saved but does not reach the published dataset is for Epic 14, *Get my report published even when publishing fails*, on the roadmap. A stop in publishing to a whole network shows on the activity dashboard (see Epic 31, *Keep reports reaching my command's network*).
+
+**User outcome**
+When a submission or correction fails, the reporter leaves the fault to the product team and keeps reporting through the product, instead of reporting the fault or going back to phone and email.
+
+**Impact**
+Faults in submitting and correcting are fixed before most reporters meet them, so status keeps reaching subscribers through the published dataset.
+
+**Validation signal**
+
+| ID | Signal | Given | When | Then | If not |
+|---|---|---|---|---|---|
+| 30.V1 | Outcome reached | The product team's failure notifications (see cases 30.1 and 30.2), the feedback tool's problems, and reporters at units named by the product owner | Over the sample period, we match each problem reported about a failed submission or correction with a notification, and ask the reporters whether they sent any report by phone or email because submitting or correcting failed | Every such problem had already been notified, and no report went by phone or email because of a failure | Find the failures monitoring missed and add them, and ask the product owner whether Epic 30 should stay |
+| 30.V2 | A38 | The feedback tool's problems, and reporters at units named by the product owner | Over the sample period, we ask the reporters whether recording a status change ever failed for them, and look for each failure in the feedback tool | Every failure they name is in the feedback tool. Close A38 as confirmed | Close A38 as disproved, and add an epic to the roadmap that tells a refused time of incident from a fault when recording a status change |
+
+Tested by discovery items: none. Epic 30 was in use before its problem was measured, so 30.V1 measures failures directly, without a baseline.
+
+**Test cases**
+
+| ID | State | Given | When | Then |
+|---|---|---|---|---|
+| 30.1 | Success | A draft for System 1 of Unit A, with every required report field filled in | The reporter submits, and saving the report fails | The product team is notified that a submission failed, and when |
+| 30.2 | Success | A published report for System 1 of Unit A | The reporter submits a correction, and saving it fails | The product team is notified that a correction failed, and when |
+| 30.3 | Failure | The time of incident is later than now | The reporter records a status change, and it is refused (see case 10.2) | The product team is not notified |
+| 30.4 | Failure | Recording a status change fails for another reason | The reporter records it | The product team is not notified. The feedback tool is still offered on Unit A's page |
+| 30.5 | In progress | The reporter has submitted a draft, and saving it has not finished | The product waits for it | No notification is sent |
+| 30.6 | Empty | Every submission and correction on Unit A succeeds | The reporter submits and corrects reports | The product team gets no notification |
+
+---
+
+## Epic 31 — Keep reports reaching my command's network
+
+**As a** watch officer, **I want** a stop in the reports reaching my network to be caught and fixed by the product team, **so that** the unit status in my command's products is never out of date without anyone knowing.
+
+**Problem**
+Reports reach the TOP SECRET network only through the diode, and nothing comes back down it, so neither the unit nor the product can tell when they stop arriving there. If publishing stops on either network, the watch officer's products keep showing an old status that looks current, until someone notices and calls a unit. It has happened: data stopped publishing to Warp Core Top Secret, and the activity dashboard caught it (see 31.V1).
+
+**Output**
+- An activity dashboard on Warp Core Secret and another on Warp Core Top Secret. Each shows the product team the reporting activity for each command, such as CSpOC and NSDC, over a short and a long rolling window, so they can see whether activity is nominal.
+- It shows activity, not single reports. A single report that fails to publish is for Epic 14, *Get my report published even when publishing fails*, on the roadmap. A stop in publishing to a whole network shows on the activity dashboard (see Epic 31, *Keep reports reaching my command's network*).
+
+**User outcome**
+The watch officer keeps relying on the unit status in their command's products, instead of calling units when it looks out of date.
+
+**Impact**
+A fault that stops reports reaching a network is fixed before watch officers act on old status, so commands keep one reliable source of unit status.
+
+**Validation signal**
+
+| ID | Signal | Given | When | Then | If not |
+|---|---|---|---|---|---|
+| 31.V1 | Outcome reached | The product team's record of each fault the dashboards caught, and watch officers at CSpOC and NSDC | Over the sample period, we ask the watch officers each time they found unit status out of date in their products, and match it with the faults the dashboards caught | A dashboard caught every one first | Find what the dashboards missed and change them, and ask the product owner whether Epic 31 should stay |
+
+Tested by discovery items: none. Epic 31 was in use before its problem was measured, so 31.V1 measures directly, without a baseline.
+
+31.V1 confirmed once: the Warp Core Top Secret dashboard showed that data had stopped publishing there, and the product team fixed it.
+
+**Test cases**
+
+| ID | State | Given | When | Then |
+|---|---|---|---|---|
+| 31.1 | Success | Unit A's reports have reached the published dataset on both networks within the short window | The product team opens each network's dashboard | Each shows that activity in the short and the long window |
+| 31.2 | Failure | Reports are published on Warp Core Secret but stop reaching Warp Core Top Secret | The product team opens both dashboards | Warp Core Secret shows activity and Warp Core Top Secret shows none in the short window, so the stop can be seen |
+| 31.3 | Empty | No reports were published in the long window | The product team opens a dashboard | It shows no activity in either window, not an error |
+| 31.4 | In progress | Reports reach Warp Core Top Secret again after a stop | The product team opens its dashboard | The short window shows activity again, and the long window still shows the gap until it rolls past |
