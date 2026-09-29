@@ -25,7 +25,6 @@ Leadership is handing the product to another product team, which changes it only
 | Epic 18 — Show me how to fix a wrong status change on a draft | 1 | 50% | 1 | 0.50 | • *Value:* none of the vision directly. Only reporters who get a status change wrong, before submitting, and mistakes still get fixed without it, only more slowly. • *Confidence:* problem unconfirmed. • *Complexity:* guidance and a warning on top of the dismiss and record actions that Epics 7 and 10, *Hold a status change until it's confirmed* and *Record a status change*, already give. |
 | Epic 20 — Get a draft from a system's own status | 4 | 50% | 5 | 0.40 | • *Value:* the vision's *up to date*. In the product's data from March to July 2026, nearly all the wait between an incident and its published report came before the reporter recorded the status change (see Item 44, *Why are reports submitted days to months after the incident?*). For a system that reports its own status, the draft would arrive the moment the change happens, with any report fields its data holds, whatever holds the reporter up. Only systems that report their own status, and it is worth most if their late changes are ones commands needed sooner (see A53, *the late reports are the ones commands need*). Addresses A12, *no system reports its own status*, A34, *systems can be connected without code*, A47, *a system's own data can fill in report fields*, A50, *the call comes first*, and A53. • *Confidence:* we don't know whether any system reports its own status, even in data already in Warp Core Secret (see A12), what that data holds (see A47), or whether it can be connected without code (see A34). • *Complexity:* an integration for each system, on data and interfaces we haven't seen, that the product team must keep working after handoff. |
 | Epic 19 — Link a status change to the change that caused it | 2 | 50% | 3 | 0.33 | • *Value:* the vision's *mission relevant*, a little. Only a subscriber who needs to see which reports share an incident, perhaps for later analyses. Subscribers haven't asked for it, and watch officers need each reportable's latest status, not the incident. Addresses A24, *a unit may have any number of reportables*. • *Confidence:* we don't know who would use the link, or why (see Item 17, *Does any subscriber need to see which reports share an incident?*), or whether SYSCAP reportables belong to OPSCAP ones (see A24). • *Complexity:* a link between status changes, published with each report, on a model of reportables that changes if A24 is false. |
-| Epic 22 — Keep reporting when permissions can't be checked | 3 | 50% | 5 | 0.30 | • *Value:* the vision's *up to date*. Every reporter, but only during an identity service outage, when the alternative is phone or email. Addresses A9, *refusing changes during an identity outage is acceptable*. • *Confidence:* we don't know how often the shared identity service is unreachable (the one failure we know of, in summer 2026, was an update that changed the shape of its permissions, not an outage), or whether its owners accept a last-confirmed permission. • *Complexity:* keeping permissions safely, recording which changes used them, and agreement from the identity service's owners. We know of no low-code way to keep a permission from an outside service, so the product team could not maintain it. |
 
 ---
 
@@ -340,45 +339,7 @@ Tested by discovery items in [backlog.md](backlog.md): Item 44 (Problem is real,
 
 # Who may change and see a unit's data
 
-Keeping units able to report when their permissions cannot be checked, warning reporters before a report hides its status change, and releasing units to allied stakeholders when ordered.
-
----
-
-## Epic 22 — Keep reporting when permissions can't be checked
-
-**As a** unit reporter, **I want** to keep changing my units' data when the shared identity service cannot be reached, **so that** an outage doesn't stop my reports reaching subscribers.
-
-**Problem**
-If the shared identity service cannot be reached, every change is refused (see Epic 6, *Change only the units I have permission for*). An outage during an incident stops the reporter recording and submitting, and they fall back to phone or email. We don't know how often or for how long the service is unreachable (see A9, *refusing changes during an identity outage is acceptable*). The one failure we know of, in summer 2026, was not an outage: an update to the shared identity service changed the shape of its permissions and user groups, and the user groups and permissions the product asked for no longer matched the new version, so units could no longer report. This epic would not have kept them reporting, because the service could be reached.
-
-**Output**
-- If the identity service cannot be reached, the product uses the unit permission it last confirmed for the user, for a limited time that the product owner sets. After that time, or when no permission was ever confirmed, every change is refused as in Epic 6.
-- Each change made this way is recorded as made without a live check, so it can be traced later.
-- Once the service can be reached again, every change is checked live.
-
-**User outcome**
-The reporter keeps reporting through an identity service outage, instead of falling back to phone or email.
-
-**Impact**
-Status changes still reach subscribers during an outage, and every change can still be traced to a user who was permitted for the unit.
-
-**Validation signal**
-
-| ID | Signal | Given | When | Then | If not |
-|---|---|---|---|---|---|
-| 22.V1 | Outcome reached | Reporters of the units that tried to change data during an outage | After launch, after each outage, we ask whether they sent any report by phone or email instead | None did because permissions could not be checked | Ask reporters why, and change the epic |
-
-Tested by discovery items in [backlog.md](backlog.md): Item 33, *How often is the identity service unreachable?* (Problem is real). A9 is measured once Epic 6 is live (6.V2, *whether any refusal kept a report from subscribers too long*).
-
-**Test cases**
-
-| ID | State | Given | When | Then |
-|---|---|---|---|---|
-| 22.1 | Success | The user's unit permission for Unit A was confirmed within the set time, and the identity service cannot be reached | They submit a draft on Unit A's page | The report is published, and recorded as made without a live check |
-| 22.2 | Failure | The user's unit permission for Unit A was last confirmed longer ago than the set time, and the identity service cannot be reached | They submit | The submission is refused as in Epic 6. The draft is kept |
-| 22.3 | Empty | The user's unit permission for Unit A has never been confirmed, and the identity service cannot be reached | They open Unit A's page | The page is read-only |
-| 22.4 | In progress | The user is changing Unit A's data on a last-confirmed permission | The identity service can be reached again | Their next change is checked live |
-| 22.5 | Reverted | The identity service can be reached again, and says the user no longer has unit permission for Unit A | They open Unit A's page | The page is read-only. Changes they made during the outage stay, recorded as made without a live check |
+Warning reporters before a report hides its status change, and releasing units to allied stakeholders when ordered.
 
 ---
 

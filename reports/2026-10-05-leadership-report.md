@@ -10,7 +10,7 @@
 2. **Laptops.** Did the laptop due this week arrive? Update the Progress and Problems lines to match.
 3. **The name leadership used for the commands' products.** The draft says "their own products". If that name is unclassified and leadership knows it by that name, use it in the alerts bullet so they recognise their request.
 4. **Tests or mapping next week?** Mapping where the data goes is planned ahead of trying the automated tests on the SECRET network, because it serves publishing once. Swap them if the test script is nearly done.
-5. **Quick questions left out.** How often the identity service is down, and whether one permission covers every change are each one question and rank high on our list, but matter less to the vision. Add any we'll ask next week.
+5. **Quick questions left out.** Whether one permission covers every change is one question and ranks high on our list, but matters less to the vision. Add any we'll ask next week.
 6. **Tone of the alerts bullet.** Check that it reads as answering leadership's request, not refusing it.
 7. **Naming units.** The draft names units as examples, so leadership can point to the data. Check that the wording asks why they record late, and doesn't blame their reporters.
 8. **One odd month.** 5 SWS Det 3 shows more than half of June's reports, which looks like a bulk load or duplicates. The typical times hold either way, but check it before quoting June's total.
@@ -31,6 +31,8 @@ This is the vision we propose, and we'd like to agree it with S9LA, our governme
 ### Other answers
 
 - **Changes to what a unit reports are rare, but we're keeping the work to handle them.** A unit's list of what it reports changes less than once a quarter, usually all at once when it moves under a new command, and each change has taken us a few days. We aren't dropping it, because until the product has a change, that unit's status is missing from the data every command reads, and once the product is handed over, nobody may be able to make the change at all. We'll ask which of these changes must reach the data, and by when, and what commands and units did while one was missing.
+
+- **We won't build a way to keep reporting while the sign-in and permission service is down, because it has never been down.** The one time units couldn't report because of it was this summer, when an update to that service changed how permissions are set up. Several units couldn't report for a day or two, until we set their permissions up again the new way. After we hand the product over, someone else will have to do that, so we'll ask for a named person to own it before handover.
 
 ### This week's plans
 
