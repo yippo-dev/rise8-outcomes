@@ -109,9 +109,9 @@ Highest score first. Ties go to an item that blocks another, then the item that 
 
 **Epic** Epic 24 — Tell the team that runs the product when something is wrong · **Kind** Feasibility · **For** unit reporter · **Tests** A54, *every reporter can send a problem* · **Gate** Before delivery · **Blocked by** nothing
 
-**We believe** every signed-in reporter can send a problem through the feedback tool's "Report Issue", and that it records the details they type with the reporter and the time, and notifies the product team in the product. But it refuses at least one signed-in user of the product team: it reports one issue, that the value of a group parameter is invalid, and doesn't say what to change. We don't know what the parameter is, or whether reporters meet the same refusal.
+**We believe** every signed-in reporter can send a problem through the feedback tool's "Report Issue", and that it records the details they type with the reporter and the time, and notifies the product team in the product. But it refuses at least one signed-in user of the product team: it shows "The values for these parameters are invalid: Group", and doesn't say what to change. We don't know what the Group parameter is, or whether reporters meet the same refusal.
 
-**To find out** before Item 51, *Report a problem with the unit and page it's about*, and Item 52, *See what became of each problem I reported*, are built, the product team finds the group parameter in the feedback tool's form in Warp Core Secret, what value it expects and where that value comes from, and compares it with the groups the refused user holds in the shared identity service. They send a problem through "Report Issue" on the test squad as that user, as a user with unit permission for it and as one without, and read back what each records and how the product team is notified. They also count the problems recorded since the feedback tool went live, and when the last one was.
+**To find out** before Item 51, *Report a problem with the unit and page it's about*, and Item 52, *See what became of each problem I reported*, are built, the product team finds the Group parameter in the feedback tool's form in Warp Core Secret, what value it expects and where that value comes from, and compares it with the groups the refused user holds in the shared identity service. They send a problem through "Report Issue" on the test squad as that user, as a user with unit permission for it and as one without, and read back what each records and how the product team is notified. They also count the problems recorded since the feedback tool went live, and when the last one was.
 
 **We'll know** when every signed-in user can send a problem, and we know what it records. Close A54 as confirmed, and correct the glossary's *Feedback tool* entry, and the context of Items 51 and 52, to what it records.
 
@@ -159,8 +159,6 @@ Copied from Epic 33. The epic owns them, so a change is made there first.
 - An automated test for each case above, citing its ID, fails against a stub and passes against the product.
 - In Secret production, every reportable of the released unit and of the test squad shows SECRET with the REL TO FVEY caveat, and the other unit's reportables still carry the NOFORN caveat, the only ones that do. The released unit's earlier status changes show SECRET with the REL TO FVEY caveat, its reports keep their classification, and the test squad is still open only to the product team.
 - An allied stakeholder confirms they see the next status change the released unit publishes, and still see nothing of the other unit.
-
----
 
 ---
 
