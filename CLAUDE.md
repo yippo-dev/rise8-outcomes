@@ -231,9 +231,16 @@ answer in the product's data or in users' hands. The probe takes over the
 question, and the discovery item moves to archive/done-items.md as replaced
 by it.
 
-Until a roadmap epic's delivery starts, its Value and Feasibility items are
-gated *Before delivery*. When a probe would answer them more cheaply, start
-the epic's delivery with the probe instead of waiting.
+A roadmap epic's items are gated *Before delivery* only when they meet its
+tests above, not because the epic's delivery hasn't started. Otherwise gate
+them *Before launch* or *Anytime*. When the epic's smallest slice is built
+with Warp Core's low-code tools, can be undone safely, and shows the answer in
+the product's data or in users' hands, start its delivery with a probe instead
+of waiting for discovery. A slice that adds a field to the published dataset
+can't be undone safely, because subscribers may build on it.
+
+When no delivery item is ready, start a probe on the highest-scoring roadmap
+epic that allows one, so that engineers learn by building rather than wait.
 
 ### When an item is done
 
@@ -443,7 +450,7 @@ build them, with the columns `Item | Epic | Kind | Covers | Blocked by`.
    alongside it, the first ready item in its delivery order, unless the
    product owner says otherwise. Each done item rescores its epic in
    roadmap.md. Start delivering the roadmap epic at the top of roadmap.md's
-   table once its Value and Feasibility items are done, or sooner with a probe
+   table once its *Before delivery* items are done, or sooner with a probe
    (see *Discover first, or deliver to learn*): gate its open discovery items
    and add its delivery items. Once every one of them is done and verified in
    the running product, move the epic to the end of its theme in spec.md, keep
