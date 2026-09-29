@@ -25,11 +25,11 @@ This is the vision we propose, and we'd like to agree it with S9LA, our governme
 
 ## Plans
 
+Only one of us can reach the SECRET network, two days a week, so we're committing to four things this week, the ones that matter most to the vision. Meeting the commands, finishing the map of where our data goes, and trying our automated tests on the SECRET network move to the following week. Checking how quickly reported problems are seen waits until more of us have access.
+
 ### Reaching everyone
 
 - **Release the two units' status to our allied partners.** We'll mark both units SECRET with no caveats. The order covers every status change the units have ever reported, so allied partners will see where each system stands today in their own products, as every other reader does. Each written report keeps the marking its reporter gave it, which can be any level, so allies see a past report's details only where it was already releasable. Afterwards we'll ask the allied partners whether they now get both units' status from the data. We'll also check that the units' reporters mark new reports without the caveat, so allies see the reason for a change and when the unit expects to recover.
-- **Meet several commands to learn what they need reported.** We'll ask which units they need status from that don't publish yet, and how they get it today, to see whether it's worth bringing more units' reporters onto the product. If it is, S9LA doesn't have to be the one who brings new units on or keeps their lists of what they report up to date. We're planning for the team taking over the product, or whoever S9LA names, to do that, so the dataset keeps growing without S9LA doing it.
-- **Finish mapping where the published data goes.** For each system and product that reads it, we'll ask its owners whether they, or the people using it, still ask units for their own copy by phone or email. That tells us whether publishing once is really sparing units the extra calls and emails.
 
 ### Keeping the data up to date
 
@@ -39,8 +39,6 @@ This is the vision we propose, and we'd like to agree it with S9LA, our governme
 
 - **Ask Palantir whether a failed publish can be detected and retried.** The activity dashboard shows when publishing stops altogether, but not when a single report fails to publish. If the platform can catch and retry that report, every status still reaches every subscriber without the unit resubmitting it.
 - **Get more of the team onto the SECRET network.** One team member is getting a laptop that reaches it this week, and we're working to get laptops for two more team members, so reported problems are seen sooner.
-- **Check that problems are picked up quickly once more of us have access.** We'll check how soon each reported problem is seen, and whether the team taking over the product will watch for them the same way.
-- **Find out whether our automated tests can run on the SECRET network.** Our automated tests check the most important ways units report, but only on NIPR, the network for controlled unclassified information, not on the SECRET network where units actually report. We'll try it ourselves on the SECRET network, starting with a small script that checks whether it can open a browser there. If it can, we'll spend time carrying the tests' files and the software they depend on up from NIPR, because the SECRET network can't download them the way NIPR can. Running the tests there would catch a change that breaks reporting only on the SECRET network before units meet it, which keeps the product working as it changes, before and after handoff.
 
 ## Problems
 
