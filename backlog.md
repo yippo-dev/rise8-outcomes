@@ -33,7 +33,6 @@ Highest score first. Ties go to an item that blocks another, then the item that 
 | Item 3 — Does the time of incident have a default? | Epic 10 — Record a status change | Requirement | Anytime | nothing | 4 | 3 | 1 | 12.00 | • *Stake:* Epic 10's form and test cases change if it does, and a default of the current time would hide the recording delay in the product's data, which every measure of how up to date reports are rests on. Tests A23, *the time of incident has no default*, and A51, *the time of incident is the real one*. • *Odds:* many status changes in the product's data are recorded within a second or two of their time of incident, which a default of the current time would explain. • *Effort:* one question to the product owner, and a look at the product's own form. |
 | Item 70 — Can every reporter send a problem, and what does it record? | Epic 24 — Tell the team that runs the product when something is wrong | Feasibility | Before delivery | nothing | 3 | 3 | 1 | 9.00 | • *Stake:* Items 51 and 52 build on the feedback tool, and if it refuses reporters, Epic 24 gains a fix before either, and faults in recording a status change don't reach the product team (see Epic 30, *Get a failed submission fixed without reporting it*). Tests A54, *every reporter can send a problem*. • *Odds:* A54's uncertainty: it already refuses one signed-in user. • *Effort:* the product team reads the form's parameters in Warp Core and sends a few problems on the test squad. |
 | Item 58 — See the status of the unit released to allies | Epic 33 — See the status of units released to allies | Delivery | — | nothing | 3 | 3 | 1 | 9.00 | • *Stake:* the whole of Epic 33, which carries out the order releasing one unit to allies. • *Odds:* Epic 33's confidence is 100%, because the order names the unit. • *Effort:* one change to the unit's and the test squad's reportables, in data where the classification is kept as data and in code where it is set there. |
-| Item 41 — Is the product team cleared for every reportable? | Epic 23 — Report a new reportable without waiting for a release • Epic 26 — Get the problems I report fixed after handoff | Feasibility | Before delivery | nothing | 5 | 3 | 2 | 7.50 | • *Stake:* restricted reportables cannot be kept up to date after handoff if not. Tests A30, *the product team is cleared for every reportable*. • *Odds:* A30's uncertainty. • *Effort:* a comparison of clearances, once the team taking over is named. |
 | Item 56 — Do commands need status from units that don't publish yet? | Epic 32 — Get status from every unit my command needs | Value | Before delivery | nothing | 5 | 3 | 2 | 7.50 | • *Stake:* Epic 32 is deleted if commands need no unit beyond those that publish today. • *Odds:* only our belief. • *Effort:* meetings with several commands. |
 | Item 42 — Have dataset changes broken subscribers' products? | Epic 25 — Keep seeing unit status in my command's products when this product changes | Value | Before delivery | nothing | 5 | 3 | 2 | 7.50 | • *Stake:* Epic 25 is deleted if it has never happened. • *Odds:* only our belief. • *Effort:* a question to each subscriber's development team. |
 | Item 43 — Does every part built with code have an owner after handoff? | Epic 26 — Get the problems I report fixed after handoff | Feasibility | Before launch | nothing | 5 | 3 | 2 | 7.50 | • *Stake:* parts with no owner stop working after handoff, and the epics resting on them with them. The answer changes only who the escalation list names, so it gates Epic 26's launch, not its delivery. Tests A36, *every part built with code has an owner after handoff*. • *Odds:* A36's uncertainty. • *Effort:* agreement from several owners. |
@@ -54,12 +53,13 @@ Highest score first. Ties go to an item that blocks another, then the item that 
 | Item 23 — Do reporters call to check a report went through? | Epic 13 — Know my report was published | Value | Before delivery | nothing | 3 | 3 | 3 | 3.00 | • *Stake:* Epic 13 is deleted if not. • *Odds:* only our belief. • *Effort:* Epic 1, *Report once, reach every subscriber*, is live, so a count of duplicate reports in the published dataset, and questions to reporters and commands about calls to check. |
 | Item 64 — Be warned before I classify a report lower than its reportable | Epic 29 — Warn me before I classify a report lower than its reportable | Probe | — | nothing | 2 | 3 | 2 | 3.00 | • *Stake:* the whole of Epic 29, which is deleted if no report was classified lower by mistake. Tests Problem is real. • *Odds:* nobody knows why a report would be classified lower on purpose. • *Effort:* a warning on the draft built with low-code tools, and counts from the published dataset before and after it goes live. |
 | Item 17 — Does any subscriber need to see which reports share an incident? | Epic 19 — Link a status change to the change that caused it | Value | Before delivery | nothing | 2 | 3 | 2 | 3.00 | • *Stake:* Epic 19 is deleted if no subscriber does, and its value is small, because subscribers haven't asked for reports to be grouped. • *Odds:* only our belief. • *Effort:* questions to watch officers and other subscribers, and a count of status reasons in the published dataset, now that Epic 1, *Report once, reach every subscriber*, is live. |
-| Item 67 — Give the team taking over the access it needs | Epic 26 — Get the problems I report fixed after handoff | Delivery | — | Item 41 | 3 | 2 | 2 | 3.00 | • *Stake:* without access, the team taking over can fix nothing once Rise8 leaves. • *Odds:* Epic 26's confidence is 80%. • *Effort:* granting permissions, markings and notifications with Warp Core's and the identity service's own tools, once the team is named and Item 41 is done. |
 | Item 16 — Can a system be connected without code? | Epic 20 — Get a draft from a system's own status | Feasibility | Before delivery | Item 15 | 3 | 3 | 3 | 3.00 | • *Stake:* Epic 20's complexity rises, and it shrinks to the systems that can be connected, if not. Tests A34, *systems can be connected without code*. • *Odds:* A34's uncertainty. • *Effort:* a question to the platform owners for each system that Item 15, *Do any systems report their own status?*, finds, so it waits for Item 15. |
 | Item 53 — Does the product team see an in-app notification in time? | Epic 24 — Tell the team that runs the product when something is wrong | Feasibility | Before launch | nothing | 2 | 3 | 2 | 3.00 | • *Stake:* Epic 24 gains a notification outside the product if not, a small change. Tests A39, *the product team sees in-app notifications in time*. • *Odds:* A39's uncertainty. • *Effort:* the feedback tool's records against the product team's own, and a question to the team taking over once it is named. |
 | Item 66 — Find the fix for a reported problem from its notification | Epic 26 — Get the problems I report fixed after handoff | Delivery | — | Item 65 | 4 | 2 | 3 | 2.67 | • *Stake:* the triage guide and escalation list are most of what lets the team taking over fix problems without Rise8. • *Odds:* Epic 26's confidence is 80%. • *Effort:* an entry for each kind of problem reported so far, an escalation list, and a link from each notification. |
 | Item 4 — Do false positives reach the commands? | Epic 7 — Hold a status change until it's confirmed | Value | Anytime | nothing | 4 | 2 | 3 | 2.67 | • *Stake:* Epic 7 may drop drafts altogether if not. • *Odds:* the product owner has described the flooding, but it hasn't been counted. • *Effort:* counting a sample period of units' records, and questions to watch officers. |
 | Item 40 — Can the team taking over add a reportable without code? | Epic 23 — Report a new reportable without waiting for a release | Feasibility | Before delivery | nothing | 5 | 2 | 4 | 2.50 | • *Stake:* the product falls behind the units after handoff if not. Tests A29, *the team taking over uses only low-code tools*. • *Odds:* A29's uncertainty. • *Effort:* a test copy of the product and the team taking over, before handoff. |
+| Item 41 — Is the team taking over cleared for every reportable? | Epic 23 — Report a new reportable without waiting for a release • Epic 26 — Get the problems I report fixed after handoff | Feasibility | Before launch | nothing | 5 | 2 | 5 | 2.00 | • *Stake:* restricted reportables cannot be kept up to date after handoff if not, and Item 67, *Give the team taking over the access it needs*, waits for it. Tests A30, *the team taking over is cleared for every reportable*. • *Odds:* A30's uncertainty: Rise8, the product team until handoff, is cleared for every reportable, so only the team taking over is in doubt. • *Effort:* nothing can be compared until the product owner names the team taking over, which they have not yet done. |
+| Item 67 — Give the team taking over the access it needs | Epic 26 — Get the problems I report fixed after handoff | Delivery | — | Item 41 | 3 | 2 | 2 | 3.00 | • *Stake:* without access, the team taking over can fix nothing once Rise8 leaves. • *Odds:* Epic 26's confidence is 80%. • *Effort:* granting permissions, markings and notifications with Warp Core's and the identity service's own tools, once the team is named and Item 41 is done. |
 | Item 52 — See what became of each problem I reported | Epic 24 — Tell the team that runs the product when something is wrong | Probe | — | Item 70 | 2 | 2 | 2 | 2.00 | • *Stake:* the reporter's list is cut from Epic 24 if reporters don't open it, and Items 68 and 69 build on each problem's state. Tests A41, *reporters need to see what became of a problem*. • *Odds:* A41's uncertainty. • *Effort:* a state on each problem and a list for its reporter, built with low-code tools, and a count of follow-up questions from the product team's records. |
 | Item 69 — Get a missing reportable added from the triage guide after handoff | Epic 26 — Get the problems I report fixed after handoff | Delivery | — | Item 52, Item 66, Item 62 | 2 | 2 | 1 | 4.00 | • *Stake:* one kind of problem, a missing reportable, though it is the one the feedback tool's problems use as their example. • *Odds:* Epic 26's confidence is 80%. • *Effort:* one guide entry pointing at Epic 23's form, once that form is built. |
 | Item 68 — Get each problem fixed with Rise8 during the handover period | Epic 26 — Get the problems I report fixed after handoff | Delivery | — | Item 52, Item 66 | 3 | 2 | 2 | 3.00 | • *Stake:* the handover period is how the team taking over learns each kind of fix, and 26.V1 to 26.V3 count what it records. • *Odds:* Epic 26's confidence is 80%. • *Effort:* two fields on each fix, a reopen action, and guide entries added as fixes are made. |
@@ -160,20 +160,6 @@ Copied from Epic 33. The epic owns them, so a change is made there first.
 - An automated test for each case above, citing its ID, fails against a stub and passes against the product.
 - In Secret production, every reportable of the released unit and of the test squad shows SECRET with the REL TO FVEY caveat, and the other unit's reportables still carry the NOFORN caveat, the only ones that do. The released unit's earlier status changes show SECRET with the REL TO FVEY caveat, its reports keep their classification, and the test squad is still open only to the product team.
 - An allied stakeholder confirms they see the next status change the released unit publishes, and still see nothing of the other unit.
-
----
-
-## Item 41 — Is the product team cleared for every reportable?
-
-**Epic** Epics 23 and 26 — Report a new reportable without waiting for a release, Get the problems I report fixed after handoff · **Kind** Feasibility · **For** unit reporter · **Tests** A30, *the product team is cleared for every reportable* · **Gate** Before delivery · **Blocked by** nothing
-
-**We believe** the product team is cleared for every reportable's classification, so it can add and change restricted reportables.
-
-**To find out** once the team taking over is named, we compare their clearances and markings with every reportable's classification.
-
-**We'll know** when someone on the team holds the markings for every classification. Close A30 as confirmed.
-
-**If not** close A30 as disproved, and name who adds and keeps restricted reportables up to date after handoff, in Epic 26's escalation list.
 
 ---
 
@@ -546,37 +532,6 @@ Copied from Epic 29. The epic owns them, so a change is made there first.
 
 ---
 
-## Item 67 — Give the team taking over the access it needs
-
-**Epic** Epic 26 — Get the problems I report fixed after handoff · **Kind** Delivery · **For** unit reporter · **Covers** 26.8 · **Blocked by** Item 41, *Is the product team cleared for every reportable?*
-
-**As a** unit reporter, **I want** the team taking over the product to hold every permission, marking and notification it needs before handoff, **so that** my problems don't wait on access once Rise8 has left.
-
-**Context**
-The product team is Rise8 until leadership hands the product to another team, which the product owner has not yet named. Warp Core markings hide a reportable from anyone without the marking for its classification (see Epic 9, *Show each reportable only to people cleared for it*). This slice gives each member of the team taking over edit rights on the product, the markings for its reportables, and the product's notifications. Item 41 blocks it, because a marking given to someone not cleared for it would expose a restricted reportable.
-
-**We ship**
-- Each member of the team taking over, as the product owner names them, gets edit rights on the product in Warp Core Secret, the markings for every reportable's classification they are cleared for, and the problem notifications from the feedback tool and the failed-submission notifications from Epic 30, *Get a failed submission fixed without reporting it*.
-- Nobody gets a marking they are not cleared for. A reportable whose classification nobody on the team is cleared for is named to the product owner, and its owner is added to the escalation list from Item 66, *Find the fix for a reported problem from its notification*.
-- Access is granted with Warp Core's and the shared identity service's own tools, so the team taking over can grant it to the people who join it later.
-
-**Out of scope**
-- Notifications of a failed publish: Epic 14, *Get my report published even when publishing fails*, once it is built.
-- Running the end-to-end tests: Epic 34, *Get changes to the product without waiting on manual testing*, and A46, *the team taking over can run the end-to-end tests*.
-
-**Test cases**
-Copied from Epic 26. The epic owns them, so a change is made there first.
-
-| ID | State | Given | When | Then |
-|---|---|---|---|---|
-| 26.8 | Success | The product owner has named Team B to take over the product, and Team B is cleared for every classification of Unit A's reportables | Before handoff, each member of Team B opens Unit A's page, and a reporter sends a problem and a submission fails | Each member can edit the product, sees every reportable of Unit A, and receives the problem notification and the failed-submission notification |
-
-**Done when**
-- An automated test for 26.8, citing its ID, fails against a stub that withholds one permission, marking or notification, and passes against the product, for a placeholder team on the copy of the product on NIPR.
-- In Secret production, each named member of the team taking over opens a unit page, sees every reportable they are cleared for, and receives a test problem notification.
-
----
-
 ## Item 16 — Can a system be connected without code?
 
 **Epic** Epic 20 — Get a draft from a system's own status · **Kind** Feasibility · **For** unit reporter · **Tests** A34, *systems can be connected without code* · **Gate** Before delivery · **Blocked by** Item 15, *Do any systems report their own status?*
@@ -669,6 +624,51 @@ Copied from Epic 26. The epic owns them, so a change is made there first.
 **We'll know** when they add it without code or help. Close A29 as confirmed.
 
 **If not** close A29 as disproved, and give them the permissions or tools they lack before handoff (see Epic 26, *Get the problems I report fixed after handoff*).
+
+---
+
+## Item 41 — Is the team taking over cleared for every reportable?
+
+**Epic** Epics 23 and 26 — Report a new reportable without waiting for a release, Get the problems I report fixed after handoff · **Kind** Feasibility · **For** unit reporter · **Tests** A30, *the team taking over is cleared for every reportable* · **Gate** Before launch · **Blocked by** nothing
+
+**We believe** the team taking over the product at handoff is cleared for every reportable's classification, so it can add and change restricted reportables. Rise8, the product team until then, is cleared for every one, so nothing built before handoff is at risk.
+
+**To find out** once the product owner names the team taking over, which they have not yet done, we compare their clearances and markings with every reportable's classification.
+
+**We'll know** when someone on the team holds the markings for every classification. Close A30 as confirmed.
+
+**If not** close A30 as disproved, and name who adds and keeps restricted reportables up to date after handoff, in Epic 26's escalation list.
+
+---
+
+## Item 67 — Give the team taking over the access it needs
+
+**Epic** Epic 26 — Get the problems I report fixed after handoff · **Kind** Delivery · **For** unit reporter · **Covers** 26.8 · **Blocked by** Item 41, *Is the team taking over cleared for every reportable?*
+
+**As a** unit reporter, **I want** the team taking over the product to hold every permission, marking and notification it needs before handoff, **so that** my problems don't wait on access once Rise8 has left.
+
+**Context**
+The product team is Rise8 until leadership hands the product to another team, which the product owner has not yet named. Warp Core markings hide a reportable from anyone without the marking for its classification (see Epic 9, *Show each reportable only to people cleared for it*). This slice gives each member of the team taking over edit rights on the product, the markings for its reportables, and the product's notifications. Item 41 blocks it, because a marking given to someone not cleared for it would expose a restricted reportable.
+
+**We ship**
+- Each member of the team taking over, as the product owner names them, gets edit rights on the product in Warp Core Secret, the markings for every reportable's classification they are cleared for, and the problem notifications from the feedback tool and the failed-submission notifications from Epic 30, *Get a failed submission fixed without reporting it*.
+- Nobody gets a marking they are not cleared for. A reportable whose classification nobody on the team is cleared for is named to the product owner, and its owner is added to the escalation list from Item 66, *Find the fix for a reported problem from its notification*.
+- Access is granted with Warp Core's and the shared identity service's own tools, so the team taking over can grant it to the people who join it later.
+
+**Out of scope**
+- Notifications of a failed publish: Epic 14, *Get my report published even when publishing fails*, once it is built.
+- Running the end-to-end tests: Epic 34, *Get changes to the product without waiting on manual testing*, and A46, *the team taking over can run the end-to-end tests*.
+
+**Test cases**
+Copied from Epic 26. The epic owns them, so a change is made there first.
+
+| ID | State | Given | When | Then |
+|---|---|---|---|---|
+| 26.8 | Success | The product owner has named Team B to take over the product, and Team B is cleared for every classification of Unit A's reportables | Before handoff, each member of Team B opens Unit A's page, and a reporter sends a problem and a submission fails | Each member can edit the product, sees every reportable of Unit A, and receives the problem notification and the failed-submission notification |
+
+**Done when**
+- An automated test for 26.8, citing its ID, fails against a stub that withholds one permission, marking or notification, and passes against the product, for a placeholder team on the copy of the product on NIPR.
+- In Secret production, each named member of the team taking over opens a unit page, sees every reportable they are cleared for, and receives a test problem notification.
 
 ---
 
