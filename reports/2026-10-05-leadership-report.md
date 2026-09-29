@@ -44,7 +44,7 @@ We committed to the five things that matter most to the vision this week, and mo
 
 ### The data: how long reports take, March to July
 
-Each figure is the typical (median) time for a unit in a month, and each month's figure is the typical unit. Publishing took no measurable time in any unit or month, so it isn't shown.
+Each figure is a typical (median) time: the middle unit's figure that month, where each unit's figure is its own middle report. Publishing took no measurable time in any unit or month, so it isn't shown.
 
 | Month | Units reporting | Reports | Incident to recorded | Recorded to submitted | Incident to published |
 |---|---|---|---|---|---|
@@ -54,6 +54,8 @@ Each figure is the typical (median) time for a unit in a month, and each month's
 | June | 20 | 2,858 | 8 min | under 1 min | 12 min |
 | July | 21 | 1,461 | 16 min | 1 min | 23 min |
 | **All five months** | 25 | 8,218 | **10 min** | **2 min** | **15 min** |
+
+**Why the steps don't add up to the total.** Each column is the middle value of its own set of times, and the report in the middle of one step is rarely the one in the middle of the next. Most reports are slow in one step or the other, so each step's typical time looks quick, while the total counts every report's slow step. The total can also include later corrections, which are published as new versions against the same incident, if the data counts them. So read each column on its own. The steps show where the time goes, and the total shows how late readers get a report. We're asking for the times of every report, so we can add up the steps for the same reports and count how many take more than an hour, a day or a week.
 
 July was the slowest month to record a change. June's report count is inflated by one unit, 5 SWS Det 3, which shows 1,557 reports that month, and we're checking whether they are duplicates.
 
@@ -83,7 +85,7 @@ These are next week's plans, and they're only what the vision needs most. Whatev
 
 ### Keeping the data up to date
 
-- **Find out why the slowest units record changes late.** We'll ask reporters at those units what happens between the incident and recording it. Do they phone their command first and record later, wait until the problem is fixed, or have no one free to type it? Do they give the real time of the incident? We'll also measure how many reports are recorded an hour, a day and a week after the incident, not just the typical time, and count the old reports left waiting in the product. The answer decides what we build: a faster way to record a change, changes recorded from systems themselves, or help for particular units with how they report. We'll bring what we find to you before we build any of it.
+- **Find out why the slowest units record changes late.** We'll ask reporters at those units what happens between the incident and recording it. Do they phone their command first and record later, wait until the problem is fixed, or have no one free to type it? Do they give the real time of the incident? We'll also get the times of every report, not just each unit's typical time, so we can measure how many reports are recorded an hour, a day and a week after the incident, and see how long each report took from start to finish, and count the old reports left waiting in the product. The answer decides what we build: a faster way to record a change, changes recorded from systems themselves, or help for particular units with how they report. We'll bring what we find to you before we build any of it.
 - **Look for systems that already record their own status.** We'll ask the product owner which systems report their own status, and search the data on the SECRET network, with Palantir's help, for any that is already recorded there. For each one we find, we'll note which parts of a report it could fill in, then compare its record with what the unit reported, to see how late, or how often missing, those reports are. If no system records its own status, we'll drop the idea.
 
 ### Keeping the product working
