@@ -12,6 +12,8 @@
 4. **Tests or mapping next week?** Mapping where the data goes is planned ahead of trying the automated tests on the SECRET network, because it serves publishing once. Swap them if the test script is nearly done.
 5. **Quick questions left out.** How often units' lists of what they report change, how often the identity service is down, and whether one permission covers every change are each one question and rank high on our list, but matter less to the vision. Add any we'll ask next week.
 6. **Tone of the alerts bullet.** Check that it reads as answering leadership's request, not refusing it.
+7. **Naming the slow units.** The late recording sits with a handful of units. The draft doesn't name them, so it can't read as singling out their reporters. Name them only if leadership asks during this week's conversation.
+8. **One odd month.** One unit shows more than half of June's reports, which looks like a bulk load or duplicates. The typical times hold either way, but check it before quoting June's total.
 
 ---
 
@@ -31,7 +33,11 @@ This is the vision we propose, and we'd like to agree it with S9LA, our governme
 We committed to the five things that matter most to the vision this week, and moved the rest to next week.
 
 - **Releasing the two units' status to our allied partners.** Under way, with one change of approach. The data can't be released with no caveats, so we're marking both units releasable to our Five Eyes partners (REL TO FVEY) instead. We've done this before for other units whose reports allies couldn't read, and these are the last two units allies couldn't see. Once they're done, every unit is marked the same way. We'll ask the allied partners whether they now see both units' status once it's done. At the same time we're marking our test squad REL TO FVEY too. It isn't a real unit. It lives in the live product on the SECRET network and only our team can use it, so we can test there and reproduce reported problems without confusing real units or sending real reports to a command. Marked like every real unit, it lets us reproduce what our allied partners see. We'll check with the allied partners that they don't mistake it for a real unit.
-- **Finding out why some reports reach the data days or weeks late.** Under way. We're looking at how long each report took from the incident to submission, and asking reporters at several units why their oldest reports waited.
+- **Finding out why some reports reach the data late.** Half done. We know where the time goes, but not yet why. We measured every unit from March to July, in three steps: from the incident until the reporter records the change in the product, from recording it until the report is submitted, and from submission until it is published.
+  - **Almost all the wait comes before the change is recorded.** Typically a unit records a change about 10 minutes after the incident. At a handful of units, month after month, it takes hours and sometimes days.
+  - **After that, the product is fast.** Once a change is recorded, the report is typically submitted about a minute and a half later, and published at once. Old reports forgotten in the product were our leading guess, and they are not the main cause.
+  - **This falls short of the vision.** A typical report reaches readers about 15 minutes after the incident, and at the slowest units hours or days later. Commands can't plan, task or brief from status that old, so the data is neither up to date nor mission relevant yet.
+  - **The real wait may be longer.** Many changes are recorded at the very second of the incident. That suggests reporters sometimes give the moment they type as the incident time, which would hide part of the wait. We also have typical times only, not how many reports are an hour, a day or a week late.
 - **Meeting several commands to learn which units they need.** Scheduled. We're asking which units they need status from that don't publish yet, and how they get it today. We're also showing their development teams where new reports arrive in the data, and asking whether they want to build alerts on it.
 - **Asking Palantir whether a failed publish can be detected and retried.** Asked, and waiting on their answer.
 - **Getting more of the team onto the SECRET network.** One laptop was due, and we still need two more (see Problems).
@@ -46,6 +52,7 @@ These are next week's plans, and they're only what the vision needs most. Whatev
 
 ### Keeping the data up to date
 
+- **Find out why the slowest units record changes late.** We'll ask reporters at those units what happens between the incident and recording it. Do they phone their command first and record later, wait until the problem is fixed, or have no one free to type it? Do they give the real time of the incident? We'll also measure how many reports are recorded an hour, a day and a week after the incident, not just the typical time, and count the old reports left waiting in the product. The answer decides what we build: a faster way to record a change, changes recorded from systems themselves, or help for particular units with how they report. We'll bring what we find to you before we build any of it.
 - **Look for systems that already record their own status.** We'll ask the product owner which systems report their own status, and search the data on the SECRET network, with Palantir's help, for any that is already recorded there. For each one we find, we'll note which parts of a report it could fill in, then compare its record with what the unit reported, to see how late, or how often missing, those reports are. If no system records its own status, we'll drop the idea.
 
 ### Keeping the product working
@@ -56,6 +63,7 @@ These are next week's plans, and they're only what the vision needs most. Whatev
 
 ### Direction
 
+- **We need you to set how up to date the data must be.** We're aiming to have every change in the data soon after it happens, and we'll measure it as the share of reports recorded more than an hour after the incident. How far that share must fall, and by when, is yours to set, and we'd like to agree it in this week's conversation.
 - **We need S9LA's leadership to agree the vision and say what the enterprise dataset is for.** What mission it ultimately serves decides which units, which kinds of status and which readers matter most, and so what we build next. Until then we rank our work against the vision as proposed.
 
 ### Access
