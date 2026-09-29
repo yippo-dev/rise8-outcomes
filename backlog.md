@@ -33,7 +33,6 @@ Highest score first. Ties go to an item that blocks another, then the item that 
 | Item 3 — Does the time of incident have a default? | Epic 10 — Record a status change | Requirement | Anytime | nothing | 4 | 3 | 1 | 12.00 | • *Stake:* Epic 10's form and test cases change if it does, and a default of the current time would hide the recording delay in the product's data, which every measure of how up to date reports are rests on. Tests A23, *the time of incident has no default*, and A51, *the time of incident is the real one*. • *Odds:* many status changes in the product's data are recorded within a second or two of their time of incident, which a default of the current time would explain. • *Effort:* one question to the product owner, and a look at the product's own form. |
 | Item 70 — Can every reporter send a problem, and what does it record? | Epic 24 — Tell the team that runs the product when something is wrong | Feasibility | Before delivery | nothing | 3 | 3 | 1 | 9.00 | • *Stake:* Items 51 and 52 build on the feedback tool, and if it refuses reporters, Epic 24 gains a fix before either, and faults in recording a status change don't reach the product team (see Epic 30, *Get a failed submission fixed without reporting it*). Tests A54, *every reporter can send a problem*. • *Odds:* A54's uncertainty: it already refuses one signed-in user. • *Effort:* the product team reads the form's parameters in Warp Core and sends a few problems on the test squad. |
 | Item 58 — See the status of the unit released to allies | Epic 33 — See the status of units released to allies | Delivery | — | nothing | 3 | 3 | 1 | 9.00 | • *Stake:* the whole of Epic 33, which carries out the order releasing one unit to allies. • *Odds:* Epic 33's confidence is 100%, because the order names the unit. • *Effort:* one change to the unit's and the test squad's reportables, in data where the classification is kept as data and in code where it is set there. |
-| Item 56 — Do commands need status from units that don't publish yet? | Epic 32 — Get status from every unit my command needs | Value | Before delivery | nothing | 5 | 3 | 2 | 7.50 | • *Stake:* Epic 32 is deleted if commands need no unit beyond those that publish today. • *Odds:* only our belief. • *Effort:* meetings with several commands. |
 | Item 42 — Have dataset changes broken subscribers' products? | Epic 25 — Keep seeing unit status in my command's products when this product changes | Value | Before delivery | nothing | 5 | 3 | 2 | 7.50 | • *Stake:* Epic 25 is deleted if it has never happened. • *Odds:* only our belief. • *Effort:* a question to each subscriber's development team. |
 | Item 43 — Does every part built with code have an owner after handoff? | Epic 26 — Get the problems I report fixed after handoff | Feasibility | Before launch | nothing | 5 | 3 | 2 | 7.50 | • *Stake:* parts with no owner stop working after handoff, and the epics resting on them with them. The answer changes only who the escalation list names, so it gates Epic 26's launch, not its delivery. Tests A36, *every part built with code has an owner after handoff*. • *Odds:* A36's uncertainty. • *Effort:* agreement from several owners. |
 | Item 44 — Why are reports submitted days to months after the incident? | Epic 20 — Get a draft from a system's own status • Epic 17 — See how long a draft has been waiting | Value | Before delivery | nothing | 4 | 3 | 2 | 6.00 | • *Stake:* Epic 20 is rescored or rewritten for the cause reporters name, Epic 17 is deleted if the call comes first, and a cause of recording delay that no epic fixes adds one. Tests A50, *the call comes first*, A51, *the time of incident is the real one*, and A52, *late recording is local*. • *Odds:* the product's data shows most of the wait comes before the status change is recorded, but not why, or how many reports wait longest. • *Effort:* a query of each report's recording delay in the product's data, and questions to reporters at several units. |
@@ -57,13 +56,13 @@ Highest score first. Ties go to an item that blocks another, then the item that 
 | Item 53 — Does the product team see an in-app notification in time? | Epic 24 — Tell the team that runs the product when something is wrong | Feasibility | Before launch | nothing | 2 | 3 | 2 | 3.00 | • *Stake:* Epic 24 gains a notification outside the product if not, a small change. Tests A39, *the product team sees in-app notifications in time*. • *Odds:* A39's uncertainty. • *Effort:* the feedback tool's records against the product team's own, and a question to the team taking over once it is named. |
 | Item 66 — Find the fix for a reported problem from its notification | Epic 26 — Get the problems I report fixed after handoff | Delivery | — | Item 65 | 4 | 2 | 3 | 2.67 | • *Stake:* the triage guide and escalation list are most of what lets the team taking over fix problems without Rise8. • *Odds:* Epic 26's confidence is 80%. • *Effort:* an entry for each kind of problem reported so far, an escalation list, and a link from each notification. |
 | Item 4 — Do false positives reach the commands? | Epic 7 — Hold a status change until it's confirmed | Value | Anytime | nothing | 4 | 2 | 3 | 2.67 | • *Stake:* Epic 7 may drop drafts altogether if not. • *Odds:* the product owner has described the flooding, but it hasn't been counted. • *Effort:* counting a sample period of units' records, and questions to watch officers. |
-| Item 40 — Can the team taking over add a reportable without code? | Epic 23 — Report a new reportable without waiting for a release | Feasibility | Before delivery | nothing | 5 | 2 | 4 | 2.50 | • *Stake:* the product falls behind the units after handoff if not. Tests A29, *the team taking over uses only low-code tools*. • *Odds:* A29's uncertainty. • *Effort:* a test copy of the product and the team taking over, before handoff. |
 | Item 41 — Is the team taking over cleared for every reportable? | Epic 23 — Report a new reportable without waiting for a release • Epic 26 — Get the problems I report fixed after handoff | Feasibility | Before launch | nothing | 5 | 2 | 5 | 2.00 | • *Stake:* restricted reportables cannot be kept up to date after handoff if not, and Item 67, *Give the team taking over the access it needs*, waits for it. Tests A30, *the team taking over is cleared for every reportable*. • *Odds:* A30's uncertainty: Rise8, the product team until handoff, is cleared for every reportable, so only the team taking over is in doubt. • *Effort:* nothing can be compared until the product owner names the team taking over, which they have not yet done. |
 | Item 67 — Give the team taking over the access it needs | Epic 26 — Get the problems I report fixed after handoff | Delivery | — | Item 41 | 3 | 2 | 2 | 3.00 | • *Stake:* without access, the team taking over can fix nothing once Rise8 leaves. • *Odds:* Epic 26's confidence is 80%. • *Effort:* granting permissions, markings and notifications with Warp Core's and the identity service's own tools, once the team is named and Item 41 is done. |
 | Item 52 — See what became of each problem I reported | Epic 24 — Tell the team that runs the product when something is wrong | Probe | — | Item 70 | 2 | 2 | 2 | 2.00 | • *Stake:* the reporter's list is cut from Epic 24 if reporters don't open it, and Items 68 and 69 build on each problem's state. Tests A41, *reporters need to see what became of a problem*. • *Odds:* A41's uncertainty. • *Effort:* a state on each problem and a list for its reporter, built with low-code tools, and a count of follow-up questions from the product team's records. |
 | Item 69 — Get a missing reportable added from the triage guide after handoff | Epic 26 — Get the problems I report fixed after handoff | Delivery | — | Item 52, Item 66, Item 62 | 2 | 2 | 1 | 4.00 | • *Stake:* one kind of problem, a missing reportable, though it is the one the feedback tool's problems use as their example. • *Odds:* Epic 26's confidence is 80%. • *Effort:* one guide entry pointing at Epic 23's form, once that form is built. |
 | Item 68 — Get each problem fixed with Rise8 during the handover period | Epic 26 — Get the problems I report fixed after handoff | Delivery | — | Item 52, Item 66 | 3 | 2 | 2 | 3.00 | • *Stake:* the handover period is how the team taking over learns each kind of fix, and 26.V1 to 26.V3 count what it records. • *Odds:* Epic 26's confidence is 80%. • *Effort:* two fields on each fix, a reopen action, and guide entries added as fixes are made. |
 | Item 26 — Do subscribers call about invalidated reports? | Epic 21 — Say why I invalidated a report | Value | Before delivery | nothing | 2 | 3 | 3 | 2.00 | • *Stake:* Epic 21 is deleted if not. • *Odds:* only our belief. • *Effort:* Epic 11, *Invalidate a report whose status change was wrong*, is live, so questions to the units that invalidated a report, found in the product's data. |
+| Item 40 — Can the team taking over add a reportable without code? | Epic 23 — Report a new reportable without waiting for a release | Feasibility | Before delivery | nothing | 5 | 2 | 5 | 2.00 | • *Stake:* the product falls behind the units after handoff if not. Tests A29, *the team taking over uses only low-code tools*. • *Odds:* A29's uncertainty. • *Effort:* a test copy of the product and the team taking over, before handoff, and nothing can start until the product owner names that team, which they have not yet done. |
 | Item 28 — Do subscribers need to know who may submit? | Epic 6 — Change only the units I have permission for | Value | Anytime | nothing | 4 | 1 | 2 | 2.00 | • *Stake:* the product owner may cut Epic 6 back to the identity service's own check if not. • *Odds:* a permission check is almost certainly needed either way. • *Effort:* questions to watch officers, and a count from the identity service's owners. |
 | Item 13 — Do wrong reports get fixed by follow-up messages? | Epic 8 — Correct a report I got wrong | Value | Anytime | nothing | 3 | 2 | 3 | 2.00 | • *Stake:* the product owner may leave corrections to invalidation if they are rare. • *Odds:* only our belief. • *Effort:* counting a sample period of units' messages, and questions to watch officers. |
 | Item 8 — Are required fields needed only to submit? | Epic 1 — Report once, reach every subscriber | Requirement | Anytime | nothing | 1 | 2 | 1 | 2.00 | • *Stake:* Epic 1 asks for the fields earlier if not. Tests A13, *required fields are needed only to submit*. • *Odds:* A13's uncertainty. • *Effort:* one question to the product owner. |
@@ -162,18 +161,6 @@ Copied from Epic 33. The epic owns them, so a change is made there first.
 - An allied stakeholder confirms they see the next status change the released unit publishes, and still see nothing of the other unit.
 
 ---
-
-## Item 56 — Do commands need status from units that don't publish yet?
-
-**Epic** Epic 32 — Get status from every unit my command needs · **Kind** Value · **For** watch officer · **Tests** Problem is real · **Gate** Before delivery · **Blocked by** nothing
-
-**We believe** commands depend on the status of units that don't publish to the published dataset yet, and their watch officers get it by phone, chat or email, so each of those units is asked for its status by every command that needs it.
-
-**To find out** before Epic 32's delivery starts, we meet several commands, such as CSpOC and NSDC, and ask their watch officers which units they need status from, how they get each one's status today, how often they call or message it, and whether they would read it from the published dataset in their own products.
-
-**We'll know** when commands name units that don't publish yet, and say they would read them from the published dataset. The units, and how often each is called or messaged, are the baseline for 32.V1, the epic's *Outcome reached* case.
-
-**If not** delete Epic 32, and ask the product owner whether the product should stay with the units it serves today.
 
 ---
 
@@ -613,20 +600,6 @@ Copied from Epic 26. The epic owns them, so a change is made there first.
 
 ---
 
-## Item 40 — Can the team taking over add a reportable without code?
-
-**Epic** Epic 23 — Report a new reportable without waiting for a release · **Kind** Feasibility · **For** unit reporter · **Tests** A29, *the team taking over uses only low-code tools* · **Gate** Before delivery · **Blocked by** nothing
-
-**We believe** the team taking over the product are Warp Core users, not engineers, who hold the permissions to change its data, forms, pages and pipelines, and change it only with Warp Core's low-code tools.
-
-**To find out** before handoff, the team taking over adds a reportable to a test copy of the product with only Warp Core's low-code tools and their own permissions.
-
-**We'll know** when they add it without code or help. Close A29 as confirmed.
-
-**If not** close A29 as disproved, and give them the permissions or tools they lack before handoff (see Epic 26, *Get the problems I report fixed after handoff*).
-
----
-
 ## Item 41 — Is the team taking over cleared for every reportable?
 
 **Epic** Epics 23 and 26 — Report a new reportable without waiting for a release, Get the problems I report fixed after handoff · **Kind** Feasibility · **For** unit reporter · **Tests** A30, *the team taking over is cleared for every reportable* · **Gate** Before launch · **Blocked by** nothing
@@ -796,6 +769,20 @@ Copied from Epic 26. The epic owns them, so a change is made there first.
 **We'll know** when some are found. The count is the baseline for 21.V1, the epic's *Outcome reached* case.
 
 **If not** delete Epic 21.
+
+---
+
+## Item 40 — Can the team taking over add a reportable without code?
+
+**Epic** Epic 23 — Report a new reportable without waiting for a release · **Kind** Feasibility · **For** unit reporter · **Tests** A29, *the team taking over uses only low-code tools* · **Gate** Before delivery · **Blocked by** nothing
+
+**We believe** the team taking over the product are Warp Core users, not engineers, who hold the permissions to change its data, forms, pages and pipelines, and change it only with Warp Core's low-code tools.
+
+**To find out** before handoff, once the product owner names the team taking over, which they have not yet done, that team adds a reportable to a test copy of the product with only Warp Core's low-code tools and their own permissions.
+
+**We'll know** when they add it without code or help. Close A29 as confirmed.
+
+**If not** close A29 as disproved, and give them the permissions or tools they lack before handoff (see Epic 26, *Get the problems I report fixed after handoff*).
 
 ---
 
