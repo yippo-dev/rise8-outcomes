@@ -22,6 +22,7 @@ This is the vision we propose, and we'd like to agree it with S9LA, our governme
 ### Catching faults
 
 - **We decided not to add alerts for status changes.** A reporter records a status change before writing its report. The product doesn't accept a time of incident in the future, and our monitoring can't tell that normal check apart from a real fault, so every such mistake would reach us as a false alarm. The only clean fix was to split the form into two steps: check the time first, then fill in the rest. That adds a step to every status change, entered while the unit is working an incident. We judged the extra step to cost reporters more than the alert would gain us. We'll still hear about faults there: when report submissions broke, unit operators told us through the product's "Report a problem" tool.
+- **Automated tests now check the most important ways units report, instead of our testing them by hand.** Testing each change by hand took us hours, so every fix and new feature reached unit reporters, and the commands reading their reports, that much later. The tests check a unit recording one status change and submitting its report, recording several changes at once, submitting several reports at once, doing both in one go, and correcting a report already sent. We built them before this period and are reporting them now. This period we learned they run on a government-furnished Windows laptop, so the team taking over the product can run them without our machines. They run on NIPR, the network for controlled unclassified information, with made-up data, not on the SECRET network where units actually report.
 
 ## Plans
 
@@ -40,6 +41,7 @@ This is the vision we propose, and we'd like to agree it with S9LA, our governme
 - **Ask Palantir whether a failed publish can be detected and retried.** The activity dashboard shows when publishing stops altogether, but not when a single report fails to publish. If the platform can catch and retry that report, every status still reaches every subscriber without the unit resubmitting it.
 - **Get more of the team onto the SECRET network.** One team member is getting a laptop that reaches it this week, and we're working to get laptops for two more team members, so reported problems are seen sooner.
 - **Check that problems are picked up quickly once more of us have access.** We'll check how soon each reported problem is seen, and whether the team taking over the product will watch for them the same way.
+- **Find out whether the same tests can run on the SECRET network.** We'll ask Palantir and try a run there. If they can, a change that breaks reporting only on the SECRET network gets caught before units meet it, which keeps the product working as it changes, before and after handoff.
 
 ## Problems
 

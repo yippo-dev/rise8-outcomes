@@ -74,7 +74,8 @@ Each epic has these parts:
 
 ### Platform and data
 
-- **Network.** The product runs on SIPR, the SECRET network. A one-way diode carries the published dataset up to the TOP SECRET network. Nothing comes back down through it.
+- **Network.** The product runs on SIPR, the SECRET network. A one-way diode carries the published dataset up to JWICS, the TOP SECRET network. Nothing comes back down through it. A copy of the product on NIPR, the network for controlled unclassified information (CUI), holds only placeholder data and runs the end-to-end tests.
+- **End-to-end tests.** Automated tests that run the product's main reporting workflows on its copy on NIPR, as a reporter would, before a change reaches reporters (see Epic 34, *Get changes to the product without waiting on manual testing*). They do not yet run in Warp Core Secret.
 - **Warp Core Secret.** The Palantir Foundry platform on SIPR where the product runs.
 - **Warp Core Top Secret.** The Palantir Foundry platform on the TOP SECRET network, where the published dataset arrives through the diode.
 - **Private dataset.** The product's internal dataset in Warp Core Secret. Every version of a report is saved here first. Subscribers never see it.
@@ -531,7 +532,7 @@ Tested by discovery items: none. Epic 12 was in use before its problem was measu
 
 # Keeping the product working
 
-Faults that stop reports reaching subscribers reach the product team, from the product itself, before reporters or watch officers have to report them.
+Faults that stop reports reaching subscribers reach the product team, from the product itself, before reporters or watch officers have to report them, and changes to the product are checked before they reach reporters.
 
 ---
 
@@ -612,3 +613,43 @@ Tested by discovery items: none. Epic 31 was in use before its problem was measu
 | 31.2 | Failure | Reports for Command 1 are published on Warp Core Secret but stop reaching Warp Core Top Secret | The product team opens both dashboards | Warp Core Secret shows Command 1's activity, and Warp Core Top Secret shows none for Command 1 in the short window, so the stop can be seen |
 | 31.3 | Empty | No reports were published in the long window | The product team opens a dashboard | It shows no activity in either window, not an error |
 | 31.4 | In progress | Reports for Command 1 reach Warp Core Top Secret again after a stop | The product team opens its dashboard | Both windows show Command 1's activity again. The short window shows only activity since the recovery, while the long window mixes it with the gap, so the recovery is clear in the short window and less conclusive in the long one |
+
+---
+
+## Epic 34 — Get changes to the product without waiting on manual testing
+
+**As a** unit reporter, **I want** each change to the product checked automatically before it reaches me, **so that** fixes and new features reach me sooner and still let me submit and correct my reports.
+
+**Problem**
+Before a change reached reporters, the product team tested the main reporting workflows by hand. That took hours for every change, so each fix or new feature reached reporters and, through their reports, watch officers, hours later than it could have. The product team confirmed this by doing the testing.
+
+**Output**
+- End-to-end tests run on the copy of the product on NIPR, with placeholder data, and check the most important workflows as a reporter would use them: recording one status change and submitting its report (see Epic 10, *Record a status change*, and Epic 1, *Report once, reach every subscriber*), recording several status changes at once, submitting several drafts at once, recording several status changes and submitting their reports in one pass (see Epic 28, *Report an incident's status changes together*), and correcting a published report (see Epic 8, *Correct a report I got wrong*).
+- Other workflows, such as dismissing a draft, invalidating a report, and the checks on unit permission and classification, are not covered by them.
+- They run on a government-furnished Windows machine, so the team taking over the product can run them without Rise8's machines (see A46, *the team taking over can run the end-to-end tests*).
+- They do not run in Warp Core Secret, where the product runs, so a change that breaks a workflow only there is not caught by them. Whether they can run there is Item 59, *Can the end-to-end tests run in Warp Core Secret?*, in backlog.md (see A45, *end-to-end tests can run in Warp Core Secret*).
+
+**User outcome**
+The reporter gets each fix and new feature sooner after the product team makes it, without it waiting hours of manual testing.
+
+**Impact**
+Changes reach reporters and watch officers sooner, and the product can keep changing safely after handoff, so it keeps up with the units it serves.
+
+**Validation signal**
+
+| ID | Signal | Given | When | Then | If not |
+|---|---|---|---|---|---|
+| 34.V1 | Outcome reached | The product team's record of each change, with when it was ready and when it reached reporters, the problems reported through the feedback tool, and the failure notifications from Epic 30, *Get a failed submission fixed without reporting it* | Over the sample period, we compare when each change was ready with when it reached reporters, and look for any fault in a covered workflow that reached reporters after the end-to-end tests passed | No change waited on hours of manual testing of the covered workflows, and no fault in a covered workflow reached reporters | Find what still holds changes up, or what the tests missed, and cover it, and ask the product owner whether Epic 34 should stay |
+| 34.V2 | A46 | The team taking over the product, once it is named, on a government-furnished Windows machine | During the handover period, we ask them to run the end-to-end tests on each change they make, without Rise8 | They run them on every change and read the results without Rise8. Close A46 as confirmed | Close A46 as disproved, and take to the product owner whether Rise8 writes a guide to running the tests, or the team taking over goes back to testing by hand |
+
+Tested by discovery items in [backlog.md](backlog.md): Item 59, *Can the end-to-end tests run in Warp Core Secret?* (A45). Epic 34 was in use before its problem was measured, and the product team took the hours of manual testing themselves, so it has no *Problem is real* item, and 34.V1 measures directly, without a baseline.
+
+**Test cases**
+
+| ID | State | Given | When | Then |
+|---|---|---|---|---|
+| 34.1 | Success | A change on the copy of the product on NIPR that leaves every covered workflow working | The product team runs the end-to-end tests | They pass for each covered workflow: • one status change recorded and its report submitted • several status changes recorded at once • several drafts submitted at once • several status changes recorded and their reports submitted in one pass • a published report corrected |
+| 34.2 | Failure | A change that stops a draft from being submitted | The product team runs the end-to-end tests | They fail and name the workflow that broke, and the change does not reach reporters until it is fixed |
+| 34.3 | Success | The end-to-end tests on a government-furnished Windows machine | The product team runs them there on the same change as on its own machines | They give the same results |
+| 34.4 | In progress | A run of the end-to-end tests has checked some of the covered workflows but not all | The product team reads its result | The run is not shown as passed until every covered workflow has been checked |
+| 34.5 | Empty | Unit A on NIPR has no drafts and no published reports | The product team runs the end-to-end tests | They make, from placeholder data, the status changes, drafts and reports each workflow needs, and pass |
