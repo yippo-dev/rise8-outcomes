@@ -6,7 +6,7 @@
 
 ## Open questions before sending (delete this section)
 
-1. **This week's four.** Each is marked "under way". On 5 October, replace each with what actually happened, and move anything unfinished into Plans.
+1. **This week's plans.** Each is marked "under way", "scheduled" or similar. On 5 October, replace each with what actually happened, and move anything unfinished into Plans.
 2. **Laptops.** Did the laptop due this week arrive? Update the Progress and Problems lines to match.
 3. **The name leadership used for the commands' products.** The draft says "their own products". If that name is unclassified and leadership knows it by that name, use it in the alerts bullet so they recognise their request.
 4. **Tests or mapping next week?** Mapping where the data goes is planned ahead of trying the automated tests on the SECRET network, because it serves publishing once. Swap them if the test script is nearly done.
@@ -23,25 +23,22 @@ This is the vision we propose, and we'd like to agree it with S9LA, our governme
 
 ### Your two requests
 
-- **We won't build alerts that tell a command when a report comes in, and here is why.** Commands such as CSpOC and NSDC read our data in their own products, not in ours, so an alert we built would never reach their watch officers. Their own development teams can build alerts on our data whenever they want them. There's a deeper problem too. The command already gets a phone call from the unit soon after the incident, as the reporting rules require, and many written reports reach the data days or weeks later, so an alert today would tell a watch officer about something they heard of long ago. Alerting on late reports would also single out the units' reporters instead of finding out why reports are late, and could push them back to reporting by phone alone. We aren't setting your request aside. We're working on what makes any alert worth having: data that is up to date. When we meet the commands (see Plans), we'll show their teams where new reports arrive, so they can build alerts if they want them.
+- **We won't build alerts that tell a command when a report comes in, and here is why.** Commands such as CSpOC and NSDC read our data in their own products, not in ours, so an alert we built would never reach their watch officers. Their own development teams can build alerts on our data whenever they want them. There's a deeper problem too. The command already gets a phone call from the unit soon after the incident, as the reporting rules require, and many written reports reach the data days or weeks later, so an alert today would tell a watch officer about something they heard of long ago. Alerting on late reports would also single out the units' reporters instead of finding out why reports are late, and could push them back to reporting by phone alone. We aren't setting your request aside. We're working on what makes any alert worth having: data that is up to date. At this week's meetings with the commands, we're showing their teams where new reports arrive, so they can build alerts if they want them.
 - **We'll keep pulling in system status automatically, and filling in the report from it, on our list, but we'll test it before we build it.** If a system already records its own status, the product could start a report the moment the status changes, with some of its details already filled in, instead of waiting for a reporter to notice and type it. That would make the data more up to date. It only helps if some systems already record their own status, and if waiting on the reporter is the reason reports are late. We don't know either yet, so it ranks below finding out why reports are late. Its first step is small, and it's in next week's plans: we'll look in the data already on the SECRET network for it.
 
-### This week's four
+### This week's plans
 
-We committed to the four things that matter most to the vision this week, and moved the rest to next week.
+We committed to the five things that matter most to the vision this week, and moved the rest to next week.
 
 - **Releasing the two units' status to our allied partners.** Under way. We'll ask the allied partners whether they now see both units' status once it's done.
 - **Finding out why some reports reach the data days or weeks late.** Under way. We're looking at how long each report took from the incident to submission, and asking reporters at several units why their oldest reports waited.
+- **Meeting several commands to learn which units they need.** Scheduled. We're asking which units they need status from that don't publish yet, and how they get it today. We're also showing their development teams where new reports arrive in the data, and asking whether they want to build alerts on it.
 - **Asking Palantir whether a failed publish can be detected and retried.** Asked, and waiting on their answer.
 - **Getting more of the team onto the SECRET network.** One laptop was due, and we still need two more (see Problems).
 
 ## Plans
 
-These are next week's plans, and they're only what the vision needs most. Whatever of this week's four isn't finished carries over first. Checking how quickly reported problems are seen, and preparing the handover, still wait until more of us have access.
-
-### Mission relevant
-
-- **Meet several commands to learn which units they need.** We'll ask which units they need status from that don't publish yet, and how they get it today, to see whether it's worth bringing more units onto the product. We'll also show their development teams where new reports arrive in the data, and ask whether they want to build alerts on it.
+These are next week's plans, and they're only what the vision needs most. Whatever of this week's plans isn't finished carries over first. Checking how quickly reported problems are seen, and preparing the handover, still wait until more of us have access.
 
 ### Reaching everyone
 

@@ -25,11 +25,15 @@ This is the vision we propose, and we'd like to agree it with S9LA, our governme
 
 ## Plans
 
-We're committing to four things this week, the ones that matter most to the vision. Meeting the commands, finishing the map of where our data goes, and trying our automated tests on the SECRET network move to the following week. Checking how quickly reported problems are seen waits until more of us have access.
+We're committing to five things this week, the ones that matter most to the vision. Finishing the map of where our data goes, and trying our automated tests on the SECRET network move to the following week. Checking how quickly reported problems are seen waits until more of us have access.
 
 ### Reaching everyone
 
 - **Release the two units' status to our allied partners.** We'll mark both units SECRET with no caveats. The order covers every status change the units have ever reported, so allied partners will see where each system stands today in their own products, as every other reader does. Each written report keeps the marking its reporter gave it, which can be any level, so allies see a past report's details only where it was already releasable. Afterwards we'll ask the allied partners whether they now get both units' status from the data. We'll also check that the units' reporters mark new reports without the caveat, so allies see the reason for a change and when the unit expects to recover.
+
+### Mission relevant
+
+- **Meet several commands to learn what they need reported.** We'll ask which units they need status from that don't publish yet, and how they get it today, to see whether it's worth bringing more units' reporters onto the product. If it is, S9LA doesn't have to be the one who brings new units on or keeps their lists of what they report up to date. We're planning for the team taking over the product, or whoever S9LA names, to do that, so the dataset keeps growing without S9LA doing it.
 
 ### Keeping the data up to date
 
