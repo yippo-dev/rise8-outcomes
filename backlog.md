@@ -100,9 +100,9 @@ In roadmap.md, in delivery. Whether the product team needs each problem's unit a
 
 **Epic** Epic 24 — Tell the team that runs the product when something is wrong · **Kind** Feasibility · **For** unit reporter · **Tests** A39, *the product team sees in-app notifications in time* · **Gate** Before launch
 
-**We believe** the product team sees each problem sent through the feedback tool soon enough from its notification in the product, without being told any other way. When submitting broke, reporters' problems waited several days, because only one person with access to Warp Core Secret checked the tool, two days a week. More of the product team now has laptops that reach Warp Core Secret, and checks it.
+**We believe** the product team sees each problem sent through the feedback tool soon enough from its notification in the product, without being told any other way. When submitting broke, reporters' problems waited several days, because only one person with access to Warp Core Secret checked the tool, two days a week. Three more of the product team are getting laptops that reach Warp Core Secret.
 
-**To find out** alongside Epic 24's delivery, now that more of the team has access, we compare the time of each problem in the feedback tool's records with when the product team picked it up, from the product team's own records. Once the team taking over is named, we ask them whether they will watch the product's notifications.
+**To find out** alongside Epic 24's delivery, once more of the team has access, we compare the time of each problem in the feedback tool's records with when the product team picked it up, from the product team's own records. Once the team taking over is named, we ask them whether they will watch the product's notifications.
 
 **We'll know** when every problem was picked up within the time the product owner accepts, and the team taking over will watch the notifications. Close A39 as confirmed.
 
