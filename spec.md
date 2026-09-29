@@ -59,7 +59,7 @@ Each epic has these parts:
 
 - **Status change.** A change in one reportable's status, recorded by the unit reporter. It holds the reportable, the new status level (one the reportable allows) and the time of incident. It has the same classification as its reportable.
 - **Time of incident.** When the status actually changed. It cannot be in the future.
-- **Status report.** One status change as the unit reports it. Its reportable, status and time of incident come from the status change and cannot be edited. The reporter adds the report fields, and every required one is needed to submit. The flow is always status change, then draft, then submission: recording a status change drafts a report, and submitting the report publishes its first version. A report has one or more versions, and subscribers see its latest version.
+- **Status report.** One status change as the unit reports it. Its reportable, status and time of incident come from the status change and cannot be edited. The reporter adds the report fields, and every required one is needed to submit. The flow is status change, then draft, then submission: recording a status change drafts a report, and submitting the report publishes its first version. The one exception is recording several status changes and submitting their reports in one go, with no draft to wait on (see Epic 28, *Report an incident's status changes together*). A report has one or more versions, and subscribers see its latest version.
 - **Report fields.** What the reporter adds to a status report. Five are required: the status reason (why the reportable is at its status), the mission impact (how that affects the unit's mission), the actions taken (what the unit has done about it), the ETRO, and the report's classification. The ETRO is required only when the status is not FMC. At FMC it is optional. Any other report field is optional and may be left empty.
 - **ETRO.** Estimated time to return operational: when the unit expects the capability to be restored.
 - **Draft.** A status report that has not been submitted. It is never published, so subscribers never see it. The reporter submits or dismisses it. Dismissing is a soft delete: the draft stays in the private dataset as it was, marked dismissed, because government data is not deleted, but it is never shown or published.
@@ -117,7 +117,7 @@ Today a reporter can send a status a reportable doesn't have, or a time of incid
 - On the unit page, the reporter selects a reportable, then its new status, then the time of incident.
 - Only the statuses that reportable allows are presented, and the time of incident cannot be in the future.
 - The status change takes the reportable's classification (see Epic 9, *Show each reportable only to people cleared for it*).
-- Recording a status change drafts a report (see Epic 7, *Hold a status change until it's confirmed*).
+- Recording a status change drafts a report (see Epic 7, *Hold a status change until it's confirmed*), unless the reporter records it and submits its report in one go (see Epic 28, *Report an incident's status changes together*).
 - Only a user with unit permission for the unit may record a status change (see Epic 6, *Change only the units I have permission for*).
 
 **User outcome**
@@ -153,7 +153,7 @@ Tested by discovery items in [backlog.md](backlog.md): Item 1 (Problem is real) 
 Reporting every change the moment it happens floods the commands with changes that turn out to be false positives. But waiting too long risks missing the timing standard for the command with tactical control, which at its strictest is about 5 minutes. The reporter has no place to hold a change while they confirm it.
 
 **Output**
-- Recording a status change (see Epic 10, *Record a status change*) drafts a report. Nothing is published until the draft is submitted (see Epic 1, *Report once, reach every subscriber*).
+- Recording a status change (see Epic 10, *Record a status change*) drafts a report. Nothing is published until the draft is submitted (see Epic 1, *Report once, reach every subscriber*). A reporter may instead record several status changes and submit their reports in one go, with no draft (see Epic 28, *Report an incident's status changes together*).
 - The reporter fills in the report fields while they wait.
 - The draft's reportable, status and time of incident come from the status change and cannot be edited. To change them, the reporter dismisses the draft and records a new status change.
 - If the change proves to be a false positive, the reporter dismisses the draft and nothing is sent.
@@ -327,6 +327,7 @@ One incident can change several reportables at once, often to the same status at
 **Output**
 - On the unit page, the reporter may select several reportables and record one status and one time of incident for all of them. Only the statuses every selected reportable allows are presented. Each reportable gets its own status change, with its own classification, and each drafts its own report (see Epic 10, *Record a status change*, and Epic 7, *Hold a status change until it's confirmed*).
 - The reporter may select several drafts, fill in the report fields once for all of them, and submit them at once. Every report gets the same report field values, and each is published as its own report (see Epic 1, *Report once, reach every subscriber*). The reports differ only in their reportable.
+- The reporter may also select several reportables and, in one go, record their status changes and submit their reports. They choose one status and one time of incident, and fill in the report fields once. Only the statuses every selected reportable allows are presented, the time of incident cannot be in the future, and every required report field is needed. Each reportable gets its own status change, with its own classification, and its own report, published on its own with the same status, time of incident and report field values.
 - The published dataset does not group the reports. Subscribers see each on its own (see Epic 19, *Link a status change to the change that caused it*).
 - Only a user with unit permission for the unit may record or submit them (see Epic 6, *Change only the units I have permission for*).
 
@@ -357,6 +358,9 @@ Tested by discovery items: none. The product owner confirmed the problem when cl
 | 28.5 | Reverted | The reporter has selected the drafts for System 1 and System 2 | They deselect System 2's draft and submit | Only the System 1 report is published. The System 2 draft stays unpublished |
 | 28.6 | Empty | The reporter has selected no reportables | They try to record a status change | Nothing can be recorded until a reportable is selected |
 | 28.7 | Failure | The reporter has selected the drafts for System 1 and System 2 and left the status reason empty | They submit | Submission is blocked and the status reason is named. Neither report is published |
+| 28.8 | Success | Unit A, System 1 and System 2 at FMC | The reporter selects both, chooses NMC and one time of incident in the past, fills in every required report field once, and records and submits in one go | Two status changes are recorded, each with its own reportable's classification, and each report appears in the published dataset once, on its own, with the same status, time of incident and report field values. No draft is left waiting |
+| 28.9 | Failure | The reporter has selected System 1 and System 2 to record and submit in one go, and left the status reason empty | They submit | Submission is blocked and the status reason is named. Neither report is published |
+| 28.10 | Failure | The reporter has selected System 1 and System 2 to record and submit in one go, and the time of incident is later than now | They submit | It is refused with a message that the time of incident cannot be in the future. Neither report is published |
 
 ---
 
@@ -624,7 +628,7 @@ Tested by discovery items: none. Epic 31 was in use before its problem was measu
 Before a change reached reporters, the product team tested the main reporting workflows by hand. That took hours for every change, so each fix or new feature reached reporters and, through their reports, watch officers, hours later than it could have. The product team confirmed this by doing the testing.
 
 **Output**
-- End-to-end tests run on the copy of the product on NIPR, with placeholder data, and check the most important workflows as a reporter would use them: recording one status change and submitting its report (see Epic 10, *Record a status change*, and Epic 1, *Report once, reach every subscriber*), recording several status changes at once, submitting several drafts at once, recording several status changes and submitting their reports in one pass (see Epic 28, *Report an incident's status changes together*), and correcting a published report (see Epic 8, *Correct a report I got wrong*).
+- End-to-end tests run on the copy of the product on NIPR, with placeholder data, and check the most important workflows as a reporter would use them: recording one status change and submitting its report (see Epic 10, *Record a status change*, and Epic 1, *Report once, reach every subscriber*), recording several status changes at once, submitting several drafts at once, recording several status changes and submitting their reports in one go (see Epic 28, *Report an incident's status changes together*), and correcting a published report (see Epic 8, *Correct a report I got wrong*).
 - Other workflows, such as dismissing a draft, invalidating a report, and the checks on unit permission and classification, are not covered by them.
 - They run on a government-furnished Windows machine, so the team taking over the product can run them without Rise8's machines (see A46, *the team taking over can run the end-to-end tests*).
 - They do not run in Warp Core Secret, where the product runs, so a change that breaks a workflow only there is not caught by them. Whether they can run there is Item 59, *Can the end-to-end tests run in Warp Core Secret?*, in backlog.md (see A45, *end-to-end tests can run in Warp Core Secret*).
@@ -648,7 +652,7 @@ Tested by discovery items in [backlog.md](backlog.md): Item 59, *Can the end-to-
 
 | ID | State | Given | When | Then |
 |---|---|---|---|---|
-| 34.1 | Success | A change on the copy of the product on NIPR that leaves every covered workflow working | The product team runs the end-to-end tests | They pass for each covered workflow: • one status change recorded and its report submitted • several status changes recorded at once • several drafts submitted at once • several status changes recorded and their reports submitted in one pass • a published report corrected |
+| 34.1 | Success | A change on the copy of the product on NIPR that leaves every covered workflow working | The product team runs the end-to-end tests | They pass for each covered workflow: • one status change recorded and its report submitted • several status changes recorded at once • several drafts submitted at once • several status changes recorded and their reports submitted in one go (case 28.8) • a published report corrected |
 | 34.2 | Failure | A change that stops a draft from being submitted | The product team runs the end-to-end tests | They fail and name the workflow that broke, and the change does not reach reporters until it is fixed |
 | 34.3 | Success | The end-to-end tests on a government-furnished Windows machine | The product team runs them there on the same change as on its own machines | They give the same results |
 | 34.4 | In progress | A run of the end-to-end tests has checked some of the covered workflows but not all | The product team reads its result | The run is not shown as passed until every covered workflow has been checked |
