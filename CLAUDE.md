@@ -12,8 +12,9 @@ products. The epics in spec.md come first. Code follows them.
 |---|---|
 | [spec.md](spec.md) | users, glossary, and the delivered epics with their test cases: the product as it is, plus any change a delivery item is building. Read it first |
 | [roadmap.md](roadmap.md) | epics not yet delivered, including those being delivered, in the same format, ranked by score. Untested until their delivery starts |
-| [backlog.md](backlog.md) | items: the discovery that settles whether an epic's problem is real, whether it can be built and what it must do, ranked by how fast each settles its epic, and the delivery slices that build roadmap epics or change delivered ones, in build order |
-| [assumptions.md](assumptions.md) | the assumptions and risks that items or epics' validation cases test, scored by priority, and how each one was closed |
+| [backlog.md](backlog.md) | open items, grouped under their epic in priority order: the discovery that settles whether an epic's problem is real, whether it can be built and what it must do, and the delivery stories that build roadmap epics or change delivered ones |
+| [assumptions.md](assumptions.md) | the open assumptions and risks that items or epics' validation cases test, scored by priority |
+| archive/ | what is finished, so the working files don't keep growing: [done-items.md](archive/done-items.md) for done and withdrawn items, [closed-assumptions.md](archive/closed-assumptions.md) for closed assumptions |
 | reports/ | progress reports for leadership, one file per reporting period (see *Leadership reports*) |
 | README.md | how a person sets up and runs the repo, once there is code |
 | CLAUDE.md | how we write epics, items, code and tests (this file) |
@@ -23,7 +24,9 @@ roadmap.md to spec.md when it is delivered. An unconfirmed belief
 goes in assumptions.md only when an item or a validation case tests it, never
 in an epic.
 
-Say each thing once, in the file that owns it. Define a term in the spec.md
+Say each thing once, in the file that owns it. The one copy is a delivery
+item's test cases, which it takes from its epic so an engineer needs nothing
+else. Define a term in the spec.md
 glossary and nowhere else. Never copy a number that the code or its fixtures
 decide into spec.md or the README. A test works it out instead.
 
@@ -89,11 +92,11 @@ file:
    also cover a **Reverted** case: *Then* shows what is left once it is undone.
    Give the inputs in *Given* and the observable output in *Then*.
 
-**Group epics by theme.** spec.md, roadmap.md and backlog.md group their
-epics and items under the same `# <theme>` headings, each with a one-line
+**Group epics by theme.** spec.md and roadmap.md group their
+epics under the same `# <theme>` headings, each with a one-line
 intro. Within a theme, epics follow the order the user meets them, so their
-numbers are not in sequence, and items follow their epics. A theme with nothing
-in a file is left out of that file.
+numbers are not in sequence. A theme with nothing in a file is left out of that
+file. backlog.md groups by epic instead (see *Backlog item format*).
 
 **One epic, one outcome.** An epic has one user, one problem and one user
 outcome. If its output solves a second problem, or its user outcome has a
@@ -109,6 +112,21 @@ in slices or changes a delivered one. Discovery doesn't have to finish before de
 question's gate says whether it must (see *Discover first, or deliver to
 learn*), and sometimes delivery is the discovery. Item numbers are never reused,
 across both kinds.
+
+**Group items by epic, in priority order.** After its two priority tables,
+backlog.md has one `# Epic N — <title>` heading per epic with open items, with
+a one-line intro saying whether the epic is delivered, in delivery or on the
+roadmap, and what its items settle. Epics with open delivery items come first,
+in the delivery order. The rest follow by their highest-ranked item in the
+discovery priority. Under each epic, its discovery items come in priority
+order, then its delivery items in build order. An item shared by several epics
+sits under the first of them, and the others' intros point to it. Regroup
+whenever a priority table is re-sorted.
+
+**Discovery items stay short, delivery items are built out.** A discovery item
+is a question, and its five parts are enough. A delivery item is the story an
+engineer picks up, so it holds everything they need without opening the epic,
+which stays high level.
 
 ### Discovery items
 
@@ -151,8 +169,22 @@ change to a delivered epic in spec.md. Each has these parts, in this order, unde
 1. A line with **Epic**, **Kind**, **For**, **Covers** (the epic's test cases,
    new or changed, that it makes pass) and **Blocked by** (the items that must be done before it
    starts, or "nothing"), separated by `·`.
-2. **We ship.** What the user can do once it is live, and what it leaves for
-   later slices.
+2. **As a / I want / so that**, in one sentence, for this slice.
+3. **Context.** What exists in the product today, what this slice changes,
+   and which other items build the rest of the epic.
+4. **We ship.** A bullet per behaviour the engineer builds: what is
+   recorded, shown, refused or notified, where, and for whom, including the
+   epic's rules on permission and classification that apply, and the
+   constraint to build with Warp Core's low-code tools. Take every behaviour
+   from the epic or the glossary. A behaviour neither asks for is an
+   assumption, not a bullet.
+5. **Out of scope.** What a reader might expect here but a later item, or
+   nothing, builds, each with the item that does.
+6. **Test cases.** The covered rows, copied from the epic with the same
+   columns. The epic owns them: change a case there first, then copy it.
+7. **Done when.** The automated tests that cite each case, what to check in
+   the running product, and any glossary or epic sentence the slice makes
+   false.
 
 Kinds:
 
@@ -160,8 +192,8 @@ Kinds:
   change to a delivered epic.
 - **Probe.** A slice that is also the discovery: we ship it because building it
   answers a question more cheaply or safely than discovery could. Its first
-  line adds **Tests**, and after *We ship* it has *We believe*, *To find out*,
-  *We'll know* and *If not*, as a discovery item does. *To find out* names what
+  line adds **Tests**, and after *Test cases* it has *We believe*, *To find out*,
+  *We'll know* and *If not*, as a discovery item does, before *Done when*. *To find out* names what
   the running product records, and one of the epic's test cases asserts it.
 
 Every test case of a roadmap epic in delivery is covered by exactly one
@@ -196,7 +228,8 @@ discovery item, what waits for it, and record that as its **Gate**:
 Replace a discovery item with a probe when the smallest slice that answers the
 question costs less than the discovery, can be undone safely, and shows the
 answer in the product's data or in users' hands. The probe takes over the
-question, and the discovery item moves to the Done table as replaced by it.
+question, and the discovery item moves to archive/done-items.md as replaced
+by it.
 
 Until a roadmap epic's delivery starts, its Value and Feasibility items are
 gated *Before delivery*. When a probe would answer them more cheaply, start
@@ -209,10 +242,12 @@ assumption, rescore its epic, and keep a baseline where its validation case
 names. When a delivery item or probe is done, its covered test cases pass and
 it has been verified in the running product. A probe then records its result
 as a discovery item does. Remove a done item from the *Blocked by* of every
-item that lists it. Then move it to a `## Done` table at the end of backlog.md
-with the columns `Item | Date done | Result`, most recent first. An item
-withdrawn because it can no longer be done, or its epic was deleted, moves
-there too, and its result says why.
+item that lists it. Then delete its section and priority row from
+backlog.md, and add a row at the top of the `## Done` table in
+archive/done-items.md, with the columns `Item | Date done | Result`, most
+recent first. An item withdrawn because it can no longer be done, or its epic
+was deleted, moves there too, and its result says why. Delete an epic's
+heading from backlog.md when it has no open item left.
 
 ## Jira formatting
 
@@ -294,8 +329,9 @@ three parts:
 ## Assumptions format
 
 assumptions.md has one table per theme under its own `## <theme>` heading,
-then a `## Closed` table. The themes are spec.md's, and a row sits under the
-theme of the epic whose risk it carries. Every table has the columns `ID | Date
+for open rows only. The themes are spec.md's, and a row sits under the
+theme of the epic whose risk it carries. Closed rows live in the `## Closed`
+table of archive/closed-assumptions.md. Every table has the columns `ID | Date
 opened | Assumption | Risk | Addressed by | Severity | Uncertainty | Priority |
 Date closed | Disposition`. The file's header defines each column.
 
@@ -310,8 +346,8 @@ Date closed | Disposition`. The file's header defines each column.
 - Priority is Severity × Uncertainty. Sort each theme's table by priority,
   highest first. Ties go to the higher severity, then the older date.
 - Never delete a row. Close it with the date and a disposition that says who
-  settled it and where the answer went, and move it to the Closed table, most
-  recently closed first.
+  settled it and where the answer went, and move it to the top of the Closed
+  table in archive/closed-assumptions.md, which is most recently closed first.
 - IDs (`A1`, `A2`, …) are never reused or renumbered, so the tables' order and
   the IDs differ. Point at an assumption by ID and name ("see A3, *publishing
   takes little of the timing standard*") from an epic or item.
@@ -348,7 +384,8 @@ so the table is the only place the ranking lives.
 
 ## Backlog priority format
 
-backlog.md opens with two tables. They are the only place the order lives.
+backlog.md opens with two tables. They are the only place the order is
+decided, and the epic headings below them follow it.
 
 `## Discovery priority` ranks every open discovery item, with the columns
 `Item | Epic | Gate | Stake | Doubt | Effort | Score | Notes`. Notes are three
@@ -416,8 +453,9 @@ build them, with the columns `Item | Epic | Kind | Covers | Blocked by`.
 7. **Update the README** only when something a person types or sees changes,
    and run every command you put in it.
 8. **Clean up every document before committing**: spec.md, roadmap.md,
-   backlog.md, assumptions.md, README.md, this file, and the tests' names,
-   docstrings and comments.
+   backlog.md, assumptions.md, archive/, README.md, this file, and the tests'
+   names, docstrings and comments. Archived rows are history: fix a broken
+   link in them, but never rewrite their result.
    - Grep all of them for the terms the change touched, and fix every sentence
      it made false.
    - Merge repeats, and cut history except the case that motivated a rule.
@@ -427,7 +465,7 @@ build them, with the columns `Item | Epic | Kind | Covers | Blocked by`.
      now tests it.
      Rescore open rows the change affected, and re-sort. Do the same for
      roadmap.md's and backlog.md's priority tables, and backlog.md's delivery
-     order.
+     order, then regroup backlog.md's epics to match.
    - Check every epic in spec.md and roadmap.md still has all seven parts, all
      four test states, a Reverted case for every state that can be undone, and
      exactly one problem and one user outcome. Check that its validation cases
@@ -435,8 +473,8 @@ build them, with the columns `Item | Epic | Kind | Covers | Blocked by`.
      that every measure they need is recorded by the product or supplied by
      someone the case or item names.
    - Check every open discovery item has all five parts, a gate and a
-     priority row, and every open delivery item and probe has its parts and a
-     row in the delivery order. Check that every test case of a roadmap epic
+     priority row, and every open delivery item and probe has all seven parts,
+     test cases that still match its epic's, and a row in the delivery order. Check that every test case of a roadmap epic
      in delivery is covered by exactly one delivery item or probe, and that
      every change to a delivered epic has one.
    - Delete tests that the change made redundant, or that no longer assert
