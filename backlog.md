@@ -28,7 +28,6 @@ Score = (Stake × Doubt) ÷ Effort. Stake (1–5) is how much of the epic's valu
 | Item | Epic | Gate | Stake | Doubt | Effort | Score | Notes |
 |---|---|---|---|---|---|---|---|
 | Item 24 — Can the product detect and retry a failed publish? | Epic 13 — Know my report was published • Epic 14 — Get my report published even when publishing fails | Before delivery | 5 | 3 | 1 | 15.00 | • *Stake:* Epic 14 is rewritten and Epic 13 loses a state if not. Tests A14, *a failed publish can be detected and retried*. • *Doubt:* A14's uncertainty. • *Effort:* one question to the platform owners at Palantir. |
-| Item 57 — Does the order release what the two units reported before it? | Epic 33 — See the status of units released to allies | Before launch | 4 | 3 | 1 | 12.00 | • *Stake:* whether allied stakeholders see each of the two units' reportables at once, or only after its next status change, rides on it, and releasing too much would expose what they are not cleared for. Tests A43, *the order releases only what the units report from now on*. • *Doubt:* A43's uncertainty. • *Effort:* one question to the product owner, who holds the order. |
 | Item 39 — How often do units' reportables change? | Epic 23 — Report a new reportable without waiting for a release | Before delivery | 5 | 2 | 1 | 10.00 | • *Stake:* Epic 23 is deleted if reportables rarely change. • *Doubt:* the product owner says status-level changes come less than once a quarter, in batches, and take a few days, but not how often units gain or retire reportables. • *Effort:* one question to the product owner. |
 | Item 33 — How often is the identity service unreachable? | Epic 22 — Keep reporting when permissions can't be checked | Before delivery | 3 | 3 | 1 | 9.00 | • *Stake:* Epic 22 is deleted if outages are rare or its owners refuse a last-confirmed permission. • *Doubt:* only our belief. • *Effort:* one question to the identity service's owners. |
 | Item 29 — Is there one unit permission for every change? | Epic 6 — Change only the units I have permission for | Anytime | 4 | 2 | 1 | 8.00 | • *Stake:* Epic 6's permission check changes, and a user may publish status they shouldn't, if not. Tests A7, *one unit permission covers every change*. • *Doubt:* A7's uncertainty. • *Effort:* one question to the identity service's owners. |
@@ -79,21 +78,7 @@ The slices we build, in order. Probes come first, then changes to delivered epic
 
 # Epic 33 — See the status of units released to allies
 
-In roadmap.md, in delivery. Whether the order releases what the two units published before it, then the slice that carries it out.
-
----
-
-## Item 57 — Does the order release what the two units reported before it?
-
-**Epic** Epic 33 — See the status of units released to allies · **Kind** Requirement · **For** watch officer · **Tests** A43, *the order releases only what the units report from now on* · **Gate** Before launch
-
-**We believe** the order to classify the two units' reportables SECRET with no caveat covers only the status changes they record from then on. The status changes and reports they published with the NOFORN caveat before it keep it.
-
-**To find out** alongside Item 58, *See the status of the two units released to allies*, we ask the product owner, who holds the order, whether it also covers the status changes and reports the two units published before it. If the order doesn't say, the product owner asks whoever issued it.
-
-**We'll know** when the order covers only what the units record from now on. Close A43 as confirmed.
-
-**If not** close A43 as disproved, change Epic 33's output and case 33.6, *earlier reports keep the NOFORN caveat*, and add a delivery item that releases the earlier status changes and reports as the order says, settling with the product owner how that fits the rule that no version is ever changed.
+In roadmap.md, in delivery. The slice that carries out the order.
 
 ---
 
@@ -101,20 +86,20 @@ In roadmap.md, in delivery. Whether the order releases what the two units publis
 
 **Epic** Epic 33 — See the status of units released to allies · **Kind** Delivery · **For** watch officer · **Covers** 33.1–33.6 · **Blocked by** nothing
 
-**As a** watch officer at an allied stakeholder, **I want** the status changes the two units record from now on classified SECRET with no caveat, **so that** I read them in my own products from the published dataset.
+**As a** watch officer at an allied stakeholder, **I want** every status change of the two units classified SECRET with no caveat, **so that** I read them in my own products from the published dataset.
 
 **Context**
-Every reportable of the two units is classified SECRET with the NOFORN caveat. Each status change takes its reportable's classification when it is recorded (see Epic 10, *Record a status change*), and the product hides a reportable, its status changes and its reports from anyone not allowed to see their classification (see Epic 9, *Show each reportable only to people cleared for it*), so allied stakeholders see nothing of the two units. Reporters cannot change a reportable's classification (Epic 9's case 9.4, *a reportable's classification cannot be edited*). This slice changes it for the two units the order names. Whether the order also releases what they published before it is Item 57, *Does the order release what the two units reported before it?*. Letting the product team change a reportable's classification through a form, without code, is Epic 23, *Report a new reportable without waiting for a release*.
+Every reportable of the two units is classified SECRET with the NOFORN caveat. Each status change has its reportable's classification (see Epic 10, *Record a status change*), and the product hides a reportable, its status changes and its reports from anyone not allowed to see their classification (see Epic 9, *Show each reportable only to people cleared for it*), so allied stakeholders see nothing of the two units. Reporters cannot change a reportable's classification (Epic 9's case 9.4, *a reportable's classification cannot be edited*). This slice changes it for the two units the order names. The order covers every status change the two units have recorded, earlier ones included, but not their reports, which can be at any classification (found by Item 57, *Does the order release what the two units reported before it?*). Letting the product team change a reportable's classification through a form, without code, is Epic 23, *Report a new reportable without waiting for a release*.
 
 **We ship**
 - Every reportable of the two units the order names is changed from SECRET with the NOFORN caveat to SECRET with no caveat. No other unit's reportables change.
-- Each status change recorded after the change takes the new classification. A status change recorded before it, including one still waiting as a draft, keeps the classification it was recorded with.
-- Every version of every report published before the change, and its status change, keeps its classification. No version is changed.
-- Reporters still set each report's classification. A report classified SECRET with no caveat is shown in full to allied stakeholders. A report still carrying the NOFORN caveat shows them its reportable and status change but not its report fields.
+- Every status change of those reportables takes the new classification, those recorded before the change and those still waiting as drafts included.
+- Every report keeps the classification its reporter gave it, and no version is changed.
+- Reporters still set each new report's classification. A report classified SECRET with no caveat is shown in full to allied stakeholders. A report still carrying the NOFORN caveat shows them its reportable and status change but not its report fields.
 - Only the product team makes the change. It is made with Warp Core's low-code tools where the classification is kept as data. Where it is set in code today, Rise8 changes it there, because the order can't wait for Epic 23.
 
 **Out of scope**
-- Releasing the status changes and reports published before the change: a later item, only if Item 57 finds the order covers them.
+- Changing any report's classification: nothing, because the order leaves reports as they are.
 - A form to change a reportable's classification without code: Epic 23.
 - Any unit the order doesn't name: nothing, until an order names it.
 
@@ -126,13 +111,13 @@ Copied from Epic 33. The epic owns them, so a change is made there first.
 | 33.1 | Success | Unit A's System 1 is classified SECRET with the NOFORN caveat, and the order names Unit A | The product team changes System 1 to SECRET with no caveat, then the reporter records a status change of System 1 and submits its report classified SECRET with no caveat | A user from an allied stakeholder reading the published dataset sees System 1, the status change and the report fields. The report is published with its own classification and its status change's |
 | 33.2 | Failure | Unit C's System 5 is classified SECRET with the NOFORN caveat, and the order does not name Unit C | The product team carries out the order for Unit A | System 5 keeps the NOFORN caveat, and a user from an allied stakeholder reading the published dataset still sees none of System 5, its status changes or its reports |
 | 33.3 | Failure | Unit A's System 1 has been changed to SECRET with no caveat | The reporter submits a report for System 1 classified SECRET with the NOFORN caveat, and a user from an allied stakeholder reads the published dataset | They see System 1 and its status change, but not the report fields |
-| 33.4 | In progress | A draft for Unit A's System 1 was recorded before the change | The reporter submits it after the change | Its status change keeps the NOFORN caveat it was recorded with, so a user from an allied stakeholder does not see it |
-| 33.5 | Empty | Unit A's System 2 has been changed to SECRET with no caveat, and all its reports were published before the change | A user from an allied stakeholder reads the published dataset | No report of System 2 is shown to them, so they see no status for System 2 until its next status change |
-| 33.6 | Success | Unit A's System 1 has reports published before the change | The product team changes System 1 to SECRET with no caveat | Those reports and their status changes keep the NOFORN caveat, and every version of them is unchanged |
+| 33.4 | In progress | A draft for Unit A's System 1 was recorded before the change | The product team changes System 1 to SECRET with no caveat, then the reporter submits the draft classified SECRET with no caveat | Its status change takes the new classification, and a user from an allied stakeholder sees it and the report fields |
+| 33.5 | Empty | Unit A's System 2 has never had a status change | The product team changes System 2 to SECRET with no caveat, and a user from an allied stakeholder reads the published dataset | There is no status change or report of System 2 for them to see |
+| 33.6 | Success | Unit A's System 1 has status changes whose reports were published before the change, classified SECRET with the NOFORN caveat | The product team changes System 1 to SECRET with no caveat | Every earlier status change of System 1 takes the new classification, so a user from an allied stakeholder sees System 1's current status. Each report keeps its own classification and every version is unchanged, so they do not see those reports' fields |
 
 **Done when**
 - An automated test for each case above, citing its ID, fails against a stub and passes against the product.
-- In Secret production, every reportable of the two units shows SECRET with no caveat, no other unit's reportable has changed, and the two units' earlier reports keep their classification.
+- In Secret production, every reportable of the two units shows SECRET with no caveat, no other unit's reportable has changed, and their earlier status changes show SECRET with no caveat, and their reports keep their classification.
 - An allied stakeholder confirms they see the next status change either unit publishes.
 
 ---
