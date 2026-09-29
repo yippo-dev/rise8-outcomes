@@ -29,10 +29,10 @@ Score = (Stake × Doubt) ÷ Effort. Stake (1–5) is how much of the epic's valu
 |---|---|---|---|---|---|---|---|
 | Item 24 — Can the product detect and retry a failed publish? | Epic 13 — Know my report was published • Epic 14 — Get my report published even when publishing fails | Before delivery | 5 | 3 | 1 | 15.00 | • *Stake:* Epic 14 is rewritten and Epic 13 loses a state if not. Tests A14, *a failed publish can be detected and retried*. • *Doubt:* A14's uncertainty. • *Effort:* the product team forces a failed publish on the copy of the product on NIPR, as Item 60 does for a failed submit, while the platform owners at Palantir answer the question they already have. |
 | Item 3 — Does the time of incident have a default? | Epic 10 — Record a status change | Anytime | 4 | 3 | 1 | 12.00 | • *Stake:* Epic 10's form and test cases change if it does, and a default of the current time would hide the recording delay in the product's data, which every measure of how up to date reports are rests on. Tests A23, *the time of incident has no default*, and A51, *the time of incident is the real one*. • *Doubt:* many status changes in the product's data are recorded within a second or two of their time of incident, which a default of the current time would explain. • *Effort:* one question to the product owner, and a look at the product's own form. |
+| Item 41 — Is the product team cleared for every reportable? | Epic 23 — Report a new reportable without waiting for a release • Epic 26 — Get the problems I report fixed after handoff | Before delivery | 5 | 3 | 2 | 7.50 | • *Stake:* restricted reportables cannot be kept up to date after handoff if not. Tests A30, *the product team is cleared for every reportable*. • *Doubt:* A30's uncertainty. • *Effort:* a comparison of clearances, once the team taking over is named. |
 | Item 56 — Do commands need status from units that don't publish yet? | Epic 32 — Get status from every unit my command needs | Before delivery | 5 | 3 | 2 | 7.50 | • *Stake:* Epic 32 is deleted if commands need no unit beyond those that publish today. • *Doubt:* only our belief. • *Effort:* meetings with several commands. |
 | Item 42 — Have dataset changes broken subscribers' products? | Epic 25 — Keep seeing unit status in my command's products when this product changes | Before delivery | 5 | 3 | 2 | 7.50 | • *Stake:* Epic 25 is deleted if it has never happened. • *Doubt:* only our belief. • *Effort:* a question to each subscriber's development team. |
-| Item 41 — Is the product team cleared for every reportable? | Epic 23 — Report a new reportable without waiting for a release • Epic 26 — Get the problems I report fixed after handoff | Before delivery | 5 | 3 | 2 | 7.50 | • *Stake:* restricted reportables cannot be kept up to date after handoff if not. Tests A30, *the product team is cleared for every reportable*. • *Doubt:* A30's uncertainty. • *Effort:* a comparison of clearances, once the team taking over is named. |
-| Item 43 — Does every part built with code have an owner after handoff? | Epic 26 — Get the problems I report fixed after handoff | Before delivery | 5 | 3 | 2 | 7.50 | • *Stake:* parts with no owner stop working after handoff, and the epics resting on them with them. Tests A36, *every part built with code has an owner after handoff*. • *Doubt:* A36's uncertainty. • *Effort:* agreement from several owners. |
+| Item 43 — Does every part built with code have an owner after handoff? | Epic 26 — Get the problems I report fixed after handoff | Before launch | 5 | 3 | 2 | 7.50 | • *Stake:* parts with no owner stop working after handoff, and the epics resting on them with them. The answer changes only who the escalation list names, so it gates Epic 26's launch, not its delivery. Tests A36, *every part built with code has an owner after handoff*. • *Doubt:* A36's uncertainty. • *Effort:* agreement from several owners. |
 | Item 44 — Why are reports submitted days to months after the incident? | Epic 20 — Get a draft from a system's own status • Epic 17 — See how long a draft has been waiting | Before delivery | 4 | 3 | 2 | 6.00 | • *Stake:* Epic 20 is rescored or rewritten for the cause reporters name, Epic 17 is deleted if the call comes first, and a cause of recording delay that no epic fixes adds one. Tests A50, *the call comes first*, A51, *the time of incident is the real one*, and A52, *late recording is local*. • *Doubt:* the product's data shows most of the wait comes before the status change is recorded, but not why, or how many reports wait longest. • *Effort:* a query of each report's recording delay in the product's data, and questions to reporters at several units. |
 | Item 60 — What is left when submitting in one go fails? | Epic 28 — Report an incident's status changes together | Anytime | 2 | 3 | 1 | 6.00 | • *Stake:* Epic 28 gains a rule for what a failed submit in one go leaves, and a delivery item if the reporter is left stuck, but the epic stays. Tests A48, *a failed submit in one go can be retried*. • *Doubt:* A48's uncertainty: nobody knows what is left today. • *Effort:* the product team forces one failed submit on the copy of the product on NIPR. |
 | Item 62 — What does a reportable missing from the product cost? | Epic 23 — Report a new reportable without waiting for a release | Before delivery | 5 | 2 | 2 | 5.00 | • *Stake:* Epic 23 is rescored down, or dropped if the product owner no longer needs it, if no change to a reportable must reach the product sooner than an engineer could make it after handoff. • *Doubt:* changes are rare, but each command has its own status levels, so a unit moving to a new command's tactical control probably needs them in the product at once. • *Effort:* a question to the product owner, and questions to the reporters and watch officers of the units whose reportables changed most recently. |
@@ -73,6 +73,11 @@ The slices we build, in order. Probes come first, then changes to delivered epic
 | Item 63 — See my stale drafts above the list | Epic 27 — See the drafts I left waiting | Probe | 27.1–27.7 | nothing |
 | Item 64 — Be warned before I classify a report lower than its reportable | Epic 29 — Warn me before I classify a report lower than its reportable | Probe | 29.1–29.6 | nothing |
 | Item 58 — See the status of the unit released to allies | Epic 33 — See the status of units released to allies | Delivery | 33.1, 33.3–33.8 | nothing |
+| Item 65 — Find the Warp Core resource behind anything on a unit page | Epic 26 — Get the problems I report fixed after handoff | Delivery | 26.7 | nothing |
+| Item 66 — Find the fix for a reported problem from its notification | Epic 26 — Get the problems I report fixed after handoff | Delivery | 26.2, 26.3, 26.6 | Item 65 |
+| Item 68 — Get each problem fixed with Rise8 during the handover period | Epic 26 — Get the problems I report fixed after handoff | Delivery | 26.4, 26.5 | Item 52, Item 66 |
+| Item 67 — Give the team taking over the access it needs | Epic 26 — Get the problems I report fixed after handoff | Delivery | 26.8 | Item 41 |
+| Item 69 — Get a missing reportable added from the triage guide after handoff | Epic 26 — Get the problems I report fixed after handoff | Delivery | 26.1 | Item 52, Item 66, Item 62 |
 | Item 51 — Report a problem with the unit and page it's about | Epic 24 — Tell the team that runs the product when something is wrong | Delivery | 24.1, 24.3 | nothing |
 
 ---
@@ -131,7 +136,8 @@ The feedback tool, the "Report a problem" form on every unit page, records each 
 
 **Out of scope**
 - Recording the unit and page of a problem: Item 51.
-- Reopening a fixed or withdrawn problem, or a reply from the product team to the reporter: nothing in Epic 24 asks for them.
+- Reopening a problem whose fix is undone: Item 68, *Get each problem fixed with Rise8 during the handover period*, for Epic 26, *Get the problems I report fixed after handoff*.
+- Reopening a withdrawn problem, or a reply from the product team to the reporter: nothing asks for them.
 
 **Test cases**
 Copied from Epic 24. The epic owns them, so a change is made there first.
@@ -367,6 +373,192 @@ Copied from Epic 33. The epic owns them, so a change is made there first.
 
 ---
 
+# Epic 26 — Get the problems I report fixed after handoff
+
+In roadmap.md, in delivery. Whether every part built with code has an owner after handoff, before launch, then the slices that build the map, the triage guide, the team's access and the handover period. Whether the product team is cleared for every reportable is Item 41, *Is the product team cleared for every reportable?*, under Epic 23, *Report a new reportable without waiting for a release*, and it blocks Item 67, *Give the team taking over the access it needs*.
+
+---
+
+## Item 43 — Does every part built with code have an owner after handoff?
+
+**Epic** Epic 26 — Get the problems I report fixed after handoff · **Kind** Feasibility · **For** unit reporter · **Tests** A36, *every part built with code has an owner after handoff* · **Gate** Before launch
+
+**We believe** every part of the product that the product team cannot change without code has an owner outside Rise8 who will fix it after handoff, such as the platform owners or the owners of the shared identity service.
+
+**To find out** before handoff, we ask the named owner of each part of the product built with code, such as the live permission check of Epic 6, *Change only the units I have permission for*, including who creates the groups and permissions an update to the shared identity service expects, as Rise8 did in summer 2026 while several units could not report for a day or two, and the failure notifications of Epic 30, *Get a failed submission fixed without reporting it*, the activity dashboards of Epic 31, *Keep reports reaching my command's network*, if they are built with code, and the end-to-end tests of Epic 34, *Get changes to the product without waiting on manual testing*, to agree to fix it.
+
+**We'll know** when every part has an owner who agrees. Close A36 as confirmed.
+
+**If not** close A36 as disproved, and take each part with no owner to the product owner, to rebuild with low-code tools or keep Rise8 on. Either way, the escalation list from Item 66, *Find the fix for a reported problem from its notification*, names only owners who agreed.
+
+---
+
+## Item 65 — Find the Warp Core resource behind anything on a unit page
+
+**Epic** Epic 26 — Get the problems I report fixed after handoff · **Kind** Delivery · **For** unit reporter · **Covers** 26.7 · **Blocked by** nothing
+
+**As a** unit reporter, **I want** the team that runs the product to have a map from everything on a unit page to the Warp Core resource behind it, **so that** the problems I report get fixed after handoff by a team that didn't build the product.
+
+**Context**
+Rise8 built the product and knows which Warp Core resource lies behind each part of a unit page. The team taking over did not build it, and changes it only with Warp Core's low-code tools (see A29, *the team taking over uses only low-code tools*), so it has to find each problem's cause without asking Rise8. This slice writes the map. The triage guide and escalation list are Item 66, *Find the fix for a reported problem from its notification*, the team's access is Item 67, *Give the team taking over the access it needs*, and the handover period is Items 68 and 69, *Get each problem fixed with Rise8 during the handover period* and *Get a missing reportable added from the triage guide after handoff*.
+
+**We ship**
+- A map of the product, kept in Warp Core Secret next to it and written with Warp Core's own tools, so the product team can keep it up to date after handoff without code.
+- An entry for everything a reporter sees on a unit page, such as its reportables and their current status, its drafts, its history and the feedback tool. Each entry names the Warp Core resource behind it, such as a dataset, pipeline, form or page, and says what that resource does.
+- Each entry is kept as a record, so a test can check that nothing on a unit page lacks one.
+- It describes resources, not status data, so it holds no reportable's status.
+
+**Out of scope**
+- The triage guide and escalation list: Item 66.
+- Checking the map automatically each time the product changes: nothing in Epic 26 asks for it.
+
+**Test cases**
+Copied from Epic 26. The epic owns them, so a change is made there first.
+
+| ID | State | Given | When | Then |
+|---|---|---|---|---|
+| 26.7 | Success | Unit A's page shows its reportables, its drafts and the "Report a problem" form | The product team looks each of them up in the map | Each has an entry naming the Warp Core resource behind it and what that resource does |
+
+**Done when**
+- An automated test for 26.7, citing its ID, fails against a stub map missing an entry and passes against the map, for Unit A's page on the copy of the product on NIPR.
+- In Secret production, the map sits next to the product, and a member of the product team who didn't build a part finds the resource behind it from the map alone.
+
+---
+
+## Item 66 — Find the fix for a reported problem from its notification
+
+**Epic** Epic 26 — Get the problems I report fixed after handoff · **Kind** Delivery · **For** unit reporter · **Covers** 26.2, 26.3, 26.6 · **Blocked by** Item 65, *Find the Warp Core resource behind anything on a unit page*
+
+**As a** unit reporter, **I want** each problem I report to reach the team that runs the product with a guide to fixing it, **so that** it is fixed after handoff without Rise8.
+
+**Context**
+The feedback tool records each problem a reporter sends and notifies the product team in the product (see Epic 24, *Tell the team that runs the product when something is wrong*). Nothing tells the product team how to fix a problem, or who fixes what they can't: today Rise8 knows. This slice writes the triage guide and its escalation list, and links the guide from each problem notification. Its entries point at the map from Item 65, *Find the Warp Core resource behind anything on a unit page*, which blocks it. Whether each owner the escalation list names agrees to fix their part is Item 43, *Does every part built with code have an owner after handoff?*, before launch. Recording each fix during the handover period is Item 68, *Get each problem fixed with Rise8 during the handover period*.
+
+**We ship**
+- A triage guide, kept in Warp Core Secret next to the product and written with Warp Core's own tools, so the product team can keep it up to date after handoff without code.
+- An entry for each kind of problem reporters have sent through the feedback tool, giving its likely cause, where to look, naming the resource in the map, and the fix. Each entry is kept as a record with those parts, so a test can check that none is missing.
+- Entries for what must never be changed, each with its safe fix: a submitted version, which is fixed by a correction or an invalidation instead (see Epic 8, *Correct a report I got wrong*, and Epic 11, *Invalidate a report whose status change was wrong*), a field of the published dataset, which gains a new field instead (see Epic 25, *Keep seeing unit status in my command's products when this product changes*), and a reportable's classification, which changes only on an order (see Epic 33, *See the status of units released to allies*).
+- An escalation list in the guide, naming who fixes each thing the product team cannot: the platform owners, the owners of the shared identity service, including who creates the groups and permissions an update to it expects, and the owner of each part built with code. A problem that goes to them stays open until they fix it.
+- An entry for a problem of a kind the guide has none for, naming who to pass it to, and saying to add an entry once it is fixed.
+- Each problem notification from the feedback tool links to the guide.
+
+**Out of scope**
+- The map: Item 65.
+- Agreement from each owner the escalation list names: Item 43, before launch.
+- Steps for fixing a failed publish: Epic 14, *Get my report published even when publishing fails*, which puts them in its own notification.
+- An entry for a missing reportable that uses the form from Epic 23, *Report a new reportable without waiting for a release*: Item 69.
+
+**Test cases**
+Copied from Epic 26. The epic owns them, so a change is made there first.
+
+| ID | State | Given | When | Then |
+|---|---|---|---|---|
+| 26.2 | Failure | A reported problem is a permission the shared identity service refuses | The product team looks it up in the triage guide | The guide names the identity service's owners to pass it to, and the problem stays open until they fix it |
+| 26.3 | Failure | The quickest fix for a problem would change a submitted version or a field of the published dataset | The product team checks the triage guide | The guide says not to, and gives the safe fix instead, such as a correction, an invalidation or a new field |
+| 26.6 | Empty | A problem of a kind the triage guide has no entry for | The product team looks it up | The guide names who to pass unknown problems to, and the team adds an entry once it is fixed |
+
+**Done when**
+- An automated test for each case above, citing its ID, fails against a stub guide missing the entry and passes against the guide.
+- In the running product, a problem notification opens the guide, and a member of the product team who didn't fix an earlier problem finds its fix, or who to pass it to, from the guide alone.
+- Item 43 is done before the guide is handed over, and the escalation list names only owners who agreed.
+
+---
+
+## Item 68 — Get each problem fixed with Rise8 during the handover period
+
+**Epic** Epic 26 — Get the problems I report fixed after handoff · **Kind** Delivery · **For** unit reporter · **Covers** 26.4, 26.5 · **Blocked by** Item 52, *See what became of each problem I reported*, Item 66, *Find the fix for a reported problem from its notification*
+
+**As a** unit reporter, **I want** Rise8 and the team taking over to fix my problems together until that team can fix each kind alone, **so that** my problems keep getting fixed once Rise8 leaves.
+
+**Context**
+Item 52 gives each problem a state, open, fixed or withdrawn, that the product team changes and the reporter sees, but a fixed problem can't be reopened. Item 66 writes the triage guide. This slice records, for each fix, when it was made and whether the product team could have made it without Rise8, which 26.V1 to 26.V3, Epic 26's validation cases, count. It also reopens a problem whose fix is undone, and adds a guide entry for each kind of problem the guide lacked. The handover period ends when the team taking over has fixed each kind on its own (26.V3), and its length rests on A35, *the product team can learn to fix problems without Rise8*.
+
+**We ship**
+- When the product team marks a problem fixed, the product records when, and whether the product team could have made the fix without Rise8. The reporter still sees it as fixed, as Item 52 shows it.
+- A fix of a kind the triage guide had no entry for adds an entry to the guide.
+- When the product team undoes a fix from Warp Core's change history, they reopen its problem, and the reporter sees it as open again.
+- It is built with Warp Core's low-code tools only, so the product team can keep it working after handoff.
+
+**Out of scope**
+- Deciding when the handover period ends: 26.V3 measures it.
+- A reply from the product team to the reporter, or reopening a withdrawn problem: nothing in Epic 26 asks for them.
+
+**Test cases**
+Copied from Epic 26. The epic owns them, so a change is made there first.
+
+| ID | State | Given | When | Then |
+|---|---|---|---|---|
+| 26.4 | In progress | During the handover period, a reporter reports a problem | Rise8 and the product team fix it together | The fix is recorded with when it was fixed and whether the product team could have made it alone, and the triage guide gains an entry if it had none |
+| 26.5 | Reverted | The product team's fix breaks Unit A's page | They undo it from the change history in Warp Core | Unit A's page is as it was before the fix, and the problem shows as open again |
+
+**Done when**
+- An automated test for each case above, citing its ID, fails against a stub and passes against the product.
+- In the running product, a problem marked fixed shows when and whether the product team could have fixed it alone, and a problem whose fix is undone shows as open again to its reporter.
+
+---
+
+## Item 67 — Give the team taking over the access it needs
+
+**Epic** Epic 26 — Get the problems I report fixed after handoff · **Kind** Delivery · **For** unit reporter · **Covers** 26.8 · **Blocked by** Item 41, *Is the product team cleared for every reportable?*
+
+**As a** unit reporter, **I want** the team taking over the product to hold every permission, marking and notification it needs before handoff, **so that** my problems don't wait on access once Rise8 has left.
+
+**Context**
+The product team is Rise8 until leadership hands the product to another team, which the product owner has not yet named. Warp Core markings hide a reportable from anyone without the marking for its classification (see Epic 9, *Show each reportable only to people cleared for it*). This slice gives each member of the team taking over edit rights on the product, the markings for its reportables, and the product's notifications. Item 41 blocks it, because a marking given to someone not cleared for it would expose a restricted reportable.
+
+**We ship**
+- Each member of the team taking over, as the product owner names them, gets edit rights on the product in Warp Core Secret, the markings for every reportable's classification they are cleared for, and the problem notifications from the feedback tool and the failed-submission notifications from Epic 30, *Get a failed submission fixed without reporting it*.
+- Nobody gets a marking they are not cleared for. A reportable whose classification nobody on the team is cleared for is named to the product owner, and its owner is added to the escalation list from Item 66, *Find the fix for a reported problem from its notification*.
+- Access is granted with Warp Core's and the shared identity service's own tools, so the team taking over can grant it to the people who join it later.
+
+**Out of scope**
+- Notifications of a failed publish: Epic 14, *Get my report published even when publishing fails*, once it is built.
+- Running the end-to-end tests: Epic 34, *Get changes to the product without waiting on manual testing*, and A46, *the team taking over can run the end-to-end tests*.
+
+**Test cases**
+Copied from Epic 26. The epic owns them, so a change is made there first.
+
+| ID | State | Given | When | Then |
+|---|---|---|---|---|
+| 26.8 | Success | The product owner has named Team B to take over the product, and Team B is cleared for every classification of Unit A's reportables | Before handoff, each member of Team B opens Unit A's page, and a reporter sends a problem and a submission fails | Each member can edit the product, sees every reportable of Unit A, and receives the problem notification and the failed-submission notification |
+
+**Done when**
+- An automated test for 26.8, citing its ID, fails against a stub that withholds one permission, marking or notification, and passes against the product, for a placeholder team on the copy of the product on NIPR.
+- In Secret production, each named member of the team taking over opens a unit page, sees every reportable they are cleared for, and receives a test problem notification.
+
+---
+
+## Item 69 — Get a missing reportable added from the triage guide after handoff
+
+**Epic** Epic 26 — Get the problems I report fixed after handoff · **Kind** Delivery · **For** unit reporter · **Covers** 26.1 · **Blocked by** Item 52, *See what became of each problem I reported*, Item 66, *Find the fix for a reported problem from its notification*, Item 62, *What does a reportable missing from the product cost?*
+
+**As a** unit reporter, **I want** a reportable missing from my unit's page to be added by the team that runs the product, from the triage guide, **so that** I report it through the product after handoff without waiting for Rise8.
+
+**Context**
+A missing reportable is the example the feedback tool's problems use (see case 24.1, *a problem recorded with its unit and page*). Adding one takes code today, and the form that adds it without code is Epic 23, *Report a new reportable without waiting for a release*. Its delivery starts once Item 62 is done, and its delivery items then replace Item 62 in this item's *Blocked by*. This slice adds the triage guide's entry for a missing reportable, which points at that form, and checks that the product team can follow it from the problem to the fix.
+
+**We ship**
+- The triage guide's entry for a missing reportable, or a missing status level of one, says to add it in the form from Epic 23, and who may use the form.
+- The product team adds the reportable in the form and marks the problem fixed, and the reporter sees the problem fixed and can record a status change of the new reportable.
+- The entry is written with Warp Core's own tools, like the rest of the guide.
+
+**Out of scope**
+- The form itself: Epic 23.
+- A reportable whose classification nobody on the product team is cleared for: Item 67, *Give the team taking over the access it needs*, names its owner instead.
+
+**Test cases**
+Copied from Epic 26. The epic owns them, so a change is made there first.
+
+| ID | State | Given | When | Then |
+|---|---|---|---|---|
+| 26.1 | Success | After handoff, a reporter reports "System 4 is missing" | The product team follows the triage guide from the notification | They add System 4 in the form from Epic 23, *Report a new reportable without waiting for a release*, and mark the problem fixed, without Rise8. The reporter sees it fixed |
+
+**Done when**
+- An automated test for 26.1, citing its ID, fails against a stub guide with no entry for a missing reportable and passes against the product.
+- In the running product, a member of the team taking over adds a missing reportable from the guide's entry, without Rise8, and its reporter sees the problem fixed.
+
+---
+
 # Epic 14 — Get my report published even when publishing fails
 
 In roadmap.md, not yet in delivery. Whether the platform lets the product detect and retry one failed publish.
@@ -462,7 +654,7 @@ In roadmap.md, not yet in delivery. Whether changes to a dataset have ever broke
 
 # Epic 23 — Report a new reportable without waiting for a release
 
-In roadmap.md, not yet in delivery. Whether the team taking over is cleared for every reportable and can add one, and what a reportable missing from the product costs.
+In roadmap.md, not yet in delivery. Whether the team taking over is cleared for every reportable and can add one, and what a reportable missing from the product costs. Item 41 also blocks Item 67, *Give the team taking over the access it needs*, under Epic 26, and Item 62 blocks Item 69, *Get a missing reportable added from the triage guide after handoff*, until Epic 23's own delivery items replace it.
 
 ---
 
@@ -505,26 +697,6 @@ In roadmap.md, not yet in delivery. Whether the team taking over is cleared for 
 **We'll know** when they add it without code or help. Close A29 as confirmed.
 
 **If not** close A29 as disproved, and give them the permissions or tools they lack before handoff (see Epic 26, *Get the problems I report fixed after handoff*).
-
----
-
-# Epic 26 — Get the problems I report fixed after handoff
-
-In roadmap.md, not yet in delivery. Whether every part built with code has an owner after handoff. Whether the product team is cleared for every reportable is Item 41, *Is the product team cleared for every reportable?*, under Epic 23, *Report a new reportable without waiting for a release*.
-
----
-
-## Item 43 — Does every part built with code have an owner after handoff?
-
-**Epic** Epic 26 — Get the problems I report fixed after handoff · **Kind** Feasibility · **For** unit reporter · **Tests** A36, *every part built with code has an owner after handoff* · **Gate** Before delivery
-
-**We believe** every part of the product that the product team cannot change without code has an owner outside Rise8 who will fix it after handoff, such as the platform owners or the owners of the shared identity service.
-
-**To find out** before handoff, we ask the named owner of each part of the product built with code, such as the live permission check of Epic 6, *Change only the units I have permission for*, including who creates the groups and permissions an update to the shared identity service expects, as Rise8 did in summer 2026 while several units could not report for a day or two, and the failure notifications of Epic 30, *Get a failed submission fixed without reporting it*, the activity dashboards of Epic 31, *Keep reports reaching my command's network*, if they are built with code, and the end-to-end tests of Epic 34, *Get changes to the product without waiting on manual testing*, to agree to fix it.
-
-**We'll know** when every part has an owner who agrees. Close A36 as confirmed.
-
-**If not** close A36 as disproved, and take each part with no owner to the product owner, to rebuild with low-code tools or keep Rise8 on.
 
 ---
 
@@ -607,6 +779,26 @@ Delivered, in spec.md. What a reporter is left with when submitting in one go fa
 **We'll know** when the reporter can submit the reports again, or the private dataset holds no status change from the failed attempt. Close A48 as confirmed, and add to Epic 28's output and test cases what a failed submit in one go leaves.
 
 **If not** close A48 as disproved, ask the product owner what the reporter should be left with, such as a draft for each status change, and add a delivery item to Epic 28 for it.
+
+---
+
+# Epic 34 — Get changes to the product without waiting on manual testing
+
+Delivered, in spec.md. Whether the end-to-end tests, which run on NIPR, can also run in Warp Core Secret.
+
+---
+
+## Item 59 — Can the end-to-end tests run in Warp Core Secret?
+
+**Epic** Epic 34 — Get changes to the product without waiting on manual testing · **Kind** Feasibility · **For** unit reporter · **Tests** A45, *end-to-end tests can run in Warp Core Secret* · **Gate** Anytime
+
+**We believe** the end-to-end tests that run on the copy of the product on NIPR can also run against the product in Warp Core Secret, where reporters use it.
+
+**To find out** the product team tries it on SIPR. First a small script checks whether a browser can be opened there to drive the product. If it can, we carry the tests' files and dependencies up from NIPR, because SIPR can't download them as NIPR can, and try a run in Warp Core Secret, with placeholder data kept out of reporters' units.
+
+**We'll know** when a run checks the covered workflows in Warp Core Secret without touching real status data. Close A45 as confirmed, and add a delivery item to run the tests there.
+
+**If not** close A45 as disproved, whether the script can't open a browser or the dependencies can't be brought up. The covered workflows stay checked only on NIPR, as Epic 34's output says, and we ask the product owner whether a change should be checked by hand in Warp Core Secret before it reaches reporters.
 
 ---
 
@@ -779,26 +971,6 @@ In roadmap.md, not yet in delivery. Whether reporters call to check a report wen
 **We'll know** when some are found. The counts are the baselines for 13.V1, the epic's *Outcome reached* case.
 
 **If not** delete Epic 13.
-
----
-
-# Epic 34 — Get changes to the product without waiting on manual testing
-
-Delivered, in spec.md. Whether the end-to-end tests, which run on NIPR, can also run in Warp Core Secret.
-
----
-
-## Item 59 — Can the end-to-end tests run in Warp Core Secret?
-
-**Epic** Epic 34 — Get changes to the product without waiting on manual testing · **Kind** Feasibility · **For** unit reporter · **Tests** A45, *end-to-end tests can run in Warp Core Secret* · **Gate** Anytime
-
-**We believe** the end-to-end tests that run on the copy of the product on NIPR can also run against the product in Warp Core Secret, where reporters use it.
-
-**To find out** the product team tries it on SIPR. First a small script checks whether a browser can be opened there to drive the product. If it can, we carry the tests' files and dependencies up from NIPR, because SIPR can't download them as NIPR can, and try a run in Warp Core Secret, with placeholder data kept out of reporters' units.
-
-**We'll know** when a run checks the covered workflows in Warp Core Secret without touching real status data. Close A45 as confirmed, and add a delivery item to run the tests there.
-
-**If not** close A45 as disproved, whether the script can't open a browser or the dependencies can't be brought up. The covered workflows stay checked only on NIPR, as Epic 34's output says, and we ask the product owner whether a change should be checked by hand in Warp Core Secret before it reaches reporters.
 
 ---
 
