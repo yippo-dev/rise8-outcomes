@@ -10,13 +10,13 @@ This spec describes the product as delivered, plus any change to it that a deliv
 
 ## Vision
 
-Proposed by the product team, and not yet agreed with the customer. Until the customer confirms or changes it, the roadmap is ranked against it as written.
+Proposed by the product team, and not yet agreed with S9LA, the government customer. Until S9LA confirms or changes it, the roadmap is ranked against it as written.
 
 A unit publishes its status once, and it reaches every command, stakeholder and system that needs it, without anyone asking the unit's reporter for another call, email or chat beyond the call the timing standard needs. Built that way, the published dataset becomes the enterprise's source of unit status. Every epic is ranked by how far it moves the product toward that, in four parts:
 
 - **Publish once, reach everyone.** Every subscriber reads the same report from the published dataset in their own products, wherever Warp Core data can go, so nobody needs a copy of their own.
 - **Up to date.** The dataset is worth only as much as it is up to date. A report that reaches it days or weeks after the incident leaves every subscriber with an old status, and a reason to call the unit.
-- **Self-sustaining.** New units and reportables are added, and kept up to date, by people the product owner names, without needing Rise8, and the product keeps working after handoff. That lets it grow to as many units as need it.
+- **Self-sustaining.** New units and reportables are added, and kept up to date, by people the product owner names, without S9LA having to add each one, and the product keeps working after handoff. That lets it grow to as many units as need it.
 - **Mission relevant.** Commands and reporters find in it the units and reportables they need to plan, task, brief and report, so they choose to use it.
 
 What the enterprise dataset is ultimately for, beyond these four parts, is for leadership to set. Until they do, these four parts decide the ranking.
@@ -30,7 +30,7 @@ Subscribers' own development teams integrate the published dataset into their pr
 - **Unit reporter.** The operator or unit operations controller at a CFC unit who submits and updates the unit's OPSCAP and SYSCAP.
 - **Watch officer.** The operations-floor officer at a subscriber, usually a command such as CSpOC or NSDC, who uses unit status, through their own command's products, to plan, task and brief.
 
-Developers and the customer (the program office and leadership who fund the work) are not users in this spec.
+Developers and the customer, S9LA (the government program office and leadership who fund the work), are not users in this spec.
 
 ## Using this spec
 

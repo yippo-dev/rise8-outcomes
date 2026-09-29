@@ -6,7 +6,7 @@
 
 ## Our proposed vision
 
-This is the vision we propose, and we'd like to agree it with you. A unit publishes its status once, and it reaches every command, stakeholder and system that needs it. Nobody asks the unit for another call, email or chat beyond the call its command needs within the timing standard. To get there, the data has to stay up to date, keep working and grow to more units without Rise8, and matter enough to commands and units that they choose to use it. Built that way, it becomes an enterprise dataset of unit status. We need your help to confirm this vision and to say what that dataset is ultimately for (see Problems).
+This is the vision we propose, and we'd like to agree it with S9LA, our government customer. A unit publishes its status once, and it reaches every command, stakeholder and system that needs it. Nobody asks the unit for another call, email or chat beyond the call its command needs within the timing standard. To get there, the data has to stay up to date, keep working and grow to more units without S9LA having to add each one, and matter enough to commands and units that they choose to use it. Built that way, it becomes an enterprise dataset of unit status. We need your help to confirm this vision and to say what that dataset is ultimately for (see Problems).
 
 ## Progress
 
@@ -28,7 +28,7 @@ This is the vision we propose, and we'd like to agree it with you. A unit publis
 
 ### Reaching everyone
 
-- **Meet several commands to learn what they need reported.** We'll ask which units they need status from that don't publish yet, and how they get it today, to see whether it's worth bringing more units' reporters onto the product. If it is, we don't have to be the ones who bring new units on or keep their lists of what they report up to date. We're planning for the team taking over the product, or whoever the program office names, to do that without us, so the dataset can keep growing after we leave.
+- **Meet several commands to learn what they need reported.** We'll ask which units they need status from that don't publish yet, and how they get it today, to see whether it's worth bringing more units' reporters onto the product. If it is, S9LA doesn't have to be the one who brings new units on or keeps their lists of what they report up to date. We're planning for the team taking over the product, or whoever S9LA names, to do that, so the dataset keeps growing without S9LA doing it.
 - **Finish mapping where the published data goes.** For each system and product that reads it, we'll ask its owners whether they, or the people using it, still ask units for their own copy by phone or email. That tells us whether publishing once is really sparing units the extra calls and emails.
 
 ### Keeping the data up to date
@@ -45,7 +45,7 @@ This is the vision we propose, and we'd like to agree it with you. A unit publis
 
 ### Direction
 
-- **We need leadership to agree the vision and say what the enterprise dataset is for.** We're proposing to build toward data that units keep up to date, that reaches every command and system, and that grows without us. What mission it ultimately serves decides which units, which kinds of status and which readers matter most, and so what we build next. We'd like leadership to confirm or change the vision, and spell out that mission with us. Until then we rank our work against the vision as proposed.
+- **We need S9LA's leadership to agree the vision and say what the enterprise dataset is for.** We're proposing to build toward data that units keep up to date, that reaches every command and system, and that grows without S9LA having to add each unit. What mission it ultimately serves decides which units, which kinds of status and which readers matter most, and so what we build next. We'd like leadership to confirm or change the vision, and spell out that mission with us. Until then we rank our work against the vision as proposed.
 
 ### Catching faults
 
