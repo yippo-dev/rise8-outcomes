@@ -56,7 +56,10 @@ file:
    - Between its validation cases and its items, an epic covers *Problem is
      real* and *Outcome reached*, and each open assumption it
      names or that names it, with the assumption's ID as the signal (for
-     example `A14`).
+     example `A14`). Until its delivery starts, a roadmap epic needs only
+     its *Outcome reached* case and its one discovery item, if it has one
+     (see *Deliver to learn*). Its other signals are covered when its
+     delivery starts, mostly by the slices themselves.
    - A case that can be measured without the running product is a discovery
      item in backlog.md, not a validation case. That is usually *Problem is real*, and
      an assumption that the product owner, the platform owners or users can
@@ -76,12 +79,14 @@ file:
      asserts it. Otherwise *Given* names who supplies it, such as reporters,
      watch officers, the product owner or the platform owners.
    - An *Outcome reached* case compares with the baseline its *Problem is
-     real* item took ("The baseline from Item 4").
+     real* item took ("The baseline from Item 62").
    - A baseline measures reporting before the product, so once users work
      with the product it can only come from records made before then. A
-     delivered epic whose baseline can't be taken that way has no *Problem is
-     real* item. Its *Outcome reached* case measures what users do directly,
-     without a baseline, and its *If not* asks the product owner whether the
+     delivered epic has no *Problem is real* item, because it is built and
+     the answer changes nothing we build, unless its baseline is the evidence
+     leadership needs that the product changed reporting. Its *Outcome
+     reached* case measures what users do directly, without a baseline, and
+     its *If not* acts on what they do or asks the product owner whether the
      epic should stay.
    - Don't invent targets. A case compares with its baseline, or names the
      target ("the target the product owner sets", "the sample period").
@@ -110,8 +115,8 @@ its theme, and link the two with "see Epic N".
 backlog.md holds two kinds of work side by side: **discovery**, which settles
 what we don't know about an epic, and **delivery**, which builds a roadmap epic
 in slices or changes a delivered one. Discovery doesn't have to finish before delivery starts. Each
-question's gate says whether it must (see *Discover first, or deliver to
-learn*), and sometimes delivery is the discovery. Item numbers are never reused,
+question's gate says whether it must (see *Deliver to learn*), and often
+delivery is the discovery. Item numbers are never reused,
 across both kinds.
 
 **One list, in priority order.** After its priority table, backlog.md holds
@@ -201,24 +206,40 @@ delivery starts. When the spec changes what a delivered epic does, add a
 delivery item that covers the new or changed cases in the same commit, so every
 gap between the spec and the product has a slice that closes it.
 
-### Discover first, or deliver to learn
+### Deliver to learn
 
-Discovering everything up front costs time, and some answers come faster and
-more safely from a small shipped slice than from asking. So decide, for each
-discovery item, what waits for it, and record that as its **Gate**:
+In our world it is often faster to deliver a slice and find out than to ask.
+So delivery is the default, and discovery is only for what a slice can't
+answer safely. Two guides keep the balance:
+
+- **One question before delivery.** A roadmap epic whose delivery hasn't
+  started has at most one discovery item: the question that could delete it
+  or stop it being built. If starting an epic needs more questions answered
+  than that, its first slice is too big. Find a thinner slice that none of
+  the answers can change, and deliver it while the rest are asked, or
+  answered by what it ships. Write the epic's other discovery items only
+  when its delivery starts, and only for what its slices can't answer.
+- **No more discovery than delivery.** Open discovery items should not
+  outnumber open delivery items and probes. It is a guide, not a hard rule,
+  but when discovery pulls ahead, turn questions into probes, move those that
+  need the running product into validation cases, and withdraw those whose
+  answer would change nothing we are about to build.
+
+Decide, for each discovery item, what waits for it, and record that as its
+**Gate**:
 
 - **Before delivery.** The delivery items its answer could change list it
-  under *Blocked by*. Use it when a wrong guess would be costly or unsafe to
-  undo once built: the answer could delete or rewrite most of the epic, or
-  building on a wrong guess could expose a reportable to someone not cleared
-  for it, let someone change a unit they have no permission for, or change a
-  field that subscribers already build on. Use it too when one person can
-  answer within days and the answer changes what we build, because asking
-  costs less than rework.
+  under *Blocked by*. Use it only when building on a wrong guess would be
+  unsafe or costly to undo: it could expose a reportable to someone not
+  cleared for it, let someone change a unit they have no permission for, or
+  change a field that subscribers already build on, or the answer could
+  delete an epic whose thinnest slice costs more than asking.
 - **Before launch.** Delivery goes ahead alongside it, and the epic doesn't
   launch until it is done. Use it for baselines, which must be taken from
-  today's reporting before the product changes it, and for answers we could
-  absorb with a small change if they surprise us.
+  today's reporting before the product changes it, for answers we could
+  absorb with a small change if they surprise us, and for a question one
+  person can answer within days: build the slice on the likeliest answer
+  while it is asked, and change the slice if the answer surprises us.
 - **Anytime.** Nothing waits for it, because its epic is already delivered,
   or its answer changes another epic, such as adding one to the roadmap. If
   the answer changes a delivered epic, add a delivery item for the change.
@@ -229,9 +250,7 @@ answer in the product's data or in users' hands. The probe takes over the
 question, and the discovery item moves to archive/done-items.md as replaced
 by it.
 
-A roadmap epic's items are gated *Before delivery* only when they meet its
-tests above, not because the epic's delivery hasn't started. Otherwise gate
-them *Before launch* or *Anytime*. When the epic's smallest slice is built
+When the epic's smallest slice is built
 with Warp Core's low-code tools, can be undone safely, and shows the answer in
 the product's data or in users' hands, start its delivery with a probe instead
 of waiting for discovery. A slice that adds a field to the published dataset
@@ -361,9 +380,11 @@ Date closed | Disposition`. The file's header defines each column.
   true, not as a question, and the risk as what goes wrong if it is false.
 - *Addressed by* names the item that tests it, with its epic in brackets (for
   example "Item 24, *Can the product detect and retry a failed publish?*
-  (Epics 13, 14)"), or, when the test needs the running product, the epic and
+  (Epic 14)"), or, when the test needs the running product, the epic and
   validation case (for example "Epic 6, *Change only the units I have
-  permission for* (6.V2)"). That item or epic names the assumption back.
+  permission for* (6.V2)"), or, for a roadmap epic that holds its one
+  question elsewhere, the epic "(when its delivery starts)". That item or
+  epic names the assumption back.
 - Priority is Severity × Uncertainty. Sort each theme's table by priority,
   highest first. Ties go to the higher severity, then the older date.
 - Never delete a row. Close it with the date and a disposition that says who
@@ -413,15 +434,19 @@ discovery, delivery and probe together, with the columns
 `Item | Epic | Kind | Gate | Blocked by | Stake | Odds | Effort | Score | Notes`.
 *Gate* is `—` for a delivery item or probe. Notes are three `•` points on one
 line, *Stake*, *Odds* and *Effort*, that justify the row's numbers. The point
-is to work first on whatever settles an epic's go or no-go decision soonest,
-whatever holds up other work, and the slices surest to change what users do.
+is to put slices in users' hands soonest and learn from what they do, to
+unblock other work, and to ask first only what a slice can't answer.
 
-- **Stake (1–5).** How much of the epic's value rides on the item. For a
-  discovery item or probe, on its answer: the epic's Value when the answer
-  could delete or rewrite it, less when it changes only part of it. For a
-  delivery item, on the slice: the epic's Value when the slice delivers what
-  the epic is for, less when it builds only part of it. A spec.md epic has no
-  Value row, so judge it the same way.
+- **Stake (1–5).** How much rides on the item. A delivery item ships value:
+  the epic's Value when the slice delivers what the epic is for, less when it
+  builds only part of it. A discovery item ships nothing, so its stake is the
+  build its answer could save from waste: the epic's Value when the answer
+  could delete or rewrite it, less when it changes only part of it, and never
+  more than the epic's Complexity when the epic's thinnest slice can be
+  undone safely, because a cheap epic is cheaper to deliver and find out. For
+  a delivered epic, it is the size of the change the answer would cause. A
+  probe takes the larger of the value it ships and the build it could save. A
+  spec.md epic has no Value or Complexity row, so judge it the same way.
 - **Odds (1–3).** How likely the item is to change what we or users do. For a
   discovery item or probe, how likely its answer is to change what we build:
   for an assumption, the assumption's Uncertainty, and low when the epic is
@@ -435,8 +460,8 @@ whatever holds up other work, and the slices surest to change what users do.
   another epic to go live. Judge it as if everyone who needs access to Warp
   Core Secret has it.
 - **Score.** (Stake × Odds) ÷ Effort, to two decimal places.
-- Sort by score, highest first. Ties go to an item that blocks another, then
-  the item that can delete its epic, then the higher stake, then the lower
+- Sort by score, highest first. Ties go to a delivery item or probe, then an
+  item that blocks another, then the item that can delete its epic, then the higher stake, then the lower
   effort. No item comes before one it is blocked by: an item that would sits
   directly below the last of its blockers.
 - An item is ready when everything in its *Blocked by* is done. The team works
@@ -454,7 +479,7 @@ whatever holds up other work, and the slices surest to change what users do.
    can work at once, unless the product owner says otherwise. Each done item rescores its epic in
    roadmap.md. Start delivering the roadmap epic at the top of roadmap.md's
    table once its *Before delivery* items are done, or sooner with a probe
-   (see *Discover first, or deliver to learn*): gate its open discovery items
+   (see *Deliver to learn*): gate its open discovery items
    and add its delivery items. Once every one of them is done and verified in
    the running product, move the epic to the end of its theme in spec.md, keep
    its number and case IDs, and delete its priority row.
@@ -501,7 +526,10 @@ whatever holds up other work, and the slices surest to change what users do.
      priority row, and every open delivery item and probe has all seven parts,
      test cases that still match its epic's, and a priority row. Check that every test case of a roadmap epic
      in delivery is covered by exactly one delivery item or probe, and that
-     every change to a delivered epic has one.
+     every change to a delivered epic has one. Check that no roadmap epic
+     whose delivery hasn't started has more than one discovery item, and
+     that open discovery items don't outnumber open delivery items and
+     probes. If they do, prune as *Deliver to learn* says.
    - Delete tests that the change made redundant, or that no longer assert
      anything, and say why in the commit message.
 9. **Commit without being asked.** The message cites the epic, item and

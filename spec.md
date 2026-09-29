@@ -135,9 +135,9 @@ Subscribers never see a status a reportable cannot have, or a time of incident i
 
 | ID | Signal | Given | When | Then | If not |
 |---|---|---|---|---|---|
-| 10.V1 | Outcome reached | The baseline from Item 1, *Do reporters send statuses a reportable can't have?* | After launch, over the sample period, we count the published reports later invalidated (see Epic 11), as a share of all published reports | The share is lower than the baseline | Read the invalidated reports to find which mistakes still get through, and add an epic to the roadmap for them |
+| 10.V1 | Outcome reached | The product's data | After launch, over the sample period, we count the published reports later invalidated (see Epic 11), as a share of all published reports | The share is no higher than the target the product owner sets | Read the invalidated reports to find which mistakes still get through, and add an epic to the roadmap for them |
 
-Tested by discovery items in [backlog.md](backlog.md): Item 1 (Problem is real) · Item 3, *Does the time of incident have a default?* (A23, A51, *the time of incident is the real one*).
+Tested by a discovery item in [backlog.md](backlog.md): Item 3, *Does the time of incident have a default?* (A23, *the time of incident has no default*, A51, *the time of incident is the real one*). Epic 10 is delivered, so it has no *Problem is real* item, and 10.V1 measures what reporters do directly.
 
 **Test cases**
 
@@ -175,10 +175,10 @@ The commands get fewer false alarms, so they can trust and act on each report th
 
 | ID | Signal | Given | When | Then | If not |
 |---|---|---|---|---|---|
-| 7.V1 | Outcome reached | The baseline from Item 4, *Do false positives reach the commands?* | After launch, over the sample period, we count the drafts dismissed (see case 7.7), and the published reports that reporters say were false positives | Drafts are dismissed, and the share of published reports that were false positives is lower than the baseline | Ask reporters why false positives still get submitted, and add an epic to the roadmap for what they need |
+| 7.V1 | Outcome reached | The product's data, and reporters | After launch, over the sample period, we count the drafts dismissed (see case 7.7), and the published reports that reporters say were false positives | Drafts are dismissed, and the share of published reports that were false positives is no higher than the target the product owner sets | Ask reporters why false positives still get submitted, and add an epic to the roadmap for what they need |
 | 7.V2 | Outcome reached | Each reportable's timing standard, from the product owner, and the share of calls to the command with tactical control that missed it before launch, from the units' records | After launch, over the sample period, we compare the time of each call, from the units' records, with the time of incident of its status change | No larger a share of calls misses its timing standard than before launch | Ask reporters whether drafts make them wait too long, and rescore Epic 17, *See how long a draft has been waiting* |
 
-Tested by discovery items in [backlog.md](backlog.md): Item 4 (Problem is real).
+Epic 7 is delivered, so it has no *Problem is real* item, and 7.V1 measures what reporters do directly.
 
 **Test cases**
 
@@ -220,7 +220,7 @@ Every subscriber acts on the same, consistent picture of unit capability, and re
 | 1.V2 | Outcome reached | The times from Item 6 | After launch, over the sample period, we compare each report's submission time with its time of incident | The time from incident to submission is shorter than the baseline time to the last copy | Shadow reporters again to find what still takes the time |
 | 1.V3 | A37, *stakeholders stop asking for their own copy* | The stakeholders who got copies in Item 6, and the owners of every system and product that reads the published dataset | After launch, over the sample period, we ask each of them that reads the published dataset whether they, or the people using their system, still ask units for their own copy | None does. Close A37 as confirmed | Close A37 as disproved, and rewrite Epic 1's user outcome with the product owner |
 
-Tested by discovery items in [backlog.md](backlog.md): Item 6 (Problem is real) · Item 8, *Are required fields needed only to submit?* (A13) · Item 9, *Do any optional report fields have rules?* (A22) · Item 10, *Should the ETRO be offered at FMC?* (A28).
+Tested by a discovery item in [backlog.md](backlog.md): Item 6 (Problem is real), kept although Epic 1 is delivered, because its baseline is the evidence leadership needs that the product changed reporting.
 
 **Test cases**
 
@@ -261,9 +261,9 @@ No subscriber acts on a status reported against the wrong reportable or at the w
 
 | ID | Signal | Given | When | Then | If not |
 |---|---|---|---|---|---|
-| 11.V1 | Outcome reached | The baseline from Item 11, *Do wrong reports make reporters message subscribers?* | After launch, over the sample period, we count the invalidations in the product, and ask subscribers how many messages told them to ignore a report | Reporters invalidate wrong reports in the product, and messages to ignore a report fall below the baseline | Ask reporters why they still send them, and add an epic to the roadmap for it, such as Epic 21, *Say why I invalidated a report* |
+| 11.V1 | Outcome reached | The product's data, and subscribers | After launch, over the sample period, we count the invalidations in the product, and ask subscribers how many messages told them to ignore a report | Reporters invalidate wrong reports in the product, and subscribers get no messages telling them to ignore a report | Ask reporters why they still send them, and add an epic to the roadmap for it, such as Epic 21, *Say why I invalidated a report* |
 
-Tested by discovery items in [backlog.md](backlog.md): Item 11 (Problem is real) · Item 12, *Must an invalidation be undoable?* (A26).
+Epic 11 is delivered, so it has no *Problem is real* item, and 11.V1 measures what reporters do directly.
 
 **Test cases**
 
@@ -303,9 +303,9 @@ Subscribers' picture of capability is put right quickly, and every mistake and i
 
 | ID | Signal | Given | When | Then | If not |
 |---|---|---|---|---|---|
-| 8.V1 | Outcome reached | The baseline from Item 13, *Do wrong reports get fixed by follow-up messages?* | After launch, over the sample period, we count the corrections in the product, and the follow-up messages that correct a report | Reporters correct reports in the product, and correcting messages fall below the baseline | Ask reporters why they still send them, and add an epic to the roadmap for it |
+| 8.V1 | Outcome reached | The product's data, and subscribers | After launch, over the sample period, we count the corrections in the product, and ask subscribers about follow-up messages that correct a report | Reporters correct reports in the product, and subscribers get no follow-up messages correcting one | Ask reporters why they still send them, and add an epic to the roadmap for it |
 
-Tested by discovery items in [backlog.md](backlog.md): Item 13 (Problem is real).
+Epic 8 is delivered, so it has no *Problem is real* item, and 8.V1 measures what reporters do directly.
 
 **Test cases**
 
@@ -398,10 +398,10 @@ Subscribers can trust every report in the published dataset, because each one wa
 
 | ID | Signal | Given | When | Then | If not |
 |---|---|---|---|---|---|
-| 6.V1 | Outcome reached | The users from Item 28, *Do subscribers need to know who may submit?* | After launch, over the sample period, we count the reports disowned as made without permission, and ask those users whether they needed help to change any of their units | No report is disowned, and no user needed help | Ask the users what stopped them, and add an epic to the roadmap for it |
+| 6.V1 | Outcome reached | The users with unit permission, from the shared identity service | After launch, over the sample period, we count the reports disowned as made without permission, and ask those users whether they needed help to change any of their units | No report is disowned, and no user needed help | Ask the users what stopped them, and add an epic to the roadmap for it |
 | 6.V2 | A9, *refusing changes during an identity outage is acceptable* | The changes refused because the identity service could not be reached (see case 6.5) | After launch, over the sample period, we compare each refused report's eventual submission time with the time it was refused, and ask its reporter whether they sent it by phone or email instead | No refusal kept a report from subscribers for longer than the product owner accepts, or sent it by phone or email. Close A9 as confirmed | Close A9 as disproved, and add an epic to the roadmap that keeps reporters changing their units' data while the identity service cannot be reached |
 
-Tested by discovery items in [backlog.md](backlog.md): Item 28 (Problem is real).
+Epic 6 is delivered, so it has no *Problem is real* item, and 6.V1 measures what users do directly.
 
 **Test cases**
 
@@ -439,9 +439,9 @@ Everyone cleared for a reportable gets the full picture from one place, and no r
 
 | ID | Signal | Given | When | Then | If not |
 |---|---|---|---|---|---|
-| 9.V1 | Outcome reached | The reportables from Item 30, *Do reporters keep restricted reportables out of normal channels?* | After launch, over the sample period, we check which of them have reports in the product, and ask their reporters again | Every one is reported through the product, and none outside it | Ask the reporters why, and add an epic to the roadmap for it |
+| 9.V1 | Outcome reached | The restricted reportables, from the product's data, and their reporters | After launch, over the sample period, we check which of them have reports in the product, and ask their reporters whether they reported any outside it | Every one is reported through the product, and none outside it | Ask the reporters why, and add an epic to the roadmap for it |
 
-Tested by a discovery item in [backlog.md](backlog.md): Item 30, *Do reporters keep restricted reportables out of normal channels?* (Problem is real). Item 31, *Do Warp Core markings hide a restricted reportable?*, is done: they do, which is why allied stakeholders could not see two units (see Epic 33, *See the status of units released to allies*, in roadmap.md).
+Epic 9 is delivered, so it has no *Problem is real* item, and 9.V1 measures what reporters do directly. Item 31, *Do Warp Core markings hide a restricted reportable?*, is done: they do, which is why allied stakeholders could not see two units (see Epic 33, *See the status of units released to allies*, in roadmap.md).
 
 **Test cases**
 
