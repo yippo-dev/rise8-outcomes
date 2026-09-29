@@ -28,7 +28,7 @@ This is the vision we propose, and we'd like to agree it with S9LA, our governme
 
 ### This week's four
 
-We committed to four things this week, and moved the rest to next week, because only one of us can reach the SECRET network.
+We committed to the four things that matter most to the vision this week, and moved the rest to next week.
 
 - **Releasing the two units' status to our allied partners.** Under way. We'll ask the allied partners whether they now see both units' status once it's done.
 - **Finding out why some reports reach the data days or weeks late.** Under way. We're looking at how long each report took from the incident to submission, and asking reporters at several units why their oldest reports waited.
@@ -63,4 +63,4 @@ These are next week's plans, and they're only what the vision needs most. Whatev
 
 ### Access
 
-- **Access to the SECRET network is still our bottleneck.** Only one person on the team can reach it, on Tuesdays and Thursdays. It's why we commit to only a few things each week: most of our work, from reading the late reports to searching for systems that record their own status, goes only as fast as that access allows. One laptop was due this week, and we still need two more. Help getting them would let us move on more of this at once.
+- **Access to the SECRET network is still our bottleneck.** Only one person on the team can reach it, on Tuesdays and Thursdays. Much of our work, from reading the late reports to searching for systems that record their own status, goes only as fast as that access allows. One laptop was due this week, and we still need two more. Help getting them would let us move on more of this at once.

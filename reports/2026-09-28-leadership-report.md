@@ -25,7 +25,7 @@ This is the vision we propose, and we'd like to agree it with S9LA, our governme
 
 ## Plans
 
-Only one of us can reach the SECRET network, two days a week, so we're committing to four things this week, the ones that matter most to the vision. Meeting the commands, finishing the map of where our data goes, and trying our automated tests on the SECRET network move to the following week. Checking how quickly reported problems are seen waits until more of us have access.
+We're committing to four things this week, the ones that matter most to the vision. Meeting the commands, finishing the map of where our data goes, and trying our automated tests on the SECRET network move to the following week. Checking how quickly reported problems are seen waits until more of us have access.
 
 ### Reaching everyone
 
