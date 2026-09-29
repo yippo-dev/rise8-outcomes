@@ -10,7 +10,7 @@
 2. **Laptops.** Did the laptop due this week arrive? Update the Progress and Problems lines to match.
 3. **The name leadership used for the commands' products.** The draft says "their own products". If that name is unclassified and leadership knows it by that name, use it in the alerts bullet so they recognise their request.
 4. **Tests or mapping next week?** Mapping where the data goes is planned ahead of trying the automated tests on the SECRET network, because it serves publishing once. Swap them if the test script is nearly done.
-5. **Quick questions left out.** Whether one permission covers every change is one question and ranks high on our list, but matters less to the vision. Add any we'll ask next week.
+5. **Quick questions left out.** Whether one permission covers every change is answered: it does, so nothing changes, and it is left out of Progress. Add it there if you want leadership to see it, and add any quick questions we'll ask next week.
 6. **Tone of the alerts bullet.** Check that it reads as answering leadership's request, not refusing it.
 7. **Naming units.** The draft names units as examples, so leadership can point to the data. Check that the wording asks why they record late, and doesn't blame their reporters.
 8. **One odd month.** 5 SWS Det 3 shows more than half of June's reports, which looks like a bulk load or duplicates. The typical times hold either way, but check it before quoting June's total.

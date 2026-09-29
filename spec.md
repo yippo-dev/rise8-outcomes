@@ -92,8 +92,8 @@ Each epic has these parts:
 
 - **Subscriber.** A command or other stakeholder that reads the published dataset and builds its own products on it, such as dashboards. Commands such as CSpOC and NSDC are the main subscribers, and others include HQ and allied stakeholders. Anyone cleared to see the data may use it.
 - **Product team.** The team that builds and runs the product. It is Rise8 until leadership hands the product to another team, which changes it only with Warp Core's low-code tools (see A29, *the team taking over uses only low-code tools*).
-- **Shared identity service.** The identity service, run outside this product and shared with other products, that says which units a user may change. Its spec is not in this repo.
-- **Unit permission.** A user's permission to change one unit's data on its unit page: recording status changes, changing, dismissing and submitting drafts, and correcting and invalidating published reports. The shared identity service grants it unit by unit. A user may have it for several units, or for none. Reading a unit's data needs no unit permission.
+- **Shared identity service.** The identity service, run outside this product and shared with other products, that says which units a user may change. Each product that uses it defines the permissions it needs, and grants them to groups of users. This product's are two: unit permission, and a permission to manage a group's membership, which decides who holds the group's unit permissions. The product checks only unit permission. The service's spec is not in this repo.
+- **Unit permission.** A user's permission to change one unit's data on its unit page: recording status changes, changing, dismissing and submitting drafts, and correcting and invalidating published reports. The shared identity service grants it to groups of users, unit by unit, and a group need not match one unit: one group may hold it for several. A user has it for every unit a group they belong to holds it for, so they may have it for several units, or for none. Reading a unit's data needs no unit permission.
 
 ### Validation
 
@@ -400,7 +400,7 @@ Subscribers can trust every report in the published dataset, because each one wa
 | 6.V1 | Outcome reached | The users from Item 28, *Do subscribers need to know who may submit?* | After launch, over the sample period, we count the reports disowned as made without permission, and ask those users whether they needed help to change any of their units | No report is disowned, and no user needed help | Ask the users what stopped them, and add an epic to the roadmap for it |
 | 6.V2 | A9, *refusing changes during an identity outage is acceptable* | The changes refused because the identity service could not be reached (see case 6.5) | After launch, over the sample period, we compare each refused report's eventual submission time with the time it was refused, and ask its reporter whether they sent it by phone or email instead | No refusal kept a report from subscribers for longer than the product owner accepts, or sent it by phone or email. Close A9 as confirmed | Close A9 as disproved, and add an epic to the roadmap that keeps reporters changing their units' data while the identity service cannot be reached |
 
-Tested by discovery items in [backlog.md](backlog.md): Item 28 (Problem is real) · Item 29, *Is there one unit permission for every change?* (A7).
+Tested by discovery items in [backlog.md](backlog.md): Item 28 (Problem is real).
 
 **Test cases**
 

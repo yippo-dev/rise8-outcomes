@@ -29,7 +29,6 @@ Score = (Stake × Doubt) ÷ Effort. Stake (1–5) is how much of the epic's valu
 |---|---|---|---|---|---|---|---|
 | Item 24 — Can the product detect and retry a failed publish? | Epic 13 — Know my report was published • Epic 14 — Get my report published even when publishing fails | Before delivery | 5 | 3 | 1 | 15.00 | • *Stake:* Epic 14 is rewritten and Epic 13 loses a state if not. Tests A14, *a failed publish can be detected and retried*. • *Doubt:* A14's uncertainty. • *Effort:* one question to the platform owners at Palantir. |
 | Item 3 — Does the time of incident have a default? | Epic 10 — Record a status change | Anytime | 4 | 3 | 1 | 12.00 | • *Stake:* Epic 10's form and test cases change if it does, and a default of the current time would hide the recording delay in the product's data, which every measure of how up to date reports are rests on. Tests A23, *the time of incident has no default*, and A51, *the time of incident is the real one*. • *Doubt:* many status changes in the product's data are recorded within a second or two of their time of incident, which a default of the current time would explain. • *Effort:* one question to the product owner, and a look at the product's own form. |
-| Item 29 — Is there one unit permission for every change? | Epic 6 — Change only the units I have permission for | Anytime | 4 | 2 | 1 | 8.00 | • *Stake:* Epic 6's permission check changes, and a user may publish status they shouldn't, if not. Tests A7, *one unit permission covers every change*. • *Doubt:* A7's uncertainty. • *Effort:* one question to the identity service's owners. |
 | Item 44 — Why are reports submitted days to months after the incident? | Epic 27 — See the drafts I left waiting • Epic 20 — Get a draft from a system's own status | Before delivery | 5 | 3 | 2 | 7.50 | • *Stake:* Epic 27 is deleted or rewritten by the answer, Epic 20 is rescored, and a cause of recording delay that no epic fixes adds one. Tests A50, *the call comes first*, A51, *the time of incident is the real one*, and A52, *late recording is local*. • *Doubt:* the product's data shows most of the wait comes before the status change is recorded, but not why, or how many reports wait longest. • *Effort:* a query of each report's times in the product's data, and questions to reporters at several units. |
 | Item 56 — Do commands need status from units that don't publish yet? | Epic 32 — Get status from every unit my command needs | Before delivery | 5 | 3 | 2 | 7.50 | • *Stake:* Epic 32 is deleted if commands need no unit beyond those that publish today. • *Doubt:* only our belief. • *Effort:* meetings with several commands. |
 | Item 42 — Have dataset changes broken subscribers' products? | Epic 25 — Keep seeing unit status in my command's products when this product changes | Before delivery | 5 | 3 | 2 | 7.50 | • *Stake:* Epic 25 is deleted if it has never happened. • *Doubt:* only our belief. • *Effort:* a question to each subscriber's development team. |
@@ -319,40 +318,6 @@ Delivered, in spec.md. Whether the time of incident has a default, which decides
 **We'll know** when some are found. The share put right is the baseline for 10.V1, the epic's *Outcome reached* case.
 
 **If not** keep the output, which recording a status change needs anyway, and drop 10.V1.
-
----
-
-# Epic 6 — Change only the units I have permission for
-
-Delivered, in spec.md. Whether one unit permission covers every change, and whether subscribers need to know who may submit.
-
----
-
-## Item 29 — Is there one unit permission for every change?
-
-**Epic** Epic 6 — Change only the units I have permission for · **Kind** Feasibility · **For** unit reporter · **Tests** A7, *one unit permission covers every change* · **Gate** Anytime
-
-**We believe** the shared identity service grants one unit permission per unit, covering every change: recording status changes, changing, dismissing and submitting drafts, and correcting and invalidating published reports.
-
-**To find out** we ask the owners of the shared identity service whether it grants one permission per unit, or a separate one for each action.
-
-**We'll know** when it grants one per unit. Close A7 as confirmed.
-
-**If not** close A7 as disproved, and rewrite Epic 6 to check the permission for each action.
-
----
-
-## Item 28 — Do subscribers need to know who may submit?
-
-**Epic** Epic 6 — Change only the units I have permission for · **Kind** Value · **For** unit reporter · **Tests** Problem is real · **Gate** Anytime
-
-**We believe** subscribers could not trust a report if anyone who can see a unit could change it, and some people act for several units.
-
-**To find out** we ask watch officers whether they would act on a status without knowing who may submit it, and the owners of the shared identity service how many users it permits for more than one unit.
-
-**We'll know** when watch officers say they would not, and some users are permitted for more than one unit. Those users are the baseline for 6.V1, the epic's *Outcome reached* case.
-
-**If not** ask the product owner whether any check is needed beyond the identity service's own.
 
 ---
 
@@ -812,6 +777,26 @@ Delivered, in spec.md. Whether wrong reports are fixed today by follow-up messag
 **We'll know** when some are found. The count is the baseline for 8.V1, the epic's *Outcome reached* case.
 
 **If not** ask the product owner whether corrections are rare enough to leave to invalidation and a new report (see Epic 11, *Invalidate a report whose status change was wrong*), and delete Epic 8 if they are.
+
+---
+
+# Epic 6 — Change only the units I have permission for
+
+Delivered, in spec.md. Whether subscribers need to know who may submit.
+
+---
+
+## Item 28 — Do subscribers need to know who may submit?
+
+**Epic** Epic 6 — Change only the units I have permission for · **Kind** Value · **For** unit reporter · **Tests** Problem is real · **Gate** Anytime
+
+**We believe** subscribers could not trust a report if anyone who can see a unit could change it, and some people act for several units.
+
+**To find out** we ask watch officers whether they would act on a status without knowing who may submit it, and the owners of the shared identity service how many users it permits for more than one unit.
+
+**We'll know** when watch officers say they would not, and some users are permitted for more than one unit. Those users are the baseline for 6.V1, the epic's *Outcome reached* case.
+
+**If not** ask the product owner whether any check is needed beyond the identity service's own.
 
 ---
 
