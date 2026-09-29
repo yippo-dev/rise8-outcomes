@@ -6,7 +6,7 @@
 
 ## Open questions before sending (delete this section)
 
-1. **This week's plans.** Each is marked "under way", "scheduled" or similar. On 5 October, replace each with what actually happened, and move anything unfinished into Plans.
+1. **This week's plans.** Each is marked "under way", "scheduled" or similar. On 5 October, replace each with what actually happened, and move anything unfinished into Plans. Keep only as many new plans as this week's that finished, in the order listed, and recheck the scores of anything carried over for a second week.
 2. **Laptops.** Did the laptop due this week arrive? Update the Progress and Problems lines to match.
 3. **The name leadership used for the commands' products.** The draft says "their own products". If that name is unclassified and leadership knows it by that name, use it in the alerts bullet so they recognise their request.
 4. **Tests or mapping next week?** Mapping where the data goes is planned ahead of trying the automated tests on the SECRET network, because it serves publishing once. Swap them if the test script is nearly done.
@@ -38,7 +38,7 @@ We committed to the five things that matter most to the vision this week, and mo
 
 ## Plans
 
-These are next week's plans, and they're only what the vision needs most. Whatever of this week's plans isn't finished carries over first. Checking how quickly reported problems are seen, and preparing the handover, still wait until more of us have access.
+These are next week's plans, and they're only what the vision needs most. Whatever of this week's plans isn't finished carries over, and we'll start one of these only as one of this week's is done. Checking how quickly reported problems are seen, and preparing the handover, still wait until more of us have access.
 
 ### Reaching everyone
 

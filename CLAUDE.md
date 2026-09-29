@@ -279,7 +279,11 @@ can be read against it, then has three parts:
   not to build something, and why.
 - **Plans.** What we will do next period, and which part of the vision
   each moves. Take it from the top of the priority tables, and leave out
-  work whose answer we already know.
+  work whose answer we already know. Keep work in progress low: commit to
+  a few things, and add a new one only when a plan or problem already
+  listed is done. A plan that carries over is normal, but one that keeps
+  carrying over gets its item's or epic's scores rechecked, since a long
+  pull may change its value, stake, complexity or risk.
 - **Problems.** Challenges we ran into that may need help from others to
   move forward, such as access, accounts or answers from the platform
   owners. A decision not to build something is not a problem: it goes in
