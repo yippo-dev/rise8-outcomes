@@ -68,7 +68,6 @@ The slices we build, in order. Probes come first, then changes to delivered epic
 
 | Item | Epic | Kind | Covers | Blocked by |
 |---|---|---|---|---|
-| Item 48 — Keep a dismissed draft on record | Epic 7 — Hold a status change until it's confirmed | Delivery | 7.7 | nothing |
 | Item 51 — Report a problem with the unit and page it's about | Epic 24 — Tell the team that runs the product when something is wrong | Delivery | 24.1, 24.3 | Item 54 |
 | Item 52 — See what became of each problem I reported | Epic 24 — Tell the team that runs the product when something is wrong | Delivery | 24.2, 24.4, 24.5, 24.6 | Item 55 |
 
@@ -119,14 +118,6 @@ Whether reporters record, hold, submit, invalidate and correct status changes th
 **We'll know** when some were reversed, or watch officers acted on some. The share reversed is the baseline for 7.V1, the epic's *Outcome reached* case.
 
 **If not** ask the product owner whether reporters should submit a status change as they record it, without a draft, and rewrite Epic 7.
-
----
-
-## Item 48 — Keep a dismissed draft on record
-
-**Epic** Epic 7 — Hold a status change until it's confirmed · **Kind** Delivery · **For** unit reporter · **Covers** 7.7 · **Blocked by** nothing
-
-**We ship** a dismissed draft is kept in the private dataset as it was when dismissed, by a soft delete that marks it dismissed instead of removing it, with its status change, its report fields, who dismissed it and when, because government data is not deleted. Today only its unit, reportable and time are kept. It is still never shown or published. This delivers what Item 5, *Must dismissed drafts be kept?*, settled.
 
 ---
 
@@ -624,6 +615,7 @@ Whether the team taking over the product can keep it matching the units and fixe
 
 | Item | Date done | Result |
 |---|---|---|
+| Item 48 — Keep a dismissed draft on record | 2026-09-29 | Withdrawn: dismissing a draft is already a soft delete that keeps the draft whole in the private dataset, marked dismissed. The thinner record it set out to replace never existed, and nothing had shown a need for more than the soft delete keeps. Epic 7's output and case 7.7 rewritten to match the product. Who dismissed a draft and when is recorded like every other change (see Epic 6, *Change only the units I have permission for*, case 6.1). |
 | Item 25 — Does publishing fail often enough to handle? | 2026-09-29 | Yes. The activity dashboard of Epic 31, *Keep reports reaching my command's network*, showed data had stopped publishing to Warp Core Top Secret, and the product team fixed it. Epic 14, *Get my report published even when publishing fails*, kept and rescored 0.50 -> 0.64: the dashboard catches a stop on a whole network, so Epic 14 is left with one failed report and its retry, which Item 24, *Can the product detect and retry a failed publish?*, still asks Palantir about. |
 | Item 50 — Report a problem from any unit page | 2026-09-28 | A probe for Epic 24, *Tell the team that runs the product when something is wrong*, shipped before the epic was written. The feedback tool on every unit page records a problem with the reporter and the time, and notifies the product team in the product. Reporters have used it to tell the product team about problems, so they do report problems from inside the product when it is offered. It does not record the unit or page, and the reporter cannot see what became of a problem. Epic 24 rescored 1.50 -> 2.40 (and to 1.00 on 2026-09-29, when A40 and A41 opened), and its delivery started with Item 51, *Report a problem with the unit and page it's about*, and Item 52, *See what became of each problem I reported*. Opened A39, *the product team sees in-app notifications in time*, tested by Item 53, *Does the product team see an in-app notification in time?* |
 | Item 49 — Can the product notify the product team when recording a status change fails? | 2026-09-28 | The product team, while adding failure notifications to submitting and correcting, which are live: only by adding friction. The product refuses a time of incident in the future only once the whole form is sent, and monitoring cannot tell that refusal from a fault, so the product team would be notified of every refusal. The clean fix is a first step that checks the time of incident before the rest of the form, which adds a step to every status change a reporter records. Not built, because faults in recording reach the product team through the feedback tool. Added Epic 30, *Get a failed submission fixed without reporting it*, to spec.md with what is monitored and what isn't, and opened A38, *reporters report a failed status change through the feedback tool*, tested by 30.V2. |
