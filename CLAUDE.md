@@ -259,10 +259,13 @@ three parts:
   status data.
 - **Keep classified values out of the repo.** The real status levels, their
   criteria, and which command has tactical control of a unit are classified.
-  The real levels are entered only in Secret production. The product needs
-  neither of the others: the reporter applies the criteria, and subscribers
-  read the published dataset. Tests and fixtures use placeholder values, such
-  as FMC, PMC, NMC and Standby for status levels.
+  The real levels, and which command has tactical control of each unit, are
+  entered only in production. The product never needs the criteria, because
+  the reporter applies them, and only the activity dashboard needs tactical
+  control, to roll unit activity up to commands. Publishing doesn't need it,
+  because subscribers read the published dataset. Tests and fixtures use
+  placeholder values, such as FMC, PMC, NMC and Standby for status levels,
+  and Command 1 and Command 2 for commands.
 - **Write epics only for work we do.** Subscribers' own development teams
   build their dashboards and products on the published dataset. A problem they
   solve with their own tools gets no epic here, even when the problem is real.
