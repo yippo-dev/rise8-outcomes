@@ -14,6 +14,7 @@ products. The epics in spec.md come first. Code follows them.
 | [roadmap.md](roadmap.md) | epics not yet delivered, including those being delivered, in the same format, ranked by score. Untested until their delivery starts |
 | [backlog.md](backlog.md) | items: the discovery that settles whether an epic's problem is real, whether it can be built and what it must do, ranked by how fast each settles its epic, and the delivery slices that build roadmap epics or change delivered ones, in build order |
 | [assumptions.md](assumptions.md) | the assumptions and risks that items or epics' validation cases test, scored by priority, and how each one was closed |
+| reports/ | dated progress reports for leadership, one file per reporting period, under the headings Progress, Plans and Problems. They summarise the files above for leadership and point at their IDs, and never define anything the files above don't |
 | README.md | how a person sets up and runs the repo, once there is code |
 | CLAUDE.md | how we write epics, items, code and tests (this file) |
 

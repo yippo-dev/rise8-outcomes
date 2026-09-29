@@ -45,6 +45,7 @@ Score = (Stake × Doubt) ÷ Effort. Stake (1–5) is how much of the epic's valu
 | Item 19 — Can a SYSCAP reportable belong to an OPSCAP one? | Epic 19 — Link a status change to the change that caused it | Before delivery | 2 | 2 | 1 | 4.00 | • *Stake:* Epic 19 is rewritten, and the glossary's model of reportables changes, if it can, but Epic 19's value is small. Tests A24, *a unit may have any number of reportables*. • *Doubt:* A24's uncertainty. • *Effort:* one question to the product owner. |
 | Item 14 — How long does typing a self-reported change take? | Epic 20 — Get a draft from a system's own status | Before delivery | 3 | 3 | 3 | 3.00 | • *Stake:* Epic 20 is deleted if the time is small. • *Doubt:* only our belief. • *Effort:* timing reporters, only once Item 15, *Do any systems report their own status?*, names the systems. |
 | Item 45 — Why would a report be classified lower than its reportable? | Epic 29 — Warn me before I classify a report lower than its reportable | Before delivery | 2 | 3 | 2 | 3.00 | • *Stake:* Epic 29 is deleted if no report is classified lower by mistake. • *Doubt:* nobody has named a use for it. • *Effort:* a query of the product's data, and questions to its reporters and the product owner. |
+| Item 53 — Does the product team see an in-app notification in time? | Epic 24 — Tell the team that runs the product when something is wrong | Before launch | 2 | 3 | 2 | 3.00 | • *Stake:* Epic 24 gains a notification outside the product if not, a small change. Tests A39, *the product team sees in-app notifications in time*. • *Doubt:* A39's uncertainty. • *Effort:* the feedback tool's records against the product team's own, and a question to the team taking over once it is named. |
 | Item 4 — Do false positives reach the commands? | Epic 7 — Hold a status change until it's confirmed | Anytime | 4 | 2 | 3 | 2.67 | • *Stake:* Epic 7 may drop drafts altogether if not. • *Doubt:* the product owner has described the flooding, but it hasn't been counted. • *Effort:* counting a sample period of units' records, and questions to watch officers. |
 | Item 13 — Do wrong reports get fixed by follow-up messages? | Epic 8 — Correct a report I got wrong | Anytime | 3 | 2 | 3 | 2.00 | • *Stake:* the product owner may leave corrections to invalidation if they are rare. • *Doubt:* only our belief. • *Effort:* counting a sample period of units' messages, and questions to watch officers. |
 | Item 17 — Does any subscriber need to see which reports share an incident? | Epic 19 — Link a status change to the change that caused it | Before delivery | 2 | 3 | 3 | 2.00 | • *Stake:* Epic 19 is deleted if no subscriber does, and its value is small, because subscribers haven't asked for reports to be grouped. • *Doubt:* only our belief. • *Effort:* questions to watch officers and other subscribers, and a count that waits for Epic 1, *Report once, reach every subscriber*, to go live. |
@@ -67,6 +68,8 @@ The slices we build, in order. Probes come first, then changes to delivered epic
 | Item | Epic | Kind | Covers | Blocked by |
 |---|---|---|---|---|
 | Item 48 — Keep a dismissed draft on record | Epic 7 — Hold a status change until it's confirmed | Delivery | 7.7 | nothing |
+| Item 51 — Report a problem with the unit and page it's about | Epic 24 — Tell the team that runs the product when something is wrong | Delivery | 24.1, 24.3 | nothing |
+| Item 52 — See what became of each problem I reported | Epic 24 — Tell the team that runs the product when something is wrong | Delivery | 24.2, 24.4, 24.5, 24.6 | nothing |
 
 ---
 
@@ -498,7 +501,7 @@ Whether subscribers need the trust that unit permission and classification give,
 
 # Keeping the product working after handoff
 
-Whether the team taking over the product can keep it matching the units and fixed, and whether subscribers' products are at risk from its changes.
+Whether the team taking over the product can keep it matching the units and fixed, whether problems reach them, and whether subscribers' products are at risk from its changes.
 
 ---
 
@@ -544,6 +547,36 @@ Whether the team taking over the product can keep it matching the units and fixe
 
 ---
 
+## Item 51 — Report a problem with the unit and page it's about
+
+**Epic** Epic 24 — Tell the team that runs the product when something is wrong · **Kind** Delivery · **For** unit reporter · **Covers** 24.1, 24.3 · **Blocked by** nothing
+
+**We ship** each problem sent through the feedback tool is recorded with the unit and page it was sent from, as well as the reporter and time it records today, and the product team is notified as it is today. A problem with an empty description is refused, if the tool doesn't already refuse it. Showing the reporter what became of a problem is Item 52, *See what became of each problem I reported*.
+
+---
+
+## Item 52 — See what became of each problem I reported
+
+**Epic** Epic 24 — Tell the team that runs the product when something is wrong · **Kind** Delivery · **For** unit reporter · **Covers** 24.2, 24.4, 24.5, 24.6 · **Blocked by** nothing
+
+**We ship** the reporter sees each problem they reported through the feedback tool, with when they reported it and whether it is open, fixed or withdrawn, and may withdraw one. The product team marks a problem fixed. Recording the unit and page is Item 51, *Report a problem with the unit and page it's about*.
+
+---
+
+## Item 53 — Does the product team see an in-app notification in time?
+
+**Epic** Epic 24 — Tell the team that runs the product when something is wrong · **Kind** Feasibility · **For** unit reporter · **Tests** A39, *the product team sees in-app notifications in time* · **Gate** Before launch
+
+**We believe** the product team sees each problem sent through the feedback tool soon enough from its notification in the product, without being told any other way.
+
+**To find out** alongside Epic 24's delivery, we compare the time of each problem in the feedback tool's records with when the product team picked it up, from the product team's own records. Once the team taking over is named, we ask them whether they will watch the product's notifications.
+
+**We'll know** when every problem was picked up within the time the product owner accepts, and the team taking over will watch the notifications. Close A39 as confirmed.
+
+**If not** close A39 as disproved, and add a delivery item to Epic 24 that also notifies the product team outside the product, in a way the platform owners offer.
+
+---
+
 ## Item 42 — Have dataset changes broken subscribers' products?
 
 **Epic** Epic 25 — Keep seeing unit status in my command's products when this product changes · **Kind** Value · **For** watch officer · **Tests** Problem is real · **Gate** Before delivery
@@ -564,7 +597,7 @@ Whether the team taking over the product can keep it matching the units and fixe
 
 **We believe** every part of the product that the product team cannot change without code has an owner outside Rise8 who will fix it after handoff, such as the platform owners or the owners of the shared identity service.
 
-**To find out** before handoff, we ask the named owner of each part of the product built with code, such as the live permission check of Epic 6, *Change only the units I have permission for*, to agree to fix it.
+**To find out** before handoff, we ask the named owner of each part of the product built with code, such as the live permission check of Epic 6, *Change only the units I have permission for*, and the failure notifications of Epic 30, *Get a failed submission fixed without reporting it*, if they are built with code, to agree to fix it.
 
 **We'll know** when every part has an owner who agrees. Close A36 as confirmed.
 
@@ -576,6 +609,8 @@ Whether the team taking over the product can keep it matching the units and fixe
 
 | Item | Date done | Result |
 |---|---|---|
+| Item 50 — Report a problem from any unit page | 2026-09-28 | A probe for Epic 24, *Tell the team that runs the product when something is wrong*, shipped before the epic was written. The feedback tool on every unit page records a problem with the reporter and the time, and notifies the product team in the product. Reporters have used it to tell the product team about problems, so they do report problems from inside the product when it is offered. It does not record the unit or page, and the reporter cannot see what became of a problem. Epic 24 rescored 1.50 -> 2.40, and its delivery started with Item 51, *Report a problem with the unit and page it's about*, and Item 52, *See what became of each problem I reported*. Opened A39, *the product team sees in-app notifications in time*, tested by Item 53, *Does the product team see an in-app notification in time?* |
+| Item 49 — Can the product notify the product team when recording a status change fails? | 2026-09-28 | The product team, while adding failure notifications to submitting and correcting, which are live: only by adding friction. The product refuses a time of incident in the future only once the whole form is sent, and monitoring cannot tell that refusal from a fault, so the product team would be notified of every refusal. The clean fix is a first step that checks the time of incident before the rest of the form, which adds a step to every status change a reporter records. Not built, because faults in recording reach the product team through the feedback tool. Added Epic 30, *Get a failed submission fixed without reporting it*, to spec.md with what is monitored and what isn't, and opened A38, *reporters report a failed status change through the feedback tool*, tested by 30.V2. |
 | Item 38 — Does copying reports into reviews hold them up? | 2026-09-27 | Withdrawn: Epic 16, *Export a unit's history*, was deleted, because watch officers build timelines and exports for their own after-action reviews on the published dataset. |
 | Item 36 — Do after-action reviews need when a report became visible? | 2026-09-27 | Withdrawn: Epic 15, *See when each report was published*, was deleted, because watch officers build their own timelines on the published dataset. |
 | Item 35 — How do reporters answer what their unit reported? | 2026-09-27 | Withdrawn: Epic 12, *See every version of a report*, was already in use, so its baseline can no longer be taken. 12.V1 measures answers directly instead. |
