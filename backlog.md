@@ -28,18 +28,19 @@ Score = (Stake × Doubt) ÷ Effort. Stake (1–5) is how much of the epic's valu
 | Item | Epic | Gate | Stake | Doubt | Effort | Score | Notes |
 |---|---|---|---|---|---|---|---|
 | Item 24 — Can the product detect and retry a failed publish? | Epic 13 — Know my report was published • Epic 14 — Get my report published even when publishing fails | Before delivery | 5 | 3 | 1 | 15.00 | • *Stake:* Epic 14 is rewritten and Epic 13 loses a state if not. Tests A14, *a failed publish can be detected and retried*. • *Doubt:* A14's uncertainty. • *Effort:* one question to the platform owners at Palantir. |
+| Item 3 — Does the time of incident have a default? | Epic 10 — Record a status change | Anytime | 4 | 3 | 1 | 12.00 | • *Stake:* Epic 10's form and test cases change if it does, and a default of the current time would hide the recording delay in the product's data, which every measure of how up to date reports are rests on. Tests A23, *the time of incident has no default*, and A51, *the time of incident is the real one*. • *Doubt:* many status changes in the product's data are recorded within a second or two of their time of incident, which a default of the current time would explain. • *Effort:* one question to the product owner, and a look at the product's own form. |
 | Item 39 — How often do units' reportables change? | Epic 23 — Report a new reportable without waiting for a release | Before delivery | 5 | 2 | 1 | 10.00 | • *Stake:* Epic 23 is deleted if reportables rarely change. • *Doubt:* the product owner says status-level changes come less than once a quarter, in batches, and take a few days, but not how often units gain or retire reportables. • *Effort:* one question to the product owner. |
 | Item 33 — How often is the identity service unreachable? | Epic 22 — Keep reporting when permissions can't be checked | Before delivery | 3 | 3 | 1 | 9.00 | • *Stake:* Epic 22 is deleted if outages are rare or its owners refuse a last-confirmed permission. • *Doubt:* only our belief. • *Effort:* one question to the identity service's owners. |
 | Item 29 — Is there one unit permission for every change? | Epic 6 — Change only the units I have permission for | Anytime | 4 | 2 | 1 | 8.00 | • *Stake:* Epic 6's permission check changes, and a user may publish status they shouldn't, if not. Tests A7, *one unit permission covers every change*. • *Doubt:* A7's uncertainty. • *Effort:* one question to the identity service's owners. |
-| Item 44 — Why are reports submitted days to months after the incident? | Epic 27 — See the drafts I left waiting | Before delivery | 5 | 3 | 2 | 7.50 | • *Stake:* Epic 27 is deleted or rewritten by the answer. • *Doubt:* the delay is in the product's data, but its cause, whether the call to the command coming first, drafts buried under newer ones or something else, is only our belief. • *Effort:* a query of the product's data, and questions to reporters at several units. |
+| Item 44 — Why are reports submitted days to months after the incident? | Epic 27 — See the drafts I left waiting • Epic 20 — Get a draft from a system's own status | Before delivery | 5 | 3 | 2 | 7.50 | • *Stake:* Epic 27 is deleted or rewritten by the answer, Epic 20 is rescored, and a cause of recording delay that no epic fixes adds one. Tests A50, *the call comes first*, A51, *the time of incident is the real one*, and A52, *late recording is local*. • *Doubt:* the product's data shows most of the wait comes before the status change is recorded, but not why, or how many reports wait longest. • *Effort:* a query of each report's times in the product's data, and questions to reporters at several units. |
 | Item 56 — Do commands need status from units that don't publish yet? | Epic 32 — Get status from every unit my command needs | Before delivery | 5 | 3 | 2 | 7.50 | • *Stake:* Epic 32 is deleted if commands need no unit beyond those that publish today. • *Doubt:* only our belief. • *Effort:* meetings with several commands. |
 | Item 42 — Have dataset changes broken subscribers' products? | Epic 25 — Keep seeing unit status in my command's products when this product changes | Before delivery | 5 | 3 | 2 | 7.50 | • *Stake:* Epic 25 is deleted if it has never happened. • *Doubt:* only our belief. • *Effort:* a question to each subscriber's development team. |
 | Item 41 — Is the product team cleared for every reportable? | Epic 23 — Report a new reportable without waiting for a release • Epic 26 — Get the problems I report fixed after handoff | Before delivery | 5 | 3 | 2 | 7.50 | • *Stake:* restricted reportables cannot be kept up to date after handoff if not. Tests A30, *the product team is cleared for every reportable*. • *Doubt:* A30's uncertainty. • *Effort:* a comparison of clearances, once the team taking over is named. |
 | Item 43 — Does every part built with code have an owner after handoff? | Epic 26 — Get the problems I report fixed after handoff | Before delivery | 5 | 3 | 2 | 7.50 | • *Stake:* parts with no owner stop working after handoff, and the epics resting on them with them. Tests A36, *every part built with code has an owner after handoff*. • *Doubt:* A36's uncertainty. • *Effort:* agreement from several owners. |
 | Item 60 — What is left when submitting in one go fails? | Epic 28 — Report an incident's status changes together | Anytime | 2 | 3 | 1 | 6.00 | • *Stake:* Epic 28 gains a rule for what a failed submit in one go leaves, and a delivery item if the reporter is left stuck, but the epic stays. Tests A48, *a failed submit in one go can be retried*. • *Doubt:* A48's uncertainty: nobody knows what is left today. • *Effort:* the product team forces one failed submit on the copy of the product on NIPR. |
+| Item 61 — Did commands need the reports that arrived late? | Epic 27 — See the drafts I left waiting • Epic 20 — Get a draft from a system's own status | Before delivery | 5 | 3 | 3 | 5.00 | • *Stake:* Epics 27 and 20 are worth only the late reports they remove, and are rescored down if commands didn't need those reports sooner. Tests A53, *the late reports are the ones commands need*. • *Doubt:* A53's uncertainty: a report can be late because its change mattered little, or be the one a command needed. • *Effort:* questions to watch officers at several commands, once Item 44, *Why are reports submitted days to months after the incident?*, has its list of late reports. |
 | Item 54 — Does the product team need the unit and page of each problem? | Epic 24 — Tell the team that runs the product when something is wrong | Before delivery | 2 | 2 | 1 | 4.00 | • *Stake:* Item 51, *Report a problem with the unit and page it's about*, is withdrawn if not. Tests A40, *the product team needs the unit and page of each problem*. • *Doubt:* A40's uncertainty. • *Effort:* the product team reads back the problems reported so far. |
 | Item 30 — Do reporters keep restricted reportables out of normal channels? | Epic 9 — Show each reportable only to people cleared for it | Anytime | 4 | 2 | 2 | 4.00 | • *Stake:* the product owner may drop Epic 9 if they don't. • *Doubt:* only our belief. • *Effort:* questions to reporters at units with more than one classification. |
-| Item 3 — Does the time of incident have a default? | Epic 10 — Record a status change | Anytime | 2 | 2 | 1 | 4.00 | • *Stake:* Epic 10's form and test cases change if it does. Tests A23, *the time of incident has no default*. • *Doubt:* A23's uncertainty. • *Effort:* one question to the product owner. |
 | Item 9 — Do any optional report fields have rules? | Epic 1 — Report once, reach every subscriber | Anytime | 2 | 2 | 1 | 4.00 | • *Stake:* Epic 1 gains a rule if so. Tests A22, *optional fields have no rules*. • *Doubt:* A22's uncertainty. • *Effort:* one question to the product owner. |
 | Item 12 — Must an invalidation be undoable? | Epic 11 — Invalidate a report whose status change was wrong | Anytime | 2 | 2 | 1 | 4.00 | • *Stake:* a new roadmap epic if so. Tests A26, *an invalidation cannot be undone*. • *Doubt:* A26's uncertainty. • *Effort:* one question to the product owner. |
 | Item 19 — Can a SYSCAP reportable belong to an OPSCAP one? | Epic 19 — Link a status change to the change that caused it | Before delivery | 2 | 2 | 1 | 4.00 | • *Stake:* Epic 19 is rewritten, and the glossary's model of reportables changes, if it can, but Epic 19's value is small. Tests A24, *a unit may have any number of reportables*. • *Doubt:* A24's uncertainty. • *Effort:* one question to the product owner. |
@@ -287,6 +288,39 @@ In roadmap.md, not yet in delivery. Whether reporters call to check a report wen
 
 ---
 
+# Epic 10 — Record a status change
+
+Delivered, in spec.md. Whether the time of incident has a default, which decides whether the product's recording delays can be trusted, and the baseline for invalid statuses.
+
+---
+
+## Item 3 — Does the time of incident have a default?
+
+**Epic** Epic 10 — Record a status change · **Kind** Requirement · **For** unit reporter · **Tests** A23, *the time of incident has no default*, and A51, *the time of incident is the real one* · **Gate** Anytime
+
+**We believe** a status change cannot be recorded until the reporter has chosen both a status and a time of incident, and that the time of incident they choose is when the status actually changed. Yet many status changes in the product's data are recorded within a second or two of their time of incident.
+
+**To find out** we ask the product owner whether the governing reporting instruction gives the time of incident a default, or lets it be left blank, and the product team checks whether the product's form fills it in with the current time.
+
+**We'll know** when neither the instruction nor the form gives it a default. Close A23 as confirmed. A51 stays open for Item 44, *Why are reports submitted days to months after the incident?*, which asks reporters.
+
+**If not** close A23 as disproved, and rewrite Epic 10 and its test cases for the default. If the form fills in the current time, the recording delays in the product's data understate how late reports are, so close A51 as disproved and tell Item 44 before it takes its counts.
+---
+
+## Item 1 — Do reporters send statuses a reportable can't have?
+
+**Epic** Epic 10 — Record a status change · **Kind** Value · **For** unit reporter · **Tests** Problem is real · **Gate** Anytime
+
+**We believe** reporters sometimes send a status their reportable doesn't allow, or a time of incident that cannot be right, and have to put it right later.
+
+**To find out** we take the reports units sent by email, chat or phone over a sample period before the product was in use, from the units' own records. We count those with a status their reportable doesn't allow or a time of incident after the report was sent, and those later put right because their reportable, status or time of incident was wrong, each as a share of all reports.
+
+**We'll know** when some are found. The share put right is the baseline for 10.V1, the epic's *Outcome reached* case.
+
+**If not** keep the output, which recording a status change needs anyway, and drop 10.V1.
+
+---
+
 # Epic 23 — Report a new reportable without waiting for a release
 
 In roadmap.md, not yet in delivery. How often reportables change, and whether the team taking over can add one and is cleared to.
@@ -391,22 +425,35 @@ Delivered, in spec.md. Whether one unit permission covers every change, and whet
 
 # Epic 27 — See the drafts I left waiting
 
-In roadmap.md, not yet in delivery. Why reports are submitted long after the incident.
+In roadmap.md, not yet in delivery. Why reports reach the published dataset long after the incident, and whether commands needed the ones that were late. Items 44 and 61 are shared with Epic 20.
 
 ---
 
 ## Item 44 — Why are reports submitted days to months after the incident?
 
-**Epic** Epic 27 — See the drafts I left waiting · **Kind** Value · **For** unit reporter · **Tests** Problem is real · **Gate** Before delivery
+**Epic** Epic 27 — See the drafts I left waiting • Epic 20 — Get a draft from a system's own status · **Kind** Value · **For** unit reporter · **Tests** Problem is real, A50, *the call comes first*, A51, *the time of incident is the real one*, and A52, *late recording is local* · **Gate** Before delivery
 
-**We believe** the product's data shows reports submitted days, weeks and sometimes months after the incident, long after the call to the command with tactical control. The call is the unit's main way to report, and it meets the timing standard, so the draft in the product comes second and can wait. That explains a report an hour or a day late, but not one weeks late. For those, we believe drafts are listed newest first in a list that can be collapsed, so each new draft buries the older ones, and most old drafts are real changes the reporter lost sight of, not false positives nobody dismissed.
+**We believe** reports reach the published dataset long after the incident, and most of the wait comes before the status change is recorded. In the product's data from March to July 2026, each unit's median recording delay was typically about 10 minutes, and over an hour in 18 of 108 unit-months, at a few units that recur from month to month. Once a status change was recorded, the typical draft was submitted within about 2 minutes, and publishing took no measurable time. Those are medians, so they hide the reports that waited longest. We believe recording waits because the reporter calls the command with tactical control first (see A50), that the time of incident reporters give is the real one (see A51), and that a few units cause most of the long delays (see A52). We also believe the drafts that wait days or weeks are buried under newer ones in a list that can be collapsed.
 
-**To find out** before Epic 27's delivery starts, we take from the product's data, over the sample period, each report's time from incident to submission, and count how many were submitted within hours, days, weeks and months. We also count the drafts that are stale today. Then we ask reporters at several units about their oldest drafts: whether each was a real change, why it wasn't submitted sooner, and what else keeps them from submitting once the call is made.
+**To find out** before Epic 27's delivery starts, we take from the product's data, over the sample period, each report's recording delay and the time its draft waited, and count, by unit, the reports over an hour, a day and a week in each. We also count the drafts that are stale today. Then we ask reporters at the units with the longest recording delays, and at units with stale drafts, what happened between the incident and recording the change, whether they called the command first, whether the time of incident they gave is the real one, and why each old draft waited.
 
-**We'll know** when reporters say old drafts were real changes they lost sight of under newer ones. The times and the count of stale drafts are the baselines for 27.V1 and 27.V2, the epic's *Outcome reached* cases.
+**We'll know** when reporters name the cause of each long recording delay and each stale draft. That closes A50, A51 and A52, and says which epic fixes each cause. The counts are the baselines for 27.V1 and 27.V2, Epic 27's *Outcome reached* cases, and the late reports they list are what Item 61, *Did commands need the reports that arrived late?*, asks watch officers about.
 
-**If not** delete Epic 27 if most reports are submitted within hours and few drafts are stale. If old drafts are mostly false positives nobody dismissed, or wait for another reason, such as report fields that aren't known until later, rewrite Epic 27 for that reason with the product owner. If they wait only because the call comes first, ask the product owner whether Epic 27 should stay while the call is what meets the timing standard.
+**If not** delete Epic 27 if few drafts are stale and none waited because it was buried. If old drafts wait for another reason, such as report fields that aren't known until later, rewrite Epic 27 for that reason with the product owner. For a cause of recording delay that no epic fixes, add an epic to the roadmap. If the long delays sit with a few units only, ask the product owner whether they are better fixed with those units than in the product.
 
+---
+
+## Item 61 — Did commands need the reports that arrived late?
+
+**Epic** Epic 27 — See the drafts I left waiting • Epic 20 — Get a draft from a system's own status · **Kind** Value · **For** watch officer · **Tests** A53, *the late reports are the ones commands need* · **Gate** Before delivery
+
+**We believe** most reports reach the published dataset within minutes, but the few that arrive hours or days after the incident include status changes a command needed to plan, task or brief. A high share of reports on time can then still leave a command deciding on an old status.
+
+**To find out** once Item 44, *Why are reports submitted days to months after the incident?*, has its list of late reports, we ask watch officers at the commands those units report to, named by the product owner, which of those status changes they needed sooner, and how they learned of them.
+
+**We'll know** when watch officers name late reports they needed sooner. Close A53 as confirmed, and judge Epics 27 and 20 by the late reports they remove, not by the share of reports on time.
+
+**If not** close A53 as disproved, rescore Epics 27 and 20 down, and ask the product owner whether the typical time alone is enough to call the published dataset up to date.
 ---
 
 # Epic 32 — Get status from every unit my command needs
@@ -506,40 +553,6 @@ Delivered, in spec.md. Whether reporters keep a restricted reportable out of the
 **We'll know** when some are. Those reportables are the baseline for 9.V1, the epic's *Outcome reached* case.
 
 **If not** ask the product owner whether Epic 9 is still needed.
-
----
-
-# Epic 10 — Record a status change
-
-Delivered, in spec.md. Whether the time of incident has a default, and the baseline for invalid statuses.
-
----
-
-## Item 3 — Does the time of incident have a default?
-
-**Epic** Epic 10 — Record a status change · **Kind** Requirement · **For** unit reporter · **Tests** A23, *the time of incident has no default* · **Gate** Anytime
-
-**We believe** a status change cannot be recorded until the reporter has chosen both a status and a time of incident.
-
-**To find out** we ask the product owner whether the governing reporting instruction gives the time of incident a default, or lets it be left blank.
-
-**We'll know** when it does neither. Close A23 as confirmed.
-
-**If not** close A23 as disproved, and rewrite Epic 10 and its test cases for the default.
-
----
-
-## Item 1 — Do reporters send statuses a reportable can't have?
-
-**Epic** Epic 10 — Record a status change · **Kind** Value · **For** unit reporter · **Tests** Problem is real · **Gate** Anytime
-
-**We believe** reporters sometimes send a status their reportable doesn't allow, or a time of incident that cannot be right, and have to put it right later.
-
-**To find out** we take the reports units sent by email, chat or phone over a sample period before the product was in use, from the units' own records. We count those with a status their reportable doesn't allow or a time of incident after the report was sent, and those later put right because their reportable, status or time of incident was wrong, each as a share of all reports.
-
-**We'll know** when some are found. The share put right is the baseline for 10.V1, the epic's *Outcome reached* case.
-
-**If not** keep the output, which recording a status change needs anyway, and drop 10.V1.
 
 ---
 
@@ -675,7 +688,7 @@ In roadmap.md, not yet in delivery. Whether a SYSCAP reportable can belong to an
 
 # Epic 20 — Get a draft from a system's own status
 
-In roadmap.md, not yet in delivery. Whether any system reports its own status, including in data already in Warp Core Secret, what that data holds, whether it can be connected without code, and whether its changes reach the dataset late today.
+In roadmap.md, not yet in delivery. Whether any system reports its own status, including in data already in Warp Core Secret, what that data holds, whether it can be connected without code, and whether its changes reach the dataset late today. Why status changes are recorded late, and whether commands needed the late ones, are Items 44 and 61, under Epic 27.
 
 ---
 

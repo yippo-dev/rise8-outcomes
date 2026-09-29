@@ -61,6 +61,7 @@ Each epic has these parts:
 
 - **Status change.** A change in one reportable's status, recorded by the unit reporter. It holds the reportable, the new status level (one the reportable allows) and the time of incident. It has the same classification as its reportable.
 - **Time of incident.** When the status actually changed. It cannot be in the future.
+- **Recording delay.** How long after its time of incident a status change is recorded in the product.
 - **Status report.** One status change as the unit reports it. Its reportable, status and time of incident come from the status change and cannot be edited. The reporter adds the report fields, and every required one is needed to submit. The flow is status change, then draft, then submission: recording a status change drafts a report, and submitting the report publishes its first version. The one exception is recording several status changes and submitting their reports in one go, which never makes a draft (see Epic 28, *Report an incident's status changes together*). A report has one or more versions, and subscribers see its latest version.
 - **Report fields.** What the reporter adds to a status report. Five are required: the status reason (why the reportable is at its status), the mission impact (how that affects the unit's mission), the actions taken (what the unit has done about it), the ETRO, and the report's classification. The ETRO is required only when the status is not FMC. At FMC it is optional. Any other report field is optional and may be left empty.
 - **ETRO.** Estimated time to return operational: when the unit expects the capability to be restored.
@@ -135,7 +136,7 @@ Subscribers never see a status a reportable cannot have, or a time of incident i
 |---|---|---|---|---|---|
 | 10.V1 | Outcome reached | The baseline from Item 1, *Do reporters send statuses a reportable can't have?* | After launch, over the sample period, we count the published reports later invalidated (see Epic 11), as a share of all published reports | The share is lower than the baseline | Read the invalidated reports to find which mistakes still get through, and add an epic to the roadmap for them |
 
-Tested by discovery items in [backlog.md](backlog.md): Item 1 (Problem is real) · Item 3, *Does the time of incident have a default?* (A23).
+Tested by discovery items in [backlog.md](backlog.md): Item 1 (Problem is real) · Item 3, *Does the time of incident have a default?* (A23, A51, *the time of incident is the real one*).
 
 **Test cases**
 

@@ -73,7 +73,7 @@ Examples of units at each end, with the typical time to record a change across t
 | 13 SWS | 5 | 456 | 5 min | 8 min (March) |
 | 15 SPSS | 5 | 160 | 3 min | 5 min (June) |
 
-The slowest units send few reports, so they barely move the typical time for everyone, but each of their reports reaches readers hours or days after the change.
+The slowest units send few reports, so they barely move the typical time, but each of their reports reaches readers hours or days after the change. That is why a typical time, or a share of reports on time, could mislead us. If 99% of reports arrive on time, the 1% that don't may be exactly the changes a command needed to decide on. We don't know yet whether they are, so we'll ask the commands.
 
 ## Plans
 
@@ -86,6 +86,7 @@ These are next week's plans, and they're only what the vision needs most. Whatev
 ### Keeping the data up to date
 
 - **Find out why the slowest units record changes late.** We'll ask reporters at those units what happens between the incident and recording it. Do they phone their command first and record later, wait until the problem is fixed, or have no one free to type it? Do they give the real time of the incident? We'll also get the times of every report, not just each unit's typical time, so we can measure how many reports are recorded an hour, a day and a week after the incident, and see how long each report took from start to finish, and count the old reports left waiting in the product. The answer decides what we build: a faster way to record a change, changes recorded from systems themselves, or help for particular units with how they report. We'll bring what we find to you before we build any of it.
+- **Ask the commands whether they needed the late reports sooner.** Once we have the list of reports that arrived hours or days late, we'll ask watch officers at the commands which of those changes they needed sooner, and how they found out about them. If they needed them, we'll judge every fix by how many late reports it removes. If they didn't, the typical time is the better measure, and we'll put less effort into the late few.
 - **Look for systems that already record their own status.** We'll ask the product owner which systems report their own status, and search the data on the SECRET network, with Palantir's help, for any that is already recorded there. For each one we find, we'll note which parts of a report it could fill in, then compare its record with what the unit reported, to see how late, or how often missing, those reports are. If no system records its own status, we'll drop the idea.
 
 ### Keeping the product working
@@ -96,7 +97,7 @@ These are next week's plans, and they're only what the vision needs most. Whatev
 
 ### Direction
 
-- **We need you to set how up to date the data must be.** We're aiming to have every change in the data soon after it happens, and we'll measure it as the share of reports recorded more than an hour after the incident. How far that share must fall, and by when, is yours to set, and we'd like to agree it in this week's conversation.
+- **We need you to set how up to date the data must be.** We're aiming to have every change in the data soon after it happens. We'll count each report recorded more than an hour after its incident, and find out why each one was late, rather than report a share on time, which could hide the one report a command needed. How late is too late, and how few late reports is good enough, is yours to set, and we'd like to agree it in this week's conversation.
 - **We need S9LA's leadership to agree the vision and say what the enterprise dataset is for.** What mission it ultimately serves decides which units, which kinds of status and which readers matter most, and so what we build next. Until then we rank our work against the vision as proposed.
 
 ### Access
