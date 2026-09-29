@@ -4,15 +4,15 @@
 
 ---
 
-## Our vision
+## Our proposed vision
 
-A unit publishes its status once, and it reaches every command, stakeholder and system that needs it. Nobody asks the unit for another call, email or chat beyond the call its command needs within the timing standard. To get there, the data has to stay up to date, keep working and grow to more units without Rise8, and matter enough to commands and units that they choose to use it. Built that way, it becomes an enterprise dataset of unit status. We need your help to say what that dataset is ultimately for (see Problems).
+This is the vision we propose, and we'd like to agree it with you. A unit publishes its status once, and it reaches every command, stakeholder and system that needs it. Nobody asks the unit for another call, email or chat beyond the call its command needs within the timing standard. To get there, the data has to stay up to date, keep working and grow to more units without Rise8, and matter enough to commands and units that they choose to use it. Built that way, it becomes an enterprise dataset of unit status. We need your help to confirm this vision and to say what that dataset is ultimately for (see Problems).
 
 ## Progress
 
 ### Direction
 
-- **We ranked our work against the vision.** Keeping the data up to date now comes first, because the data is only worth reading if it's current. Next come letting others keep each unit's list of what it reports up to date without us, and making sure the systems reading our data don't break when the product changes. Adding more units waits until the commands tell us which ones they need. Features that help one reporter but don't make the data more current, reach further or grow without us have dropped down the list.
+- **We ranked our work against the proposed vision.** Keeping the data up to date now comes first, because the data is only worth reading if it's current. Next come letting others keep each unit's list of what it reports up to date without us, and making sure the systems reading our data don't break when the product changes. Adding more units waits until the commands tell us which ones they need. Features that help one reporter but don't make the data more current, reach further or grow without us have dropped down the list.
 
 ### Reaching everyone
 
@@ -45,7 +45,7 @@ A unit publishes its status once, and it reaches every command, stakeholder and 
 
 ### Direction
 
-- **We need leadership to say what the enterprise dataset is for.** We're building toward data that units keep up to date, that reaches every command and system, and that grows without us. What mission it ultimately serves decides which units, which kinds of status and which readers matter most, and so what we build next. We'd like leadership to spell that out with us.
+- **We need leadership to agree the vision and say what the enterprise dataset is for.** We're proposing to build toward data that units keep up to date, that reaches every command and system, and that grows without us. What mission it ultimately serves decides which units, which kinds of status and which readers matter most, and so what we build next. We'd like leadership to confirm or change the vision, and spell out that mission with us. Until then we rank our work against the vision as proposed.
 
 ### Catching faults
 

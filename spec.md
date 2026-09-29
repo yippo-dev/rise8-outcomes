@@ -10,6 +10,8 @@ This spec describes the product as delivered, plus any change to it that a deliv
 
 ## Vision
 
+Proposed by the product team, and not yet agreed with the customer. Until the customer confirms or changes it, the roadmap is ranked against it as written.
+
 A unit publishes its status once, and it reaches every command, stakeholder and system that needs it, without anyone asking the unit's reporter for another call, email or chat beyond the call the timing standard needs. Built that way, the published dataset becomes the enterprise's source of unit status. Every epic is ranked by how far it moves the product toward that, in four parts:
 
 - **Publish once, reach everyone.** Every subscriber reads the same report from the published dataset in their own products, wherever Warp Core data can go, so nobody needs a copy of their own.

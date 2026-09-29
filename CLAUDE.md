@@ -305,7 +305,8 @@ can be read against it, then has three parts:
 - **Serve the vision.** spec.md's *Vision* says what the product is for, in
   four parts. Every epic moves at least one of them, or says in its roadmap
   *Value* bullet that it moves none directly and scores low for it. Only the
-  product owner and leadership change the vision.
+  product owner and leadership change the vision. Until the customer has
+  agreed it, it is marked as proposed in spec.md and in every report.
 - **Write epics only for work we do.** Subscribers' own development teams
   build their dashboards and products on the published dataset. A problem they
   solve with their own tools gets no epic here, even when the problem is real.
