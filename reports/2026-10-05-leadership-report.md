@@ -73,7 +73,7 @@ Examples of units at each end, with the typical time to record a change across t
 | 13 SWS | 5 | 456 | 5 min | 8 min (March) |
 | 15 SPSS | 5 | 160 | 3 min | 5 min (June) |
 
-The slowest units send few reports, so they barely move the typical time, but each of their reports reaches readers hours or days after the change. That is why a typical time, or a share of reports on time, could mislead us. If 99% of reports arrive on time, the 1% that don't may be exactly the changes a command needed to decide on. We don't know yet whether they are, so we'll ask the commands.
+The slowest units send few reports, so they barely move the typical time, but each of their reports reaches readers hours or days after the change. That is why a typical time, or a share of reports on time, could mislead us. We only have typical times, so we can't yet say what share of reports is late. We can say that at least 200 of the 8,218 reports, about 1 in 40, were recorded more than an hour after the incident. That comes from the units whose typical time was over an hour in a month, where at least half the reports took that long. Even if nearly every report arrived on time, the few that didn't may be exactly the changes a command needed to decide on. We don't know yet whether they are, so we'll ask the commands.
 
 ## Plans
 
