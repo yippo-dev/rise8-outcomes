@@ -12,8 +12,8 @@
 4. **Tests or mapping next week?** Mapping where the data goes is planned ahead of trying the automated tests on the SECRET network, because it serves publishing once. Swap them if the test script is nearly done.
 5. **Quick questions left out.** How often units' lists of what they report change, how often the identity service is down, and whether one permission covers every change are each one question and rank high on our list, but matter less to the vision. Add any we'll ask next week.
 6. **Tone of the alerts bullet.** Check that it reads as answering leadership's request, not refusing it.
-7. **Naming the slow units.** The late recording sits with a handful of units. The draft doesn't name them, so it can't read as singling out their reporters. Name them only if leadership asks during this week's conversation.
-8. **One odd month.** One unit shows more than half of June's reports, which looks like a bulk load or duplicates. The typical times hold either way, but check it before quoting June's total.
+7. **Naming units.** The draft names units as examples, so leadership can point to the data. Check that the wording asks why they record late, and doesn't blame their reporters.
+8. **One odd month.** 5 SWS Det 3 shows more than half of June's reports, which looks like a bulk load or duplicates. The typical times hold either way, but check it before quoting June's total.
 
 ---
 
@@ -34,13 +34,44 @@ We committed to the five things that matter most to the vision this week, and mo
 
 - **Releasing the two units' status to our allied partners.** Under way, with one change of approach. The data can't be released with no caveats, so we're marking both units releasable to our Five Eyes partners (REL TO FVEY) instead. We've done this before for other units whose reports allies couldn't read, and these are the last two units allies couldn't see. Once they're done, every unit is marked the same way. We'll ask the allied partners whether they now see both units' status once it's done. At the same time we're marking our test squad REL TO FVEY too. It isn't a real unit. It lives in the live product on the SECRET network and only our team can use it, so we can test there and reproduce reported problems without confusing real units or sending real reports to a command. Marked like every real unit, it lets us reproduce what our allied partners see. We'll check with the allied partners that they don't mistake it for a real unit.
 - **Finding out why some reports reach the data late.** Half done. We know where the time goes, but not yet why. We measured every unit from March to July, in three steps: from the incident until the reporter records the change in the product, from recording it until the report is submitted, and from submission until it is published.
-  - **Almost all the wait comes before the change is recorded.** Typically a unit records a change about 10 minutes after the incident. At a handful of units, month after month, it takes hours and sometimes days.
+  - **Almost all the wait comes before the change is recorded.** Typically a unit records a change about 10 minutes after the incident. At a handful of units, month after month, it takes hours and sometimes days: 53 SOPS typically takes about 2 hours, 19 SDS (Suitland) about 3 hours, and 5 SWS Det 2 about 5 days. Others record within minutes, such as 10 SWS, 13 SWS and 15 SPSS, all under 6 minutes (see *The data* below).
   - **After that, the product is fast.** Once a change is recorded, the report is typically submitted about a minute and a half later, and published at once. Old reports forgotten in the product were our leading guess, and they are not the main cause.
   - **This falls short of the vision.** A typical report reaches readers about 15 minutes after the incident, and at the slowest units hours or days later. The data holds what commands need to decide, but by the time it arrives it may no longer be true, so it isn't up to date yet.
   - **The real wait may be longer.** Many changes are recorded at the very second of the incident. That suggests reporters sometimes give the moment they type as the incident time, which would hide part of the wait. We also have typical times only, not how many reports are an hour, a day or a week late.
 - **Meeting several commands to learn which units they need.** Scheduled. We're asking which units they need status from that don't publish yet, and how they get it today. We're also showing their development teams where new reports arrive in the data, and asking whether they want to build alerts on it.
 - **Asking Palantir whether a failed publish can be detected and retried.** Asked, and waiting on their answer.
 - **Getting more of the team onto the SECRET network.** One laptop was due, and we still need two more (see Problems).
+
+### The data: how long reports take, March to July
+
+Each figure is the typical (median) time for a unit in a month, and each month's figure is the typical unit. Publishing took no measurable time in any unit or month, so it isn't shown.
+
+| Month | Units reporting | Reports | Incident to recorded | Recorded to submitted | Incident to published |
+|---|---|---|---|---|---|
+| March | 24 | 1,205 | 7 min | 1 min | 11 min |
+| April | 21 | 1,289 | 8 min | 1 min | 15 min |
+| May | 22 | 1,405 | 12 min | 2 min | 16 min |
+| June | 20 | 2,858 | 8 min | under 1 min | 12 min |
+| July | 21 | 1,461 | 16 min | 1 min | 23 min |
+| **All five months** | 25 | 8,218 | **10 min** | **2 min** | **15 min** |
+
+July was the slowest month to record a change. June's report count is inflated by one unit, 5 SWS Det 3, which shows 1,557 reports that month, and we're checking whether they are duplicates.
+
+Examples of units at each end, with the typical time to record a change across the months they reported:
+
+| Unit | Months reporting | Reports | Incident to recorded, typical | Slowest month |
+|---|---|---|---|---|
+| 5 SWS Det 2 | 2 | 6 | 5 days | 10 days (March) |
+| 19 SDS (Suitland) | 3 | 7 | 3 hours | 3 hours (May) |
+| 53 SOPS | 4 | 22 | 2 hours | 2.5 hours (March) |
+| 2 SWS | 4 | 131 | 1 hour | 2.4 hours (May) |
+| Fylingdales | 5 | 148 | 40 min | 4.5 hours (May) |
+| 12 SWS | 5 | 391 | 34 min | 2.8 days (May) |
+| 10 SWS | 5 | 642 | 5 min | 6 min (May) |
+| 13 SWS | 5 | 456 | 5 min | 8 min (March) |
+| 15 SPSS | 5 | 160 | 3 min | 5 min (June) |
+
+The slowest units send few reports, so they barely move the typical time for everyone, but each of their reports reaches readers hours or days after the change.
 
 ## Plans
 
