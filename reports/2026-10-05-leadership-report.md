@@ -1,0 +1,50 @@
+# OPSCAP / SYSCAP Status Reporting — Leadership Report
+
+**Period:** 29 September – 5 October 2026 · **Status:** DRAFT · **From:** Rise8 product team
+
+---
+
+## Our proposed vision
+
+This is the vision we propose, and we'd like to agree it with S9LA, our government customer. A unit publishes its status once, and it reaches every command, stakeholder and system that needs it, without anyone asking the unit for another call, email or chat beyond the call its command needs within the timing standard. To get there, the data has to stay up to date, keep working and grow to more units without S9LA having to add each one, and matter enough to commands and units that they choose to use it.
+
+## Progress
+
+### Your two requests
+
+- **We won't build alerts that tell a command when a report comes in, and here is why.** Commands such as CSpOC and NSDC read our data in their own products, not in ours, so an alert we built would never reach their watch officers. Their own development teams can build alerts on our data whenever they want them. There's a deeper problem too. The command already gets a phone call from the unit soon after the incident, as the reporting rules require, and many written reports reach the data days or weeks later, so an alert today would tell a watch officer about something they heard of long ago. Alerting on late reports would also single out the units' reporters instead of finding out why reports are late, and could push them back to reporting by phone alone. We aren't setting your request aside. We're working on what makes any alert worth having: data that is up to date. When we meet the commands (see Plans), we'll show their teams where new reports arrive, so they can build alerts if they want them.
+- **We'll keep pulling in system status automatically, and filling in the report from it, on our list, but we'll test it before we build it.** If a system already records its own status, the product could start a report the moment the status changes, with some of its details already filled in, instead of waiting for a reporter to notice and type it. That would make the data more up to date. It only helps if some systems already record their own status, and if waiting on the reporter is the reason reports are late. We don't know either yet, so it ranks below finding out why reports are late. Its first step is small: we'll look in the data already on the SECRET network for it (see Plans).
+
+### Direction
+
+- **We cut this period's work down to what matters most for the vision.** Only one of us can reach the SECRET network, two days a week, so we can't do everything at once. The plans below come first. Checking that the systems reading our data still don't need their own copy, checking how quickly reported problems are seen, and preparing the handover all wait until these are done.
+
+## Plans
+
+### Keeping the data up to date
+
+- **Find out why some reports reach the data days or weeks late.** This comes first, because up-to-date data is what makes the dataset worth reading, and the answer also decides both of your requests. We'll look at how long each report took from the incident to submission, and ask reporters at several units why their oldest reports waited. If unfinished reports are getting buried on the unit's page, we can fix that cheaply.
+- **Look for systems that already record their own status.** We'll ask the product owner which systems report their own status, and search the data on the SECRET network, with Palantir's help, for any that is already recorded there. For each one we find, we'll note which parts of a report it could fill in, then compare its record with what the unit reported, to see how late, or how often missing, those reports are. If no system records its own status, we'll drop the idea.
+
+### Reaching everyone
+
+- **Finish releasing the two units' status to our allied partners.** We have the order, and it takes almost no building. Afterwards we'll ask the allied partners whether they now see both units' status, and check that the units' reporters mark new reports so allies can read them.
+- **Ask Palantir whether a failed publish can be detected and retried.** Today we'd see publishing stop altogether, but not a single report that failed. If the platform can catch and retry it, every status reaches every reader without the unit sending it again.
+
+### Mission relevant
+
+- **Meet several commands to learn which units they need.** We'll ask which units they need status from that don't publish yet, and how they get it today. We'll also show their development teams where new reports arrive in the data, and ask whether they want alerts on it.
+
+### Keeping the product working
+
+- **Try our automated tests on the SECRET network.** They run only on the unclassified network today. We'll start with a small script that checks whether a browser can be opened there. If it can, the tests can catch a change that breaks reporting where units actually report, before and after handoff.
+
+## Problems
+
+### Direction
+
+- **We need S9LA's leadership to agree the vision and say what the enterprise dataset is for.** What mission it ultimately serves decides which units, which kinds of status and which readers matter most, and so what we build next. Until then we rank our work against the vision as proposed.
+
+### Access
+
+- **Access to the SECRET network is still our bottleneck.** Only one person on the team can reach it, on Tuesdays and Thursdays. Most of the plans above need it, from reading the late reports to searching for systems that record their own status, so they will go only as fast as that access allows. One laptop was due last week, and we still need two more. Help getting them would let us move on more of this at once.

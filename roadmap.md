@@ -25,7 +25,7 @@ Leadership is handing the product to another product team, which changes it only
 | Epic 18 — Show me how to fix a wrong status change on a draft | 1 | 50% | 1 | 0.50 | • *Value:* none of the vision directly. Only reporters who get a status change wrong, before submitting, and mistakes still get fixed without it, only more slowly. • *Confidence:* problem unconfirmed. • *Complexity:* guidance and a warning on top of the dismiss and record actions that Epics 7 and 10, *Hold a status change until it's confirmed* and *Record a status change*, already give. |
 | Epic 19 — Link a status change to the change that caused it | 2 | 50% | 3 | 0.33 | • *Value:* the vision's *mission relevant*, a little. Only a subscriber who needs to see which reports share an incident, perhaps for later analyses. Subscribers haven't asked for it, and watch officers need each reportable's latest status, not the incident. Addresses A24, *a unit may have any number of reportables*. • *Confidence:* we don't know who would use the link, or why (see Item 17, *Does any subscriber need to see which reports share an incident?*), or whether SYSCAP reportables belong to OPSCAP ones (see A24). • *Complexity:* a link between status changes, published with each report, on a model of reportables that changes if A24 is false. |
 | Epic 22 — Keep reporting when permissions can't be checked | 3 | 50% | 5 | 0.30 | • *Value:* the vision's *up to date*. Every reporter, but only during an identity service outage, when the alternative is phone or email. Addresses A9, *refusing changes during an identity outage is acceptable*. • *Confidence:* we don't know how often the shared identity service is unreachable, or whether its owners accept a last-confirmed permission. • *Complexity:* keeping permissions safely, recording which changes used them, and agreement from the identity service's owners. We know of no low-code way to keep a permission from an outside service, so the product team could not maintain it. |
-| Epic 20 — Get a draft from a system's own status | 3 | 50% | 5 | 0.30 | • *Value:* the vision's *up to date*. Reporters on systems that report their own status, on every change, whose changes would reach the dataset sooner. Addresses A12, *no system reports its own status*, and A34, *systems can be connected without code*. • *Confidence:* we don't know whether any system reports its own status (see A12), or whether one can be connected without code (see A34). • *Complexity:* an integration for each system, on data and interfaces we haven't seen, that the product team must keep working after handoff. |
+| Epic 20 — Get a draft from a system's own status | 3 | 50% | 5 | 0.30 | • *Value:* the vision's *up to date*. Every change of a system that reports its own status would be drafted, with any report fields its data holds, the moment it happens, instead of waiting for a reporter to notice it and type it. Only systems that report their own status, and it helps only if waiting on the reporter is why their changes are late, which Item 44, *Why are reports submitted days to months after the incident?*, finds out for every report. Addresses A12, *no system reports its own status*, A34, *systems can be connected without code*, and A47, *a system's own data can fill in report fields*. • *Confidence:* we don't know whether any system reports its own status, even in data already in Warp Core Secret (see A12), what that data holds (see A47), or whether it can be connected without code (see A34). • *Complexity:* an integration for each system, on data and interfaces we haven't seen, that the product team must keep working after handoff. |
 
 ---
 
@@ -40,31 +40,33 @@ Fewer changes typed by hand, related changes linked, help while a draft waits, c
 **As a** unit reporter, **I want** a status change that a system reports about itself to arrive as a draft, **so that** I confirm it instead of typing it in.
 
 **Problem**
-Some systems may already report their own status. If they do, the reporter types into the product a change it could have received, which takes their time during the incident and lets mistakes in. We don't know whether any system reports its own status (see A12, *no system reports its own status*), or whether the product team can connect a system without code (see A34, *systems can be connected without code*).
+A status change reaches the product only once a reporter notices it and types it in, with every report field, while working the incident. Some systems may already report their own status, perhaps in data already in Warp Core Secret. If they do, the reporter types a change the product could have received, and the change waits for them, or never reaches the published dataset. We don't know whether any system reports its own status (see A12, *no system reports its own status*), whether its data holds any report field (see A47, *a system's own data can fill in report fields*), or whether the product team can connect a system without code (see A34, *systems can be connected without code*).
 
 **Output**
 - For a system that reports its own status, the product receives each status change and records it, with its reportable, status and time of incident, which drafts a report (see Epic 7, *Hold a status change until it's confirmed*).
-- The reporter fills in the report fields and submits or dismisses the draft like any other. Nothing is published until the reporter submits.
+- Each report field that the system's own data holds is filled in on the draft, and the reporter may change it.
+- The reporter fills in the other report fields and submits or dismisses the draft like any other. Nothing is published until the reporter submits.
 
 **User outcome**
-The reporter confirms the status changes that systems report, instead of typing them in.
+The reporter confirms the status changes and report fields that systems report, instead of typing them in.
 
 **Impact**
-Status changes reach the command sooner, with fewer mistakes.
+A system's status changes reach the published dataset sooner, and fewer go unreported, so every subscriber sees a more up-to-date status.
 
 **Validation signal**
 
 | ID | Signal | Given | When | Then | If not |
 |---|---|---|---|---|---|
-| 20.V1 | Outcome reached | Each connected system's time from incident to submission before it was connected, from the product's data | After launch, over the sample period, we compare it with the time after | The time falls for every connected system | Ask reporters what they still do by hand, and change the epic |
+| 20.V1 | Outcome reached | The baseline from Item 14, *Do systems' own status changes reach the dataset late, or not at all?* | After launch, over the sample period, we take the same measures for each connected system from its own data and the published dataset | For every connected system, the time falls and fewer of its changes go unreported | Ask its reporters what still holds its drafts back, and change the epic |
 
-Tested by discovery items in [backlog.md](backlog.md): Item 14, *How long does typing a self-reported change take?* (Problem is real), Item 15, *Do any systems report their own status?* (A12), Item 16, *Can a system be connected without code?* (A34).
+Tested by discovery items in [backlog.md](backlog.md): Item 14 (Problem is real), Item 15, *Do any systems report their own status?* (A12, A47), Item 16, *Can a system be connected without code?* (A34).
 
 **Test cases**
 
 | ID | State | Given | When | Then |
 |---|---|---|---|---|
 | 20.1 | Success | System 1 of Unit A reports its own status, and goes from FMC to NMC | The product receives the change | A draft for System 1 at NMC is made, with the time of incident System 1 reported. Nothing is published |
+| 20.6 | Success | System 1's own data holds a description of its fault, which the product owner has matched to the status reason | The product receives a change from FMC to NMC, and the reporter opens its draft | The status reason is filled in with the fault description, and the reporter may change it. Every other report field is empty |
 | 20.2 | Failure | System 1 reports a status it does not allow | The product receives it | No draft is made, and the product team is notified |
 | 20.3 | In progress | A draft from System 1 is waiting | System 1 reports another change | A second draft is made. Each is submitted or dismissed on its own |
 | 20.4 | Reverted | A draft from System 1 is waiting, and the change was a false positive | The reporter dismisses it | Nothing is published, and System 1's current status is unchanged |

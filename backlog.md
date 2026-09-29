@@ -36,17 +36,17 @@ Score = (Stake × Doubt) ÷ Effort. Stake (1–5) is how much of the epic's valu
 | Item 42 — Have dataset changes broken subscribers' products? | Epic 25 — Keep seeing unit status in my command's products when this product changes | Before delivery | 5 | 3 | 2 | 7.50 | • *Stake:* Epic 25 is deleted if it has never happened. • *Doubt:* only our belief. • *Effort:* a question to each subscriber's development team. |
 | Item 41 — Is the product team cleared for every reportable? | Epic 23 — Report a new reportable without waiting for a release • Epic 26 — Get the problems I report fixed after handoff | Before delivery | 5 | 3 | 2 | 7.50 | • *Stake:* restricted reportables cannot be kept up to date after handoff if not. Tests A30, *the product team is cleared for every reportable*. • *Doubt:* A30's uncertainty. • *Effort:* a comparison of clearances, once the team taking over is named. |
 | Item 43 — Does every part built with code have an owner after handoff? | Epic 26 — Get the problems I report fixed after handoff | Before delivery | 5 | 3 | 2 | 7.50 | • *Stake:* parts with no owner stop working after handoff, and the epics resting on them with them. Tests A36, *every part built with code has an owner after handoff*. • *Doubt:* A36's uncertainty. • *Effort:* agreement from several owners. |
-| Item 15 — Do any systems report their own status? | Epic 20 — Get a draft from a system's own status | Before delivery | 3 | 2 | 1 | 6.00 | • *Stake:* Epic 20 is deleted if none does. Tests A12, *no system reports its own status*. • *Doubt:* A12's uncertainty. • *Effort:* one question to the product owner. |
-| Item 16 — Can a system be connected without code? | Epic 20 — Get a draft from a system's own status | Before delivery | 3 | 3 | 2 | 4.50 | • *Stake:* Epic 20's complexity rises, and it shrinks to the systems that can be connected, if not. Tests A34, *systems can be connected without code*. • *Doubt:* A34's uncertainty. • *Effort:* a question to the platform owners for each system that Item 15, *Do any systems report their own status?*, finds. |
 | Item 54 — Does the product team need the unit and page of each problem? | Epic 24 — Tell the team that runs the product when something is wrong | Before delivery | 2 | 2 | 1 | 4.00 | • *Stake:* Item 51, *Report a problem with the unit and page it's about*, is withdrawn if not. Tests A40, *the product team needs the unit and page of each problem*. • *Doubt:* A40's uncertainty. • *Effort:* the product team reads back the problems reported so far. |
 | Item 30 — Do reporters keep restricted reportables out of normal channels? | Epic 9 — Show each reportable only to people cleared for it | Anytime | 4 | 2 | 2 | 4.00 | • *Stake:* the product owner may drop Epic 9 if they don't. • *Doubt:* only our belief. • *Effort:* questions to reporters at units with more than one classification. |
 | Item 3 — Does the time of incident have a default? | Epic 10 — Record a status change | Anytime | 2 | 2 | 1 | 4.00 | • *Stake:* Epic 10's form and test cases change if it does. Tests A23, *the time of incident has no default*. • *Doubt:* A23's uncertainty. • *Effort:* one question to the product owner. |
 | Item 9 — Do any optional report fields have rules? | Epic 1 — Report once, reach every subscriber | Anytime | 2 | 2 | 1 | 4.00 | • *Stake:* Epic 1 gains a rule if so. Tests A22, *optional fields have no rules*. • *Doubt:* A22's uncertainty. • *Effort:* one question to the product owner. |
 | Item 12 — Must an invalidation be undoable? | Epic 11 — Invalidate a report whose status change was wrong | Anytime | 2 | 2 | 1 | 4.00 | • *Stake:* a new roadmap epic if so. Tests A26, *an invalidation cannot be undone*. • *Doubt:* A26's uncertainty. • *Effort:* one question to the product owner. |
 | Item 19 — Can a SYSCAP reportable belong to an OPSCAP one? | Epic 19 — Link a status change to the change that caused it | Before delivery | 2 | 2 | 1 | 4.00 | • *Stake:* Epic 19 is rewritten, and the glossary's model of reportables changes, if it can, but Epic 19's value is small. Tests A24, *a unit may have any number of reportables*. • *Doubt:* A24's uncertainty. • *Effort:* one question to the product owner. |
-| Item 14 — How long does typing a self-reported change take? | Epic 20 — Get a draft from a system's own status | Before delivery | 3 | 3 | 3 | 3.00 | • *Stake:* Epic 20 is deleted if the time is small. • *Doubt:* only our belief. • *Effort:* timing reporters, only once Item 15, *Do any systems report their own status?*, names the systems. |
+| Item 15 — Do any systems report their own status? | Epic 20 — Get a draft from a system's own status | Before delivery | 3 | 2 | 2 | 3.00 | • *Stake:* Epic 20 is deleted if none does. Tests A12, *no system reports its own status*, and A47, *a system's own data can fill in report fields*. • *Doubt:* A12's uncertainty. • *Effort:* a question to the product owner, and a search of Warp Core Secret with the platform owners for data that already holds any system's own status, by the one team member with access. |
+| Item 14 — Do systems' own status changes reach the dataset late, or not at all? | Epic 20 — Get a draft from a system's own status | Before delivery | 3 | 3 | 3 | 3.00 | • *Stake:* Epic 20 is deleted if they reach it promptly. • *Doubt:* only our belief. • *Effort:* a comparison, in Warp Core Secret, of each system's own data with the published dataset, only once Item 15, *Do any systems report their own status?*, finds that data. |
 | Item 21 — Do reporters misjudge the time since an incident? | Epic 17 — See how long a draft has been waiting | Before delivery | 2 | 3 | 2 | 3.00 | • *Stake:* Epic 17 is deleted if they don't. • *Doubt:* only our belief. • *Effort:* questions to reporters at several units. |
 | Item 45 — Why would a report be classified lower than its reportable? | Epic 29 — Warn me before I classify a report lower than its reportable | Before delivery | 2 | 3 | 2 | 3.00 | • *Stake:* Epic 29 is deleted if no report is classified lower by mistake. • *Doubt:* nobody has named a use for it. • *Effort:* a query of the product's data, and questions to its reporters and the product owner. |
+| Item 16 — Can a system be connected without code? | Epic 20 — Get a draft from a system's own status | Before delivery | 3 | 3 | 3 | 3.00 | • *Stake:* Epic 20's complexity rises, and it shrinks to the systems that can be connected, if not. Tests A34, *systems can be connected without code*. • *Doubt:* A34's uncertainty. • *Effort:* a question to the platform owners for each system that Item 15, *Do any systems report their own status?*, finds, so it waits for Item 15. |
 | Item 59 — Can the end-to-end tests run in Warp Core Secret? | Epic 34 — Get changes to the product without waiting on manual testing | Anytime | 3 | 3 | 3 | 3.00 | • *Stake:* Epic 34 gains a delivery item that runs the tests where reporters use the product if they can, and its tests stay on NIPR only if not. Tests A45, *end-to-end tests can run in Warp Core Secret*. • *Doubt:* A45's uncertainty: nobody has tried. • *Effort:* a small script on SIPR that opens a browser, then time carrying the tests' files and dependencies up from NIPR, because SIPR can't download them, all by the one team member with access. |
 | Item 53 — Does the product team see an in-app notification in time? | Epic 24 — Tell the team that runs the product when something is wrong | Before launch | 2 | 3 | 2 | 3.00 | • *Stake:* Epic 24 gains a notification outside the product if not, a small change. Tests A39, *the product team sees in-app notifications in time*. • *Doubt:* A39's uncertainty. • *Effort:* the feedback tool's records against the product team's own, and a question to the team taking over once it is named. |
 | Item 4 — Do false positives reach the commands? | Epic 7 — Hold a status change until it's confirmed | Anytime | 4 | 2 | 3 | 2.67 | • *Stake:* Epic 7 may drop drafts altogether if not. • *Doubt:* the product owner has described the flooding, but it hasn't been counted. • *Effort:* counting a sample period of units' records, and questions to watch officers. |
@@ -467,54 +467,6 @@ In roadmap.md, not yet in delivery. Whether every part built with code has an ow
 
 ---
 
-# Epic 20 — Get a draft from a system's own status
-
-In roadmap.md, not yet in delivery. Whether any system reports its own status, whether it can be connected without code, and how long typing its changes takes.
-
----
-
-## Item 15 — Do any systems report their own status?
-
-**Epic** Epic 20 — Get a draft from a system's own status · **Kind** Feasibility · **For** unit reporter · **Tests** A12, *no system reports its own status* · **Gate** Before delivery
-
-**We believe** no system sends a machine-readable signal of its own status, such as a fault or health message, that the product could receive. Every status change reaches the product because the reporter notices it and records it.
-
-**To find out** we ask the product owner which of the systems on their list of each unit's systems report their own status.
-
-**We'll know** when none does. Close A12 as confirmed, and delete Epic 20.
-
-**If not** close A12 as disproved, rescore Epic 20 for the systems that do, and do Item 14, *How long does typing a self-reported change take?*, and Item 16, *Can a system be connected without code?*, for them.
-
----
-
-## Item 16 — Can a system be connected without code?
-
-**Epic** Epic 20 — Get a draft from a system's own status · **Kind** Feasibility · **For** unit reporter · **Tests** A34, *systems can be connected without code* · **Gate** Before delivery
-
-**We believe** a system that reports its own status can be connected to the product with Warp Core's low-code data tools, without writing code.
-
-**To find out** for each system that Item 15, *Do any systems report their own status?*, finds, we ask the platform owners whether it can be connected with Warp Core's low-code data tools.
-
-**We'll know** when every one can. Close A34 as confirmed.
-
-**If not** close A34 as disproved, raise Epic 20's complexity, and connect only the systems that can be.
-
----
-
-## Item 14 — How long does typing a self-reported change take?
-
-**Epic** Epic 20 — Get a draft from a system's own status · **Kind** Value · **For** unit reporter · **Tests** Problem is real · **Gate** Before delivery
-
-**We believe** typing in a status change that a system already reports about itself takes enough of the reporter's time during an incident to be worth cutting.
-
-**To find out** once Item 15, *Do any systems report their own status?*, has named the systems that report their own status, we time their reporters recording a status change by hand.
-
-**We'll know** when the product owner judges the time large enough to cut. The time is the baseline for 20.V1, the epic's *Outcome reached* case.
-
-**If not** delete Epic 20.
-
----
-
 # Epic 9 — Show each reportable only to people cleared for it
 
 Delivered, in spec.md. Whether reporters keep a restricted reportable out of their normal channels today.
@@ -696,6 +648,54 @@ In roadmap.md, not yet in delivery. Whether a SYSCAP reportable can belong to an
 **We'll know** when a named subscriber groups reports by incident and says why. Their answer names Epic 19's user and what it must do, and the count is the baseline for 19.V1, the epic's *Outcome reached* case.
 
 **If not** delete Epic 19.
+
+---
+
+# Epic 20 — Get a draft from a system's own status
+
+In roadmap.md, not yet in delivery. Whether any system reports its own status, including in data already in Warp Core Secret, what that data holds, whether it can be connected without code, and whether its changes reach the dataset late today.
+
+---
+
+## Item 15 — Do any systems report their own status?
+
+**Epic** Epic 20 — Get a draft from a system's own status · **Kind** Feasibility · **For** unit reporter · **Tests** A12, *no system reports its own status*, and A47, *a system's own data can fill in report fields* · **Gate** Before delivery
+
+**We believe** no system sends a machine-readable signal of its own status, such as a fault or health message, that the product could receive, and that none is already kept in Warp Core Secret. Every status change reaches the product because the reporter notices it and records it. If one does, we believe its data holds more than the status, such as a description of the fault, that could fill in report fields.
+
+**To find out** we ask the product owner which of the systems on their list of each unit's systems report their own status. With the platform owners, the team member with access to Warp Core Secret searches it for datasets that already hold any system's own status, faults or health messages. For each one found, we note which reportable it matches and which report fields its data could fill in, and ask the product owner whether each match is right.
+
+**We'll know** when no system reports its own status and no dataset holds it. Close A12 as confirmed, withdraw A47, and delete Epic 20.
+
+**If not** close A12 as disproved, and close A47 as confirmed or disproved by what the data holds, removing case 20.6, *a report field is filled in from the system's data*, and the output's prefilled fields if it holds none. Rescore Epic 20 for the systems found, and do Item 14, *Do systems' own status changes reach the dataset late, or not at all?*, and Item 16, *Can a system be connected without code?*, for them.
+
+---
+
+## Item 14 — Do systems' own status changes reach the dataset late, or not at all?
+
+**Epic** Epic 20 — Get a draft from a system's own status · **Kind** Value · **For** unit reporter · **Tests** Problem is real · **Gate** Before delivery
+
+**We believe** a system's own status changes reach the published dataset hours or days after the system reported them, or never, because each waits for a reporter to notice it and type it in, report fields and all.
+
+**To find out** once Item 15, *Do any systems report their own status?*, has found the systems whose own status is in Warp Core Secret, we compare each change in that data, over the sample period, with the reports published for the same reportable. We take the time from the system's change to the report's submission, and the share of the system's changes that no report followed.
+
+**We'll know** when the product owner judges the delay, or the share never reported, large enough to cut. The time and the share are the baseline for 20.V1, the epic's *Outcome reached* case.
+
+**If not** delete Epic 20 if the changes reach the dataset promptly. If most unreported changes are ones reporters rightly leave out, such as faults that don't change the status, rewrite Epic 20 with the product owner to draft only the changes that do.
+
+---
+
+## Item 16 — Can a system be connected without code?
+
+**Epic** Epic 20 — Get a draft from a system's own status · **Kind** Feasibility · **For** unit reporter · **Tests** A34, *systems can be connected without code* · **Gate** Before delivery
+
+**We believe** a system that reports its own status can be connected to the product with Warp Core's low-code data tools, without writing code.
+
+**To find out** for each system that Item 15, *Do any systems report their own status?*, finds, we ask the platform owners whether it can be connected with Warp Core's low-code data tools.
+
+**We'll know** when every one can. Close A34 as confirmed.
+
+**If not** close A34 as disproved, raise Epic 20's complexity, and connect only the systems that can be.
 
 ---
 

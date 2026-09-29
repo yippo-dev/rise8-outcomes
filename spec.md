@@ -23,7 +23,9 @@ What the enterprise dataset is ultimately for, beyond these four parts, is for l
 
 ## What subscribers build
 
-Subscribers' own development teams integrate the published dataset into their products and build their own dashboards on it. Choosing which units to follow, showing their status on a board, alerting when a unit degrades, flagging status that is overdue, acknowledging a report, and building timelines or exports of reports for their own after-action reviews are theirs to build, so this spec has no epics for them.
+Subscribers' own development teams integrate the published dataset into their products and build their own dashboards on it. Choosing which units to follow, showing their status on a board, alerting when a unit degrades or a report arrives, flagging status that is overdue, acknowledging a report, and building timelines or exports of reports for their own after-action reviews are theirs to build, so this spec has no epics for them.
+
+Alerts to commands show why. Leadership asked whether the product should alert a command when a report arrives. Commands such as CSpOC and NSDC read the published dataset only in their own products, so an alert built here would never reach their watch officers. The command with tactical control has already had the unit's call by then, within the timing standard, and many reports reach the dataset days or weeks after the incident, so an alert would often tell a watch officer about a change they heard of long before. Flagging late reports to the command could also single out the unit's reporter instead of finding why reports are late, and give reporters a reason to report by phone alone, which works against their choosing to use the product. Making the published dataset up to date, so that any alert a subscriber builds on it is timely, is this product's part (see Epic 27, *See the drafts I left waiting*).
 
 ## Users
 
