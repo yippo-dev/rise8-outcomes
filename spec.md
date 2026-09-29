@@ -53,7 +53,7 @@ Each epic has these parts:
 - **OPSCAP.** Operational capability: a kind of reportable for a unit's ability to perform an assigned mission.
 - **SYSCAP.** System capability: a kind of reportable for the condition of a system the unit operates.
 - **Status level.** A level of capability that a reportable's status can take. The command with tactical control of the unit sets which levels each reportable allows, and may change them. Each command has its own levels, finer than FMC, PMC, NMC and Standby. The real levels, their granularity and their criteria are classified and are kept only in the product's configuration in Secret production. The reporter applies the criteria. This repo uses four unclassified placeholders that roughly match every command's levels, Fully Mission Capable (FMC), Partially Mission Capable (PMC), Not Mission Capable (NMC) and Standby, and each placeholder reportable allows its own set: some have no Standby, some have no PMC, and some have no NMC.
-- **Classification.** Every reportable has a predefined classification, and its status changes have the same one. It controls who may see the reportable and its status changes. A report also has its own classification, which the reporter sets as one of the report fields, and which controls who may see the report. It may be lower than its reportable's, and then a user allowed to see only the report's classification sees the report fields but not its status change.
+- **Classification.** Every reportable has a predefined classification, and its status changes have the same one. It controls who may see the reportable and its status changes. A classification may carry a caveat, such as NOFORN, which keeps it from allied stakeholders. A report also has its own classification, which the reporter sets as one of the report fields, and which controls who may see the report. It may be lower than its reportable's, and then a user allowed to see only the report's classification sees the report fields but not its status change.
 
 ### Reporting a status change
 
@@ -85,7 +85,7 @@ Each epic has these parts:
 
 ### People and permissions
 
-- **Subscriber.** A command or other stakeholder that reads the published dataset and builds its own products on it, such as dashboards. Commands such as CSpOC and NSDC are the main subscribers, and others include HQ. Anyone cleared to see the data may use it.
+- **Subscriber.** A command or other stakeholder that reads the published dataset and builds its own products on it, such as dashboards. Commands such as CSpOC and NSDC are the main subscribers, and others include HQ and allied stakeholders. Anyone cleared to see the data may use it.
 - **Product team.** The team that builds and runs the product. It is Rise8 until leadership hands the product to another team, which changes it only with Warp Core's low-code tools (see A29, *the team taking over uses only low-code tools*).
 - **Shared identity service.** The identity service, run outside this product and shared with other products, that says which units a user may change. Its spec is not in this repo.
 - **Unit permission.** A user's permission to change one unit's data on its unit page: recording status changes, changing, dismissing and submitting drafts, and correcting and invalidating published reports. The shared identity service grants it unit by unit. A user may have it for several units, or for none. Reading a unit's data needs no unit permission.
@@ -431,7 +431,7 @@ Everyone cleared for a reportable gets the full picture from one place, and no r
 |---|---|---|---|---|---|
 | 9.V1 | Outcome reached | The reportables from Item 30, *Do reporters keep restricted reportables out of normal channels?* | After launch, over the sample period, we check which of them have reports in the product, and ask their reporters again | Every one is reported through the product, and none outside it | Ask the reporters why, and add an epic to the roadmap for it |
 
-Tested by discovery items in [backlog.md](backlog.md): Item 30 (Problem is real) · Item 31, *Do Warp Core markings hide a restricted reportable?* (A17).
+Tested by a discovery item in [backlog.md](backlog.md): Item 30, *Do reporters keep restricted reportables out of normal channels?* (Problem is real). Item 31, *Do Warp Core markings hide a restricted reportable?*, is done: they do, which is why allied stakeholders could not see two units (see Epic 33, *See the status of units released to allies*, in roadmap.md).
 
 **Test cases**
 

@@ -12,10 +12,11 @@ This is the vision we propose, and we'd like to agree it with S9LA, our governme
 
 ### Direction
 
-- **We ranked our work against the proposed vision.** Keeping the data up to date now comes first, because the data is only worth reading if it's current. Next come letting others keep each unit's list of what it reports up to date without us, and making sure the systems reading our data don't break when the product changes. Adding more units waits until the commands tell us which ones they need. Features that help one reporter but don't make the data more current, reach further or grow without us have dropped down the list.
+- **We ranked our work against the proposed vision.** Releasing two units' status to our allied partners comes first, because it's ordered and needs almost no building. Keeping the data up to date comes next, because the data is only worth reading if it's current. Next come letting others keep each unit's list of what it reports up to date without us, and making sure the systems reading our data don't break when the product changes. Adding more units waits until the commands tell us which ones they need. Features that help one reporter but don't make the data more current, reach further or grow without us have dropped down the list.
 
 ### Reaching everyone
 
+- **Our allied partners couldn't see two units, and we now have the order to fix it.** Both units' status was marked SECRET and not releasable to foreign nationals (NOFORN), so allied partners reading the same published data saw nothing from them. The markings worked as intended. It was the marking itself that shut allies out. We have the order to mark both units SECRET with no caveats. Because it lets new readers see the data with almost no building, it now tops our list.
 - **Publishing once is already reaching further than we built it to.** We have started mapping where the published data goes, and it already feeds at least three different systems and products. We believe they get it without anyone asking units for more calls or emails, but we haven't checked that yet.
 
 ### Catching faults
@@ -28,6 +29,7 @@ This is the vision we propose, and we'd like to agree it with S9LA, our governme
 
 ### Reaching everyone
 
+- **Release the two units' status to our allied partners.** We'll mark both units SECRET with no caveats, so every status change they report from then on reaches allied partners in their own products, as it reaches every other reader. Reports the units have already published keep their old marking, so nothing is released that the order doesn't cover. We'll ask whether the order covers those earlier reports too. Until then, allies won't see where a system stands until its status next changes. Afterwards we'll ask the allied partners whether they now get both units' status from the data. We'll also check that the units' reporters mark new reports without the caveat, so allies see the reason for a change and when the unit expects to recover.
 - **Meet several commands to learn what they need reported.** We'll ask which units they need status from that don't publish yet, and how they get it today, to see whether it's worth bringing more units' reporters onto the product. If it is, S9LA doesn't have to be the one who brings new units on or keeps their lists of what they report up to date. We're planning for the team taking over the product, or whoever S9LA names, to do that, so the dataset keeps growing without S9LA doing it.
 - **Finish mapping where the published data goes.** For each system and product that reads it, we'll ask its owners whether they, or the people using it, still ask units for their own copy by phone or email. That tells us whether publishing once is really sparing units the extra calls and emails.
 

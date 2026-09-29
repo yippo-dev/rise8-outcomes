@@ -10,6 +10,7 @@ Leadership is handing the product to another product team, which changes it only
 
 | Epic | Value | Confidence | Complexity | Score | Notes |
 |---|---|---|---|---|---|
+| Epic 33 — See the status of units released to allies | 4 | 80% | 1 | 3.20 | • *Value:* the vision's *publish once, reach everyone* and *mission relevant*. Allied stakeholders read the published dataset, but see nothing of two units whose reportables carry the NOFORN caveat, and an order now releases both units. It reaches only those two units, and only the status changes they record from the change on, unless the order releases the earlier ones too. Addresses A43, *the order releases only what the units report from now on*, and A44, *reporters drop the caveat on the released units' reports*. • *Confidence:* allied stakeholders could not see the two units, and the order confirms the change is wanted, but whether it covers what the units published before it is unknown (see Item 57, *Does the order release what the two units reported before it?*). • *Complexity:* a change to the classification of two units' reportables, which Rise8 can make now, with no new feature. After handoff, a later order needs the form from Epic 23, *Report a new reportable without waiting for a release*. |
 | Epic 27 — See the drafts I left waiting | 5 | 50% | 1 | 2.50 | • *Value:* the vision's *up to date*. Every report, for every subscriber other than the command with tactical control. A report submitted days or weeks late leaves them an old status, and a reason to ask the unit for their own copy (see A37, *stakeholders stop asking for their own copy*), and the dataset is worth only as much as it is up to date. • *Confidence:* the product owner confirms old drafts sink under newer ones in a list that can be collapsed, and the product's data shows the delay. Whether burial is why drafts wait, rather than the call to the command coming first or something else, is only our belief until Item 44, *Why are reports submitted days to months after the incident?* • *Complexity:* an oldest-first view of stale drafts and a count on the unit page, with no notifications, which Warp Core's low-code tools give without code. That makes it a cheap test of the problem. |
 | Epic 23 — Report a new reportable without waiting for a release | 5 | 50% | 2 | 1.25 | • *Value:* the vision's *self-sustaining*. Every unit whenever it gains, retires or changes a reportable, or its command changes a reportable's status levels, for as long as the product runs, without Rise8. Its form is also how Epic 32, *Get status from every unit my command needs*, adds a unit. Addresses A29, *the team taking over uses only low-code tools*, and A30, *the product team is cleared for every reportable*. • *Confidence:* the product owner says commands have changed status levels, but we don't know how often reportables change, or whether the product team taking over can edit them (see A29). • *Complexity:* units and reportables kept as data with a form to edit them, which Epics 9 and 10, *Show each reportable only to people cleared for it* and *Record a status change*, then read. Restricted reportables need someone cleared for them (see A30). |
 | Epic 25 — Keep seeing unit status in my command's products when this product changes | 5 | 50% | 2 | 1.25 | • *Value:* the vision's *publish once, reach everyone*. The published dataset already feeds at least three systems and products, and one bad change after handoff blanks every one of them, for every watch officer who reads them. Addresses A31, *changes after handoff don't break the published dataset*. • *Confidence:* we don't know how often the product will change after handoff, or how subscribers' products react to a changed field (see Item 42, *Have dataset changes broken subscribers' products?*). • *Complexity:* a check on the published dataset's fields before a change goes live, which we believe Warp Core's pipeline checks give without code. |
@@ -337,7 +338,7 @@ Tested by a discovery item in [backlog.md](backlog.md): Item 44 (Problem is real
 
 # Who may change and see a unit's data
 
-Keeping units able to report when their permissions cannot be checked, and warning reporters before a report hides its status change.
+Keeping units able to report when their permissions cannot be checked, warning reporters before a report hides its status change, and releasing units to allied stakeholders when ordered.
 
 ---
 
@@ -416,6 +417,47 @@ Tested by a discovery item in [backlog.md](backlog.md): Item 45 (Problem is real
 | 29.4 | Empty | A draft for System 3 | The reporter sets a report classification the same as or higher than System 3's | No warning is shown |
 | 29.5 | In progress | The reporter has selected drafts for System 1 and System 3, and System 3 is classified higher than System 1 | They set one report classification at System 1's | The warning names System 3's draft only |
 | 29.6 | Reverted | A draft for System 3 shows the warning | The reporter raises the report classification to System 3's | The warning goes away, and the draft keeps its other report fields |
+
+---
+
+## Epic 33 — See the status of units released to allies
+
+**As a** watch officer at an allied stakeholder, **I want** the status changes of units released to allies shown to me in the published dataset, **so that** I read their status in my own products like every other subscriber.
+
+**Problem**
+Every reportable of two units was classified SECRET with the NOFORN caveat, so their status changes carried it too, and allied stakeholders reading the published dataset could not see them (see Epic 9, *Show each reportable only to people cleared for it*, in spec.md). An order now directs that both units be classified SECRET with no caveat. Reporters cannot change a reportable's classification, so the product team has to. Whether the order also releases the status changes and reports the two units published before it is unknown (see A43, *the order releases only what the units report from now on*).
+
+**Output**
+- The product team changes every reportable of the units the order names from SECRET with the NOFORN caveat to SECRET with no caveat. No other unit's reportables change.
+- Each status change recorded after that takes the new classification (see Epic 10, *Record a status change*, in spec.md). A status change recorded before it, including one still waiting as a draft, keeps the classification it was recorded with, and every version of a report published before it is unchanged (see A43).
+- Reporters set each report's classification as before. An allied stakeholder sees a report's fields only when the report is classified SECRET with no caveat (see A44, *reporters drop the caveat on the released units' reports*).
+- Each published report keeps its own classification and its status change's, so the released units' reports that still carry the caveat can be counted.
+
+**User outcome**
+The allied watch officer reads the two units' status changes in their own products from the published dataset, instead of having none of them.
+
+**Impact**
+Allied stakeholders act on the same reports as every other subscriber, so the two units publish once to them too.
+
+**Validation signal**
+
+| ID | Signal | Given | When | Then | If not |
+|---|---|---|---|---|---|
+| 33.V1 | Outcome reached | Watch officers at the allied stakeholders who could not see the two units, named by the product owner | Over the sample period after the change, we ask them how they got each of the two units' status changes | They read them in their own products from the published dataset | Ask them what still stops them, and change the epic |
+| 33.V2 | A44 | The two units' reports published since the change, from the product's data (see case 33.1) | Over the sample period, we count those whose report classification still carries the NOFORN caveat | None does. Close A44 as confirmed | Close A44 as disproved, and ask the product owner whether Epic 29, *Warn me before I classify a report lower than its reportable*, should also warn when a report is classified higher than its reportable |
+
+Tested by a discovery item in [backlog.md](backlog.md): Item 57, *Does the order release what the two units reported before it?* (A43). It has no *Problem is real* item: allied stakeholders could not see the two units, and the order to release them confirms the problem, so 33.V1 measures the outcome directly, without a baseline.
+
+**Test cases**
+
+| ID | State | Given | When | Then |
+|---|---|---|---|---|
+| 33.1 | Success | Unit A's System 1 is classified SECRET with the NOFORN caveat, and the order names Unit A | The product team changes System 1 to SECRET with no caveat, then the reporter records a status change of System 1 and submits its report classified SECRET with no caveat | A user from an allied stakeholder reading the published dataset sees System 1, the status change and the report fields. The report is published with its own classification and its status change's |
+| 33.2 | Failure | Unit C's System 5 is classified SECRET with the NOFORN caveat, and the order does not name Unit C | The product team carries out the order for Unit A | System 5 keeps the NOFORN caveat, and a user from an allied stakeholder reading the published dataset still sees none of System 5, its status changes or its reports |
+| 33.3 | Failure | Unit A's System 1 has been changed to SECRET with no caveat | The reporter submits a report for System 1 classified SECRET with the NOFORN caveat, and a user from an allied stakeholder reads the published dataset | They see System 1 and its status change, but not the report fields |
+| 33.4 | In progress | A draft for Unit A's System 1 was recorded before the change | The reporter submits it after the change | Its status change keeps the NOFORN caveat it was recorded with, so a user from an allied stakeholder does not see it |
+| 33.5 | Empty | Unit A's System 2 has been changed to SECRET with no caveat, and all its reports were published before the change | A user from an allied stakeholder reads the published dataset | No report of System 2 is shown to them, so they see no status for System 2 until its next status change |
+| 33.6 | Success | Unit A's System 1 has reports published before the change | The product team changes System 1 to SECRET with no caveat | Those reports and their status changes keep the NOFORN caveat, and every version of them is unchanged |
 
 ---
 
@@ -553,7 +595,7 @@ After handoff, a problem a reporter reports (see Epic 24, *Tell the team that ru
 
 **Output**
 - A map of the product, kept in Warp Core Secret next to it. For everything a reporter sees on a unit page, it shows the Warp Core resource behind it and what that resource does.
-- A triage guide, linked from every problem notification (see Epic 24). For each kind of problem reporters send, it gives the likely cause, where to look and the fix. It also says what must never be changed: a submitted version, a field of the published dataset (see Epic 25, *Keep seeing unit status in my command's products when this product changes*), or a reportable's classification.
+- A triage guide, linked from every problem notification (see Epic 24). For each kind of problem reporters send, it gives the likely cause, where to look and the fix. It also says what must never be changed: a submitted version, a field of the published dataset (see Epic 25, *Keep seeing unit status in my command's products when this product changes*), or a reportable's classification without an order to change it (see Epic 33, *See the status of units released to allies*).
 - An escalation list naming who fixes each thing the product team cannot: the platform owners, the owners of the shared identity service, and whoever owns each part built with code.
 - The product team's access, in place before handoff: edit rights on the product, markings for every reportable's classification (see A30, *the product team is cleared for every reportable*), and the problem, failed-submission and publishing-fault notifications (see Epic 30, *Get a failed submission fixed without reporting it*, in spec.md, and Epic 14, *Get my report published even when publishing fails*).
 - A handover period in which Rise8 and the product team fix reported problems together, until the product team fixes each kind on its own.

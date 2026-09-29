@@ -28,7 +28,7 @@ Score = (Stake × Doubt) ÷ Effort. Stake (1–5) is how much of the epic's valu
 | Item | Epic | Gate | Stake | Doubt | Effort | Score | Notes |
 |---|---|---|---|---|---|---|---|
 | Item 24 — Can the product detect and retry a failed publish? | Epic 13 — Know my report was published • Epic 14 — Get my report published even when publishing fails | Before delivery | 5 | 3 | 1 | 15.00 | • *Stake:* Epic 14 is rewritten and Epic 13 loses a state if not. Tests A14, *a failed publish can be detected and retried*. • *Doubt:* A14's uncertainty. • *Effort:* one question to the platform owners at Palantir. |
-| Item 31 — Do Warp Core markings hide a restricted reportable? | Epic 9 — Show each reportable only to people cleared for it | Anytime | 4 | 3 | 1 | 12.00 | • *Stake:* Epic 9 cannot be built as written if not. Tests A17, *the product can hide restricted reportables*. • *Doubt:* A17's uncertainty. • *Effort:* one question to the platform owners. |
+| Item 57 — Does the order release what the two units reported before it? | Epic 33 — See the status of units released to allies | Before launch | 4 | 3 | 1 | 12.00 | • *Stake:* whether allied stakeholders see each of the two units' reportables at once, or only after its next status change, rides on it, and releasing too much would expose what they are not cleared for. Tests A43, *the order releases only what the units report from now on*. • *Doubt:* A43's uncertainty. • *Effort:* one question to the product owner, who holds the order. |
 | Item 39 — How often do units' reportables change? | Epic 23 — Report a new reportable without waiting for a release | Before delivery | 5 | 2 | 1 | 10.00 | • *Stake:* Epic 23 is deleted if reportables rarely change. • *Doubt:* the product owner says status-level changes come less than once a quarter, in batches, and take a few days, but not how often units gain or retire reportables. • *Effort:* one question to the product owner. |
 | Item 33 — How often is the identity service unreachable? | Epic 22 — Keep reporting when permissions can't be checked | Before delivery | 3 | 3 | 1 | 9.00 | • *Stake:* Epic 22 is deleted if outages are rare or its owners refuse a last-confirmed permission. • *Doubt:* only our belief. • *Effort:* one question to the identity service's owners. |
 | Item 29 — Is there one unit permission for every change? | Epic 6 — Change only the units I have permission for | Anytime | 4 | 2 | 1 | 8.00 | • *Stake:* Epic 6's permission check changes, and a user may publish status they shouldn't, if not. Tests A7, *one unit permission covers every change*. • *Doubt:* A7's uncertainty. • *Effort:* one question to the identity service's owners. |
@@ -71,8 +71,69 @@ The slices we build, in order. Probes come first, then changes to delivered epic
 
 | Item | Epic | Kind | Covers | Blocked by |
 |---|---|---|---|---|
+| Item 58 — See the status of the two units released to allies | Epic 33 — See the status of units released to allies | Delivery | 33.1–33.6 | nothing |
 | Item 51 — Report a problem with the unit and page it's about | Epic 24 — Tell the team that runs the product when something is wrong | Delivery | 24.1, 24.3 | Item 54 |
 | Item 52 — See what became of each problem I reported | Epic 24 — Tell the team that runs the product when something is wrong | Delivery | 24.2, 24.4, 24.5, 24.6 | Item 55 |
+
+---
+
+# Epic 33 — See the status of units released to allies
+
+In roadmap.md, in delivery. Whether the order releases what the two units published before it, then the slice that carries it out.
+
+---
+
+## Item 57 — Does the order release what the two units reported before it?
+
+**Epic** Epic 33 — See the status of units released to allies · **Kind** Requirement · **For** watch officer · **Tests** A43, *the order releases only what the units report from now on* · **Gate** Before launch
+
+**We believe** the order to classify the two units' reportables SECRET with no caveat covers only the status changes they record from then on. The status changes and reports they published with the NOFORN caveat before it keep it.
+
+**To find out** alongside Item 58, *See the status of the two units released to allies*, we ask the product owner, who holds the order, whether it also covers the status changes and reports the two units published before it. If the order doesn't say, the product owner asks whoever issued it.
+
+**We'll know** when the order covers only what the units record from now on. Close A43 as confirmed.
+
+**If not** close A43 as disproved, change Epic 33's output and case 33.6, *earlier reports keep the NOFORN caveat*, and add a delivery item that releases the earlier status changes and reports as the order says, settling with the product owner how that fits the rule that no version is ever changed.
+
+---
+
+## Item 58 — See the status of the two units released to allies
+
+**Epic** Epic 33 — See the status of units released to allies · **Kind** Delivery · **For** watch officer · **Covers** 33.1–33.6 · **Blocked by** nothing
+
+**As a** watch officer at an allied stakeholder, **I want** the status changes the two units record from now on classified SECRET with no caveat, **so that** I read them in my own products from the published dataset.
+
+**Context**
+Every reportable of the two units is classified SECRET with the NOFORN caveat. Each status change takes its reportable's classification when it is recorded (see Epic 10, *Record a status change*), and the product hides a reportable, its status changes and its reports from anyone not allowed to see their classification (see Epic 9, *Show each reportable only to people cleared for it*), so allied stakeholders see nothing of the two units. Reporters cannot change a reportable's classification (Epic 9's case 9.4, *a reportable's classification cannot be edited*). This slice changes it for the two units the order names. Whether the order also releases what they published before it is Item 57, *Does the order release what the two units reported before it?*. Letting the product team change a reportable's classification through a form, without code, is Epic 23, *Report a new reportable without waiting for a release*.
+
+**We ship**
+- Every reportable of the two units the order names is changed from SECRET with the NOFORN caveat to SECRET with no caveat. No other unit's reportables change.
+- Each status change recorded after the change takes the new classification. A status change recorded before it, including one still waiting as a draft, keeps the classification it was recorded with.
+- Every version of every report published before the change, and its status change, keeps its classification. No version is changed.
+- Reporters still set each report's classification. A report classified SECRET with no caveat is shown in full to allied stakeholders. A report still carrying the NOFORN caveat shows them its reportable and status change but not its report fields.
+- Only the product team makes the change. It is made with Warp Core's low-code tools where the classification is kept as data. Where it is set in code today, Rise8 changes it there, because the order can't wait for Epic 23.
+
+**Out of scope**
+- Releasing the status changes and reports published before the change: a later item, only if Item 57 finds the order covers them.
+- A form to change a reportable's classification without code: Epic 23.
+- Any unit the order doesn't name: nothing, until an order names it.
+
+**Test cases**
+Copied from Epic 33. The epic owns them, so a change is made there first.
+
+| ID | State | Given | When | Then |
+|---|---|---|---|---|
+| 33.1 | Success | Unit A's System 1 is classified SECRET with the NOFORN caveat, and the order names Unit A | The product team changes System 1 to SECRET with no caveat, then the reporter records a status change of System 1 and submits its report classified SECRET with no caveat | A user from an allied stakeholder reading the published dataset sees System 1, the status change and the report fields. The report is published with its own classification and its status change's |
+| 33.2 | Failure | Unit C's System 5 is classified SECRET with the NOFORN caveat, and the order does not name Unit C | The product team carries out the order for Unit A | System 5 keeps the NOFORN caveat, and a user from an allied stakeholder reading the published dataset still sees none of System 5, its status changes or its reports |
+| 33.3 | Failure | Unit A's System 1 has been changed to SECRET with no caveat | The reporter submits a report for System 1 classified SECRET with the NOFORN caveat, and a user from an allied stakeholder reads the published dataset | They see System 1 and its status change, but not the report fields |
+| 33.4 | In progress | A draft for Unit A's System 1 was recorded before the change | The reporter submits it after the change | Its status change keeps the NOFORN caveat it was recorded with, so a user from an allied stakeholder does not see it |
+| 33.5 | Empty | Unit A's System 2 has been changed to SECRET with no caveat, and all its reports were published before the change | A user from an allied stakeholder reads the published dataset | No report of System 2 is shown to them, so they see no status for System 2 until its next status change |
+| 33.6 | Success | Unit A's System 1 has reports published before the change | The product team changes System 1 to SECRET with no caveat | Those reports and their status changes keep the NOFORN caveat, and every version of them is unchanged |
+
+**Done when**
+- An automated test for each case above, citing its ID, fails against a stub and passes against the product.
+- In Secret production, every reportable of the two units shows SECRET with no caveat, no other unit's reportable has changed, and the two units' earlier reports keep their classification.
+- An allied stakeholder confirms they see the next status change either unit publishes.
 
 ---
 
@@ -235,40 +296,6 @@ In roadmap.md, not yet in delivery. Whether reporters call to check a report wen
 **We'll know** when some are found. The counts are the baselines for 13.V1, the epic's *Outcome reached* case.
 
 **If not** delete Epic 13.
-
----
-
-# Epic 9 — Show each reportable only to people cleared for it
-
-Delivered, in spec.md. Whether the platform can hide a restricted reportable, and whether reporters keep one out of their normal channels today.
-
----
-
-## Item 31 — Do Warp Core markings hide a restricted reportable?
-
-**Epic** Epic 9 — Show each reportable only to people cleared for it · **Kind** Feasibility · **For** unit reporter · **Tests** A17, *the product can hide restricted reportables* · **Gate** Anytime
-
-**We believe** the product can find out which classifications each user may see, and can hide reportables from users on its own pages and in the published dataset, for example through Warp Core markings.
-
-**To find out** we ask the platform owners whether markings hide a reportable from users not allowed to see its classification, on the product's pages and in the published dataset.
-
-**We'll know** when they do. Close A17 as confirmed.
-
-**If not** close A17 as disproved. Epic 9 cannot be built as written, so take it to the product owner before any restricted reportable goes in the product.
-
----
-
-## Item 30 — Do reporters keep restricted reportables out of normal channels?
-
-**Epic** Epic 9 — Show each reportable only to people cleared for it · **Kind** Value · **For** unit reporter · **Tests** Problem is real · **Gate** Anytime
-
-**We believe** reporters keep their more restricted reportables out of their normal channels and report them some other way.
-
-**To find out** we ask reporters at units whose reportables have more than one classification which reportables they reported outside their normal channels, before the product was in use, because of their classification.
-
-**We'll know** when some are. Those reportables are the baseline for 9.V1, the epic's *Outcome reached* case.
-
-**If not** ask the product owner whether Epic 9 is still needed.
 
 ---
 
@@ -499,6 +526,26 @@ In roadmap.md, not yet in delivery. Whether any system reports its own status, w
 **We'll know** when the product owner judges the time large enough to cut. The time is the baseline for 20.V1, the epic's *Outcome reached* case.
 
 **If not** delete Epic 20.
+
+---
+
+# Epic 9 — Show each reportable only to people cleared for it
+
+Delivered, in spec.md. Whether reporters keep a restricted reportable out of their normal channels today.
+
+---
+
+## Item 30 — Do reporters keep restricted reportables out of normal channels?
+
+**Epic** Epic 9 — Show each reportable only to people cleared for it · **Kind** Value · **For** unit reporter · **Tests** Problem is real · **Gate** Anytime
+
+**We believe** reporters keep their more restricted reportables out of their normal channels and report them some other way.
+
+**To find out** we ask reporters at units whose reportables have more than one classification which reportables they reported outside their normal channels, before the product was in use, because of their classification.
+
+**We'll know** when some are. Those reportables are the baseline for 9.V1, the epic's *Outcome reached* case.
+
+**If not** ask the product owner whether Epic 9 is still needed.
 
 ---
 
