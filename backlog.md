@@ -73,7 +73,7 @@ The slices we build, in order. Probes come first, then changes to delivered epic
 
 | Item | Epic | Kind | Covers | Blocked by |
 |---|---|---|---|---|
-| Item 58 — See the status of the two units released to allies | Epic 33 — See the status of units released to allies | Delivery | 33.1, 33.3–33.7 | nothing |
+| Item 58 — See the status of the unit released to allies | Epic 33 — See the status of units released to allies | Delivery | 33.1, 33.3–33.8 | nothing |
 | Item 51 — Report a problem with the unit and page it's about | Epic 24 — Tell the team that runs the product when something is wrong | Delivery | 24.1, 24.3 | Item 54 |
 | Item 52 — See what became of each problem I reported | Epic 24 — Tell the team that runs the product when something is wrong | Delivery | 24.2, 24.4, 24.5, 24.6 | Item 55 |
 
@@ -85,17 +85,17 @@ In roadmap.md, in delivery. The slice that carries out the order, and changes th
 
 ---
 
-## Item 58 — See the status of the two units released to allies
+## Item 58 — See the status of the unit released to allies
 
-**Epic** Epic 33 — See the status of units released to allies · **Kind** Delivery · **For** watch officer · **Covers** 33.1, 33.3–33.7 · **Blocked by** nothing
+**Epic** Epic 33 — See the status of units released to allies · **Kind** Delivery · **For** watch officer · **Covers** 33.1, 33.3–33.8 · **Blocked by** nothing
 
-**As a** watch officer at an allied stakeholder, **I want** every status change of the two units classified SECRET with the REL TO FVEY caveat, **so that** I read them in my own products from the published dataset.
+**As a** watch officer at an allied stakeholder, **I want** every status change of the unit the order names classified SECRET with the REL TO FVEY caveat, **so that** I read them in my own products from the published dataset.
 
 **Context**
-Every reportable of the two units is classified SECRET with the NOFORN caveat. Each status change has its reportable's classification (see Epic 10, *Record a status change*), and the product hides a reportable, its status changes and its reports from anyone not allowed to see their classification (see Epic 9, *Show each reportable only to people cleared for it*), so allied stakeholders see nothing of the two units. Reporters cannot change a reportable's classification (Epic 9's case 9.4, *a reportable's classification cannot be edited*). This slice changes it for the two units the order names. They cannot be released with no caveat, so they are classified SECRET with the REL TO FVEY caveat, as the product team did before for other units whose reports allies could not read. They are the last units with the NOFORN caveat, so afterwards every real unit's reportables are SECRET with the REL TO FVEY caveat. The slice changes the test squad's reportables the same way, so a problem an allied stakeholder has with a unit's status can be replicated on it. The order covers every status change the two units have recorded, earlier ones included, but not their reports, which can be at any classification (found by Item 57, *Does the order release what the two units reported before it?*). Letting the product team change a reportable's classification through a form, without code, is Epic 23, *Report a new reportable without waiting for a release*.
+Every reportable of two units is classified SECRET with the NOFORN caveat. Each status change has its reportable's classification (see Epic 10, *Record a status change*), and the product hides a reportable, its status changes and its reports from anyone not allowed to see their classification (see Epic 9, *Show each reportable only to people cleared for it*), so allied stakeholders see nothing of the two units. Reporters cannot change a reportable's classification (Epic 9's case 9.4, *a reportable's classification cannot be edited*). The order names only one of the two units, and this slice changes it for that unit. It cannot be released with no caveat, so it is classified SECRET with the REL TO FVEY caveat, as the product team did before for other units whose reports allies could not read. The other unit is not released and keeps the NOFORN caveat, so afterwards every real unit's reportables are SECRET with the REL TO FVEY caveat except that unit's. The slice changes the test squad's reportables the same way, so a problem an allied stakeholder has with a unit's status can be replicated on it. The order covers every status change the released unit has recorded, earlier ones included, but not their reports, which can be at any classification (found by Item 57, *Does the order release what the two units reported before it?*). Letting the product team change a reportable's classification through a form, without code, is Epic 23, *Report a new reportable without waiting for a release*.
 
 **We ship**
-- Every reportable of the two units the order names is changed from SECRET with the NOFORN caveat to SECRET with the REL TO FVEY caveat. No other real unit's reportables change.
+- Every reportable of the unit the order names is changed from SECRET with the NOFORN caveat to SECRET with the REL TO FVEY caveat. No other real unit's reportables change, and the other unit with the NOFORN caveat keeps it.
 - Every reportable of the test squad is changed the same way. Nothing else about the test squad changes, and it stays open only to the product team.
 - Every status change of those reportables takes the new classification, those recorded before the change and those still waiting as drafts included.
 - Every report keeps the classification its reporter gave it, and no version is changed.
@@ -105,6 +105,7 @@ Every reportable of the two units is classified SECRET with the NOFORN caveat. E
 **Out of scope**
 - Changing any report's classification: nothing, because the order leaves reports as they are.
 - A form to change a reportable's classification without code: Epic 23.
+- The other unit with the NOFORN caveat: nothing, because the order does not name it, so it stays hidden from allied stakeholders.
 - Any other real unit: nothing, because every other one is already SECRET with the REL TO FVEY caveat.
 
 **Test cases**
@@ -118,11 +119,12 @@ Copied from Epic 33. The epic owns them, so a change is made there first.
 | 33.5 | Empty | Unit A's System 2 has never had a status change | The product team changes System 2 to SECRET with the REL TO FVEY caveat, and a user from an allied stakeholder reads the published dataset | There is no status change or report of System 2 for them to see |
 | 33.6 | Success | Unit A's System 1 has status changes whose reports were published before the change, classified SECRET with the NOFORN caveat | The product team changes System 1 to SECRET with the REL TO FVEY caveat | Every earlier status change of System 1 takes the new classification, so a user from an allied stakeholder sees System 1's current status. Each report keeps its own classification and every version is unchanged, so they do not see those reports' fields |
 | 33.7 | Success | The test squad's System 9 is classified SECRET with the NOFORN caveat, and Unit A's System 1 has been changed to SECRET with the REL TO FVEY caveat | The product team changes System 9 to SECRET with the REL TO FVEY caveat | System 9 and its status changes have the same classification as System 1, and the test squad is still open only to the product team |
+| 33.8 | Success | Unit B's System 3 is classified SECRET with the NOFORN caveat, and the order does not name Unit B | The product team changes Unit A's reportables to SECRET with the REL TO FVEY caveat | System 3 and its status changes keep the NOFORN caveat, and a user from an allied stakeholder reading the published dataset sees nothing of Unit B |
 
 **Done when**
 - An automated test for each case above, citing its ID, fails against a stub and passes against the product.
-- In Secret production, every reportable of the two units and of the test squad shows SECRET with the REL TO FVEY caveat, so no unit's reportable still carries the NOFORN caveat. The two units' earlier status changes show SECRET with the REL TO FVEY caveat, their reports keep their classification, and the test squad is still open only to the product team.
-- An allied stakeholder confirms they see the next status change either unit publishes.
+- In Secret production, every reportable of the released unit and of the test squad shows SECRET with the REL TO FVEY caveat, and the other unit's reportables still carry the NOFORN caveat, the only ones that do. The released unit's earlier status changes show SECRET with the REL TO FVEY caveat, its reports keep their classification, and the test squad is still open only to the product team.
+- An allied stakeholder confirms they see the next status change the released unit publishes, and still see nothing of the other unit.
 
 ---
 
