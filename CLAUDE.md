@@ -14,8 +14,8 @@ products. The epics in spec.md come first. Code follows them.
 | [roadmap.md](roadmap.md) | epics not yet delivered, including those being delivered, in the same format, ranked by score. Untested until their delivery starts |
 | [backlog.md](backlog.md) | open items, grouped under their epic in priority order: the discovery that settles whether an epic's problem is real, whether it can be built and what it must do, and the delivery stories that build roadmap epics or change delivered ones |
 | [assumptions.md](assumptions.md) | the open assumptions and risks that items or epics' validation cases test, scored by priority |
-| archive/ | what is finished, so the working files don't keep growing: [done-items.md](archive/done-items.md) for done and withdrawn items, [closed-assumptions.md](archive/closed-assumptions.md) for closed assumptions |
-| reports/ | progress reports for leadership, one file per reporting period (see *Leadership reports*) |
+| archive/ | what is finished, so the working files don't keep growing: [done-items.md](archive/done-items.md) for done and withdrawn items, [closed-assumptions.md](archive/closed-assumptions.md) for closed assumptions, archive/reports/ for leadership reports once sent |
+| reports/ | leadership reports not yet sent, one file per reporting period (see *Leadership reports*) |
 | README.md | how a person sets up and runs the repo, once there is code |
 | CLAUDE.md | how we write epics, items, code and tests (this file) |
 
@@ -268,8 +268,9 @@ to the markdown that Jira's editor converts on paste:
 ## Leadership reports
 
 Each reporting period gets one file in reports/, named for its last day
-(`reports/2026-09-28-leadership-report.md`), headed with the period's first
-and last dates. Leadership never sees this repo, so a report names no epic,
+(`reports/2026-10-05-leadership-report.md`), headed with the period's first
+and last dates. Once it is sent, mark its status as sent and move it to
+archive/reports/. Leadership never sees this repo, so a report names no epic,
 item, assumption or case ID, and never mentions spec.md, the roadmap, the
 backlog or any other document. It says what happened in plain words. It
 opens with spec.md's *Vision* in two or three plain sentences, so each part
