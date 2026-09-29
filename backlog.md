@@ -29,6 +29,7 @@ Score = (Stake × Doubt) ÷ Effort. Stake (1–5) is how much of the epic's valu
 |---|---|---|---|---|---|---|---|
 | Item 24 — Can the product detect and retry a failed publish? | Epic 13 — Know my report was published • Epic 14 — Get my report published even when publishing fails | Before delivery | 5 | 3 | 1 | 15.00 | • *Stake:* Epic 14 is rewritten and Epic 13 loses a state if not. Tests A14, *a failed publish can be detected and retried*. • *Doubt:* A14's uncertainty. • *Effort:* the product team forces a failed publish on the copy of the product on NIPR, as Item 60 does for a failed submit, while the platform owners at Palantir answer the question they already have. |
 | Item 3 — Does the time of incident have a default? | Epic 10 — Record a status change | Anytime | 4 | 3 | 1 | 12.00 | • *Stake:* Epic 10's form and test cases change if it does, and a default of the current time would hide the recording delay in the product's data, which every measure of how up to date reports are rests on. Tests A23, *the time of incident has no default*, and A51, *the time of incident is the real one*. • *Doubt:* many status changes in the product's data are recorded within a second or two of their time of incident, which a default of the current time would explain. • *Effort:* one question to the product owner, and a look at the product's own form. |
+| Item 70 — Can every reporter send a problem, and what does it record? | Epic 24 — Tell the team that runs the product when something is wrong | Before delivery | 3 | 3 | 1 | 9.00 | • *Stake:* Items 51 and 52 build on the feedback tool, and if it refuses reporters, Epic 24 gains a fix before either, and faults in recording a status change don't reach the product team (see Epic 30, *Get a failed submission fixed without reporting it*). Tests A54, *every reporter can send a problem*. • *Doubt:* A54's uncertainty: it already refuses one signed-in user. • *Effort:* the product team reads the form's parameters in Warp Core and sends a few problems on the test squad. |
 | Item 41 — Is the product team cleared for every reportable? | Epic 23 — Report a new reportable without waiting for a release • Epic 26 — Get the problems I report fixed after handoff | Before delivery | 5 | 3 | 2 | 7.50 | • *Stake:* restricted reportables cannot be kept up to date after handoff if not. Tests A30, *the product team is cleared for every reportable*. • *Doubt:* A30's uncertainty. • *Effort:* a comparison of clearances, once the team taking over is named. |
 | Item 56 — Do commands need status from units that don't publish yet? | Epic 32 — Get status from every unit my command needs | Before delivery | 5 | 3 | 2 | 7.50 | • *Stake:* Epic 32 is deleted if commands need no unit beyond those that publish today. • *Doubt:* only our belief. • *Effort:* meetings with several commands. |
 | Item 42 — Have dataset changes broken subscribers' products? | Epic 25 — Keep seeing unit status in my command's products when this product changes | Before delivery | 5 | 3 | 2 | 7.50 | • *Stake:* Epic 25 is deleted if it has never happened. • *Doubt:* only our belief. • *Effort:* a question to each subscriber's development team. |
@@ -69,7 +70,7 @@ The slices we build, in order. Probes come first, then changes to delivered epic
 
 | Item | Epic | Kind | Covers | Blocked by |
 |---|---|---|---|---|
-| Item 52 — See what became of each problem I reported | Epic 24 — Tell the team that runs the product when something is wrong | Probe | 24.2, 24.4, 24.5, 24.6 | nothing |
+| Item 52 — See what became of each problem I reported | Epic 24 — Tell the team that runs the product when something is wrong | Probe | 24.2, 24.4, 24.5, 24.6 | Item 70 |
 | Item 63 — See my stale drafts above the list | Epic 27 — See the drafts I left waiting | Probe | 27.1–27.7 | nothing |
 | Item 64 — Be warned before I classify a report lower than its reportable | Epic 29 — Warn me before I classify a report lower than its reportable | Probe | 29.1–29.6 | nothing |
 | Item 58 — See the status of the unit released to allies | Epic 33 — See the status of units released to allies | Delivery | 33.1, 33.3–33.8 | nothing |
@@ -78,13 +79,27 @@ The slices we build, in order. Probes come first, then changes to delivered epic
 | Item 68 — Get each problem fixed with Rise8 during the handover period | Epic 26 — Get the problems I report fixed after handoff | Delivery | 26.4, 26.5 | Item 52, Item 66 |
 | Item 67 — Give the team taking over the access it needs | Epic 26 — Get the problems I report fixed after handoff | Delivery | 26.8 | Item 41 |
 | Item 69 — Get a missing reportable added from the triage guide after handoff | Epic 26 — Get the problems I report fixed after handoff | Delivery | 26.1 | Item 52, Item 66, Item 62 |
-| Item 51 — Report a problem with the unit and page it's about | Epic 24 — Tell the team that runs the product when something is wrong | Delivery | 24.1, 24.3 | nothing |
+| Item 51 — Report a problem with the unit and page it's about | Epic 24 — Tell the team that runs the product when something is wrong | Delivery | 24.1, 24.3 | Item 70 |
 
 ---
 
 # Epic 24 — Tell the team that runs the product when something is wrong
 
-In roadmap.md, in delivery. Whether the product team needs each problem's unit and page, and whether the in-app notification is seen in time, both before launch, then the two slices that build the rest of the feedback tool. The first is a probe of whether reporters need to see what became of a problem.
+In roadmap.md, in delivery. First, why the feedback tool refuses a signed-in user and what it records, before anything more is built on it. Then whether the product team needs each problem's unit and page, and whether the in-app notification is seen in time, both before launch, and the two slices that build the rest of the feedback tool. The first is a probe of whether reporters need to see what became of a problem.
+
+---
+
+## Item 70 — Can every reporter send a problem, and what does it record?
+
+**Epic** Epic 24 — Tell the team that runs the product when something is wrong · **Kind** Feasibility · **For** unit reporter · **Tests** A54, *every reporter can send a problem* · **Gate** Before delivery
+
+**We believe** every signed-in reporter can send a problem through the feedback tool's "Report Issue", and that it records the details they type with the reporter and the time, and notifies the product team in the product. But it refuses at least one signed-in user of the product team: it reports one issue, that the value of a group parameter is invalid, and doesn't say what to change. We don't know what the parameter is, or whether reporters meet the same refusal.
+
+**To find out** before Item 51, *Report a problem with the unit and page it's about*, and Item 52, *See what became of each problem I reported*, are built, the product team finds the group parameter in the feedback tool's form in Warp Core Secret, what value it expects and where that value comes from, and compares it with the groups the refused user holds in the shared identity service. They send a problem through "Report Issue" on the test squad as that user, as a user with unit permission for it and as one without, and read back what each records and how the product team is notified. They also count the problems recorded since the feedback tool went live, and when the last one was.
+
+**We'll know** when every signed-in user can send a problem, and we know what it records. Close A54 as confirmed, and correct the glossary's *Feedback tool* entry, and the context of Items 51 and 52, to what it records.
+
+**If not** close A54 as disproved. Add to Epic 24 a test case for the users it refuses, and a delivery item that lets them send a problem, ahead of Items 51 and 52, which it then blocks. If the cause is in the shared identity service, tell its owners, as Item 43, *Does every part built with code have an owner after handoff?*, asks.
 
 ---
 
@@ -118,12 +133,12 @@ In roadmap.md, in delivery. Whether the product team needs each problem's unit a
 
 ## Item 52 — See what became of each problem I reported
 
-**Epic** Epic 24 — Tell the team that runs the product when something is wrong · **Kind** Probe · **For** unit reporter · **Covers** 24.2, 24.4, 24.5, 24.6 · **Blocked by** nothing · **Tests** A41, *reporters need to see what became of a problem*
+**Epic** Epic 24 — Tell the team that runs the product when something is wrong · **Kind** Probe · **For** unit reporter · **Covers** 24.2, 24.4, 24.5, 24.6 · **Blocked by** Item 70, *Can every reporter send a problem, and what does it record?* · **Tests** A41, *reporters need to see what became of a problem*
 
 **As a** unit reporter, **I want** to see whether each problem I reported is open, fixed or withdrawn, and to withdraw one that was my own mistake, **so that** I know when I can rely on that part of the product again without asking the product team.
 
 **Context**
-The feedback tool, the "Report a problem" form on every unit page, records each problem with the reporter and the time, and notifies the product team in the product. Once sent, the reporter can't see the problem again, or whether it was fixed. This slice gives each problem a state that the product team and the reporter change, and a list where the reporter sees their own problems. Recording the unit and page is Item 51, *Report a problem with the unit and page it's about*. This slice is also a probe of A41: whether reporters need to see what became of a problem is only our belief, and shipping the list and counting how often reporters open it answers that more cheaply than asking each of them, with a list that can be taken down again. It replaces Item 55, *Do reporters ask what became of a problem they reported?*
+The feedback tool on every unit page records each problem sent through its "Report Issue" with the reporter and the time, and notifies the product team in the product. Once sent, the reporter can't see the problem again. What's new tells every user what was released and fixed. This slice gives each problem a state that the product team and the reporter change, and a list where the reporter sees their own problems. Recording the unit and page is Item 51, *Report a problem with the unit and page it's about*. This slice is also a probe of A41: whether reporters need to see what became of a problem is only our belief, and shipping the list and counting how often reporters open it answers that more cheaply than asking each of them, with a list that can be taken down again. It replaces Item 55, *Do reporters ask what became of a problem they reported?* It waits for Item 70, which finds out why the feedback tool refuses a signed-in user, because a reporter it refuses has no problems to see.
 
 **We ship**
 - Each problem has a state: open when it is sent, then fixed or withdrawn.
@@ -149,35 +164,35 @@ Copied from Epic 24. The epic owns them, so a change is made there first.
 | 24.5 | Reverted | The reporter's problem is open, and they find it was their own mistake | They withdraw it | It shows as withdrawn, and the product team no longer sees it as open |
 | 24.6 | Empty | The reporter has never reported a problem | They open their problems | The page says they have reported none |
 
-**We believe** a reporter who reported a problem through the feedback tool can't tell whether it was fixed, so they ask the product team, or stop using the product for the part that broke.
+**We believe** a reporter who reported a problem through the feedback tool can't tell from What's new whether it was fixed, because it is written for every user rather than for them, and says nothing of a problem still open, so they ask the product team, or stop using the product for the part that broke.
 
-**To find out** before it goes live, we count from the product team's records the follow-up questions about problems already reported. Once it is live, over the sample period, we count how many of the reporters who reported a problem open their list, which case 24.4 asserts the product records, and the follow-up questions again.
+**To find out** before it is built, we count from the product team's records the follow-up questions about problems already reported, and for each, whether What's new had already listed its fix. Once it is live, over the sample period, we count how many of the reporters who reported a problem open their list, which case 24.4 asserts the product records, and the follow-up questions again.
 
 **We'll know** when reporters open their list after reporting a problem, and follow-up questions fall. Close A41 as confirmed.
 
-**If not** close A41 as disproved, take the reporter's list down, and cut it from Epic 24's output.
+**If not** close A41 as disproved, and cut the reporter's list from Epic 24's output. If no reporter asked a follow-up before it is built, or only about fixes What's new had listed, What's new is enough: withdraw this item, and rewrite Item 68, *Get each problem fixed with Rise8 during the handover period*, which builds on the problem's state. If the list is live, take it down.
 
 **Done when**
 - An automated test for each case above, citing its ID, fails against a stub and passes against the product.
 - In the running product, a reporter sees a problem move from open to fixed when the product team marks it, and can withdraw one.
-- The follow-up questions before it went live are counted from the product team's records.
+- The follow-up questions before it was built are counted from the product team's records, with whether What's new had listed each fix.
 - The feedback tool's glossary entry in spec.md no longer says the reporter cannot see what became of a problem.
 
 ---
 
 ## Item 51 — Report a problem with the unit and page it's about
 
-**Epic** Epic 24 — Tell the team that runs the product when something is wrong · **Kind** Delivery · **For** unit reporter · **Covers** 24.1, 24.3 · **Blocked by** nothing
+**Epic** Epic 24 — Tell the team that runs the product when something is wrong · **Kind** Delivery · **For** unit reporter · **Covers** 24.1, 24.3 · **Blocked by** Item 70, *Can every reporter send a problem, and what does it record?*
 
 **As a** unit reporter, **I want** each problem I send through the feedback tool to say which unit and page I sent it from, **so that** the product team can find the cause without asking me.
 
 **Context**
-The feedback tool, the "Report a problem" form on every unit page, is live (Item 50, *Report a problem from any unit page*, shipped it as a probe). It records the problem's description with the reporter and the time, and notifies the product team in the product. It doesn't record the unit or page, so the product team has to ask the reporter where the problem was. This slice adds them. Showing the reporter what became of a problem is Item 52, *See what became of each problem I reported*.
+The feedback tool on every unit page is live (Item 50, *Report a problem from any unit page*, shipped it as a probe). Its "Report Issue" records the details the reporter types with the reporter and the time, and notifies the product team in the product. It doesn't record the unit or page, so the product team has to ask the reporter where the problem was. This slice adds them. It waits for Item 70, which finds out why the feedback tool refuses a signed-in user, and what it records today. Showing the reporter what became of a problem is Item 52, *See what became of each problem I reported*.
 
 **We ship**
 - When a reporter sends a problem from a unit page, the product records the unit and the page it was sent from, alongside the description, the reporter and the time it records today. The reporter doesn't type the unit or page: the product takes them from where the form was opened.
 - The product team is notified of each problem as it is today, and sees its unit and page with it.
-- A problem with an empty description is refused, and the description is asked for. Nothing is recorded. If the feedback tool already refuses it, this needs only its test.
+- A problem with an empty description is refused, and the description is asked for. Nothing is recorded. "Report Issue" already requires its details, so this needs only its test, unless the test finds something recorded.
 - Sending a problem never changes the unit's data, and needs no unit permission (see Epic 6, *Change only the units I have permission for*). A reporter without permission for the unit can still send one.
 - It is built with Warp Core's low-code tools only, so the product team can keep it working after handoff.
 
@@ -417,7 +432,7 @@ Copied from Epic 26. The epic owns them, so a change is made there first.
 
 | ID | State | Given | When | Then |
 |---|---|---|---|---|
-| 26.7 | Success | Unit A's page shows its reportables, its drafts and the "Report a problem" form | The product team looks each of them up in the map | Each has an entry naming the Warp Core resource behind it and what that resource does |
+| 26.7 | Success | Unit A's page shows its reportables, its drafts and the feedback tool | The product team looks each of them up in the map | Each has an entry naming the Warp Core resource behind it and what that resource does |
 
 **Done when**
 - An automated test for 26.7, citing its ID, fails against a stub map missing an entry and passes against the map, for Unit A's page on the copy of the product on NIPR.
