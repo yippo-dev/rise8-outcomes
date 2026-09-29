@@ -345,7 +345,7 @@ Reporters spend less of an incident on reporting, and every change from it reach
 |---|---|---|---|---|---|
 | 28.V1 | Outcome reached | Reporters at units whose incidents change several reportables, named by the product owner | After launch, over the sample period, we ask them, or shadow them during an exercise, how they report an incident that changes several reportables | They record and submit its changes together, not one at a time | Ask them what stops them, and rewrite the epic |
 
-Tested by discovery items: none. The product owner confirmed the problem when closing A11.
+Tested by discovery items in [backlog.md](backlog.md): Item 60, *What is left when submitting in one go fails?* (A48). The product owner confirmed the problem when closing A11, so Epic 28 has no *Problem is real* item.
 
 28.V1 confirmed: operators at one unit told the product owner they reported incidents across several reportables with these features.
 
