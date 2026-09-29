@@ -35,6 +35,8 @@ This is the vision we propose, and we'd like to agree it with S9LA, our governme
 
 - **We won't build a way to keep reporting while the sign-in and permission service is down, because it has never been down.** The one time units couldn't report because of it was this summer, when an update to that service changed how permissions are set up. Several units couldn't report for a day or two, until we set their permissions up again the new way. After we hand the product over, someone else will have to do that, so we'll ask for a named person to own it before handover.
 
+- **We won't build a guard against our changes breaking the commands' products, because it has never happened.** We keep the product's own data apart from the data commands read, so we can change the product without changing what they build on, and we add to that data rather than change it. One risk is left. When we add something new to the data on the SECRET network before the TOP SECRET network has it, reports may stop reaching the TOP SECRET network until it does. That isn't a risk to the mission today: when the data there was taken down, the one command reading it there didn't need it or look at it. A command there may rely on it in future, so we'll ask Palantir how to add to the data safely before we next do.
+
 ### This week's plans
 
 We committed to the five things that matter most to the vision this week, and moved the rest to next week.
