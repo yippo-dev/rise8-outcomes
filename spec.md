@@ -8,6 +8,17 @@ The product changes that. A unit publishes its status once, to the published dat
 
 This spec describes the product as delivered, plus any change to it that a delivery item in [backlog.md](backlog.md) is building. It says who sends and receives those reports, and what gets in their way today. For each epic, it says what problem it solves, why that's worth solving, how we know the output works (its test cases), and how we'll know it changed what users do (its validation signal).
 
+## Vision
+
+A unit publishes its status once, and it reaches every command, stakeholder and system that needs it, without anyone asking the unit's reporter for another call, email or chat beyond the call the timing standard needs. Built that way, the published dataset becomes the enterprise's source of unit status. Every epic is ranked by how far it moves the product toward that, in four parts:
+
+- **Publish once, reach everyone.** Every subscriber reads the same report from the published dataset in their own products, wherever Warp Core data can go, so nobody needs a copy of their own.
+- **Up to date.** The dataset is worth only as much as it is up to date. A report that reaches it days or weeks after the incident leaves every subscriber with an old status, and a reason to call the unit.
+- **Self-sustaining.** New units and reportables are added, and kept up to date, by people the product owner names, without needing Rise8, and the product keeps working after handoff. That lets it grow to as many units as need it.
+- **Mission relevant.** Commands and reporters find in it the units and reportables they need to plan, task, brief and report, so they choose to use it.
+
+What the enterprise dataset is ultimately for, beyond these four parts, is for leadership to set. Until they do, these four parts decide the ranking.
+
 ## What subscribers build
 
 Subscribers' own development teams integrate the published dataset into their products and build their own dashboards on it. Choosing which units to follow, showing their status on a board, alerting when a unit degrades, flagging status that is overdue, acknowledging a report, and building timelines or exports of reports for their own after-action reviews are theirs to build, so this spec has no epics for them.
@@ -199,7 +210,7 @@ Every subscriber acts on the same, consistent picture of unit capability, and re
 |---|---|---|---|---|---|
 | 1.V1 | Outcome reached | The recipients and channels from Item 6, *Do reporters send the same status more than once?* | After launch, we shadow reporters at the same units, and ask subscribers how much status still reaches them by email, chat or phone | Apart from the call to the command with tactical control, reporters submit once and send no copy of the report through a side channel | Ask reporters who they still send copies to and why, and add an epic to the roadmap |
 | 1.V2 | Outcome reached | The times from Item 6 | After launch, over the sample period, we compare each report's submission time with its time of incident | The time from incident to submission is shorter than the baseline time to the last copy | Shadow reporters again to find what still takes the time |
-| 1.V3 | A37, *stakeholders stop asking for their own copy* | The stakeholders who got copies in Item 6 | After launch, over the sample period, we ask each of them that reads the published dataset whether they still ask units for their own copy | None does. Close A37 as confirmed | Close A37 as disproved, and rewrite Epic 1's user outcome with the product owner |
+| 1.V3 | A37, *stakeholders stop asking for their own copy* | The stakeholders who got copies in Item 6, and the owners of every system and product that reads the published dataset | After launch, over the sample period, we ask each of them that reads the published dataset whether they, or the people using their system, still ask units for their own copy | None does. Close A37 as confirmed | Close A37 as disproved, and rewrite Epic 1's user outcome with the product owner |
 
 Tested by discovery items in [backlog.md](backlog.md): Item 6 (Problem is real) · Item 8, *Are required fields needed only to submit?* (A13) · Item 9, *Do any optional report fields have rules?* (A22) · Item 10, *Should the ETRO be offered at FMC?* (A28).
 

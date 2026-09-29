@@ -29,15 +29,15 @@ Score = (Stake × Doubt) ÷ Effort. Stake (1–5) is how much of the epic's valu
 |---|---|---|---|---|---|---|---|
 | Item 24 — Can the product detect and retry a failed publish? | Epic 13 — Know my report was published • Epic 14 — Get my report published even when publishing fails | Before delivery | 5 | 3 | 1 | 15.00 | • *Stake:* Epic 14 is rewritten and Epic 13 loses a state if not. Tests A14, *a failed publish can be detected and retried*. • *Doubt:* A14's uncertainty. • *Effort:* one question to the platform owners at Palantir. |
 | Item 31 — Do Warp Core markings hide a restricted reportable? | Epic 9 — Show each reportable only to people cleared for it | Anytime | 4 | 3 | 1 | 12.00 | • *Stake:* Epic 9 cannot be built as written if not. Tests A17, *the product can hide restricted reportables*. • *Doubt:* A17's uncertainty. • *Effort:* one question to the platform owners. |
+| Item 39 — How often do units' reportables change? | Epic 23 — Report a new reportable without waiting for a release | Before delivery | 5 | 2 | 1 | 10.00 | • *Stake:* Epic 23 is deleted if reportables rarely change. • *Doubt:* the product owner says status-level changes come less than once a quarter, in batches, and take a few days, but not how often units gain or retire reportables. • *Effort:* one question to the product owner. |
 | Item 33 — How often is the identity service unreachable? | Epic 22 — Keep reporting when permissions can't be checked | Before delivery | 3 | 3 | 1 | 9.00 | • *Stake:* Epic 22 is deleted if outages are rare or its owners refuse a last-confirmed permission. • *Doubt:* only our belief. • *Effort:* one question to the identity service's owners. |
-| Item 39 — How often do units' reportables change? | Epic 23 — Report a new reportable without waiting for a release | Before delivery | 4 | 2 | 1 | 8.00 | • *Stake:* Epic 23 is deleted if reportables rarely change. • *Doubt:* the product owner says status-level changes come less than once a quarter, in batches, and take a few days, but not how often units gain or retire reportables. • *Effort:* one question to the product owner. |
 | Item 29 — Is there one unit permission for every change? | Epic 6 — Change only the units I have permission for | Anytime | 4 | 2 | 1 | 8.00 | • *Stake:* Epic 6's permission check changes, and a user may publish status they shouldn't, if not. Tests A7, *one unit permission covers every change*. • *Doubt:* A7's uncertainty. • *Effort:* one question to the identity service's owners. |
+| Item 44 — Why are reports submitted days to months after the incident? | Epic 27 — See the drafts I left waiting | Before delivery | 5 | 3 | 2 | 7.50 | • *Stake:* Epic 27 is deleted or rewritten by the answer. • *Doubt:* the delay is in the product's data, but its cause, whether the call to the command coming first, drafts buried under newer ones or something else, is only our belief. • *Effort:* a query of the product's data, and questions to reporters at several units. |
+| Item 56 — Do commands need status from units that don't publish yet? | Epic 32 — Get status from every unit my command needs | Before delivery | 5 | 3 | 2 | 7.50 | • *Stake:* Epic 32 is deleted if commands need no unit beyond those that publish today. • *Doubt:* only our belief. • *Effort:* meetings with several commands. |
+| Item 42 — Have dataset changes broken subscribers' products? | Epic 25 — Keep seeing unit status in my command's products when this product changes | Before delivery | 5 | 3 | 2 | 7.50 | • *Stake:* Epic 25 is deleted if it has never happened. • *Doubt:* only our belief. • *Effort:* a question to each subscriber's development team. |
 | Item 41 — Is the product team cleared for every reportable? | Epic 23 — Report a new reportable without waiting for a release • Epic 26 — Get the problems I report fixed after handoff | Before delivery | 5 | 3 | 2 | 7.50 | • *Stake:* restricted reportables cannot be kept up to date after handoff if not. Tests A30, *the product team is cleared for every reportable*. • *Doubt:* A30's uncertainty. • *Effort:* a comparison of clearances, once the team taking over is named. |
 | Item 43 — Does every part built with code have an owner after handoff? | Epic 26 — Get the problems I report fixed after handoff | Before delivery | 5 | 3 | 2 | 7.50 | • *Stake:* parts with no owner stop working after handoff, and the epics resting on them with them. Tests A36, *every part built with code has an owner after handoff*. • *Doubt:* A36's uncertainty. • *Effort:* agreement from several owners. |
-| Item 42 — Have dataset changes broken subscribers' products? | Epic 25 — Keep seeing unit status in my command's products when this product changes | Before delivery | 4 | 3 | 2 | 6.00 | • *Stake:* Epic 25 is deleted if it has never happened. • *Doubt:* only our belief. • *Effort:* a question to each subscriber's development team. |
-| Item 44 — Why are reports submitted days to months after the incident? | Epic 27 — See the drafts I left waiting | Before delivery | 4 | 3 | 2 | 6.00 | • *Stake:* Epic 27 is deleted or rewritten by the answer. • *Doubt:* the delay is in the product's data, but its cause is only our belief. • *Effort:* a query of the product's data, and questions to reporters at several units. |
 | Item 15 — Do any systems report their own status? | Epic 20 — Get a draft from a system's own status | Before delivery | 3 | 2 | 1 | 6.00 | • *Stake:* Epic 20 is deleted if none does. Tests A12, *no system reports its own status*. • *Doubt:* A12's uncertainty. • *Effort:* one question to the product owner. |
-| Item 21 — Do reporters misjudge the time since an incident? | Epic 17 — See how long a draft has been waiting | Before delivery | 3 | 3 | 2 | 4.50 | • *Stake:* Epic 17 is deleted if they don't. • *Doubt:* only our belief. • *Effort:* questions to reporters at several units. |
 | Item 16 — Can a system be connected without code? | Epic 20 — Get a draft from a system's own status | Before delivery | 3 | 3 | 2 | 4.50 | • *Stake:* Epic 20's complexity rises, and it shrinks to the systems that can be connected, if not. Tests A34, *systems can be connected without code*. • *Doubt:* A34's uncertainty. • *Effort:* a question to the platform owners for each system that Item 15, *Do any systems report their own status?*, finds. |
 | Item 54 — Does the product team need the unit and page of each problem? | Epic 24 — Tell the team that runs the product when something is wrong | Before delivery | 2 | 2 | 1 | 4.00 | • *Stake:* Item 51, *Report a problem with the unit and page it's about*, is withdrawn if not. Tests A40, *the product team needs the unit and page of each problem*. • *Doubt:* A40's uncertainty. • *Effort:* the product team reads back the problems reported so far. |
 | Item 30 — Do reporters keep restricted reportables out of normal channels? | Epic 9 — Show each reportable only to people cleared for it | Anytime | 4 | 2 | 2 | 4.00 | • *Stake:* the product owner may drop Epic 9 if they don't. • *Doubt:* only our belief. • *Effort:* questions to reporters at units with more than one classification. |
@@ -46,23 +46,24 @@ Score = (Stake × Doubt) ÷ Effort. Stake (1–5) is how much of the epic's valu
 | Item 12 — Must an invalidation be undoable? | Epic 11 — Invalidate a report whose status change was wrong | Anytime | 2 | 2 | 1 | 4.00 | • *Stake:* a new roadmap epic if so. Tests A26, *an invalidation cannot be undone*. • *Doubt:* A26's uncertainty. • *Effort:* one question to the product owner. |
 | Item 19 — Can a SYSCAP reportable belong to an OPSCAP one? | Epic 19 — Link a status change to the change that caused it | Before delivery | 2 | 2 | 1 | 4.00 | • *Stake:* Epic 19 is rewritten, and the glossary's model of reportables changes, if it can, but Epic 19's value is small. Tests A24, *a unit may have any number of reportables*. • *Doubt:* A24's uncertainty. • *Effort:* one question to the product owner. |
 | Item 14 — How long does typing a self-reported change take? | Epic 20 — Get a draft from a system's own status | Before delivery | 3 | 3 | 3 | 3.00 | • *Stake:* Epic 20 is deleted if the time is small. • *Doubt:* only our belief. • *Effort:* timing reporters, only once Item 15, *Do any systems report their own status?*, names the systems. |
+| Item 21 — Do reporters misjudge the time since an incident? | Epic 17 — See how long a draft has been waiting | Before delivery | 2 | 3 | 2 | 3.00 | • *Stake:* Epic 17 is deleted if they don't. • *Doubt:* only our belief. • *Effort:* questions to reporters at several units. |
 | Item 45 — Why would a report be classified lower than its reportable? | Epic 29 — Warn me before I classify a report lower than its reportable | Before delivery | 2 | 3 | 2 | 3.00 | • *Stake:* Epic 29 is deleted if no report is classified lower by mistake. • *Doubt:* nobody has named a use for it. • *Effort:* a query of the product's data, and questions to its reporters and the product owner. |
 | Item 53 — Does the product team see an in-app notification in time? | Epic 24 — Tell the team that runs the product when something is wrong | Before launch | 2 | 3 | 2 | 3.00 | • *Stake:* Epic 24 gains a notification outside the product if not, a small change. Tests A39, *the product team sees in-app notifications in time*. • *Doubt:* A39's uncertainty. • *Effort:* the feedback tool's records against the product team's own, and a question to the team taking over once it is named. |
 | Item 4 — Do false positives reach the commands? | Epic 7 — Hold a status change until it's confirmed | Anytime | 4 | 2 | 3 | 2.67 | • *Stake:* Epic 7 may drop drafts altogether if not. • *Doubt:* the product owner has described the flooding, but it hasn't been counted. • *Effort:* counting a sample period of units' records, and questions to watch officers. |
+| Item 40 — Can the team taking over add a reportable without code? | Epic 23 — Report a new reportable without waiting for a release | Before delivery | 5 | 2 | 4 | 2.50 | • *Stake:* the product falls behind the units after handoff if not. Tests A29, *the team taking over uses only low-code tools*. • *Doubt:* A29's uncertainty. • *Effort:* a test copy of the product and the team taking over, before handoff. |
 | Item 55 — Do reporters ask what became of a problem they reported? | Epic 24 — Tell the team that runs the product when something is wrong | Before delivery | 2 | 2 | 2 | 2.00 | • *Stake:* Item 52, *See what became of each problem I reported*, is withdrawn if not. Tests A41, *reporters need to see what became of a problem*. • *Doubt:* A41's uncertainty. • *Effort:* the product team's records, and questions to the reporters who reported problems. |
 | Item 13 — Do wrong reports get fixed by follow-up messages? | Epic 8 — Correct a report I got wrong | Anytime | 3 | 2 | 3 | 2.00 | • *Stake:* the product owner may leave corrections to invalidation if they are rare. • *Doubt:* only our belief. • *Effort:* counting a sample period of units' messages, and questions to watch officers. |
 | Item 17 — Does any subscriber need to see which reports share an incident? | Epic 19 — Link a status change to the change that caused it | Before delivery | 2 | 3 | 3 | 2.00 | • *Stake:* Epic 19 is deleted if no subscriber does, and its value is small, because subscribers haven't asked for reports to be grouped. • *Doubt:* only our belief. • *Effort:* questions to watch officers and other subscribers, and a count that waits for Epic 1, *Report once, reach every subscriber*, to go live. |
 | Item 28 — Do subscribers need to know who may submit? | Epic 6 — Change only the units I have permission for | Anytime | 4 | 1 | 2 | 2.00 | • *Stake:* the product owner may cut Epic 6 back to the identity service's own check if not. • *Doubt:* a permission check is almost certainly needed either way. • *Effort:* questions to watch officers, and a count from the identity service's owners. |
-| Item 40 — Can the team taking over add a reportable without code? | Epic 23 — Report a new reportable without waiting for a release | Before delivery | 4 | 2 | 4 | 2.00 | • *Stake:* the product falls behind the units after handoff if not. Tests A29, *the team taking over uses only low-code tools*. • *Doubt:* A29's uncertainty. • *Effort:* a test copy of the product and the team taking over, before handoff. |
 | Item 8 — Are required fields needed only to submit? | Epic 1 — Report once, reach every subscriber | Anytime | 1 | 2 | 1 | 2.00 | • *Stake:* Epic 1 asks for the fields earlier if not. Tests A13, *required fields are needed only to submit*. • *Doubt:* A13's uncertainty. • *Effort:* one question to the product owner. |
 | Item 10 — Should the ETRO be offered at FMC? | Epic 1 — Report once, reach every subscriber | Anytime | 1 | 2 | 1 | 2.00 | • *Stake:* one test case of Epic 1 changes if not. Tests A28, *the ETRO is optional at FMC*. • *Doubt:* A28's uncertainty. • *Effort:* one question to the product owner. |
 | Item 23 — Do reporters call to check a report went through? | Epic 13 — Know my report was published | Before delivery | 3 | 3 | 5 | 1.80 | • *Stake:* Epic 13 is deleted if not. • *Doubt:* only our belief. • *Effort:* waits for Epic 1, *Report once, reach every subscriber*, to go live. |
 | Item 6 — Do reporters send the same status more than once? | Epic 1 — Report once, reach every subscriber | Anytime | 5 | 1 | 3 | 1.67 | • *Stake:* Epic 1 is the product. • *Doubt:* the product owner has described the re-sending, so the answer is unlikely to change the epic, but it gives 1.V1 and 1.V2, the epic's *Outcome reached* cases, their baselines. • *Effort:* counting a sample period of units' email and chat records. |
-| Item 20 — Do reporters get stuck on a locked draft field? | Epic 18 — Show me how to fix a wrong status change on a draft | Before delivery | 2 | 3 | 5 | 1.20 | • *Stake:* Epic 18 is deleted if not. • *Doubt:* only our belief. • *Effort:* waits for Epic 7, *Hold a status change until it's confirmed*, to go live. |
 | Item 26 — Do subscribers call about invalidated reports? | Epic 21 — Say why I invalidated a report | Before delivery | 2 | 3 | 5 | 1.20 | • *Stake:* Epic 21 is deleted if not. • *Doubt:* only our belief. • *Effort:* waits for Epic 11, *Invalidate a report whose status change was wrong*, to go live. |
 | Item 1 — Do reporters send statuses a reportable can't have? | Epic 10 — Record a status change | Anytime | 3 | 1 | 3 | 1.00 | • *Stake:* gives 10.V1, the epic's *Outcome reached* case, its baseline. • *Doubt:* the output is kept whatever the answer. • *Effort:* counting a sample period of units' records. |
 | Item 11 — Do wrong reports make reporters message subscribers? | Epic 11 — Invalidate a report whose status change was wrong | Anytime | 3 | 1 | 3 | 1.00 | • *Stake:* gives 11.V1, the epic's *Outcome reached* case, its baseline. • *Doubt:* the output is kept whatever the answer, because a wrong status change has no other fix. • *Effort:* counting a sample period of units' records. |
 | Item 27 — Can watch officers tell why a report was invalidated? | Epic 21 — Say why I invalidated a report | Before delivery | 2 | 2 | 5 | 0.80 | • *Stake:* Epic 21 is deleted if they can. Tests A25, *invalidating needs no reason*. • *Doubt:* A25's uncertainty. • *Effort:* waits for Epic 11, *Invalidate a report whose status change was wrong*, to go live. |
+| Item 20 — Do reporters get stuck on a locked draft field? | Epic 18 — Show me how to fix a wrong status change on a draft | Before delivery | 1 | 3 | 5 | 0.60 | • *Stake:* Epic 18 is deleted if not. • *Doubt:* only our belief. • *Effort:* waits for Epic 7, *Hold a status change until it's confirmed*, to go live. |
 
 ## Delivery order
 
@@ -271,26 +272,6 @@ Delivered, in spec.md. Whether the platform can hide a restricted reportable, an
 
 ---
 
-# Epic 22 — Keep reporting when permissions can't be checked
-
-In roadmap.md, not yet in delivery. Whether the identity service is unreachable often enough to matter.
-
----
-
-## Item 33 — How often is the identity service unreachable?
-
-**Epic** Epic 22 — Keep reporting when permissions can't be checked · **Kind** Value · **For** unit reporter · **Tests** Problem is real · **Gate** Before delivery
-
-**We believe** the shared identity service is sometimes unreachable during an incident, and every change is then refused (see Epic 6, *Change only the units I have permission for*).
-
-**To find out** we ask the owners of the shared identity service how often and for how long it is unreachable, and whether they accept a last-confirmed permission.
-
-**We'll know** when it is unreachable often enough that the product owner wants it handled, and the owners accept it.
-
-**If not** delete Epic 22.
-
----
-
 # Epic 23 — Report a new reportable without waiting for a release
 
 In roadmap.md, not yet in delivery. How often reportables change, and whether the team taking over can add one and is cleared to.
@@ -339,6 +320,26 @@ In roadmap.md, not yet in delivery. How often reportables change, and whether th
 
 ---
 
+# Epic 22 — Keep reporting when permissions can't be checked
+
+In roadmap.md, not yet in delivery. Whether the identity service is unreachable often enough to matter.
+
+---
+
+## Item 33 — How often is the identity service unreachable?
+
+**Epic** Epic 22 — Keep reporting when permissions can't be checked · **Kind** Value · **For** unit reporter · **Tests** Problem is real · **Gate** Before delivery
+
+**We believe** the shared identity service is sometimes unreachable during an incident, and every change is then refused (see Epic 6, *Change only the units I have permission for*).
+
+**To find out** we ask the owners of the shared identity service how often and for how long it is unreachable, and whether they accept a last-confirmed permission.
+
+**We'll know** when it is unreachable often enough that the product owner wants it handled, and the owners accept it.
+
+**If not** delete Epic 22.
+
+---
+
 # Epic 6 — Change only the units I have permission for
 
 Delivered, in spec.md. Whether one unit permission covers every change, and whether subscribers need to know who may submit.
@@ -373,23 +374,43 @@ Delivered, in spec.md. Whether one unit permission covers every change, and whet
 
 ---
 
-# Epic 26 — Get the problems I report fixed after handoff
+# Epic 27 — See the drafts I left waiting
 
-In roadmap.md, not yet in delivery. Whether every part built with code has an owner after handoff. Whether the product team is cleared for every reportable is Item 41, *Is the product team cleared for every reportable?*, under Epic 23, *Report a new reportable without waiting for a release*.
+In roadmap.md, not yet in delivery. Why reports are submitted long after the incident.
 
 ---
 
-## Item 43 — Does every part built with code have an owner after handoff?
+## Item 44 — Why are reports submitted days to months after the incident?
 
-**Epic** Epic 26 — Get the problems I report fixed after handoff · **Kind** Feasibility · **For** unit reporter · **Tests** A36, *every part built with code has an owner after handoff* · **Gate** Before delivery
+**Epic** Epic 27 — See the drafts I left waiting · **Kind** Value · **For** unit reporter · **Tests** Problem is real · **Gate** Before delivery
 
-**We believe** every part of the product that the product team cannot change without code has an owner outside Rise8 who will fix it after handoff, such as the platform owners or the owners of the shared identity service.
+**We believe** the product's data shows reports submitted days, weeks and sometimes months after the incident, long after the call to the command with tactical control. The call is the unit's main way to report, and it meets the timing standard, so the draft in the product comes second and can wait. That explains a report an hour or a day late, but not one weeks late. For those, we believe drafts are listed newest first in a list that can be collapsed, so each new draft buries the older ones, and most old drafts are real changes the reporter lost sight of, not false positives nobody dismissed.
 
-**To find out** before handoff, we ask the named owner of each part of the product built with code, such as the live permission check of Epic 6, *Change only the units I have permission for*, and the failure notifications of Epic 30, *Get a failed submission fixed without reporting it*, and the activity dashboards of Epic 31, *Keep reports reaching my command's network*, if they are built with code, to agree to fix it.
+**To find out** before Epic 27's delivery starts, we take from the product's data, over the sample period, each report's time from incident to submission, and count how many were submitted within hours, days, weeks and months. We also count the drafts that are stale today. Then we ask reporters at several units about their oldest drafts: whether each was a real change, why it wasn't submitted sooner, and what else keeps them from submitting once the call is made.
 
-**We'll know** when every part has an owner who agrees. Close A36 as confirmed.
+**We'll know** when reporters say old drafts were real changes they lost sight of under newer ones. The times and the count of stale drafts are the baselines for 27.V1 and 27.V2, the epic's *Outcome reached* cases.
 
-**If not** close A36 as disproved, and take each part with no owner to the product owner, to rebuild with low-code tools or keep Rise8 on.
+**If not** delete Epic 27 if most reports are submitted within hours and few drafts are stale. If old drafts are mostly false positives nobody dismissed, or wait for another reason, such as report fields that aren't known until later, rewrite Epic 27 for that reason with the product owner. If they wait only because the call comes first, ask the product owner whether Epic 27 should stay while the call is what meets the timing standard.
+
+---
+
+# Epic 32 — Get status from every unit my command needs
+
+In roadmap.md, not yet in delivery. Whether commands need status from units that don't publish yet.
+
+---
+
+## Item 56 — Do commands need status from units that don't publish yet?
+
+**Epic** Epic 32 — Get status from every unit my command needs · **Kind** Value · **For** watch officer · **Tests** Problem is real · **Gate** Before delivery
+
+**We believe** commands depend on the status of units that don't publish to the published dataset yet, and their watch officers get it by phone, chat or email, so each of those units is asked for its status by every command that needs it.
+
+**To find out** before Epic 32's delivery starts, we meet several commands, such as CSpOC and NSDC, and ask their watch officers which units they need status from, how they get each one's status today, how often they call or message it, and whether they would read it from the published dataset in their own products.
+
+**We'll know** when commands name units that don't publish yet, and say they would read them from the published dataset. The units, and how often each is called or messaged, are the baseline for 32.V1, the epic's *Outcome reached* case.
+
+**If not** delete Epic 32, and ask the product owner whether the product should stay with the units it serves today.
 
 ---
 
@@ -413,23 +434,23 @@ In roadmap.md, not yet in delivery. Whether changes to a dataset have ever broke
 
 ---
 
-# Epic 27 — See the drafts I left waiting
+# Epic 26 — Get the problems I report fixed after handoff
 
-In roadmap.md, not yet in delivery. Why reports are submitted long after the incident.
+In roadmap.md, not yet in delivery. Whether every part built with code has an owner after handoff. Whether the product team is cleared for every reportable is Item 41, *Is the product team cleared for every reportable?*, under Epic 23, *Report a new reportable without waiting for a release*.
 
 ---
 
-## Item 44 — Why are reports submitted days to months after the incident?
+## Item 43 — Does every part built with code have an owner after handoff?
 
-**Epic** Epic 27 — See the drafts I left waiting · **Kind** Value · **For** unit reporter · **Tests** Problem is real · **Gate** Before delivery
+**Epic** Epic 26 — Get the problems I report fixed after handoff · **Kind** Feasibility · **For** unit reporter · **Tests** A36, *every part built with code has an owner after handoff* · **Gate** Before delivery
 
-**We believe** the product's data shows reports submitted days, weeks and sometimes months after the incident, long after the call to the command with tactical control. Drafts are listed newest first in a list that can be collapsed, so each new draft buries the older ones. We believe most old drafts are real changes the reporter lost sight of, not false positives nobody dismissed.
+**We believe** every part of the product that the product team cannot change without code has an owner outside Rise8 who will fix it after handoff, such as the platform owners or the owners of the shared identity service.
 
-**To find out** before Epic 27's delivery starts, we take from the product's data, over the sample period, each report's time from incident to submission, and count how many were submitted within hours, days, weeks and months. We also count the drafts that are stale today. Then we ask reporters at several units about their oldest drafts: whether each was a real change, and why it wasn't submitted.
+**To find out** before handoff, we ask the named owner of each part of the product built with code, such as the live permission check of Epic 6, *Change only the units I have permission for*, and the failure notifications of Epic 30, *Get a failed submission fixed without reporting it*, and the activity dashboards of Epic 31, *Keep reports reaching my command's network*, if they are built with code, to agree to fix it.
 
-**We'll know** when reporters say old drafts were real changes they lost sight of under newer ones. The times and the count of stale drafts are the baselines for 27.V1 and 27.V2, the epic's *Outcome reached* cases.
+**We'll know** when every part has an owner who agrees. Close A36 as confirmed.
 
-**If not** delete Epic 27 if most reports are submitted within hours and few drafts are stale. If old drafts are mostly false positives nobody dismissed, or wait for another reason, such as report fields that aren't known until later, rewrite Epic 27 for that reason with the product owner.
+**If not** close A36 as disproved, and take each part with no owner to the product owner, to rebuild with low-code tools or keep Rise8 on.
 
 ---
 
@@ -478,26 +499,6 @@ In roadmap.md, not yet in delivery. Whether any system reports its own status, w
 **We'll know** when the product owner judges the time large enough to cut. The time is the baseline for 20.V1, the epic's *Outcome reached* case.
 
 **If not** delete Epic 20.
-
----
-
-# Epic 17 — See how long a draft has been waiting
-
-In roadmap.md, not yet in delivery. Whether reporters misjudge the time since an incident.
-
----
-
-## Item 21 — Do reporters misjudge the time since an incident?
-
-**Epic** Epic 17 — See how long a draft has been waiting · **Kind** Value · **For** unit reporter · **Tests** Problem is real · **Gate** Before delivery
-
-**We believe** during a busy incident reporters lose track of how long it has been since the incident, and call the command with tactical control too early or too late for the timing standard.
-
-**To find out** we ask reporters at several units how they track the time since an incident, and how often they misjudge it.
-
-**We'll know** when they misjudge it, or track it by hand during incidents.
-
-**If not** delete Epic 17.
 
 ---
 
@@ -665,6 +666,26 @@ In roadmap.md, not yet in delivery. Whether a SYSCAP reportable can belong to an
 
 ---
 
+# Epic 17 — See how long a draft has been waiting
+
+In roadmap.md, not yet in delivery. Whether reporters misjudge the time since an incident.
+
+---
+
+## Item 21 — Do reporters misjudge the time since an incident?
+
+**Epic** Epic 17 — See how long a draft has been waiting · **Kind** Value · **For** unit reporter · **Tests** Problem is real · **Gate** Before delivery
+
+**We believe** during a busy incident reporters lose track of how long it has been since the incident, and call the command with tactical control too early or too late for the timing standard.
+
+**To find out** we ask reporters at several units how they track the time since an incident, and how often they misjudge it.
+
+**We'll know** when they misjudge it, or track it by hand during incidents.
+
+**If not** delete Epic 17.
+
+---
+
 # Epic 29 — Warn me before I classify a report lower than its reportable
 
 In roadmap.md, not yet in delivery. Why a report would be classified lower than its reportable.
@@ -725,26 +746,6 @@ Delivered, in spec.md. Whether wrong reports are fixed today by follow-up messag
 
 ---
 
-# Epic 18 — Show me how to fix a wrong status change on a draft
-
-In roadmap.md, not yet in delivery. Whether reporters get stuck on a locked draft field.
-
----
-
-## Item 20 — Do reporters get stuck on a locked draft field?
-
-**Epic** Epic 18 — Show me how to fix a wrong status change on a draft · **Kind** Value · **For** unit reporter · **Tests** Problem is real · **Gate** Before delivery
-
-**We believe** a reporter who finds a draft's reportable, status or time of incident locked doesn't know that the fix is to dismiss the draft and record a new status change.
-
-**To find out** once Epic 7, *Hold a status change until it's confirmed*, is live, we count the product team's requests for help with a locked field over the sample period, and ask reporters whether they submitted a draft they knew was wrong because they could not change it.
-
-**We'll know** when some are found. The count of requests is the baseline for 18.V1, the epic's *Outcome reached* case.
-
-**If not** delete Epic 18.
-
----
-
 # Epic 21 — Say why I invalidated a report
 
 In roadmap.md, not yet in delivery. Whether subscribers call about invalidated reports, and whether they can tell why one was invalidated.
@@ -776,3 +777,23 @@ In roadmap.md, not yet in delivery. Whether subscribers call about invalidated r
 **We'll know** when they could. Close A25 as confirmed, and delete Epic 21.
 
 **If not** close A25 as disproved, and rescore Epic 21.
+
+---
+
+# Epic 18 — Show me how to fix a wrong status change on a draft
+
+In roadmap.md, not yet in delivery. Whether reporters get stuck on a locked draft field.
+
+---
+
+## Item 20 — Do reporters get stuck on a locked draft field?
+
+**Epic** Epic 18 — Show me how to fix a wrong status change on a draft · **Kind** Value · **For** unit reporter · **Tests** Problem is real · **Gate** Before delivery
+
+**We believe** a reporter who finds a draft's reportable, status or time of incident locked doesn't know that the fix is to dismiss the draft and record a new status change.
+
+**To find out** once Epic 7, *Hold a status change until it's confirmed*, is live, we count the product team's requests for help with a locked field over the sample period, and ask reporters whether they submitted a draft they knew was wrong because they could not change it.
+
+**We'll know** when some are found. The count of requests is the baseline for 18.V1, the epic's *Outcome reached* case.
+
+**If not** delete Epic 18.

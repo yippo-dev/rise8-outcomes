@@ -10,7 +10,7 @@ products. The epics in spec.md come first. Code follows them.
 
 | file | holds |
 |---|---|
-| [spec.md](spec.md) | users, glossary, and the delivered epics with their test cases: the product as it is, plus any change a delivery item is building. Read it first |
+| [spec.md](spec.md) | the vision, users, glossary, and the delivered epics with their test cases: the product as it is, plus any change a delivery item is building. Read it first |
 | [roadmap.md](roadmap.md) | epics not yet delivered, including those being delivered, in the same format, ranked by score. Untested until their delivery starts |
 | [backlog.md](backlog.md) | open items, grouped under their epic in priority order: the discovery that settles whether an epic's problem is real, whether it can be built and what it must do, and the delivery stories that build roadmap epics or change delivered ones |
 | [assumptions.md](assumptions.md) | the open assumptions and risks that items or epics' validation cases test, scored by priority |
@@ -271,14 +271,15 @@ Each reporting period gets one file in reports/, named for its last day
 (`reports/2026-09-28-leadership-report.md`), headed with the period's first
 and last dates. Leadership never sees this repo, so a report names no epic,
 item, assumption or case ID, and never mentions spec.md, the roadmap, the
-backlog or any other document. It says what happened in plain words. It has
-three parts:
+backlog or any other document. It says what happened in plain words. It
+opens with spec.md's *Vision* in two or three plain sentences, so each part
+can be read against it, then has three parts:
 
 - **Progress.** What we finished during the period, including a decision
   not to build something, and why.
-- **Plans.** What we will do next period, and why each matters to units
-  publishing once for anyone to subscribe. Take it from the top of the
-  priority tables, and leave out work whose answer we already know.
+- **Plans.** What we will do next period, and which part of the vision
+  each moves. Take it from the top of the priority tables, and leave out
+  work whose answer we already know.
 - **Problems.** Challenges we ran into that may need help from others to
   move forward, such as access, accounts or answers from the platform
   owners. A decision not to build something is not a problem: it goes in
@@ -301,6 +302,10 @@ three parts:
   because subscribers read the published dataset. Tests and fixtures use
   placeholder values, such as FMC, PMC, NMC and Standby for status levels,
   and Command 1 and Command 2 for commands.
+- **Serve the vision.** spec.md's *Vision* says what the product is for, in
+  four parts. Every epic moves at least one of them, or says in its roadmap
+  *Value* bullet that it moves none directly and scores low for it. Only the
+  product owner and leadership change the vision.
 - **Write epics only for work we do.** Subscribers' own development teams
   build their dashboards and products on the published dataset. A problem they
   solve with their own tools gets no epic here, even when the problem is real.
@@ -361,9 +366,11 @@ Notes are three `•` points on one line, *Value*, *Confidence* and
 The epics themselves stay grouped by theme, in the order the user meets them,
 so the table is the only place the ranking lives.
 
-- **Value (1–5).** Reach and impact together: how many users it helps, how
-  often, and how much it moves them toward their goal or the mission,
-  including the risk it removes from the open assumptions it addresses.
+- **Value (1–5).** Reach and impact together, judged against spec.md's
+  *Vision*: how many users it helps, how often, and how far it moves the
+  product toward each part of the vision, including the risk it removes
+  from the open assumptions it addresses. An epic that moves no part of the
+  vision directly scores low, however useful it is to someone.
 - **Confidence (50%, 80% or 100%).** How sure we are of the Value and
   Complexity. 100% when users or the product owner have confirmed the problem
   and the platform owners the approach, 80% with indirect evidence such as
@@ -375,8 +382,8 @@ so the table is the only place the ranking lives.
 - Sort by score, highest first. Ties go to the higher value, then the lower
   complexity.
 - Each bullet is a sentence or two, and names the open assumptions and epics
-  its number depends on. The *Value* bullet names every open assumption the
-  epic addresses.
+  its number depends on. The *Value* bullet starts with the parts of the
+  vision the epic moves, and names every open assumption the epic addresses.
 - Scores are our judgement, not measurements. Rescore a row when one of its
   items is done, when an assumption it depends on closes, or when an epic it
   depends on is delivered, and re-sort. A *Problem is real* item that fails
