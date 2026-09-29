@@ -239,8 +239,12 @@ the product's data or in users' hands, start its delivery with a probe instead
 of waiting for discovery. A slice that adds a field to the published dataset
 can't be undone safely, because subscribers may build on it.
 
-When no delivery item is ready, start a probe on the highest-scoring roadmap
-epic that allows one, so that engineers learn by building rather than wait.
+Keep more ready delivery items than the team can build at once. Whenever
+there are fewer, start a probe on the highest-scoring roadmap epic that allows
+one, or start delivering the next epic whose *Before delivery* items are done,
+so that engineers learn by building rather than wait. Engineers build and test
+on the copy of the product on NIPR before promoting a slice to Warp Core
+Secret, so access to SIPR doesn't limit how much is ready.
 
 ### When an item is done
 
@@ -423,7 +427,8 @@ decision soonest, and whatever holds up delivery.
   assumption it is the assumption's Uncertainty. It is low when the epic is
   kept whatever the answer.
 - **Effort (1–5).** How long and how many people it takes to get the answer.
-  It is 5 for an item that has to wait for another epic to go live.
+  It is 5 for an item that has to wait for another epic to go live. Judge it
+  as if everyone who needs access to Warp Core Secret has it.
 - **Score.** (Stake × Doubt) ÷ Effort, to two decimal places.
 - Sort by score, highest first. Ties go to an item that blocks a delivery
   item, then the item that can delete its epic, then the higher stake, then the
@@ -438,8 +443,8 @@ build them, with the columns `Item | Epic | Kind | Covers | Blocked by`.
   have. Then slices of roadmap epics, in the order of roadmap.md's priority
   table. No item comes before one it is blocked by.
 - An item is ready when everything in its *Blocked by* is done. The team works
-  the discovery table from the top and, at the same time, the first ready
-  delivery item.
+  the discovery table from the top and, at the same time, as many ready
+  delivery items, from the top, as it can build at once.
 - Keep each row's *Blocked by* the same as its item's.
 
 ## Workflow
@@ -447,7 +452,8 @@ build them, with the columns `Item | Epic | Kind | Covers | Blocked by`.
 1. **backlog.md → spec.md → failing test → code.** If a request conflicts with
    the spec, change the spec first, with a delivery item for the change in
    the same commit. Build only what a delivery item names. Work backlog.md's discovery priority from the top and,
-   alongside it, the first ready item in its delivery order, unless the
+   alongside it, as many ready items from the top of its delivery order as
+   the team can build at once, unless the
    product owner says otherwise. Each done item rescores its epic in
    roadmap.md. Start delivering the roadmap epic at the top of roadmap.md's
    table once its *Before delivery* items are done, or sooner with a probe
