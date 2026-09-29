@@ -29,7 +29,6 @@ Score = (Stake × Doubt) ÷ Effort. Stake (1–5) is how much of the epic's valu
 |---|---|---|---|---|---|---|---|
 | Item 24 — Can the product detect and retry a failed publish? | Epic 13 — Know my report was published • Epic 14 — Get my report published even when publishing fails | Before delivery | 5 | 3 | 1 | 15.00 | • *Stake:* Epic 14 is rewritten and Epic 13 loses a state if not. Tests A14, *a failed publish can be detected and retried*. • *Doubt:* A14's uncertainty. • *Effort:* one question to the platform owners at Palantir. |
 | Item 3 — Does the time of incident have a default? | Epic 10 — Record a status change | Anytime | 4 | 3 | 1 | 12.00 | • *Stake:* Epic 10's form and test cases change if it does, and a default of the current time would hide the recording delay in the product's data, which every measure of how up to date reports are rests on. Tests A23, *the time of incident has no default*, and A51, *the time of incident is the real one*. • *Doubt:* many status changes in the product's data are recorded within a second or two of their time of incident, which a default of the current time would explain. • *Effort:* one question to the product owner, and a look at the product's own form. |
-| Item 39 — How often do units' reportables change? | Epic 23 — Report a new reportable without waiting for a release | Before delivery | 5 | 2 | 1 | 10.00 | • *Stake:* Epic 23 is deleted if reportables rarely change. • *Doubt:* the product owner says status-level changes come less than once a quarter, in batches, and take a few days, but not how often units gain or retire reportables. • *Effort:* one question to the product owner. |
 | Item 33 — How often is the identity service unreachable? | Epic 22 — Keep reporting when permissions can't be checked | Before delivery | 3 | 3 | 1 | 9.00 | • *Stake:* Epic 22 is deleted if outages are rare or its owners refuse a last-confirmed permission. • *Doubt:* only our belief. • *Effort:* one question to the identity service's owners. |
 | Item 29 — Is there one unit permission for every change? | Epic 6 — Change only the units I have permission for | Anytime | 4 | 2 | 1 | 8.00 | • *Stake:* Epic 6's permission check changes, and a user may publish status they shouldn't, if not. Tests A7, *one unit permission covers every change*. • *Doubt:* A7's uncertainty. • *Effort:* one question to the identity service's owners. |
 | Item 44 — Why are reports submitted days to months after the incident? | Epic 27 — See the drafts I left waiting • Epic 20 — Get a draft from a system's own status | Before delivery | 5 | 3 | 2 | 7.50 | • *Stake:* Epic 27 is deleted or rewritten by the answer, Epic 20 is rescored, and a cause of recording delay that no epic fixes adds one. Tests A50, *the call comes first*, A51, *the time of incident is the real one*, and A52, *late recording is local*. • *Doubt:* the product's data shows most of the wait comes before the status change is recorded, but not why, or how many reports wait longest. • *Effort:* a query of each report's times in the product's data, and questions to reporters at several units. |
@@ -38,6 +37,7 @@ Score = (Stake × Doubt) ÷ Effort. Stake (1–5) is how much of the epic's valu
 | Item 41 — Is the product team cleared for every reportable? | Epic 23 — Report a new reportable without waiting for a release • Epic 26 — Get the problems I report fixed after handoff | Before delivery | 5 | 3 | 2 | 7.50 | • *Stake:* restricted reportables cannot be kept up to date after handoff if not. Tests A30, *the product team is cleared for every reportable*. • *Doubt:* A30's uncertainty. • *Effort:* a comparison of clearances, once the team taking over is named. |
 | Item 43 — Does every part built with code have an owner after handoff? | Epic 26 — Get the problems I report fixed after handoff | Before delivery | 5 | 3 | 2 | 7.50 | • *Stake:* parts with no owner stop working after handoff, and the epics resting on them with them. Tests A36, *every part built with code has an owner after handoff*. • *Doubt:* A36's uncertainty. • *Effort:* agreement from several owners. |
 | Item 60 — What is left when submitting in one go fails? | Epic 28 — Report an incident's status changes together | Anytime | 2 | 3 | 1 | 6.00 | • *Stake:* Epic 28 gains a rule for what a failed submit in one go leaves, and a delivery item if the reporter is left stuck, but the epic stays. Tests A48, *a failed submit in one go can be retried*. • *Doubt:* A48's uncertainty: nobody knows what is left today. • *Effort:* the product team forces one failed submit on the copy of the product on NIPR. |
+| Item 62 — What does a reportable missing from the product cost? | Epic 23 — Report a new reportable without waiting for a release | Before delivery | 5 | 2 | 2 | 5.00 | • *Stake:* Epic 23 is rescored down, or dropped if the product owner no longer needs it, if no change to a reportable must reach the product sooner than an engineer could make it after handoff. • *Doubt:* changes are rare, but each command has its own status levels, so a unit moving to a new command's tactical control probably needs them in the product at once. • *Effort:* a question to the product owner, and questions to the reporters and watch officers of the units whose reportables changed most recently. |
 | Item 61 — Did commands need the reports that arrived late? | Epic 27 — See the drafts I left waiting • Epic 20 — Get a draft from a system's own status | Before delivery | 5 | 3 | 3 | 5.00 | • *Stake:* Epics 27 and 20 are worth only the late reports they remove, and are rescored down if commands didn't need those reports sooner. Tests A53, *the late reports are the ones commands need*. • *Doubt:* A53's uncertainty: a report can be late because its change mattered little, or be the one a command needed. • *Effort:* questions to watch officers at several commands, once Item 44, *Why are reports submitted days to months after the incident?*, has its list of late reports. |
 | Item 54 — Does the product team need the unit and page of each problem? | Epic 24 — Tell the team that runs the product when something is wrong | Before delivery | 2 | 2 | 1 | 4.00 | • *Stake:* Item 51, *Report a problem with the unit and page it's about*, is withdrawn if not. Tests A40, *the product team needs the unit and page of each problem*. • *Doubt:* A40's uncertainty. • *Effort:* the product team reads back the problems reported so far. |
 | Item 30 — Do reporters keep restricted reportables out of normal channels? | Epic 9 — Show each reportable only to people cleared for it | Anytime | 4 | 2 | 2 | 4.00 | • *Stake:* the product owner may drop Epic 9 if they don't. • *Doubt:* only our belief. • *Effort:* questions to reporters at units with more than one classification. |
@@ -323,54 +323,6 @@ Delivered, in spec.md. Whether the time of incident has a default, which decides
 
 ---
 
-# Epic 23 — Report a new reportable without waiting for a release
-
-In roadmap.md, not yet in delivery. How often reportables change, and whether the team taking over can add one and is cleared to.
-
----
-
-## Item 39 — How often do units' reportables change?
-
-**Epic** Epic 23 — Report a new reportable without waiting for a release · **Kind** Value · **For** unit reporter · **Tests** Problem is real · **Gate** Before delivery
-
-**We believe** units gain, retire and change reportables often enough that waiting for a release would leave some out of the product. The product owner says the command with tactical control of a unit sets which status levels its reportables allow, has changed them before, and that each change took a few days to reach the product. Such requests come less than once a quarter, usually as a batch when a unit moves to a new command's tactical control.
-
-**To find out** we ask the product owner how often units gain, retire or change a reportable.
-
-**We'll know** when it is often enough that waiting for a release would leave reportables out of the product.
-
-**If not** delete Epic 23.
-
----
-
-## Item 41 — Is the product team cleared for every reportable?
-
-**Epic** Epics 23 and 26 — Report a new reportable without waiting for a release, Get the problems I report fixed after handoff · **Kind** Feasibility · **For** unit reporter · **Tests** A30, *the product team is cleared for every reportable* · **Gate** Before delivery
-
-**We believe** the product team is cleared for every reportable's classification, so it can add and change restricted reportables.
-
-**To find out** once the team taking over is named, we compare their clearances and markings with every reportable's classification.
-
-**We'll know** when someone on the team holds the markings for every classification. Close A30 as confirmed.
-
-**If not** close A30 as disproved, and name who adds and keeps restricted reportables up to date after handoff, in Epic 26's escalation list.
-
----
-
-## Item 40 — Can the team taking over add a reportable without code?
-
-**Epic** Epic 23 — Report a new reportable without waiting for a release · **Kind** Feasibility · **For** unit reporter · **Tests** A29, *the team taking over uses only low-code tools* · **Gate** Before delivery
-
-**We believe** the team taking over the product are Warp Core users, not engineers, who hold the permissions to change its data, forms, pages and pipelines, and change it only with Warp Core's low-code tools.
-
-**To find out** before handoff, the team taking over adds a reportable to a test copy of the product with only Warp Core's low-code tools and their own permissions.
-
-**We'll know** when they add it without code or help. Close A29 as confirmed.
-
-**If not** close A29 as disproved, and give them the permissions or tools they lack before handoff (see Epic 26, *Get the problems I report fixed after handoff*).
-
----
-
 # Epic 22 — Keep reporting when permissions can't be checked
 
 In roadmap.md, not yet in delivery. Whether the identity service is unreachable often enough to matter.
@@ -495,6 +447,54 @@ In roadmap.md, not yet in delivery. Whether changes to a dataset have ever broke
 **We'll know** when it has happened.
 
 **If not** delete Epic 25.
+
+---
+
+# Epic 23 — Report a new reportable without waiting for a release
+
+In roadmap.md, not yet in delivery. Whether the team taking over is cleared for every reportable and can add one, and what a reportable missing from the product costs.
+
+---
+
+## Item 41 — Is the product team cleared for every reportable?
+
+**Epic** Epics 23 and 26 — Report a new reportable without waiting for a release, Get the problems I report fixed after handoff · **Kind** Feasibility · **For** unit reporter · **Tests** A30, *the product team is cleared for every reportable* · **Gate** Before delivery
+
+**We believe** the product team is cleared for every reportable's classification, so it can add and change restricted reportables.
+
+**To find out** once the team taking over is named, we compare their clearances and markings with every reportable's classification.
+
+**We'll know** when someone on the team holds the markings for every classification. Close A30 as confirmed.
+
+**If not** close A30 as disproved, and name who adds and keeps restricted reportables up to date after handoff, in Epic 26's escalation list.
+
+---
+
+## Item 62 — What does a reportable missing from the product cost?
+
+**Epic** Epic 23 — Report a new reportable without waiting for a release · **Kind** Value · **For** unit reporter · **Tests** Problem is real · **Gate** Before delivery
+
+**We believe** changes to units' reportables are rare, but some must reach the product when they happen, such as the status levels a new command sets when it takes tactical control of a unit. Until the product has them, the reporter reports those reportables the old way, and subscribers reading the published dataset find a reportable missing, or a status in levels the command no longer uses, and call the unit. After handoff, with no engineer on the product team, the wait could last until one is found (see A29, *the team taking over uses only low-code tools*).
+
+**To find out** before Epic 23 is delivered, we ask the product owner which changes to a unit's reportables must reach the product, and by when. We ask the reporters and watch officers of the units whose reportables changed most recently how they reported and read those reportables during the days the product lacked them.
+
+**We'll know** when some changes must reach the product sooner than an engineer could make them after handoff, or reporters reported outside the product and watch officers called the unit while it lacked them. How they reported during that wait is the baseline for 23.V1, the epic's *Outcome reached* case.
+
+**If not** rescore Epic 23 down to the changes that must reach the product, and ask the product owner whether it is still needed.
+
+---
+
+## Item 40 — Can the team taking over add a reportable without code?
+
+**Epic** Epic 23 — Report a new reportable without waiting for a release · **Kind** Feasibility · **For** unit reporter · **Tests** A29, *the team taking over uses only low-code tools* · **Gate** Before delivery
+
+**We believe** the team taking over the product are Warp Core users, not engineers, who hold the permissions to change its data, forms, pages and pipelines, and change it only with Warp Core's low-code tools.
+
+**To find out** before handoff, the team taking over adds a reportable to a test copy of the product with only Warp Core's low-code tools and their own permissions.
+
+**We'll know** when they add it without code or help. Close A29 as confirmed.
+
+**If not** close A29 as disproved, and give them the permissions or tools they lack before handoff (see Epic 26, *Get the problems I report fixed after handoff*).
 
 ---
 
