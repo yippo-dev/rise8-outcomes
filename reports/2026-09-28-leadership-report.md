@@ -21,8 +21,6 @@ This is the vision we propose, and we'd like to agree it with S9LA, our governme
 
 ### Catching faults
 
-- **Our activity dashboard proved its value.** It tracks the reports arriving from each unit and rolls them up to the command that has tactical control of it, such as CSpOC or NSDC, over rolling 1-hour and 4-hour windows, on both the SECRET and TOP SECRET networks, so we can see whether activity is normal. It caught a defect where data had stopped publishing on the TOP SECRET network, which no one at the units could have seen, and we fixed it.
-- **We get alerts when a report fails to go through.** If a unit reporter's attempt to submit or correct a status report fails, we are notified automatically. We can start fixing the fault without waiting for a reporter to tell us.
 - **We decided not to add alerts for status changes.** A reporter records a status change before writing its report. The product doesn't accept a time of incident in the future, and our monitoring can't tell that normal check apart from a real fault, so every such mistake would reach us as a false alarm. The only clean fix was to split the form into two steps: check the time first, then fill in the rest. That adds a step to every status change, entered while the unit is working an incident. We judged the extra step to cost reporters more than the alert would gain us. We'll still hear about faults there: when report submissions broke, unit operators told us through the product's "Report a problem" tool.
 
 ## Plans
