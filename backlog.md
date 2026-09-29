@@ -38,7 +38,6 @@ Score = (Stake × Doubt) ÷ Effort. Stake (1–5) is how much of the epic's valu
 | Item 43 — Does every part built with code have an owner after handoff? | Epic 26 — Get the problems I report fixed after handoff | Before delivery | 5 | 3 | 2 | 7.50 | • *Stake:* parts with no owner stop working after handoff, and the epics resting on them with them. Tests A36, *every part built with code has an owner after handoff*. • *Doubt:* A36's uncertainty. • *Effort:* agreement from several owners. |
 | Item 15 — Do any systems report their own status? | Epic 20 — Get a draft from a system's own status | Before delivery | 3 | 2 | 1 | 6.00 | • *Stake:* Epic 20 is deleted if none does. Tests A12, *no system reports its own status*. • *Doubt:* A12's uncertainty. • *Effort:* one question to the product owner. |
 | Item 16 — Can a system be connected without code? | Epic 20 — Get a draft from a system's own status | Before delivery | 3 | 3 | 2 | 4.50 | • *Stake:* Epic 20's complexity rises, and it shrinks to the systems that can be connected, if not. Tests A34, *systems can be connected without code*. • *Doubt:* A34's uncertainty. • *Effort:* a question to the platform owners for each system that Item 15, *Do any systems report their own status?*, finds. |
-| Item 59 — Can the end-to-end tests run in Warp Core Secret? | Epic 34 — Get changes to the product without waiting on manual testing | Anytime | 3 | 3 | 2 | 4.50 | • *Stake:* Epic 34 gains a delivery item that runs the tests where reporters use the product if they can, and its tests stay on NIPR only if not. Tests A45, *end-to-end tests can run in Warp Core Secret*. • *Doubt:* A45's uncertainty: nobody has tried. • *Effort:* a question to the platform owners at Palantir, and a trial run in Warp Core Secret by the one team member with access. |
 | Item 54 — Does the product team need the unit and page of each problem? | Epic 24 — Tell the team that runs the product when something is wrong | Before delivery | 2 | 2 | 1 | 4.00 | • *Stake:* Item 51, *Report a problem with the unit and page it's about*, is withdrawn if not. Tests A40, *the product team needs the unit and page of each problem*. • *Doubt:* A40's uncertainty. • *Effort:* the product team reads back the problems reported so far. |
 | Item 30 — Do reporters keep restricted reportables out of normal channels? | Epic 9 — Show each reportable only to people cleared for it | Anytime | 4 | 2 | 2 | 4.00 | • *Stake:* the product owner may drop Epic 9 if they don't. • *Doubt:* only our belief. • *Effort:* questions to reporters at units with more than one classification. |
 | Item 3 — Does the time of incident have a default? | Epic 10 — Record a status change | Anytime | 2 | 2 | 1 | 4.00 | • *Stake:* Epic 10's form and test cases change if it does. Tests A23, *the time of incident has no default*. • *Doubt:* A23's uncertainty. • *Effort:* one question to the product owner. |
@@ -48,6 +47,7 @@ Score = (Stake × Doubt) ÷ Effort. Stake (1–5) is how much of the epic's valu
 | Item 14 — How long does typing a self-reported change take? | Epic 20 — Get a draft from a system's own status | Before delivery | 3 | 3 | 3 | 3.00 | • *Stake:* Epic 20 is deleted if the time is small. • *Doubt:* only our belief. • *Effort:* timing reporters, only once Item 15, *Do any systems report their own status?*, names the systems. |
 | Item 21 — Do reporters misjudge the time since an incident? | Epic 17 — See how long a draft has been waiting | Before delivery | 2 | 3 | 2 | 3.00 | • *Stake:* Epic 17 is deleted if they don't. • *Doubt:* only our belief. • *Effort:* questions to reporters at several units. |
 | Item 45 — Why would a report be classified lower than its reportable? | Epic 29 — Warn me before I classify a report lower than its reportable | Before delivery | 2 | 3 | 2 | 3.00 | • *Stake:* Epic 29 is deleted if no report is classified lower by mistake. • *Doubt:* nobody has named a use for it. • *Effort:* a query of the product's data, and questions to its reporters and the product owner. |
+| Item 59 — Can the end-to-end tests run in Warp Core Secret? | Epic 34 — Get changes to the product without waiting on manual testing | Anytime | 3 | 3 | 3 | 3.00 | • *Stake:* Epic 34 gains a delivery item that runs the tests where reporters use the product if they can, and its tests stay on NIPR only if not. Tests A45, *end-to-end tests can run in Warp Core Secret*. • *Doubt:* A45's uncertainty: nobody has tried. • *Effort:* a small script on SIPR that opens a browser, then time carrying the tests' files and dependencies up from NIPR, because SIPR can't download them, all by the one team member with access. |
 | Item 53 — Does the product team see an in-app notification in time? | Epic 24 — Tell the team that runs the product when something is wrong | Before launch | 2 | 3 | 2 | 3.00 | • *Stake:* Epic 24 gains a notification outside the product if not, a small change. Tests A39, *the product team sees in-app notifications in time*. • *Doubt:* A39's uncertainty. • *Effort:* the feedback tool's records against the product team's own, and a question to the team taking over once it is named. |
 | Item 4 — Do false positives reach the commands? | Epic 7 — Hold a status change until it's confirmed | Anytime | 4 | 2 | 3 | 2.67 | • *Stake:* Epic 7 may drop drafts altogether if not. • *Doubt:* the product owner has described the flooding, but it hasn't been counted. • *Effort:* counting a sample period of units' records, and questions to watch officers. |
 | Item 40 — Can the team taking over add a reportable without code? | Epic 23 — Report a new reportable without waiting for a release | Before delivery | 5 | 2 | 4 | 2.50 | • *Stake:* the product falls behind the units after handoff if not. Tests A29, *the team taking over uses only low-code tools*. • *Doubt:* A29's uncertainty. • *Effort:* a test copy of the product and the team taking over, before handoff. |
@@ -515,26 +515,6 @@ In roadmap.md, not yet in delivery. Whether any system reports its own status, w
 
 ---
 
-# Epic 34 — Get changes to the product without waiting on manual testing
-
-Delivered, in spec.md. Whether the end-to-end tests, which run on NIPR, can also run in Warp Core Secret.
-
----
-
-## Item 59 — Can the end-to-end tests run in Warp Core Secret?
-
-**Epic** Epic 34 — Get changes to the product without waiting on manual testing · **Kind** Feasibility · **For** unit reporter · **Tests** A45, *end-to-end tests can run in Warp Core Secret* · **Gate** Anytime
-
-**We believe** the end-to-end tests that run on the copy of the product on NIPR can also run against the product in Warp Core Secret, where reporters use it.
-
-**To find out** we ask the platform owners at Palantir whether automated tests can drive the product in Warp Core Secret, and the one team member with access tries a run there, with placeholder data kept out of reporters' units.
-
-**We'll know** when a run checks the covered workflows in Warp Core Secret without touching real status data. Close A45 as confirmed, and add a delivery item to run the tests there.
-
-**If not** close A45 as disproved. The covered workflows stay checked only on NIPR, as Epic 34's output says, and we ask the product owner whether a change should be checked by hand in Warp Core Secret before it reaches reporters.
-
----
-
 # Epic 9 — Show each reportable only to people cleared for it
 
 Delivered, in spec.md. Whether reporters keep a restricted reportable out of their normal channels today.
@@ -756,6 +736,26 @@ In roadmap.md, not yet in delivery. Why a report would be classified lower than 
 **We'll know** when some were submitted and none was meant. The count is the baseline for 29.V1, the epic's *Outcome reached* case.
 
 **If not** delete Epic 29 if none were submitted, or if every one was meant, and put the reason in Epic 9, *Show each reportable only to people cleared for it*.
+
+---
+
+# Epic 34 — Get changes to the product without waiting on manual testing
+
+Delivered, in spec.md. Whether the end-to-end tests, which run on NIPR, can also run in Warp Core Secret.
+
+---
+
+## Item 59 — Can the end-to-end tests run in Warp Core Secret?
+
+**Epic** Epic 34 — Get changes to the product without waiting on manual testing · **Kind** Feasibility · **For** unit reporter · **Tests** A45, *end-to-end tests can run in Warp Core Secret* · **Gate** Anytime
+
+**We believe** the end-to-end tests that run on the copy of the product on NIPR can also run against the product in Warp Core Secret, where reporters use it.
+
+**To find out** the product team tries it on SIPR. First a small script checks whether a browser can be opened there to drive the product. If it can, we carry the tests' files and dependencies up from NIPR, because SIPR can't download them as NIPR can, and try a run in Warp Core Secret, with placeholder data kept out of reporters' units.
+
+**We'll know** when a run checks the covered workflows in Warp Core Secret without touching real status data. Close A45 as confirmed, and add a delivery item to run the tests there.
+
+**If not** close A45 as disproved, whether the script can't open a browser or the dependencies can't be brought up. The covered workflows stay checked only on NIPR, as Epic 34's output says, and we ask the product owner whether a change should be checked by hand in Warp Core Secret before it reaches reporters.
 
 ---
 
