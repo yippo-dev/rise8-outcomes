@@ -284,19 +284,21 @@ archive/done-items.md, with the columns `Item | Date done | Result`, most
 recent first. An item withdrawn because it can no longer be done, or its epic
 was deleted, moves there too, and its result says why.
 
-## Jira formatting
+## Preview formatting
 
-The user pastes one epic or item at a time into a Jira Cloud text field. Keep
-to the markdown that Jira's editor converts on paste:
+The user copies one epic or item at a time from VS Code's markdown preview
+into other tools, such as a Jira Cloud text field. Keep to the markdown that
+survives the copy:
 
 - `#`, `##` and `###` headings, `**bold**`, `*italic*`, `` `code` ``, bullet and
   numbered lists, `---` rules, simple pipe tables, and fenced code blocks
   for a script someone must copy exactly, such as one run on a SIPR machine.
-- Don't use HTML, checkboxes (`- [ ]`), nested lists, footnotes, or pipes
-  inside table cells.
+- Don't use HTML other than `<br>` in a table cell, checkboxes (`- [ ]`),
+  nested lists, footnotes, or pipes inside table cells.
 - Keep every table row on one line. A line break ends the row, so the table
   breaks in the markdown preview. To list several points in one cell, start
-  each with `•` on the same line.
+  each with `•` and put `<br>` before every point but the first, so each
+  shows on its own line in the preview.
 - Each epic or item must read on its own, starting from its `##` heading. It
   may point at another one ("see Epic 7, *Hold a status change until it's
   confirmed*") but never depends on text outside it.
@@ -407,8 +409,9 @@ Date closed | Disposition`. The file's header defines each column.
 
 roadmap.md opens with a `## Priority` table that ranks every roadmap epic,
 with the columns `Epic | Value | Confidence | Complexity | Score | Notes`.
-Notes are three `•` points on one line, *Value*, *Confidence* and
-*Complexity*, that justify the row's numbers.
+Notes are three `•` points, *Value*, *Confidence* and *Complexity*, each on
+its own line of the cell (see *Preview formatting*), that justify the row's
+numbers.
 The epics themselves stay grouped by theme, in the order the user meets them,
 so the table is the only place the ranking lives.
 
@@ -441,8 +444,9 @@ backlog.md opens with one `## Priority` table. It is the only place the order
 is decided, and the items below it follow it. It ranks every open item,
 discovery, delivery and probe together, with the columns
 `Item | Epic | Kind | Gate | Blocked by | Stake | Odds | Effort | Score | Notes`.
-*Gate* is `—` for a delivery item or probe. Notes are three `•` points on one
-line, *Stake*, *Odds* and *Effort*, that justify the row's numbers. The point
+*Gate* is `—` for a delivery item or probe. Notes are three `•` points,
+*Stake*, *Odds* and *Effort*, each on its own line of the cell, that justify
+the row's numbers. The point
 is to put slices in users' hands soonest and learn from what they do, to
 unblock other work, and to ask first only what a slice can't answer.
 
