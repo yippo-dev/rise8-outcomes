@@ -12,7 +12,7 @@ products. The epics in spec.md come first. Code follows them.
 |---|---|
 | [spec.md](spec.md) | the vision, users, glossary, and the delivered epics with their test cases: the product as it is, plus any change a delivery item is building. Read it first |
 | [roadmap.md](roadmap.md) | epics not yet delivered, including those being delivered, in the same format, ranked by score. Untested until their delivery starts |
-| [backlog.md](backlog.md) | open items in one list, in priority order: the discovery that settles whether an epic's problem is real, whether it can be built and what it must do, and the delivery stories that build roadmap epics or change delivered ones |
+| [backlog.md](backlog.md) | open items in one list, in priority order: the discovery that settles whether an epic's problem is real, whether it can be built and what it must do, the delivery stories that build roadmap epics or change delivered ones, and upkeep that changes how the product is built but not what it does |
 | [assumptions.md](assumptions.md) | the open assumptions and risks that items or epics' validation cases test, scored by priority |
 | archive/ | what is finished, so the working files don't keep growing: [done-items.md](archive/done-items.md) for done and withdrawn items, [closed-assumptions.md](archive/closed-assumptions.md) for closed assumptions, archive/reports/ for leadership reports once sent |
 | reports/ | leadership reports not yet sent, one file per reporting period (see *Leadership reports*) |
@@ -198,6 +198,14 @@ Kinds:
   line adds **Tests**, and after *Test cases* it has *We believe*, *To find out*,
   *We'll know* and *If not*, as a discovery item does, before *Done when*. *To find out* names what
   the running product records, and one of the epic's test cases asserts it.
+- **Upkeep.** A slice that changes how the product is built but not what it
+  does, such as making its code simpler to change. It needs no change to
+  the spec, but it is tracked here so the work is ranked with the rest. Its
+  **Epic** names the delivered epics whose parts it changes, and **Covers**
+  says it adds no case and that their test cases still pass, unchanged. Its
+  *Test cases* has no rows of its own, and its *We ship* never adds or
+  removes a behaviour: one it finds it needs goes into its epic first, with
+  a delivery item.
 
 Every test case of a roadmap epic in delivery is covered by exactly one
 delivery item or probe. A test case that runs "one case each" may be split
@@ -455,7 +463,8 @@ unblock other work, and to ask first only what a slice can't answer.
   size when what it learns can change the rest. For a delivery item, 1, 2 or
   3 for its epic's Confidence of 50%, 80% or 100%. A change to a delivered
   epic is judged by how sure the product owner or users are that it is
-  needed.
+  needed, and an upkeep item by how sure the product team is that the part
+  slows or breaks changes, from its records of faults and slow changes.
 - **Effort (1–5).** How long and how many people it takes to get the answer,
   or to build and verify the slice. It is 5 for an item that has to wait for
   another epic to go live. Judge it as if everyone who needs access to Warp

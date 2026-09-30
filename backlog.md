@@ -22,6 +22,7 @@ Delivery items are the stories an engineer builds, one slice each: part of a roa
 
 - **Delivery.** A slice we build because the epic is being delivered, or a change to a delivered epic.
 - **Probe.** A slice we ship because building it answers a question more cheaply or safely than discovery could. It says what it tests, and how the running product shows the answer.
+- **Upkeep.** A slice that changes how the product is built but not what it does, such as making its code simpler to change. It names the delivered epics whose parts it changes, adds no test case, and is done when their test cases still pass, unchanged.
 
 ## Priority
 
@@ -37,7 +38,6 @@ Highest score first. Ties go to a delivery item or probe, then an item that bloc
 | Item 3 — Does the time of incident have a default? | Epic 10 — Record a status change | Requirement | Anytime | nothing | 2 | 3 | 1 | 6.00 | • *Stake:* Epic 10 is delivered, so the answer changes only its form and test cases, but a default of the current time would hide the recording delay in the product's data, which every measure of how up to date reports are rests on. Tests A23, *the time of incident has no default*, and A51, *the time of incident is the real one*. • *Odds:* many status changes in the product's data are recorded within a second or two of their time of incident, which a default of the current time would explain. • *Effort:* one question to the product owner, and a look at the product's own form. |
 | Item 72 — Send a problem whatever groups I hold | Epic 24 — Tell the team that runs the product when something is wrong | Probe | — | nothing | 3 | 3 | 2 | 4.50 | • *Stake:* problems from a refused reporter never reach the product team, including faults in recording a status change (see Epic 30, *Get a failed submission fixed without reporting it*), and Item 51 changes the same form. Tests A54, *every reporter can send a problem*. • *Odds:* A54's uncertainty: it already refuses one signed-in user. • *Effort:* finding the Group parameter's cause in Warp Core and fixing it with low-code tools, unless the cause is in the shared identity service. |
 | Item 74 — See when my report was published | Epic 13 — Know my report was published | Probe | — | nothing | 3 | 3 | 2 | 4.50 | • *Stake:* the whole of Epic 13, which is deleted if reporters neither called to check nor submitted twice before it went live. Tests Problem is real. • *Odds:* only our belief that reporters check. • *Effort:* a state read back from the published dataset, built with low-code tools, and counts of duplicate reports before and after it goes live. |
-| Item 76 — How often would a feature flag have kept a bad change from every reporter? | Epic 35 — Keep reporting when a behind-the-scenes change goes wrong | Value | Before delivery | nothing | 3 | 3 | 2 | 4.50 | • *Stake:* Epic 35 is rescored down, or dropped if the product owner no longer needs it, if no release has gone wrong for every reporter and few planned changes could go behind a flag. Its complexity is 3, and its first slice is a pilot leadership must fund, so it is asked first. It is the one question Epic 35 asks before its delivery starts. • *Odds:* only our belief: the faults we know of, such as the summer 2026 update to the shared identity service, were not releases of the product, and a flag would not have contained them. • *Effort:* reading the product team's post-incident reports and release records, and going through the roadmap and backlog for planned behind-the-scenes changes. |
 | Item 65 — Find the Warp Core resource behind anything on a unit page | Epic 26 — Get the problems I report fixed after handoff | Delivery | — | nothing | 3 | 2 | 2 | 3.00 | • *Stake:* the map every fix after handoff starts from, and Item 66, *Find the fix for a reported problem from its notification*, points at it. • *Odds:* Epic 26's confidence is 80%. • *Effort:* one entry per thing on a unit page, written with Warp Core's own tools. |
 | Item 63 — See my stale drafts above the list | Epic 27 — See the drafts I left waiting | Probe | — | nothing | 2 | 3 | 2 | 3.00 | • *Stake:* the whole of Epic 27, which is deleted if few drafts were stale before it went live. Tests Problem is real. • *Odds:* only our belief that drafts wait because they are buried. • *Effort:* a small view built with low-code tools, and counts from the product's data before and after it goes live. |
 | Item 64 — Be warned before I classify a report lower than its reportable | Epic 29 — Warn me before I classify a report lower than its reportable | Probe | — | nothing | 2 | 3 | 2 | 3.00 | • *Stake:* the whole of Epic 29, which is deleted if no report was classified lower by mistake. Tests Problem is real. • *Odds:* nobody knows why a report would be classified lower on purpose. • *Effort:* a warning on the draft built with low-code tools, and counts from the published dataset before and after it goes live. |
@@ -48,6 +48,7 @@ Highest score first. Ties go to a delivery item or probe, then an item that bloc
 | Item 66 — Find the fix for a reported problem from its notification | Epic 26 — Get the problems I report fixed after handoff | Delivery | — | Item 65 | 4 | 2 | 3 | 2.67 | • *Stake:* the triage guide and escalation list are most of what lets the team taking over fix problems without Rise8. • *Odds:* Epic 26's confidence is 80%. • *Effort:* an entry for each kind of problem reported so far, an escalation list, and a link from each notification. |
 | Item 52 — See what became of each problem I reported | Epic 24 — Tell the team that runs the product when something is wrong | Probe | — | nothing | 2 | 2 | 2 | 2.00 | • *Stake:* the reporter's list is cut from Epic 24 if reporters don't open it, and Items 68 and 69 build on each problem's state. Tests A41, *reporters need to see what became of a problem*. • *Odds:* A41's uncertainty. • *Effort:* a state on each problem and a list for its reporter, built with low-code tools, and a count of follow-up questions from the product team's records. |
 | Item 68 — Get each problem fixed with Rise8 during the handover period | Epic 26 — Get the problems I report fixed after handoff | Delivery | — | Item 52, Item 66 | 3 | 2 | 2 | 3.00 | • *Stake:* the handover period is how the team taking over learns each kind of fix, and 26.V1 to 26.V3 count what it records. • *Odds:* Epic 26's confidence is 80%. • *Effort:* two fields on each fix, a reopen action, and guide entries added as fixes are made. |
+| Item 77 — Get fixes sooner from code that is simpler to change | Delivered epics whose parts it changes | Upkeep | — | nothing | 3 | 2 | 3 | 2.00 | • *Stake:* every later change to the parts built with code, before and after handoff, reaches reporters sooner and breaks less if they are simpler, and whoever keeps them after handoff has less to learn (see A36, *every part built with code has an owner after handoff*). • *Odds:* the product team is sure its code is more complex than it needs to be, but hasn't measured how much that slows or breaks changes. • *Effort:* one part at a time, each checked against the full suite and the end-to-end tests. |
 | Item 51 — Report a problem with the unit and page it's about | Epic 24 — Tell the team that runs the product when something is wrong | Probe | — | Item 72 | 1 | 2 | 1 | 2.00 | • *Stake:* the unit and page save the product team a question, a small part of Epic 24, and are taken off again if it doesn't use them. Tests A40, *the product team needs the unit and page of each problem*. • *Odds:* A40's uncertainty. • *Effort:* two fields the product fills in from where the form was opened, and a count of the problems the product team had to ask about. |
 | Item 62 — What does a reportable missing from the product cost? | Epic 23 — Report a new reportable without waiting for a release | Value | Before delivery | nothing | 2 | 2 | 2 | 2.00 | • *Stake:* Epic 23 is rescored down, or dropped if the product owner no longer needs it, if no change to a reportable must reach the product sooner than an engineer could make it after handoff. Its complexity is 2, so little build is at risk, but moving reportables into data can't easily be undone, so it is asked first. • *Odds:* changes are rare, but each command has its own status levels, so a unit moving to a new command's tactical control probably needs them in the product at once. • *Effort:* a question to the product owner, and questions to the reporters and watch officers of the units whose reportables changed most recently. |
 | Item 69 — Get a missing reportable added from the triage guide after handoff | Epic 26 — Get the problems I report fixed after handoff | Delivery | — | Item 52, Item 66, Item 62 | 2 | 2 | 1 | 4.00 | • *Stake:* one kind of problem, a missing reportable, though it is the one the feedback tool's problems use as their example. • *Odds:* Epic 26's confidence is 80%. • *Effort:* one guide entry pointing at Epic 23's form, once that form is built. |
@@ -226,20 +227,6 @@ Copied from Epic 13. The epic owns them, so a change is made there first.
 - An automated test for each case above, citing its ID, fails against a stub and passes against the product.
 - In the running product, a submitted report shows "Publishing", then "Published" with its time.
 - The baselines are counted before it goes live.
-
----
-
-## Item 76 — How often would a feature flag have kept a bad change from every reporter?
-
-**Epic** Epic 35 — Keep reporting when a behind-the-scenes change goes wrong · **Kind** Value · **For** unit reporter · **Tests** Problem is real · **Gate** Before delivery · **Blocked by** nothing
-
-**We believe** behind-the-scenes changes to the product have gone wrong after release often enough, reaching every reporter each time and taking hours to fix with a new release, that a feature flag would have spared most reporters. We also believe enough of the changes we plan are behind the scenes, and make no change to shared data or infrastructure that can't be undone, for a flag to cover them. Item 75, *Can a feature flag hold a behind-the-scenes change to chosen users?*, showed on recording a status change that a flag's group decides who gets a change, but not how often that would have mattered.
-
-**To find out** before Epic 35's delivery starts, and before leadership decides whether to fund a limited pilot, the product team reads its post-incident reports and release records since the product went live. For each release that broke something reporters use, it notes how many users it reached and how long it took from the first problem to the fix. It then goes through the planned changes in the roadmap and backlog, and lists which could go behind a flag, and which could not because they change shared data or infrastructure for everyone, and why.
-
-**We'll know** when at least one release went wrong for every reporter, or the list shows planned changes a flag could cover. The users each bad release reached, and the time to fix it, are the baseline for 35.V1, the epic's *Outcome reached* case, and the list rescores Epic 35's value.
-
-**If not** rescore Epic 35 down, and ask the product owner whether it is still needed before leadership is asked to fund a pilot.
 
 ---
 
@@ -588,6 +575,28 @@ Copied from Epic 26. The epic owns them, so a change is made there first.
 **Done when**
 - An automated test for each case above, citing its ID, fails against a stub and passes against the product.
 - In the running product, a problem marked fixed shows when and whether the product team could have fixed it alone, and a problem whose fix is undone shows as open again to its reporter.
+
+---
+
+## Item 77 — Get fixes sooner from code that is simpler to change
+
+**Epic** the delivered epics whose parts it changes, which the product team names as it takes each part · **Kind** Upkeep · **For** unit reporter · **Covers** no new case: every test case of the epics whose parts it changes still passes, unchanged · **Blocked by** nothing
+
+**As a** unit reporter, **I want** the product's code to be simpler to change, **so that** fixes and new features reach me sooner and break my reporting less often.
+
+**Context** In 2026 a release of notifications to watch officers stopped the reporters in its group from reporting for 7 days, because nobody knew it had broken submitting. Since then the product team has added failure notifications (see Epic 30, *Get a failed submission fixed without reporting it*), end-to-end tests (see Epic 34, *Get changes to the product without waiting on manual testing*) and automated tests, and has begun making the code less complex. Code that is hard to follow is slower to change safely, and after handoff the parts built with code are kept by whoever owns them (see A36, *every part built with code has an owner after handoff*). This item tracks that work. It changes how the product is built, not what it does.
+
+**We ship**
+- The parts built with code that the product team judges hardest to change safely, made simpler one part at a time, with no change to what any user sees, records, is refused or is notified of.
+- Each part in its own commit, which names the part and the epics whose test cases it re-ran.
+
+**Out of scope**
+- Any change to what the product does. A change the product team finds it needs goes into its epic first, with a delivery item.
+- The parts built with Warp Core's low-code tools, which the team taking over keeps.
+
+**Test cases** None of its own. Every test case of the epics whose parts it changes passes, unchanged, before and after each part.
+
+**Done when** each part the product team named is simpler, the full suite and the end-to-end tests pass unchanged on the copy of the product on NIPR and after promotion to Warp Core Secret, and no problem from the feedback tool or failure notification traces back to the change.
 
 ---
 

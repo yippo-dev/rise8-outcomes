@@ -100,7 +100,7 @@ Each epic has these parts:
 ### Validation
 
 - **Validation case.** One row of an epic's validation signal: what we measure, how and when, the result that confirms a signal or an assumption, and what we do if it doesn't. Test cases check the output on fixtures before launch. Validation cases check with real data and real users whether the epic was worth building.
-- **Backlog item.** One piece of work in backlog.md. A discovery item settles whether an epic's problem is real, whether it can be built, or what it must do, and its result rescores the epic, closes an assumption, or gives a validation case its baseline. A delivery item builds one slice of a roadmap epic, or a change to a delivered one. A probe is a delivery item built to answer a discovery question.
+- **Backlog item.** One piece of work in backlog.md. A discovery item settles whether an epic's problem is real, whether it can be built, or what it must do, and its result rescores the epic, closes an assumption, or gives a validation case its baseline. A delivery item builds one slice of a roadmap epic, or a change to a delivered one. A probe is a delivery item built to answer a discovery question. An upkeep item changes how the product is built, such as making its code simpler, but not what it does.
 - **Baseline.** A validation case's measure before the epic ships, taken by a backlog item from today's reporting or from the product's data, that its result after launch is compared with.
 - **Sample period.** The period over which a validation case counts. The product owner sets it.
 
@@ -613,7 +613,7 @@ A fault that stops reports reaching a network is fixed before watch officers act
 
 Tested by discovery items: none. Epic 31 was in use before its problem was measured, so 31.V1 measures directly, without a baseline.
 
-31.V1 confirmed once: the Warp Core Top Secret dashboard showed that data had stopped publishing there, and the product team fixed it. The only command reading the published dataset there neither needed it nor looked at it while it was down.
+31.V1 confirmed once: the Warp Core Top Secret dashboard showed that data had stopped publishing there, because a hidden character in a report could not cross the diode. It was down for 2 months, until the product team filtered the character out. The only command reading the published dataset there neither needed it nor looked at it while it was down.
 
 **Test cases**
 
