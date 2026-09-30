@@ -322,18 +322,19 @@ can be read against it, then has three parts:
 - **Plans.** What we will do next period, and which part of the vision
   each moves. Take it from the top of the priority tables, and leave out
   work whose answer we already know. Keep work in progress low: commit to
-  a few things, and add a new one only when a plan or problem already
+  a few things, and add a new one only when a plan or help already
   listed is done. A plan that carries over is normal, but one that keeps
   carrying over gets rescored, since a long pull may mean our numbers were
   wrong: its epic's Value, Confidence and Complexity, its item's Stake,
   Odds and Effort, and the Severity and Uncertainty of the assumptions it
   tests.
-- **Problems.** Challenges we ran into that may need help from others to
-  move forward, such as access, accounts or answers from the platform
-  owners. A decision not to build something is not a problem: it goes in
-  Progress, and any risk it leaves is an assumption. Work we haven't
-  started, or a risk we are only measuring, is not a problem either. If
-  there are none, say so.
+- **Helps.** What we need from others to move forward, each written as
+  the ask: a decision only S9LA's leadership can make, such as agreeing
+  the vision or setting how up to date the data must be, or help with
+  access, accounts or answers from the platform owners. A decision not to
+  build something is not a help: it goes in Progress, and any risk it
+  leaves is an assumption. Work we haven't started, or a risk we are only
+  measuring, is not a help either. If we need nothing, say so.
 
 ## Writing rules
 
