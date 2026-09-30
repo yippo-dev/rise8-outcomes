@@ -349,7 +349,7 @@ can be read against it, then has three parts:
   and Command 1 and Command 2 for commands.
 - **Serve the vision.** spec.md's *Vision* says what the product is for, in
   four parts. Every epic moves at least one of them, or says in its roadmap
-  *Value* bullet that it moves none directly and scores low for it. Only the
+  *Why this value* that it moves none directly and scores low for it. Only the
   product owner and leadership change the vision. Until the customer has
   agreed it, it is marked as proposed in spec.md and in every report.
 - **Write epics only for work we do.** Subscribers' own development teams
@@ -408,10 +408,9 @@ Date closed | Disposition`. The file's header defines each column.
 ## Roadmap priority format
 
 roadmap.md opens with a `## Priority` table that ranks every roadmap epic,
-with the columns `Epic | Value | Confidence | Complexity | Score | Notes`.
-Notes are three `•` points, *Value*, *Confidence* and *Complexity*, each on
-its own line of the cell (see *Preview formatting*), that justify the row's
-numbers.
+with the columns `Epic | Value | Why this value | Confidence | Why this
+confidence | Complexity | Why this complexity | Score`. Each *Why* column
+justifies the number to its left.
 The epics themselves stay grouped by theme, in the order the user meets them,
 so the table is the only place the ranking lives.
 
@@ -430,8 +429,8 @@ so the table is the only place the ranking lives.
 - **Score.** (Value × Confidence) ÷ Complexity, to two decimal places.
 - Sort by score, highest first. Ties go to the higher value, then the lower
   complexity.
-- Each bullet is a sentence or two, and names the open assumptions and epics
-  its number depends on. The *Value* bullet starts with the parts of the
+- Each *Why* is a sentence or two, and names the open assumptions and epics
+  its number depends on. *Why this value* starts with the parts of the
   vision the epic moves, and names every open assumption the epic addresses.
 - Scores are our judgement, not measurements. Rescore a row when one of its
   items is done, when an assumption it depends on closes, or when an epic it
@@ -443,10 +442,9 @@ so the table is the only place the ranking lives.
 backlog.md opens with one `## Priority` table. It is the only place the order
 is decided, and the items below it follow it. It ranks every open item,
 discovery, delivery and probe together, with the columns
-`Item | Epic | Kind | Gate | Blocked by | Stake | Odds | Effort | Score | Notes`.
-*Gate* is `—` for a delivery item or probe. Notes are three `•` points,
-*Stake*, *Odds* and *Effort*, each on its own line of the cell, that justify
-the row's numbers. The point
+`Item | Epic | Kind | Gate | Blocked by | Stake | Why this stake | Odds | Why
+these odds | Effort | Why this effort | Score`. *Gate* is `—` for a delivery
+item or probe. Each *Why* column justifies the number to its left. The point
 is to put slices in users' hands soonest and learn from what they do, to
 unblock other work, and to ask first only what a slice can't answer.
 
