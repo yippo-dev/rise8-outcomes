@@ -46,9 +46,9 @@ Highest score first. Ties go to a delivery item or probe, then an item that bloc
 | Item 59 — Can the end-to-end tests run in Warp Core Secret? | Epic 34 — Get changes to the product without waiting on manual testing | Feasibility | Anytime | nothing | 2 | 3 | 2 | 3.00 | • *Stake:* Epic 34 is delivered, and gains a delivery item that runs the tests where reporters use the product if they can. Tests A45, *end-to-end tests can run in Warp Core Secret*. • *Odds:* A45's uncertainty: nobody has tried. • *Effort:* a small script on SIPR that opens a browser, then time carrying the tests' files and dependencies up from NIPR, because SIPR can't download them. |
 | Item 60 — What is left when submitting in one go fails? | Epic 28 — Report an incident's status changes together | Feasibility | Anytime | nothing | 1 | 3 | 1 | 3.00 | • *Stake:* Epic 28 is delivered, and gains a rule for what a failed submit in one go leaves, and a delivery item if the reporter is left stuck. Tests A48, *a failed submit in one go can be retried*. • *Odds:* A48's uncertainty: nobody knows what is left today. • *Effort:* the product team forces one failed submit on the copy of the product on NIPR. |
 | Item 66 — Find the fix for a reported problem from its notification | Epic 26 — Get the problems I report fixed after handoff | Delivery | — | Item 65 | 4 | 2 | 3 | 2.67 | • *Stake:* the triage guide and escalation list are most of what lets the team taking over fix problems without Rise8. • *Odds:* Epic 26's confidence is 80%. • *Effort:* an entry for each kind of problem reported so far, an escalation list, and a link from each notification. |
+| Item 77 — Get changes to reporting sooner, from one path through each workflow | Epic 10 — Record a status change • Epic 7 — Hold a status change until it's confirmed • Epic 1 — Report once, reach every subscriber • Epic 8 — Correct a report I got wrong • Epic 28 — Report an incident's status changes together • Epic 6 — Change only the units I have permission for • Epic 9 — Show each reportable only to people cleared for it • Epic 30 — Get a failed submission fixed without reporting it | Upkeep | — | nothing | 4 | 2 | 3 | 2.67 | • *Stake:* recording a status change, submitting a report and correcting one are the workflows every report passes through, so every later change to them reaches reporters sooner and is less likely to stop them reporting, and whoever keeps the code after handoff has one path to learn for each instead of several (see A36, *every part built with code has an owner after handoff*). • *Odds:* the product team counts 7 branches choosing a path through the three workflows, and one release in 2026 stopped reporting for 7 days, but it hasn't measured how much the branching slows a change. • *Effort:* three workflows, one at a time, each checked against the full suite and the end-to-end tests. |
 | Item 52 — See what became of each problem I reported | Epic 24 — Tell the team that runs the product when something is wrong | Probe | — | nothing | 2 | 2 | 2 | 2.00 | • *Stake:* the reporter's list is cut from Epic 24 if reporters don't open it, and Items 68 and 69 build on each problem's state. Tests A41, *reporters need to see what became of a problem*. • *Odds:* A41's uncertainty. • *Effort:* a state on each problem and a list for its reporter, built with low-code tools, and a count of follow-up questions from the product team's records. |
 | Item 68 — Get each problem fixed with Rise8 during the handover period | Epic 26 — Get the problems I report fixed after handoff | Delivery | — | Item 52, Item 66 | 3 | 2 | 2 | 3.00 | • *Stake:* the handover period is how the team taking over learns each kind of fix, and 26.V1 to 26.V3 count what it records. • *Odds:* Epic 26's confidence is 80%. • *Effort:* two fields on each fix, a reopen action, and guide entries added as fixes are made. |
-| Item 77 — Get fixes sooner from code that is simpler to change | Delivered epics whose parts it changes | Upkeep | — | nothing | 3 | 2 | 3 | 2.00 | • *Stake:* every later change to the parts built with code, before and after handoff, reaches reporters sooner and breaks less if they are simpler, and whoever keeps them after handoff has less to learn (see A36, *every part built with code has an owner after handoff*). • *Odds:* the product team is sure its code is more complex than it needs to be, but hasn't measured how much that slows or breaks changes. • *Effort:* one part at a time, each checked against the full suite and the end-to-end tests. |
 | Item 51 — Report a problem with the unit and page it's about | Epic 24 — Tell the team that runs the product when something is wrong | Probe | — | Item 72 | 1 | 2 | 1 | 2.00 | • *Stake:* the unit and page save the product team a question, a small part of Epic 24, and are taken off again if it doesn't use them. Tests A40, *the product team needs the unit and page of each problem*. • *Odds:* A40's uncertainty. • *Effort:* two fields the product fills in from where the form was opened, and a count of the problems the product team had to ask about. |
 | Item 62 — What does a reportable missing from the product cost? | Epic 23 — Report a new reportable without waiting for a release | Value | Before delivery | nothing | 2 | 2 | 2 | 2.00 | • *Stake:* Epic 23 is rescored down, or dropped if the product owner no longer needs it, if no change to a reportable must reach the product sooner than an engineer could make it after handoff. Its complexity is 2, so little build is at risk, but moving reportables into data can't easily be undone, so it is asked first. • *Odds:* changes are rare, but each command has its own status levels, so a unit moving to a new command's tactical control probably needs them in the product at once. • *Effort:* a question to the product owner, and questions to the reporters and watch officers of the units whose reportables changed most recently. |
 | Item 69 — Get a missing reportable added from the triage guide after handoff | Epic 26 — Get the problems I report fixed after handoff | Delivery | — | Item 52, Item 66, Item 62 | 2 | 2 | 1 | 4.00 | • *Stake:* one kind of problem, a missing reportable, though it is the one the feedback tool's problems use as their example. • *Odds:* Epic 26's confidence is 80%. • *Effort:* one guide entry pointing at Epic 23's form, once that form is built. |
@@ -496,6 +496,49 @@ Copied from Epic 26. The epic owns them, so a change is made there first.
 
 ---
 
+## Item 77 — Get changes to reporting sooner, from one path through each workflow
+
+**Epic** Epic 10 — Record a status change • Epic 7 — Hold a status change until it's confirmed • Epic 1 — Report once, reach every subscriber • Epic 8 — Correct a report I got wrong • Epic 28 — Report an incident's status changes together • Epic 6 — Change only the units I have permission for • Epic 9 — Show each reportable only to people cleared for it • Epic 30 — Get a failed submission fixed without reporting it · **Kind** Upkeep · **For** unit reporter · **Covers** no new case: every test case of Epics 10, 7, 1, 8, 28, 6, 9 and 30 still passes, unchanged · **Blocked by** nothing
+
+**As a** unit reporter, **I want** recording a status change, submitting a report and correcting one each to run through one path in the product's code, whatever the reportable, however I submit and whatever I'm allowed to change and see, **so that** fixes and new features reach me sooner and a release doesn't stop me reporting.
+
+**Context**
+The code behind the three reporting workflows chooses a path by the kind of reportable, how the report is submitted (one draft, several drafts at once, or several status changes recorded and submitted in one go, see Epic 28), the user's unit permission (see Epic 6) and the classifications the user is allowed to see (see Epic 9). The product team counts 7 conditional branches that choose a path through them: 5 in recording a status change, 1 in submitting a report and 1 in correcting one. Each path has to be changed and tested on its own, so a change to a workflow is slow to make and can break a combination of reportable, submission and user that nobody tried. In 2026 a release of notifications to watch officers stopped the reporters in its group from reporting for 7 days, because nobody knew it had broken submitting (see Item 76, *How often would a feature flag have kept a bad change from every reporter?*, in [archive/done-items.md](archive/done-items.md)). The failure notifications of Epic 30 and the end-to-end tests of Epic 34, *Get changes to the product without waiting on manual testing*, now catch such a fault sooner. This item makes one less likely, by leaving one path in each workflow. It changes how the product is built, not what it does. Releasing a change to a few users first is Epic 35, *Keep reporting when a behind-the-scenes change goes wrong*, on the roadmap. After handoff, the code is kept by whoever owns it (see A36, *every part built with code has an owner after handoff*). The risk of releasing the change is in the product team's [deployment risk note](https://docs.google.com/document/d/1iqSGJOPpmU6HqlTgnhJByvouWUGkqevA-jtodqRIbBE/edit?tab=t.0), and its outcome is tracked in [Rise8's outcome record](https://str8line.shipit.rise8.us/outcomes?outcome=976).
+
+**We ship**
+- One path in the code for each of the three workflows, recording a status change, submitting a report and correcting one, with one conditional branch that chooses a path in each: 3 in all, instead of 7.
+- Every reportable, OPSCAP or SYSCAP, goes through the same path. Recording several status changes, submitting several drafts at once, and recording and submitting in one go use the same paths as recording and submitting one, not paths of their own.
+- On each path, the unit permission check (see Epic 6) and the classification each status change takes from its reportable (see Epic 9) are applied once, the same way for every reportable and way of submitting. What is refused, the record of who made each change and when, and the notification of a failed submission (see Epic 30) are as today.
+- No change to what any user sees, records, is refused or is notified of, and no field of the private or published dataset changes.
+- It stays in the code where the three workflows are built today, and adds no other part built with code, so the team taking over has no more to keep.
+- Each workflow in its own commit, which names the workflow and the epics whose test cases it re-ran.
+
+**Out of scope**
+- Any change to what the product does. A behaviour the product team finds it needs goes into its epic first, with a delivery item.
+- Submitting several units' reports in one go: nothing, because every change to a unit's data is made on its unit page and scoped to that unit (see *Unit page* in the spec.md glossary). If the product team finds the code already allows it, it goes into Epic 28 first, with a delivery item.
+- Managing a group's membership: the shared identity service's own tools. The product checks only unit permission, so a user who also manages a group's membership records and submits as any user with unit permission does.
+- The other parts built with code, such as the activity dashboards of Epic 31, *Keep reports reaching my command's network*, and the parts built with Warp Core's low-code tools.
+- Releasing each workflow's new path to a few users first: Epic 35.
+
+**Test cases**
+None of its own. These cases guard each path, and pass unchanged before and after each workflow's commit, with the rest of their epics' cases.
+
+| Path | Guarded by |
+|---|---|
+| Recording a status change | • 10.1, *recorded with its reportable's classification, and a draft made* • 10.2, *refused with a time of incident in the future* • 10.4, *only the statuses the reportable allows* • 7.1, *a draft holds the change, and nothing is published* • 28.1, *several reportables recorded at once, each with its own classification* • 28.3, *several refused with a time of incident in the future* • 28.8, *several recorded and submitted in one go* • 28.10, *in one go refused with a time of incident in the future* |
+| Submitting a report | • 1.1, *published once with its status change and report fields* • 1.3, *blocked when a required report field is missing* • 1.4, *only the draft submitted is published* • 1.7, *published at FMC without an ETRO* • 28.2, *several drafts submitted at once, each published on its own* • 28.7, *several blocked when the status reason is empty* • 28.9, *in one go blocked when the status reason is empty* • 9.2, *hidden from a user not allowed to see its reportable's classification* • 9.3, *report fields shown without the status change to a user allowed only the report's classification* • 30.1, *the product team notified of a failed submission, however it is submitted* |
+| Correcting a report | • 8.1, *a correction publishes a new version and keeps the earlier one* • 8.2, *blocked when a required report field is cleared* • 8.7, *the reportable, status and time of incident cannot be edited* |
+| Every path | • 6.1, *each change allowed with unit permission, and recorded with the user and when* • 6.3, *refused on a unit the user has no permission for* • 6.4, *read-only for a user with no unit permission* • 6.5, *refused while the identity service is unreachable* • 6.6, *refused once unit permission is removed* • 34.1, *the end-to-end tests pass for each covered workflow* |
+
+**Done when**
+- The product team counts the conditional branches that choose a path through the three workflows the same way it counted the 7, and finds 1 in each, 3 in all.
+- The full suite passes unchanged, and the end-to-end tests pass on the copy of the product on NIPR, before and after each workflow's commit, and again after promotion to Warp Core Secret.
+- In Secret production, the product team records a status change, submits a report and corrects it on the test squad, submitting each way once, and each behaves as before.
+- No problem from the feedback tool or failure notification traces back to the change.
+- For each later release that changes one of the three workflows, the product team records how long it took from starting the change to its release in Warp Core Secret, and whether it stopped anyone reporting, to compare with its records from before this item against the targets in Rise8's outcome record: 60% less time to release a change, and no release that stops reporting.
+
+---
+
 ## Item 52 — See what became of each problem I reported
 
 **Epic** Epic 24 — Tell the team that runs the product when something is wrong · **Kind** Probe · **For** unit reporter · **Covers** 24.2, 24.4, 24.5, 24.6 · **Blocked by** nothing · **Tests** A41, *reporters need to see what became of a problem*
@@ -575,28 +618,6 @@ Copied from Epic 26. The epic owns them, so a change is made there first.
 **Done when**
 - An automated test for each case above, citing its ID, fails against a stub and passes against the product.
 - In the running product, a problem marked fixed shows when and whether the product team could have fixed it alone, and a problem whose fix is undone shows as open again to its reporter.
-
----
-
-## Item 77 — Get fixes sooner from code that is simpler to change
-
-**Epic** the delivered epics whose parts it changes, which the product team names as it takes each part · **Kind** Upkeep · **For** unit reporter · **Covers** no new case: every test case of the epics whose parts it changes still passes, unchanged · **Blocked by** nothing
-
-**As a** unit reporter, **I want** the product's code to be simpler to change, **so that** fixes and new features reach me sooner and break my reporting less often.
-
-**Context** In 2026 a release of notifications to watch officers stopped the reporters in its group from reporting for 7 days, because nobody knew it had broken submitting. Since then the product team has added failure notifications (see Epic 30, *Get a failed submission fixed without reporting it*), end-to-end tests (see Epic 34, *Get changes to the product without waiting on manual testing*) and automated tests, and has begun making the code less complex. Code that is hard to follow is slower to change safely, and after handoff the parts built with code are kept by whoever owns them (see A36, *every part built with code has an owner after handoff*). This item tracks that work. It changes how the product is built, not what it does.
-
-**We ship**
-- The parts built with code that the product team judges hardest to change safely, made simpler one part at a time, with no change to what any user sees, records, is refused or is notified of.
-- Each part in its own commit, which names the part and the epics whose test cases it re-ran.
-
-**Out of scope**
-- Any change to what the product does. A change the product team finds it needs goes into its epic first, with a delivery item.
-- The parts built with Warp Core's low-code tools, which the team taking over keeps.
-
-**Test cases** None of its own. Every test case of the epics whose parts it changes passes, unchanged, before and after each part.
-
-**Done when** each part the product team named is simpler, the full suite and the end-to-end tests pass unchanged on the copy of the product on NIPR and after promotion to Warp Core Secret, and no problem from the feedback tool or failure notification traces back to the change.
 
 ---
 
