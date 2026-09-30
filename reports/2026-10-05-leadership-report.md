@@ -21,6 +21,10 @@
 
 12. **The CSpOC dashboard request.** The section now uses the text the team agreed, naming Dustin, OPS 360, OSIT and who recommends which option. The rest of the report says "the product" for OSIT: use OSIT throughout if leadership knows it by that name. The gap between OSIT and the published data is given as "typically a minute or two", from the recorded-to-submitted times in *The data*. That is a typical time, not a share of reports, so don't say "99%" unless we've counted it. The earlier draft also said we're checking whether CSpOC needs anything about the systems beyond status, which we don't publish, and that the mapping in Plans will show whether other commands' teams know what the platform offers. The agreed text leaves both out. Add them back if they still hold.
 
+13. **Where the data reaches.** The new Progress section comes from the 30 September call with JP, Lambo and Sagar, so check it with them before sending. JP was "pretty sure" the data reaches DAP-C, and Lambo wasn't aware it did. Sagar and JP both have access and can check, and until they do, THOR stays marked "to confirm". COMET 2.0, SSPEED, SMAC and BLUESTAT are spelled from the call's notes, and the transcript spelled them several ways. The diagram is in reports/ as 2026-10-05-data-reach (PDF, PNG and SVG), and git ignores it, so it never reaches GitHub. Check its marking before attaching it. We left the named contacts out: Adam Fortner and Dustin Stringer at CSpOC, Anthony Lauria at Space Systems Command, who manages the Palantir developers behind COMET 2.0 and OPS 360, David King and Adam Colvin for SMAC, and Major Dong for DAP-C. The section leads Progress, ahead of your two requests. Move it down if leadership should see their requests answered first.
+
+14. **The SPACEFOR-NORTH meeting.** The new Progress section comes from the 30 September notes. It leaves out the people named: Capt. Chignola at SPACEFOR-NORTH, Maj. McLemore, and JP, the mission engineer who will show SPACEFOR-NORTH the product on the SECRET network. It says "the electronic warfare units" rather than Mission Delta 3: name the delta if leadership knows it by that name. The notes call the quoted commander "BH/CC". Check what that stands for, and whether they're happy to be quoted, before sending. More reader interviews are coming. Add each to this section as a bullet, or give each its own heading if they're long, and keep the mapping plan the one plan they feed, so work in progress stays low.
+
 ---
 
 ## Our proposed vision
@@ -28,6 +32,37 @@
 This is the vision we propose, and we'd like to agree it with S9LA, our government customer. A unit publishes its status once, and it reaches every command, stakeholder and system that needs it, without anyone asking the unit for another call, email or chat beyond the call its command needs within the timing standard. To get there, the data has to stay up to date, keep working and grow to more units without S9LA having to add each one, and matter enough to commands and units that they choose to use it.
 
 ## Progress
+
+### Publishing once already works: the data reaches five platforms and eight groups of readers
+
+On 30 September we mapped, with S9LA, where the published data goes. It reaches further than we knew. A unit reports once, in OSIT on Warp Core, the Space Force's instance of Palantir's platform. From there the same data reaches four other platforms and nine products, and its readers run from Combat Forces Command up to Space Force headquarters, US Space Command and the Missile Defense Agency. No reader asked a unit to report differently. Each takes the data as OSIT publishes it, in the form CSpOC and NSDC have always used. The attached diagram shows the whole picture.
+
+| Who reads it | Why they read it | Where |
+|---|---|---|
+| NSDC operations crews | To monitor the forces assigned to them for protect and defend, and judge whether those forces can carry out planned responses to threats in space | COMET 2.0, on Warp Core |
+| CSpOC | To monitor the Combat Forces Command forces presented to them for space support | OPS 360, on Maven, which already reads our data. CSpOC is its only user so far |
+| CSpOC | To see forces that aren't sensors, such as MILSATCOM, PNT and the Space Control Network, beside their sensor status | BLUESTAT, which links to our OPSCAP dashboard |
+| US Space Command J4 | For their logistics common operating picture | LOGCOP, on Maven |
+| US Space Command J3 | For an operations status dashboard of the forces Combat Forces Command presents | Being built on Maven |
+| Space Force headquarters leadership, including S33 | For real-time tactical status of Combat Forces Command forces | Our OPSCAP dashboard, which replaced the retired Senior Leader Awareness Tool (SLAT) |
+| Combat Forces Command leadership | For real-time status in the operations and intelligence briefings, two or three times a week | SMAC, Combat Forces Command's own tool, on Warp Core |
+| Space Force headquarters S4 (sustainment) | To test whether funding decisions, such as a cut to weapon system sustainment, show up in units' operational status over time, beside maintenance, contractor and programme data | SSPEED, on the Warfighting Data Platform (WDP, formerly Advana), reached through Envision, the Air Force's instance of Palantir's platform |
+| Missile Defense Agency (to confirm) | For the overall status of its forces, including sensors Combat Forces Command operates | THOR, on DAP-C, the agency's instance of Palantir's platform |
+
+- **Next, the combatant commands.** Maven is the joint force's instance of the platform, used across the combatant commands, and our data already reaches it. We want to bring it to the combatant commands next, starting with CENTCOM, EUCOM and INDOPACOM, which the electronic warfare units joining OSIT are presented to. Once that's done, those units' status will reach those commands as soon as the units report.
+- **Hundreds more applications can use it.** SSPEED is one of hundreds of applications on WDP, and any of them can use the data now that it's there.
+- **Readers build their own products.** Each reader's own team built its product on the published data. S9LA's view, which we share, is that we collect as much of the units' status as we can and publish it to everyone cleared to have it, and readers build what they need. Our dashboard stays open to anyone it helps, but we won't customise it for one reader who has the data to build their own.
+- **Publishing to a new platform is easy.** S9LA told us the way the product publishes makes it simple to send the data to any instance of Palantir's platform, and through Envision it already reaches one that isn't Palantir's.
+
+### Asking readers what more they need: SPACEFOR-NORTH
+
+We've started asking the data's main readers what more of Combat Forces Command's units' status they need, so we can publish it once for everyone. On 30 September we met S9LA and SPACEFOR-NORTH, the Space Force component command for US Northern Command, which is receiving its first forces: electronic warfare units now joining OSIT.
+
+- **The units want their command on board first.** The electronic warfare units won't take up a new way of reporting until they know it gives their component commands what they need. So SPACEFOR-NORTH's needs decide how soon those units publish once.
+- **SPACEFOR-NORTH sees a colour, and learns why second-hand.** Today it gets these units' status from CSpOC's reporting, from other people, and from data it pulls off NORTHCOM's operations page, and sees only that a unit is red. It would rather read the status straight from the units, in its dashboard on Maven.
+- **Much of what it wants is already in every report.** It wants to click from a red status through to what's broken, when it'll be fixed and what's being done. Every report a unit publishes already says why the status changed, what it means for the mission, what the unit is doing about it and when it expects to be back, with every earlier version. What we don't know is whether those details reach Maven, or only the colour does. We'll check that first. If they're already there, SPACEFOR-NORTH's own team can build the click-through. If they aren't, sending them is ours to do.
+- **Two things aren't published today, and we'll ask before adding them.** SPACEFOR-NORTH also wants to see which part of a system is broken, as its own entry rather than in the unit's words, and the system's maintenance history. Once readers build on something we publish, we can't take it back, so we'll first check whether reports already name the broken part, and what other readers need. SPACEFOR-NORTH is writing down, with the incoming units, what it needs reported, and will send it to us.
+- **Reporting is a burden, and readers want it automated.** A former commander told us they "wasted a ton of time" putting these reports together. SPACEFOR-NORTH wants the new units' reporting automated from the start, while it's still new. That backs our plan to start reports from a system's own status. It still ranks below finding out why reports are late.
 
 ### Your two requests
 
@@ -125,7 +160,7 @@ These are next week's plans, and they're only what the vision needs most. Whatev
 
 ### Reaching everyone
 
-- **Finish mapping where the published data goes.** For each system and product that reads it, we'll ask its owners whether they, or the people using it, still ask units for their own copy by phone or email. That tells us whether publishing once really spares units the extra calls and emails.
+- **Finish mapping where the published data goes.** Most of the map is done (see Progress). We'll confirm whether the data reaches the Missile Defense Agency's platform and THOR, and whether each report's details reach Maven or only each unit's current status. SPACEFOR-NORTH has told us where it gets unit status today, and we'll review its dashboard and the pages it draws on once it sends the links, and show its team the product on the SECRET network. We'll ask the Space Force component commands for Europe, the Indo-Pacific and Central Command the same. For each product that reads the data, we'll ask its owners whether they, or the people using it, still ask units for their own copy by phone or email. That tells us whether publishing once really spares units the extra calls and emails.
 
 ### Keeping the data up to date
 
