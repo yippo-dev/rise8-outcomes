@@ -388,7 +388,7 @@ Date closed | Disposition`. The file's header defines each column.
   quote after its ID. Then write it as a statement of what we currently take as
   true, not as a question, and the risk as what goes wrong if it is false.
 - *Addressed by* names the item that tests it, with its epic in brackets (for
-  example "Item 24, *Can the product detect and retry a failed publish?*
+  example "Item 78, *Get my report published after publishing fails*
   (Epic 14)"), or, when the test needs the running product, the epic and
   validation case (for example "Epic 6, *Change only the units I have
   permission for* (6.V2)"), or, for a roadmap epic that holds its one
