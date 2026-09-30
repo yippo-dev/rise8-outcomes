@@ -391,9 +391,51 @@ Copied from Epic 29. The epic owns them, so a change is made there first.
 
 **We believe** the end-to-end tests that run on the copy of the product on NIPR can also run against the product in Warp Core Secret, where reporters use it.
 
-**To find out** the product team tries it on SIPR. First a small script checks whether a browser can be opened there to drive the product. If it can, we carry the tests' files and dependencies up from NIPR, because SIPR can't download them as NIPR can, and try a run in Warp Core Secret, with placeholder data kept out of reporters' units.
+**To find out** the product team tries it on SIPR. First a small script checks whether a browser can be opened there to drive the product. If it can, we carry the tests' files and dependencies up from NIPR, because SIPR can't download them as NIPR can, and try a run in Warp Core Secret, with placeholder data kept out of reporters' units. We don't know the exact commands that let a script run on a SIPR machine, so trying a few is part of the work. Record which ones worked.
 
-**We'll know** when a run checks the covered workflows in Warp Core Secret without touching real status data. Close A45 as confirmed, and add a delivery item to run the tests there.
+1. On base, open this item and copy it, so it can be followed on a SIPR machine without this repo.
+2. On the SIPR machine, save this script as `Open-Browser.ps1`:
+
+```powershell
+param (
+    [Parameter(Mandatory=$true)]
+    [string]$Url,
+
+    [Parameter(Mandatory=$false)]
+    [ValidateSet('chrome', 'edge', 'firefox')]
+    [string]$Browser = 'chrome'
+)
+
+switch ($Browser) {
+    'chrome'  { Start-Process "chrome.exe" $Url }
+    'edge'    { Start-Process "msedge.exe" $Url }
+    'firefox' { Start-Process "firefox.exe" $Url }
+}
+```
+
+3. Run it with the product's address in Warp Core Secret, and each browser the machine has, from PowerShell: `powershell -ExecutionPolicy Bypass -File .\Open-Browser.ps1 -Url <address> -Browser edge`
+4. If PowerShell won't run it, save this beside it as `Open-Browser.cmd`, the same wrapper as the tests' `Run-Tests.cmd`, and run `Open-Browser.cmd -Url <address> -Browser edge` from a command prompt:
+
+```bat
+@echo off
+rem Runs Open-Browser.ps1 on machines that don't allow PowerShell scripts. The execution policy is set to Bypass for
+rem this one PowerShell process only; the machine's execution policy doesn't change. Takes the same arguments as
+rem Open-Browser.ps1 and exits with its exit code.
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0Open-Browser.ps1" %*
+exit /b %ERRORLEVEL%
+```
+
+5. If a browser opens on the product, carry the tests' files and dependencies up from NIPR and run them in Warp Core Secret with `Run-Tests.cmd`, against placeholder units only.
+
+The try succeeds step by step when:
+
+| Given | When | Then |
+|---|---|---|
+| This item, opened on base | The product team copies it to a SIPR machine | They can follow every step there without this repo |
+| `Open-Browser.ps1` saved on a SIPR machine | They run it from PowerShell with `-ExecutionPolicy Bypass` and the product's address | A browser opens on the product |
+| `Open-Browser.cmd` saved beside `Open-Browser.ps1` | They run it from a command prompt with the product's address | A browser opens on the product |
+
+**We'll know** when a run checks the covered workflows in Warp Core Secret without touching real status data. Close A45 as confirmed, and add a delivery item to run the tests there, with the commands that worked.
 
 **If not** close A45 as disproved, whether the script can't open a browser or the dependencies can't be brought up. The covered workflows stay checked only on NIPR, as Epic 34's output says, and we ask the product owner whether a change should be checked by hand in Warp Core Secret before it reaches reporters.
 

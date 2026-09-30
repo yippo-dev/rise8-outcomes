@@ -282,7 +282,8 @@ The user pastes one epic or item at a time into a Jira Cloud text field. Keep
 to the markdown that Jira's editor converts on paste:
 
 - `#`, `##` and `###` headings, `**bold**`, `*italic*`, `` `code` ``, bullet and
-  numbered lists, `---` rules, and simple pipe tables.
+  numbered lists, `---` rules, simple pipe tables, and fenced code blocks
+  for a script someone must copy exactly, such as one run on a SIPR machine.
 - Don't use HTML, checkboxes (`- [ ]`), nested lists, footnotes, or pipes
   inside table cells.
 - Keep every table row on one line. A line break ends the row, so the table
