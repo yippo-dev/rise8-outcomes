@@ -310,7 +310,10 @@ Each reporting period gets one file in reports/, named for its last day
 and last dates. Once it is sent, mark its status as sent and move it to
 archive/reports/. Leadership never sees this repo, so a report names no epic,
 item, assumption or case ID, and never mentions spec.md, the roadmap, the
-backlog or any other document. It says what happened in plain words. It
+backlog or any other document. It says what happened in plain words. Its
+"we" is S9LA, whose team includes the people writing the report, so it
+never says we met, worked with or were told something by S9LA. When it
+means S9LA's leadership, it says so. It
 opens with spec.md's *Vision* in two or three plain sentences, so each part
 can be read against it, then has three parts:
 

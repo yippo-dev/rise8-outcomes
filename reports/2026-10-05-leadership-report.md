@@ -29,13 +29,13 @@
 
 ## Our proposed vision
 
-This is the vision we propose, and we'd like to agree it with S9LA, our government customer. A unit publishes its status once, and it reaches every command, stakeholder and system that needs it, without anyone asking the unit for another call, email or chat beyond the call its command needs within the timing standard. To get there, the data has to stay up to date, keep working and grow to more units without S9LA having to add each one, and matter enough to commands and units that they choose to use it.
+This is the vision we propose, and we'd like to agree it with S9LA's leadership. A unit publishes its status once, and it reaches every command, stakeholder and system that needs it, without anyone asking the unit for another call, email or chat beyond the call its command needs within the timing standard. To get there, the data has to stay up to date, keep working and grow to more units without S9LA having to add each one, and matter enough to commands and units that they choose to use it.
 
 ## Progress
 
 ### Publishing once already works: the data reaches five platforms and eight groups of readers
 
-On 30 September we mapped, with S9LA, where the published data goes. It reaches further than we knew. A unit reports once, in OSIT on Warp Core, the Space Force's instance of Palantir's platform. From there the same data reaches four other platforms and nine products, and its readers run from Combat Forces Command up to Space Force headquarters, US Space Command and the Missile Defense Agency. No reader asked a unit to report differently. Each takes the data as OSIT publishes it, in the form CSpOC and NSDC have always used. The attached diagram shows the whole picture.
+On 30 September we mapped where the published data goes. It reaches further than we knew. A unit reports once, in OSIT on Warp Core, the Space Force's instance of Palantir's platform. From there the same data reaches four other platforms and nine products, and its readers run from Combat Forces Command up to Space Force headquarters, US Space Command and the Missile Defense Agency. No reader asked a unit to report differently. Each takes the data as OSIT publishes it, in the form CSpOC and NSDC have always used. The attached diagram shows the whole picture.
 
 | Who reads it | Why they read it | Where |
 |---|---|---|
@@ -51,12 +51,12 @@ On 30 September we mapped, with S9LA, where the published data goes. It reaches 
 
 - **Next, the combatant commands.** Maven is the joint force's instance of the platform, used across the combatant commands, and our data already reaches it. We want to bring it to the combatant commands next, starting with CENTCOM, EUCOM and INDOPACOM, which the electronic warfare units joining OSIT are presented to. Once that's done, those units' status will reach those commands as soon as the units report.
 - **Hundreds more applications can use it.** SSPEED is one of hundreds of applications on WDP, and any of them can use the data now that it's there.
-- **Readers build their own products.** Each reader's own team built its product on the published data. S9LA's view, which we share, is that we collect as much of the units' status as we can and publish it to everyone cleared to have it, and readers build what they need. Our dashboard stays open to anyone it helps, but we won't customise it for one reader who has the data to build their own.
-- **Publishing to a new platform is easy.** S9LA told us the way the product publishes makes it simple to send the data to any instance of Palantir's platform, and through Envision it already reaches one that isn't Palantir's.
+- **Readers build their own products.** Each reader's own team built its product on the published data. Our view is that we collect as much of the units' status as we can and publish it to everyone cleared to have it, and readers build what they need. Our dashboard stays open to anyone it helps, but we won't customise it for one reader who has the data to build their own.
+- **Publishing to a new platform is easy.** The way the product publishes makes it simple to send the data to any instance of Palantir's platform, and through Envision it already reaches one that isn't Palantir's.
 
 ### Asking readers what more they need: CENTCOM, INDOPACOM and SPACEFOR-NORTH
 
-We've started asking the data's main readers what more of Combat Forces Command's units' status they need, so we can publish it once for everyone. We met CENTCOM and INDOPACOM first, and we'll add what they told us once our notes are written up. Most recently, on 30 September, we met S9LA and SPACEFOR-NORTH, the Space Force component command for US Northern Command, which is receiving its first forces: electronic warfare units now joining OSIT.
+We've started asking the data's main readers what more of Combat Forces Command's units' status they need, so we can publish it once for everyone. We met CENTCOM and INDOPACOM first, and we'll add what they told us once our notes are written up. Most recently, on 30 September, we met SPACEFOR-NORTH, the Space Force component command for US Northern Command, which is receiving its first forces: electronic warfare units now joining OSIT.
 
 - **The units want their command on board first.** The electronic warfare units won't take up a new way of reporting until they know it gives their component commands what they need. So SPACEFOR-NORTH's needs decide how soon those units publish once.
 - **SPACEFOR-NORTH sees a colour, and learns why second-hand.** Today it gets these units' status from CSpOC's reporting, from other people, and from data it pulls off NORTHCOM's operations page, and sees only that a unit is red. It would rather read the status straight from the units, in its dashboard on Maven.
