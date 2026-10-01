@@ -331,9 +331,12 @@ can be read against it, then has three parts:
 - **Helps.** What we need from others to move forward, each written as
   the ask: a decision only S9LA's leadership can make, such as agreeing
   the vision or setting how up to date the data must be, or help with
-  access, accounts or answers from the platform owners. A decision not to
-  build something is not a help: it goes in Progress, and any risk it
-  leaves is an assumption. Work we haven't started, or a risk we are only
+  access, accounts or answers from the platform owners. Every decision the
+  report leaves to leadership anywhere else, such as a choice between
+  options or a recommendation they must accept, is listed here too, so
+  none is missed. A decision not to build something that is ours to make
+  is not a help: it goes in Progress, and any risk it leaves is an
+  assumption. Work we haven't started, or a risk we are only
   measuring, is not a help either. If we need nothing, say so.
 
 ## Writing rules
