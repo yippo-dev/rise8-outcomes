@@ -341,6 +341,15 @@ can be read against it, then has three parts:
   stay in Progress, and any risk it leaves is an assumption. Work we
   haven't started, or a risk we are only measuring, is not a help. If we need nothing, say so.
 
+Write the report for a reader with a few minutes. The three parts come
+first and hold only what matters most to the vision: about three points
+of progress, two or three plans and two or three asks, each a short
+bullet. Everything else follows under *Progress in detail*, *Plans in
+detail* and *Helps in detail*, which expand on the points above them and
+hold the rest. Helps in detail lists the smaller recommendations for
+leadership to confirm when they have time, so every decision is still
+listed but only the few that matter most ask for their time now.
+
 ## Writing rules
 
 - **Keep it unclassified.** In epics, items, code, fixtures and commits, use
