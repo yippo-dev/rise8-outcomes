@@ -530,7 +530,7 @@ Copied from Epic 14. The epic owns them, so a change is made there first.
 
 **We believe** commands depend on the status of Combat Forces Command's units that don't publish to the published dataset yet, and their watch officers get it by phone, chat or email, so each of those units is asked for its status by every command that needs it.
 
-**To find out** before Epic 32's delivery starts, we meet the commands beyond CSpOC and NSDC that are starting to read the published dataset, such as CENTCOM, INDOPACOM and SPACEFOR-NORTH, and ask their watch officers which of Combat Forces Command's units they need status from, how they get each one's status today, how often they call or message it, and whether they would read it from the published dataset in their own products.
+**To find out** before Epic 32's delivery starts, we meet the commands beyond CSpOC and NSDC that could start reading the published dataset but don't yet, such as CENTCOM, INDOPACOM and SPACEFOR-NORTH, and ask their watch officers which of Combat Forces Command's units they need status from, how they get each one's status today, how often they call or message it, and whether they would read it from the published dataset in their own products.
 
 **We'll know** when commands name units that don't publish yet, and say they would read them from the published dataset. The units, and how often each is called or messaged, are the baseline for 32.V1, the epic's *Outcome reached* case.
 
