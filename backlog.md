@@ -38,8 +38,8 @@ Highest score first. Ties go to a delivery item or probe, then an item that bloc
 | Item 83 — Do the published reports reach Maven? | Epic 36 — Read why a unit is down, from the source | Value | Before delivery | nothing | 4 | Epic 36 is deleted if the published reports already reach Maven, and sending them to another platform can't be taken back once a subscriber reads them there, so it can't be delivered to find out. Tests A59, *a component command builds its own view of the reports*, and A60, *readers know what each status level means*. | 3 | Nobody on the product team knows which parts of the published dataset reach Maven, and A60's uncertainty: a reader has already asked what one colour on their own pages means. | 2 | A look at what reaches Maven, a review of the component command's pages from the links its staff send, and questions at the session already planned with them on the SECRET network. | 6.00 |
 | Item 3 — Does the time of incident matter to the commands and other subscribers? | Epic 10 — Record a status change | Value | Anytime | nothing | 4 | Epic 10 is delivered, but if no subscriber needs a report sooner than the days some units take to record it, Epic 20, *Get a draft from a system's own status*, Epic 27, *See the drafts I left waiting*, and Item 44, *Why are reports submitted days to months after the incident?*, lose most of their value. Tests A61, *commands need the current status, not the time of incident*, and A53, *the late reports are the ones commands need*. | 3 | A61's and A53's uncertainty: the command with tactical control hears of each change on the unit's call, but one component command's operations cell says a report days late puts the mission at risk. | 2 | Questions to the watch officers of the commands with tactical control of the slowest units and of a few other subscribers | 6.00 |
 | Item 72 — Send a problem whatever groups I hold | Epic 24 — Tell the team that runs the product when something is wrong | Probe | — | nothing | 3 | Problems from a refused reporter never reach the product team, including faults in recording a status change (see Epic 30, *Get a failed submission fixed without reporting it*), and Item 51 changes the same form. Tests A54, *every reporter can send a problem*. | 3 | A54's uncertainty: it already refuses one signed-in user. | 2 | Finding the Group parameter's cause in Warp Core and fixing it with low-code tools, unless the cause is in the shared identity service. | 4.50 |
-| Item 74 — See that my report was published | Epic 13 — Know my report was published | Probe | — | nothing | 3 | The whole of Epic 13, which is deleted if reporters neither called to check nor submitted twice before it went live. Tests Problem is real. | 3 | Only our belief that reporters check. | 2 | A state of "Publishing" or "Published" read back from the published dataset, without the publish time, built with low-code tools, and counts of duplicate reports before and after it goes live. | 4.50 |
 | Item 77 — Get changes to reporting sooner, from one path through each workflow | • Epic 10 — Record a status change<br>• Epic 7 — Hold a status change until it's confirmed<br>• Epic 1 — Report once, reach every subscriber<br>• Epic 8 — Correct a report I got wrong<br>• Epic 28 — Report an incident's status changes together<br>• Epic 6 — Change only the units I have permission for<br>• Epic 9 — Show each reportable only to people cleared for it<br>• Epic 30 — Get a failed submission fixed without reporting it | Upkeep | — | nothing | 4 | Recording a status change, submitting a report and correcting one are the workflows every report passes through, so every enhancement to reporting reaches reporters sooner and is less likely to stop them reporting, and whoever keeps the code after handoff has one path to learn for each instead of several (see A36, *every part built with code has an owner after handoff*). | 3 | The product team's records show the branching slows and breaks changes: changes went back to development because they worked for only some of the 7 paths, and one path missed while hardening the code was caught only by manual testing, which meant going through development, testing and release again. | 3 | Three workflows, one at a time, each checked against the full suite and the end-to-end tests. | 4.00 |
+| Item 74 — See that my report was published | Epic 13 — Know my report was published | Probe | — | nothing | 2 | The whole of Epic 13, which is deleted if reporters say they are already sure their reports were published, and how they know. Tests Problem is real. | 3 | Only our belief that reporters take publishing on trust. Few called to check or submitted twice before it went live. | 2 | A state of "Publishing" or "Published" read back from the published dataset, without the publish time, built with low-code tools, and asking reporters how sure they are before and after it goes live. | 3.00 |
 | Item 81 — See that my report is being retried | Epic 14 — Get my report published even when publishing fails | Delivery | — | Item 78, Item 74 | 2 | The reporter sees the retry instead of a report left on "Publishing", a small part of Epic 14. | 2 | Epic 14's confidence is 80%. | 1 | One more state on the publishing state Item 74, *See that my report was published*, shows, read from Item 78's record of attempts. | 4.00 |
 | Item 65 — Find the Warp Core resource behind anything on a unit page | Epic 26 — Get the problems I report fixed after handoff | Delivery | — | nothing | 3 | The map every fix after handoff starts from, and Item 66, *Find the fix for a reported problem from its notification*, points at it. | 2 | Epic 26's confidence is 80%. | 2 | One entry per thing on a unit page, written with Warp Core's own tools. | 3.00 |
 | Item 63 — See my stale drafts above the list | Epic 27 — See the drafts I left waiting | Probe | — | nothing | 2 | The whole of Epic 27, which is deleted if few drafts were stale before it went live. Tests Problem is real. | 3 | Only our belief that drafts wait because they are buried. | 2 | A small view built with low-code tools, and counts from the product's data before and after it goes live. | 3.00 |
@@ -245,51 +245,6 @@ Copied from Epic 24. The epic owns them, so a change is made there first.
 
 ---
 
-## Item 74 — See that my report was published
-
-**Epic** Epic 13 — Know my report was published · **Kind** Probe · **For** unit reporter · **Covers** 13.1, 13.3, 13.4, 13.5 · **Blocked by** nothing · **Tests** Problem is real
-
-**As a** unit reporter, **I want** to see that my report was published, **so that** I'm confident it reached the published dataset without calling anyone to check.
-
-**Context**
-A submitted report is saved in the private dataset and then published to the published dataset (see Epic 1, *Report once, reach every subscriber*). The reporter sees nothing of this. This slice shows each submitted report's publishing state, read back from the published dataset, and builds most of Epic 13 as a probe. The time a report was published is Item 82, *See the time my report was published*, because the product team judges reading it back much harder than the state, and the probe doesn't need it. Whether reporters call to check, or submit a report again, is only our belief, and a state that can be taken down again, and adds no field to the published dataset, answers it more cheaply than asking. It replaces Item 23, *Do reporters call to check a report went through?* Showing that a failed report is being retried is Item 81, *See that my report is being retried*, which waits for this slice and for Item 78, *Get my report published after publishing fails*.
-
-**We ship**
-- Each submitted report shows "Publishing" until it appears in the published dataset on SECRET, then "Published".
-- A report that never reaches the published dataset keeps showing "Publishing", never "Published".
-- The state covers the published dataset on SECRET only. Nothing comes back down the diode, so it cannot show that a report reached the TOP SECRET network.
-- A unit with no submitted reports says so.
-- It reads the published dataset and adds no field to it. It is built with Warp Core's low-code tools only, so the product team can keep it working after handoff.
-
-**Out of scope**
-- The time a report was published: Item 82.
-- Retrying a failed report: Item 78, *Get my report published after publishing fails*. "Not published yet" on a report being retried: Item 81.
-
-**Test cases**
-Copied from Epic 13. The epic owns them, so a change is made there first.
-
-| ID | State | Given | When | Then |
-|---|---|---|---|---|
-| 13.1 | Success | Unit A's report has been published | The reporter views it | It shows "Published" |
-| 13.3 | In progress | The reporter has submitted, and the report is not yet in the published dataset | The reporter views the report | It shows "Publishing" until the dataset confirms it, then "Published" |
-| 13.4 | Empty | Unit A has not submitted any reports | The reporter opens its reports | The page says there are no submitted reports |
-| 13.5 | Failure | Unit A's report was submitted, but never reached the published dataset | The reporter views it | It shows "Publishing", never "Published" |
-
-**We believe** after submitting, reporters cannot tell whether a report reached the published dataset, so they call a command to check or submit it again.
-
-**To find out** before it goes live, we count over the sample period the reports in the published dataset submitted twice for the same reportable, status and time of incident, and ask reporters and watch officers how often reporters call to check that a report went through. Once it is live, we count and ask the same again over the sample period.
-
-**We'll know** when some calls to check or duplicate reports are found before it goes live. That confirms the problem, and the counts are the baselines for 13.V1, the epic's *Outcome reached* case.
-
-**If not** if there were none, take the state down and delete Epic 13.
-
-**Done when**
-- An automated test for each case above, citing its ID, fails against a stub and passes against the product.
-- In the running product, a submitted report shows "Publishing", then "Published".
-- The baselines are counted before it goes live.
-
----
-
 ## Item 77 — Get changes to reporting sooner, from one path through each workflow
 
 **Epic** Epic 10 — Record a status change • Epic 7 — Hold a status change until it's confirmed • Epic 1 — Report once, reach every subscriber • Epic 8 — Correct a report I got wrong • Epic 28 — Report an incident's status changes together • Epic 6 — Change only the units I have permission for • Epic 9 — Show each reportable only to people cleared for it • Epic 30 — Get a failed submission fixed without reporting it · **Kind** Upkeep · **For** unit reporter · **Covers** no new case: every test case of Epics 10, 7, 1, 8, 28, 6, 9 and 30 still passes, unchanged · **Blocked by** nothing
@@ -329,6 +284,51 @@ None of its own. These cases guard each path, and pass unchanged before and afte
 - The full suite passes unchanged, and the end-to-end tests pass on the copy of the product on NIPR, before and after each workflow's commit, and again after promotion to Warp Core Secret.
 - In Secret production, the product team records a status change, submits a report and corrects it on the test squad, submitting each way once, and each behaves as before.
 - No problem from the feedback tool or failure notification traces back to the change.
+
+---
+
+## Item 74 — See that my report was published
+
+**Epic** Epic 13 — Know my report was published · **Kind** Probe · **For** unit reporter · **Covers** 13.1, 13.3, 13.4, 13.5 · **Blocked by** nothing · **Tests** Problem is real
+
+**As a** unit reporter, **I want** to see that my report was published, **so that** I'm confident it reached the published dataset without calling anyone to check.
+
+**Context**
+A submitted report is saved in the private dataset and then published to the published dataset (see Epic 1, *Report once, reach every subscriber*). The reporter sees nothing of this. This slice shows each submitted report's publishing state, read back from the published dataset, and builds most of Epic 13 as a probe. The time a report was published is Item 82, *See the time my report was published*, because the product team judges reading it back much harder than the state, and the probe doesn't need it. Before it went live, we counted few reports in the published dataset submitted twice for the same reportable, status and time of incident, and reporters and watch officers said reporters seldom call to check that a report went through, so the state would save few calls or duplicate reports. Whether reporters take publishing on trust, and would be surer with the state, is only our belief, and a state that can be taken down again, and adds no field to the published dataset, answers it more cheaply than asking. It replaces Item 23, *Do reporters call to check a report went through?* Showing that a failed report is being retried is Item 81, *See that my report is being retried*, which waits for this slice and for Item 78, *Get my report published after publishing fails*.
+
+**We ship**
+- Each submitted report shows "Publishing" until it appears in the published dataset on SECRET, then "Published".
+- A report that never reaches the published dataset keeps showing "Publishing", never "Published".
+- The state covers the published dataset on SECRET only. Nothing comes back down the diode, so it cannot show that a report reached the TOP SECRET network.
+- A unit with no submitted reports says so.
+- It reads the published dataset and adds no field to it. It is built with Warp Core's low-code tools only, so the product team can keep it working after handoff.
+
+**Out of scope**
+- The time a report was published: Item 82.
+- Retrying a failed report: Item 78, *Get my report published after publishing fails*. "Not published yet" on a report being retried: Item 81.
+
+**Test cases**
+Copied from Epic 13. The epic owns them, so a change is made there first.
+
+| ID | State | Given | When | Then |
+|---|---|---|---|---|
+| 13.1 | Success | Unit A's report has been published | The reporter views it | It shows "Published" |
+| 13.3 | In progress | The reporter has submitted, and the report is not yet in the published dataset | The reporter views the report | It shows "Publishing" until the dataset confirms it, then "Published" |
+| 13.4 | Empty | Unit A has not submitted any reports | The reporter opens its reports | The page says there are no submitted reports |
+| 13.5 | Failure | Unit A's report was submitted, but never reached the published dataset | The reporter views it | It shows "Publishing", never "Published" |
+
+**We believe** after submitting, reporters cannot tell whether a report reached the published dataset, so they take it on trust and can't be sure that subscribers see it.
+
+**To find out** before it goes live, we ask reporters how sure they are that their reports reached the published dataset, and how they know. Once it is live, we ask the same reporters the same questions over the sample period.
+
+**We'll know** when reporters say before it goes live that they aren't sure, or are sure only on trust. That confirms the problem, and their answers are the baseline for 13.V1, the epic's *Outcome reached* case.
+
+**If not** if reporters say they are already sure, and can say how they know, take the state down and delete Epic 13.
+
+**Done when**
+- An automated test for each case above, citing its ID, fails against a stub and passes against the product.
+- In the running product, a submitted report shows "Publishing", then "Published".
+- The baseline is taken from reporters before it goes live.
 
 ---
 
@@ -1017,7 +1017,7 @@ Copied from Epic 26. The epic owns them, so a change is made there first.
 **As a** unit reporter, **I want** to see the time my report was published, **so that** I know when subscribers could first see it.
 
 **Context**
-Item 74, *See that my report was published*, shows each submitted report as "Publishing" until it appears in the published dataset on SECRET, then "Published". It doesn't show when, because the product team judges reading the publish time back from the published dataset much harder than reading the state. This slice adds the time, and finishes Epic 13. It waits for Item 74, because if Item 74 finds no calls to check and no duplicate reports, Epic 13 is deleted and this slice is withdrawn.
+Item 74, *See that my report was published*, shows each submitted report as "Publishing" until it appears in the published dataset on SECRET, then "Published". It doesn't show when, because the product team judges reading the publish time back from the published dataset much harder than reading the state. This slice adds the time, and finishes Epic 13. It waits for Item 74, because if reporters tell Item 74 they are already sure their reports were published, Epic 13 is deleted and this slice is withdrawn.
 
 **We ship**
 - Each published report shows the time it was published, beside "Published", where Item 74 shows its publishing state.
