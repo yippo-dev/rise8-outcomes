@@ -313,12 +313,15 @@ item, assumption or case ID, and never mentions spec.md, the roadmap, the
 backlog or any other document. It says what happened in plain words. Its
 "we" is S9LA, whose team includes the people writing the report, so it
 never says we met, worked with or were told something by S9LA. When it
-means S9LA's leadership, it says so. It
+means S9LA's leadership, it says so. Every decision the team makes,
+including a decision not to build something, is a recommendation to
+S9LA's leadership until they confirm it, so the report verifies up: it
+says "we recommend", never "we won't" or "we decided". It
 opens with spec.md's *Vision* in two or three plain sentences, so each part
 can be read against it, then has three parts:
 
-- **Progress.** What we finished during the period, including a decision
-  not to build something, and why.
+- **Progress.** What we finished during the period, including a
+  recommendation not to build something, and why.
 - **Plans.** What we will do next period, and which part of the vision
   each moves. Take it from the top of the priority tables, and leave out
   work whose answer we already know. Keep work in progress low: commit to
@@ -333,11 +336,10 @@ can be read against it, then has three parts:
   the vision or setting how up to date the data must be, or help with
   access, accounts or answers from the platform owners. Every decision the
   report leaves to leadership anywhere else, such as a choice between
-  options or a recommendation they must accept, is listed here too, so
-  none is missed. A decision not to build something that is ours to make
-  is not a help: it goes in Progress, and any risk it leaves is an
-  assumption. Work we haven't started, or a risk we are only
-  measuring, is not a help either. If we need nothing, say so.
+  options or a recommendation, including one not to build something, is
+  listed here too for them to confirm, so none is missed. Its reasons
+  stay in Progress, and any risk it leaves is an assumption. Work we
+  haven't started, or a risk we are only measuring, is not a help. If we need nothing, say so.
 
 ## Writing rules
 
