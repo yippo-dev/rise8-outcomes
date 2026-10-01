@@ -123,7 +123,7 @@ Today a reporter can send a status a reportable doesn't have, or a time of incid
 
 **Output**
 - On the unit page, the reporter selects a reportable, then its new status, then the time of incident.
-- Only the statuses that reportable allows are presented, and the time of incident cannot be in the future.
+- Only the statuses that reportable allows are presented. The time of incident starts empty, must be chosen before the status change can be recorded, and cannot be in the future.
 - The status change takes the reportable's classification (see Epic 9, *Show each reportable only to people cleared for it*).
 - Recording a status change drafts a report (see Epic 7, *Hold a status change until it's confirmed*), unless the reporter records it and submits its report in one go (see Epic 28, *Report an incident's status changes together*).
 - Only a user with unit permission for the unit may record a status change (see Epic 6, *Change only the units I have permission for*).
@@ -140,7 +140,7 @@ Subscribers never see a status a reportable cannot have, or a time of incident i
 |---|---|---|---|---|---|
 | 10.V1 | Outcome reached | The product's data | After launch, over the sample period, we count the published reports later invalidated (see Epic 11), as a share of all published reports | The share is no higher than the target the product owner sets | Read the invalidated reports to find which mistakes still get through, and add an epic to the roadmap for them |
 
-Tested by a discovery item in [backlog.md](backlog.md): Item 3, *Does the time of incident matter to the commands and other subscribers?* (A61, *commands need the current status, not the time of incident*, A53, *the late reports are the ones commands need*, A23, *the time of incident has no default*, A51, *the time of incident is the real one*). Epic 10 is delivered, so it has no *Problem is real* item, and 10.V1 measures what reporters do directly.
+Tested by a discovery item in [backlog.md](backlog.md): Item 3, *Does the time of incident matter to the commands and other subscribers?* (A61, *commands need the current status, not the time of incident*, and A53, *the late reports are the ones commands need*). Epic 10 is delivered, so it has no *Problem is real* item, and 10.V1 measures what reporters do directly.
 
 **Test cases**
 
