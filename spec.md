@@ -140,7 +140,7 @@ Subscribers never see a status a reportable cannot have, or a time of incident i
 |---|---|---|---|---|---|
 | 10.V1 | Outcome reached | The product's data | After launch, over the sample period, we count the published reports later invalidated (see Epic 11), as a share of all published reports | The share is no higher than the target the product owner sets | Read the invalidated reports to find which mistakes still get through, and add an epic to the roadmap for them |
 
-Tested by a discovery item in [backlog.md](backlog.md): Item 3, *Does the time of incident have a default?* (A23, *the time of incident has no default*, A51, *the time of incident is the real one*). Epic 10 is delivered, so it has no *Problem is real* item, and 10.V1 measures what reporters do directly.
+Tested by a discovery item in [backlog.md](backlog.md): Item 3, *Does the time of incident matter to the commands and other subscribers?* (A61, *commands need the current status, not the time of incident*, A53, *the late reports are the ones commands need*, A23, *the time of incident has no default*, A51, *the time of incident is the real one*). Epic 10 is delivered, so it has no *Problem is real* item, and 10.V1 measures what reporters do directly.
 
 **Test cases**
 
