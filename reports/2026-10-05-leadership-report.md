@@ -50,7 +50,6 @@ On 30 September we mapped where the published data goes. It reaches further than
 | Missile Defense Agency (to confirm) | For the overall status of its forces, including sensors Combat Forces Command operates | THOR, on DAP-C, the agency's instance of Palantir's platform |
 
 - **Next, the combatant commands.** Maven is the joint force's instance of the platform, used across the combatant commands, and our data already reaches it. We want to bring it to the combatant commands next, starting with CENTCOM, EUCOM and INDOPACOM, which the electronic warfare units joining OSIT are presented to. Once that's done, those units' status will reach those commands as soon as the units report.
-- **Hundreds more applications can use it.** SSPEED is one of hundreds of applications on WDP, and any of them can use the data now that it's there.
 - **Readers build their own products.** Each reader's own team built its product on the published data. Our view is that we collect as much of the units' status as we can and publish it to everyone cleared to have it, and readers build what they need. Our dashboard stays open to anyone it helps, but we recommend not customising it for one reader who has the data to build their own.
 - **Publishing to a new platform is easy.** The way the product publishes makes it simple to send the data to any instance of Palantir's platform, and through Envision it already reaches one that isn't Palantir's.
 
