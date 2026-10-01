@@ -27,9 +27,8 @@ Our two main plans for next week. The rest, and what carries over from this week
 
 - **We need you to agree the vision, and to set how up to date the data must be.** What the data is ultimately for decides which units, which kinds of status and which readers matter most. How late is too late, and how few late reports is good enough, is yours to set. Commands that may read it are starting to tell us: one command's operations cell wants a change within a minute, and says a report days late puts the mission at risk. We'd like to agree both in this week's conversation.
 - **We need you to choose how we answer CSpOC's request for links into our dashboard.** CSpOC is building its own dashboard, OPS 360, and asked for links that open ours at one section or tab. Yi recommends helping CSpOC build the view in OPS 360 from the published data, because publishing once only works if every reader can do that. Lambo, Sagar and JP recommend adding the links to our dashboard, because it's faster, and making clear we won't build custom views on it for anyone. The options are set out under *CSpOC's request for links into our dashboard* below.
-- **We need help getting two more laptops onto the SECRET network.** Only one of us can reach it, on Tuesdays and Thursdays, and both of next week's plans go only as fast as that access allows.
 
-A few smaller recommendations, none of which holds up our work, are listed for you to confirm under *Helps in detail* below.
+A few smaller recommendations, and one ask for access, are under *Helps in detail* below. None of them holds up our work.
 
 ---
 
@@ -125,7 +124,7 @@ We committed to the five things that matter most to the vision this week, and mo
   - **The real wait may be longer.** Many changes are recorded at the very second of the incident. That suggests reporters sometimes give the moment they type as the incident time, which would hide part of the wait. We also have typical times only, not how many reports are an hour, a day or a week late.
 - **Meeting new commands to learn what more of Combat Forces Command's units' status to publish.** Under way, with many more conversations to come. Beyond CSpOC and NSDC, we're asking commands that could start reading the data what they need from Combat Forces Command's units, so we can publish it once and every reader can read it in its own product. So far we've met CENTCOM, INDOPACOM and, most recently, SPACEFOR-NORTH (see *Asking commands that could read the data what they need* above). No command matters more than another yet. We'll start ranking which to work with first, by how ready each is to work with us and how likely we are to succeed together.
 - **Finding out whether a report that fails to reach the data can be caught and sent again.** Palantir hasn't answered yet, and our engineers judged it quicker to build it than to wait, so we're building it now. When a report fails to reach the data, the product will try again on the reporter's behalf, and tell our team if it keeps failing, so the reporter never has to submit it twice. Every attempt it records on the SECRET network shows how publishing fails there, which answers the question we asked Palantir.
-- **Getting more of the team onto the SECRET network.** One laptop was due, and we still need two more (see *Helps*).
+- **Getting more of the team onto the SECRET network.** A second laptop arrives on Friday, so one of us can reach the network at any time, and another on Tuesdays and Thursdays. We still need one more (see *Helps in detail*).
 
 ### The data: how long reports take, March to July
 
@@ -189,12 +188,16 @@ None of these holds up our work. If you'd rather we build or fund any of them, w
 - **We recommend not building a way to keep reporting while the sign-in and permission service is down,** which we thought of ourselves, because it has never been down.
 - **We recommend not building a guard against our changes breaking the commands' products,** because it has never happened.
 
+### Access
+
+- **We need help getting one more laptop onto the SECRET network.** From Friday, one of us can reach it at any time and another on Tuesdays and Thursdays, which is enough for next week's plans. A third laptop would let more of our work move at once.
+
 ---
 
 ## Open questions before sending (delete this section)
 
 1. **This week's plans.** Each is marked "under way", "scheduled" or similar. On 5 October, replace each with what actually happened, and move anything unfinished into Plans. Keep only as many new plans as this week's that finished, in the order listed, and for anything carried over a second week, recheck its epic's value, confidence and complexity, its item's stake, doubt and effort, and its assumptions' severity and uncertainty.
-2. **Laptops.** Did the laptop due this week arrive? Update the Progress and Helps lines to match.
+2. **Laptops.** The draft assumes the laptop due on Friday, 2 October, arrives. If it doesn't, put the laptop ask back at the top of Helps, as two more laptops, and update the line in this week's plans.
 3. **The name leadership used for the commands' products.** The draft says "their own products". If that name is unclassified and leadership knows it by that name, use it in the alerts bullet so they recognise their request.
 4. **Tests or mapping next week?** Mapping where the data goes is planned ahead of trying the automated tests on the SECRET network, because it serves publishing once. Swap them if the test script is nearly done.
 5. **Quick questions left out.** Whether one permission covers every change is answered: it does, so nothing changes, and it is left out of Progress. Add it there if you want leadership to see it, and add any quick questions we'll ask next week.
