@@ -576,18 +576,27 @@ unblock other work, and to ask first only what a slice can't answer.
   another epic to go live. Judge it as if everyone who needs access to Warp
   Core Secret has it.
 - **Score.** (Stake × Odds) ÷ Effort, to two decimal places.
-- Follow the roadmap, so the backlog's top is what the roadmap tells
-  stakeholders comes next. First comes a fix to a delivered epic that moves
-  a part of spec.md's *Vision*. Then come the items for each roadmap epic,
-  in the order of roadmap-detail.md's priority table, and an item on two
-  epics sits with the higher-ranked one. Every other item on a delivered
-  epic, such as a fix that moves no part of the vision, discovery or
-  upkeep, comes last.
-- Within each of these, sort by score, highest first. Ties go to a delivery
-  item or probe, then an item that blocks another, then the item that can
-  delete its epic, then the higher stake, then the lower effort. No item
-  comes before one it is blocked by: an item that would sits directly below
-  the last of its blockers, even in another epic's group.
+- Build in the roadmap's order, and ask in the order of what the answers
+  are worth. First comes a fix to a delivered epic that moves a part of
+  spec.md's *Vision*. Then the list alternates, starting with delivery,
+  between two streams, so the team takes up the next of each side by side.
+  The delivery stream is the delivery items and probes for roadmap epics,
+  in the order of roadmap-detail.md's priority table, so what we build is
+  what the roadmap tells stakeholders comes next. An item on two epics sits
+  with the higher-ranked one. The discovery stream is the discovery items,
+  on any epic, by score. A discovery item's stake already counts what its
+  answer could save or change, so it isn't held behind its epic's rank, and
+  a cheap question about a part of the vision isn't buried behind the hard
+  epic it might lead to. When one stream runs out, the other continues.
+  Last comes every other
+  delivery or upkeep item on a delivered epic, such as a fix that moves no
+  part of the vision.
+- Within each epic, and within the discovery stream and the last group,
+  sort by score, highest first. Ties go to a delivery item or probe, then an
+  item that blocks another, then the item that can delete its epic, then
+  the higher stake, then the lower effort. No item comes before one it is
+  blocked by: an item that would sits directly below the last of its
+  blockers, wherever that is, and the alternation carries on after it.
 - Re-sort the backlog whenever roadmap-detail.md's priority table is
   re-sorted.
 - An item is ready when everything in its *Blocked by* is done. The team works
