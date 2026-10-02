@@ -22,19 +22,18 @@ Several epics have a question in front of them that could take them off this lis
 3. Epic 23 — Keep each unit's list of systems as data, not code · Value 4 · Confidence 50% · Complexity 1 · Score 2.00
 4. Epic 26 — Get the problems I report fixed after handoff · Value 5 · Confidence 80% · Complexity 3 · Score 1.33
 5. Epic 14 — Get my report published even when publishing fails · Value 5 · Confidence 80% · Complexity 4 · Score 1.00
-6. Epic 36 — Read why a unit is down, from the source · Value 4 · Confidence 50% · Complexity 2 · Score 1.00
-7. Epic 24 — Tell the team that runs the product when something is wrong · Value 2 · Confidence 50% · Complexity 1 · Score 1.00
-8. Epic 27 — See the drafts I left waiting · Value 2 · Confidence 50% · Complexity 1 · Score 1.00
-9. Epic 29 — Warn me before I classify a report lower than its reportable · Value 2 · Confidence 50% · Complexity 1 · Score 1.00
-10. Epic 21 — Say why I invalidated a report · Value 2 · Confidence 50% · Complexity 1 · Score 1.00
-11. Epic 35 — Keep reporting when a behind-the-scenes change goes wrong · Value 2 · Confidence 80% · Complexity 3 · Score 0.53
-12. Epic 18 — Show me how to fix a wrong status change on a draft · Value 1 · Confidence 50% · Complexity 1 · Score 0.50
-13. Epic 20 — Get a draft from a system's own status · Value 4 · Confidence 50% · Complexity 5 · Score 0.40
-14. Epic 38 — Add my unit's reportables without the product team · Value 3 · Confidence 50% · Complexity 4 · Score 0.38
-15. Epic 13 — Know my report was published · Value 2 · Confidence 50% · Complexity 3 · Score 0.33
-16. Epic 19 — Link a status change to the change that caused it · Value 2 · Confidence 50% · Complexity 3 · Score 0.33
-17. Epic 37 — See which part of a system is broken · Value 2 · Confidence 50% · Complexity 3 · Score 0.33
-18. Epic 17 — See how long a draft has been waiting · Value 1 · Confidence 50% · Complexity 2 · Score 0.25
+6. Epic 24 — Tell the team that runs the product when something is wrong · Value 2 · Confidence 50% · Complexity 1 · Score 1.00
+7. Epic 27 — See the drafts I left waiting · Value 2 · Confidence 50% · Complexity 1 · Score 1.00
+8. Epic 29 — Warn me before I classify a report lower than its reportable · Value 2 · Confidence 50% · Complexity 1 · Score 1.00
+9. Epic 21 — Say why I invalidated a report · Value 2 · Confidence 50% · Complexity 1 · Score 1.00
+10. Epic 35 — Keep reporting when a behind-the-scenes change goes wrong · Value 2 · Confidence 80% · Complexity 3 · Score 0.53
+11. Epic 18 — Show me how to fix a wrong status change on a draft · Value 1 · Confidence 50% · Complexity 1 · Score 0.50
+12. Epic 20 — Get a draft from a system's own status · Value 4 · Confidence 50% · Complexity 5 · Score 0.40
+13. Epic 38 — Add my unit's reportables without the product team · Value 3 · Confidence 50% · Complexity 4 · Score 0.38
+14. Epic 13 — Know my report was published · Value 2 · Confidence 50% · Complexity 3 · Score 0.33
+15. Epic 19 — Link a status change to the change that caused it · Value 2 · Confidence 50% · Complexity 3 · Score 0.33
+16. Epic 37 — See which part of a system is broken · Value 2 · Confidence 50% · Complexity 3 · Score 0.33
+17. Epic 17 — See how long a draft has been waiting · Value 1 · Confidence 50% · Complexity 2 · Score 0.25
 
 ---
 
@@ -64,15 +63,19 @@ Value 5 · Confidence 80% · Complexity 2 · Score 2.00
 
 **The problem.** Only the units that use the product publish their status. For every other unit a command depends on, its watch officers still get status by phone, chat or email, and each of those units is asked by every command that needs it. The component commands that the electronic warfare units now joining the product are presented to get those units' status second-hand today, from other commands' reporting, other people and operations pages. Today the product team adds each new unit by hand, which doesn't grow with the number of units and won't outlast Rise8.
 
-**What we would do.** Let the product team add a unit with what it reports and the command that has tactical control of it, as data, with the platform's own tools and no release, or someone the product owner names add it through the form described under Epic 38, *Add my unit's reportables without the product team*. The unit's reporters get permission through the sign-in and permissions service, as every reporter does. A unit that stops reporting is retired and keeps its history.
+Those component commands build their dashboards on Maven, the joint force's instance of Palantir's platform, where the combatant commands build theirs too. Their dashboards show that a unit's system is down, but not why, so their staff learn the reason second-hand. One component command told us this on 30 September 2026. Its staff pull status from many places, including chat, three times a week to brief their commander, and a new operations cell with a small staff updates its status page on Maven by hand from each status email, which it says it can't keep up as its units grow. Every report a unit publishes already says why the status changed, what it means for the mission, what the unit is doing about it and when it expects to be back, with every earlier version. Our data already reaches Maven, but we don't know whether the full reports reach it, or only each system's current status.
 
-**Why it matters (Value 5 of 5).** Every command, for every unit it needs that doesn't publish yet, and each of those units, which then reports once instead of to everyone who asks. This is how the data grows into the enterprise's source of unit status, and keeps growing without Rise8.
+**What we would do.** Let the product team add a unit with what it reports and the command that has tactical control of it, as data, with the platform's own tools and no release, or someone the product owner names add it through the form described under Epic 38, *Add my unit's reportables without the product team*. The unit's reporters get permission through the sign-in and permissions service, as every reporter does. A unit that stops reporting is retired and keeps its history. And send the full published reports to Maven, every version with its fields and the latest marked, beside the current status that already arrives, with no field added or changed. Each report keeps its classification on Maven, so a user sees only what they are cleared for. Building the click-through from a status to its report, in the command's own dashboard, is the command's to do, as it is for every other reader.
 
-**How sure we are (Confidence 80%).** Our talks with the component commands that the electronic warfare units are presented to are promising: they need those units' status, and get it second-hand today. What we don't know yet is exactly which units, and which of their statuses, each command needs, and most other commands are still to meet.
+**Why it matters (Value 5 of 5).** Every command, for every unit it needs that doesn't publish yet, and each of those units, which then reports once instead of to everyone who asks. Once the electronic warfare units report and their reports reach Maven, the component commands they are presented to read each unit's status, and why, from the unit's own account. This is how the data grows into the enterprise's source of unit status, reaches the combatant commands, and keeps growing without Rise8.
 
-**How hard it is (Complexity 2 of 5).** Once the lists are data under Epic 23, *Keep each unit's list of systems as data, not code*, adding a unit is a data change, plus recording its command and setting up its reporters' permissions. We don't know whether someone outside Rise8 can onboard a unit without help, and if the product owner names someone outside the product team, it needs the form from Epic 38.
+**How sure we are (Confidence 80%).** Our talks with the component commands that the electronic warfare units are presented to are promising: they need those units' status, and get it second-hand today. Two groups of staff at one of them confirmed they learn why a unit is down second-hand. What we don't know yet is exactly which units, and which of their statuses, each command needs, whether the full reports already reach Maven, and most other commands are still to meet.
 
-**Next step.** Keep gathering which units, and which of their statuses, the component commands need, starting with those the electronic warfare units are presented to, and ask other commands beyond CSpOC and NSDC as we meet them. We are keeping this epic. Their answers decide which units we add first, and tell us how commands get those units' status today, so we can show the difference once the units publish.
+**How hard it is (Complexity 2 of 5).** Once the lists are data under Epic 23, *Keep each unit's list of systems as data, not code*, adding a unit is a data change, plus recording its command and setting up its reporters' permissions. We don't know whether someone outside Rise8 can onboard a unit without help, and if the product owner names someone outside the product team, it needs the form from Epic 38. Palantir tells us the way the product publishes makes sending its data to another instance of its platform simple, and this adds no field. Maven and Warp Core are both Palantir Foundry, so each report's classification controls who sees it on Maven as it does on Warp Core.
+
+**What we are assuming.** That the units CFC is presenting to the component command will start reporting through the product once their command can read what it needs; they have told us they won't switch before then. That the command has a team with the time to build its own view of the reports, which its small new operations cell makes us less sure of. And that readers there know what each status level means. Its staff asked us what a white status on their pages means, so we will ask its watch officers what they take each colour to mean.
+
+**Next step.** Keep gathering which units, and which of their statuses, the component commands need, starting with those the electronic warfare units are presented to, and ask other commands beyond CSpOC and NSDC as we meet them. We are keeping this epic. Their answers decide which units we add first, and tell us how commands get those units' status today, so we can show the difference once the units publish. Alongside, check what reaches Maven today, review the command's pages from the links its staff send us, and put our questions at the session already planned with them on the SECRET network. If the full reports already reach Maven, we drop sending them from this epic, and the command's team can build its view today.
 
 ---
 
@@ -131,26 +134,6 @@ Value 5 · Confidence 80% · Complexity 4 · Score 1.00
 **How hard it is (Complexity 4 of 5).** The team expects catching and retrying to be straightforward, which keeps this from a 5. Even so, it needs notifications a non-engineer can act on, one message per fault, and each report published exactly once and in order, on a platform whose failures we haven't watched yet.
 
 **Next step.** We are building the retry now, as a probe: catch the failure where the report is pushed, retry there, and record every attempt. We build it on the NIPR copy of the product first. Doing this shows us how publishing fails more cheaply than asking the platform's owners, and it can be taken out again if the platform gives us no way to catch a failure. The ordering, the grouped notifications and the reporter's view follow once it works.
-
----
-
-## Epic 36 — Read why a unit is down, from the source
-
-Value 4 · Confidence 50% · Complexity 2 · Score 1.00
-
-**The problem.** A component command's dashboards show that a unit's system is down, but not why. Its staff learn the reason second-hand: from CSpOC's reporting, from other people, or from status copied off other commands' pages. One component command told us this on 30 September 2026. Its staff pull status from many places, including chat, three times a week to brief their commander, and a new operations cell with a small staff updates its status page on Maven by hand from each status email, which it says it can't keep up as its units grow. Every report a unit publishes already says why the status changed, what it means for the mission, what the unit is doing about it and when it expects to be back, with every earlier version. Our data already reaches Maven, the joint force's instance of Palantir's platform, where combatant commands and their component commands build their dashboards. What we don't know is whether the full reports reach it, or only each system's current status.
-
-**What we would do.** Send the full published reports to Maven, every version with its fields and the latest marked, beside the current status that already arrives, with no field added or changed. Each report keeps its classification on Maven, so a user sees only what they are cleared for. Building the click-through from a status to its report, in the command's own dashboard, is the command's to do, as it is for every other reader.
-
-**Why it matters (Value 4 of 5).** Every reader that builds on Maven gets the unit's own account of its status, including each component command as CFC presents units to it. It carries publishing once out to the combatant commands and makes the data relevant to their missions.
-
-**How sure we are (Confidence 50%).** Two groups of staff at one component command confirmed the problem. But whether the reports already reach Maven is unknown, and if they do, there is nothing for us to build: the command's team can build its view today, and we would drop this epic.
-
-**How hard it is (Complexity 2 of 5).** Palantir tells us the way the product publishes makes sending its data to another instance of its platform simple, and this adds no field. Maven and Warp Core are both Palantir Foundry, so each report's classification controls who sees it on Maven as it does on Warp Core.
-
-**What we are assuming.** That the units CFC is presenting to the component command will start reporting through the product once their command can read what it needs; they have told us they won't switch before then. That the command has a team with the time to build its own view, which its small new operations cell makes us less sure of. And that readers there know what each status level means. Its staff asked us what a white status on their pages means, so we will ask its watch officers what they take each colour to mean.
-
-**Next step.** Check what reaches Maven today, review the command's pages from the links its staff send us, and put our questions at the session already planned with them on the SECRET network.
 
 ---
 
