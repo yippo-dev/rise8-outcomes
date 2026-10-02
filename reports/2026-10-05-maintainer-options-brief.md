@@ -5,7 +5,7 @@
 ## In short
 
 - Someone has to keep the product matching the units and keep it working. Today that is Rise8, for everything. S9LA's leadership is exploring handing the product to another team. Nothing is decided and no date is set, but it is likely enough that much of the top of our roadmap is preparation for it.
-- There are three options, and the first splits in two: Rise8 stays the maintainer, either as a full team that keeps building or on a small retainer while it works on other projects; another team takes over; or the commands keep their own units' entries themselves. Each gains and costs something different, and they are set out below.
+- There are three options, and the first splits in two: Rise8 stays the maintainer, either as a full team that keeps adding units and building features, or on a small retainer while it works on other projects; another team takes over; or the commands keep their own units' entries themselves. Each gains and costs something different, and they are set out below.
 - The options point to a fourth: the product is two layers, the data about units and what they report, and the product itself. The first can go to whoever knows the units. The second needs an engineer sometimes, whoever that is.
 - The vision holds with or without Rise8, provided "self-sustaining" means that no change to the data needs an engineer. What we would question is Rise8 staying as the gate on a list that changes a few times a year.
 - We have not re-ranked our work against any option. We want to talk them through with you first.
@@ -32,9 +32,9 @@ Rise8 keeps both layers for as long as the product runs: it adds and removes uni
 
 **How much time maintaining takes.** Less than it sounds. Changes to what units report come less than once a quarter, usually as a batch, and each has taken a few days because what a unit reports is partly in code. Once the form that keeps it as data exists, each takes hours. Faults that needed an engineer this year: three. The sign-in and permissions update took a day or two to put right. A release of notifications stopped a group of reporters for 7 days, mostly because nobody knew. The hidden character took two months to notice. Problems reporters send through the product's feedback tool come now and then, not weekly. So maintaining is a few days a quarter and the occasional fault. Building is what fills an engineering team's time, not maintaining. That means the cost of Rise8 staying is not the time maintenance takes. It is what the rest of the time is for, and that gives two versions of this option.
 
-### Option 1a — Rise8 stays as a full team and keeps building
+### Option 1a — Rise8 stays as a full team, keeps adding units and keeps building features
 
-**Why we would.** It is the safest for the product, and it is the only option that keeps engineers on the work the vision still needs. We built it, we know where each problem comes from, and we are cleared for everything every unit reports. The improvements that matter most next, finding out why reports are late and fixing it, starting reports from systems' own status, and getting the reports onto the joint platform the combatant commands use, all need engineers. Nothing has to be documented or handed over, so the handoff preparation at the top of our roadmap could stop, and that time could go to making the data up to date and reaching more commands. Maintenance comes with the team at no extra cost.
+**Why we would.** It is the safest for the product, and it is the only option that keeps engineers on the work the vision still needs: adding each unit as it joins, and building the features the roadmap still holds. We built it, we know where each problem comes from, and we are cleared for everything every unit reports. The improvements that matter most next, finding out why reports are late and fixing it, starting reports from systems' own status, and getting the reports onto the joint platform the combatant commands use, all need engineers. Nothing has to be documented or handed over, so the handoff preparation at the top of our roadmap could stop, and that time could go to making the data up to date and reaching more commands. Maintenance comes with the team at no extra cost.
 
 **What we would gain.** Speed and quality for as long as the contract lasts, and the remaining engineering done by the team that knows the product.
 
@@ -105,6 +105,6 @@ We have not re-ranked our work. Once you have given us a steer, we would:
 ## What we need from S9LA's leadership
 
 - Where you are leaning, and by when you expect to know.
-- Whether you want Rise8 to keep running the product as a full team that keeps building, or on a small retainer, to hand it to a team you name, to let the commands keep their own entries, or a mix of these.
+- Whether you want Rise8 to keep running the product as a full team that keeps adding units and building features, or on a small retainer, to hand it to a team you name, to let the commands keep their own entries, or a mix of these.
 - If a handoff: who the team is, so we can test with them.
 - Whether "self-sustaining" in the vision means without Rise8, or without an engineer.
