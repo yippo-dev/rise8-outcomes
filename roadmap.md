@@ -74,7 +74,7 @@ Value 4 · Confidence 50% · Complexity 1 · Score 2.00
 
 **What we are assuming.** That every change to the lists, including re-marking an item's classification, can be made with the platform's own data tools and no code. We will check by making one change of each kind on our test squad, and if one still needs code, we move that into data too. And that a team taking over, if there is one, can use those tools, which we will check with them before any handoff.
 
-**Next step.** Ask the product owner, and the reporters and watch officers of the units whose lists changed most recently, what a missing item cost them, which gives us the measure to compare against once the lists are data. Whatever the answer, moving the lists out of code is worth doing, so the question no longer holds the work up.
+**Next step.** Build it: move the lists out of code and into data. While we build, we want to know what a missing item costs today, so we will ask the reporters and watch officers of the units whose lists changed most recently what it cost them, and ask the product owner which changes must reach the product quickly. That gives us something to compare against once the lists are data.
 
 ---
 
