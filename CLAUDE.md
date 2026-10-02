@@ -576,10 +576,20 @@ unblock other work, and to ask first only what a slice can't answer.
   another epic to go live. Judge it as if everyone who needs access to Warp
   Core Secret has it.
 - **Score.** (Stake × Odds) ÷ Effort, to two decimal places.
-- Sort by score, highest first. Ties go to a delivery item or probe, then an
-  item that blocks another, then the item that can delete its epic, then the higher stake, then the lower
-  effort. No item comes before one it is blocked by: an item that would sits
-  directly below the last of its blockers.
+- Follow the roadmap, so the backlog's top is what the roadmap tells
+  stakeholders comes next. First comes a fix to a delivered epic that moves
+  a part of spec.md's *Vision*. Then come the items for each roadmap epic,
+  in the order of roadmap-detail.md's priority table, and an item on two
+  epics sits with the higher-ranked one. Every other item on a delivered
+  epic, such as a fix that moves no part of the vision, discovery or
+  upkeep, comes last.
+- Within each of these, sort by score, highest first. Ties go to a delivery
+  item or probe, then an item that blocks another, then the item that can
+  delete its epic, then the higher stake, then the lower effort. No item
+  comes before one it is blocked by: an item that would sits directly below
+  the last of its blockers, even in another epic's group.
+- Re-sort the backlog whenever roadmap-detail.md's priority table is
+  re-sorted.
 - An item is ready when everything in its *Blocked by* is done. The team works
   the table from the top, taking up as many ready items, discovery and
   delivery side by side, as it can work at once.
