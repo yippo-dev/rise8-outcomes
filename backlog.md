@@ -34,36 +34,37 @@ We build in the roadmap's order, and ask in the order of what the answers are wo
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Item 58 — See the status of the unit released to allies | [Epic 33](roadmap-detail.md#epic-33--see-the-status-of-units-released-to-allies) — See the status of units released to allies | Delivery | — | nothing | 3 | The whole of Epic 33, which carries out the order releasing one unit to allies. | 3 | Epic 33's confidence is 100%, because the order names the unit. | 1 | One change to the unit's and the test squad's reportables, in data where the classification is kept as data and in code where it is set there. | 9.00 |
 | Item 44 — Why are reports submitted days to months after the incident? | • [Epic 20](roadmap-detail.md#epic-20--get-a-draft-from-a-systems-own-status) — Get a draft from a system's own status<br>• [Epic 17](roadmap-detail.md#epic-17--see-how-long-a-draft-has-been-waiting) — See how long a draft has been waiting | Value | Before delivery | nothing | 4 | Epic 20, whose complexity is 5, is rescored or rewritten for the cause reporters name, Epic 17 is deleted if the call comes first, and a cause of recording delay that no epic fixes adds one. It is the one question each epic asks before its delivery starts. Tests [A50](assumptions.md#reporting-a-status-change), *the call comes first*, [A51](assumptions.md#reporting-a-status-change), *the time of incident is the real one*, and [A52](assumptions.md#reporting-a-status-change), *late recording is local*. | 3 | The product's data shows most of the wait comes before the status change is recorded, but not why, or how many reports wait longest. | 2 | A query of each report's recording delay in the product's data, and questions to reporters at several units. | 6.00 |
-| Item 89 — Read every report on Maven, beside each unit's status | [Epic 32](roadmap-detail.md#epic-32--get-status-from-every-unit-my-command-needs) — Get status from every unit my command needs | Delivery | — | nothing | 4 | Lets the component commands read why a unit is down from its own report, which is most of Epic 32 for them. | 2 | Epic 32's confidence is 80%. | 1 | A check of what reaches Maven, and, only if the reports don't, connecting them with the platform's own tools, which Palantir says is simple. | 8.00 |
+| Item 87 — Get a new reportable offered without waiting on an engineer | [Epic 23](roadmap-detail.md#epic-23--keep-each-units-list-of-systems-as-data-not-code) — Keep each unit's list of systems as data, not code | Delivery | — | nothing | 4 | All of Epic 23 but the page generated for a new unit, so most of the epic's Value. | 2 | Epic 23's confidence is 80%. | 2 | Moving units and reportables out of code into data that the product already reads, with no new screen, built and checked on the NIPR copy and then in Secret production. | 4.00 |
 | Item 3 — Does the time of incident matter to the commands and other subscribers? | [Epic 10](spec.md#epic-10--record-a-status-change) — Record a status change | Value | Anytime | nothing | 4 | Epic 10 is delivered, but if no subscriber needs a report sooner than the days some units take to record it, [Epic 20](roadmap-detail.md#epic-20--get-a-draft-from-a-systems-own-status), *Get a draft from a system's own status*, [Epic 27](roadmap-detail.md#epic-27--see-the-drafts-i-left-waiting), *See the drafts I left waiting*, and [Item 44](#item-44--why-are-reports-submitted-days-to-months-after-the-incident), *Why are reports submitted days to months after the incident?*, lose most of their value. Tests [A61](assumptions.md#reporting-a-status-change), *commands need the current status, not the time of incident*, and [A53](assumptions.md#reporting-a-status-change), *the late reports are the ones commands need*. | 3 | A61's and A53's uncertainty: the command with tactical control hears of each change on the unit's call, but one component command's operations cell says a report days late puts the mission at risk. | 2 | Questions to the watch officers of the commands with tactical control of the slowest units and of a few other subscribers | 6.00 |
-| Item 87 — Get a new reportable offered without waiting on an engineer | [Epic 23](roadmap-detail.md#epic-23--keep-each-units-list-of-systems-as-data-not-code) — Keep each unit's list of systems as data, not code | Delivery | — | nothing | 4 | The whole of Epic 23, so the epic's Value. | 1 | Epic 23's confidence is 50%, because what a missing reportable costs is not yet known ([Item 62](#item-62--what-does-a-reportable-missing-from-the-product-cost)). | 2 | Moving units and reportables out of code into data that the product already reads, with no new screen, built and checked on the NIPR copy and then in Secret production. | 2.00 |
-| Item 90 — Get a new unit's status published without a code change | [Epic 32](roadmap-detail.md#epic-32--get-status-from-every-unit-my-command-needs) — Get status from every unit my command needs | Delivery | — | [Item 87](#item-87--get-a-new-reportable-offered-without-waiting-on-an-engineer) | 5 | The whole of what Epic 32 is for: the units commands need publish their status. | 2 | Epic 32's confidence is 80%. | 2 | Adding a unit, its command and its reporters' permissions to the data Item 87 creates, and retiring one, with Warp Core's own tools, and releasing it. | 5.00 |
+| Item 91 — Report from a page generated for my unit | [Epic 23](roadmap-detail.md#epic-23--keep-each-units-list-of-systems-as-data-not-code) — Keep each unit's list of systems as data, not code | Probe | — | [Item 87](#item-87--get-a-new-reportable-offered-without-waiting-on-an-engineer) | 4 | Without a page, a unit added as data can't report, so every unit Epic 32 adds waits on a page built for it. Tests [A65](assumptions.md#keeping-the-product-working), *a unit's page can be generated from its data*. | 3 | A65's uncertainty: the product team doesn't know whether Warp Core's low-code tools can generate a page. | 3 | Generating a unit page from its data with low-code tools, on the NIPR copy and then in Secret production, which nobody has tried. | 4.00 |
 | Item 86 — Who should keep units and their reportables up to date? | [Epic 38](roadmap-detail.md#epic-38--add-my-units-reportables-without-the-product-team) — Add my unit's reportables without the product team | Requirement | Before delivery | nothing | 3 | Epic 38 is deleted if nobody outside the product team will keep the data, so its whole Value is at stake, and its form can be taken down again, so no more than its Value of 3. | 3 | Only our belief: the people we meet at commands build views rather than maintain inputs, and the answer is leadership's choice between the options for who maintains the product. | 2 | One question to the product owner and to the people they name, but it waits on leadership's steer on [the options brief](reports/2026-10-05-maintainer-options-brief.md). | 4.50 |
-| Item 65 — Find the Warp Core resource behind anything on a unit page | [Epic 26](roadmap-detail.md#epic-26--get-the-problems-i-report-fixed-after-handoff) — Get the problems I report fixed after handoff | Delivery | — | nothing | 3 | The map every fix after handoff starts from, and [Item 66](#item-66--find-the-fix-for-a-reported-problem-from-its-notification), *Find the fix for a reported problem from its notification*, points at it. | 2 | Epic 26's confidence is 80%. | 2 | One entry per thing on a unit page, written with Warp Core's own tools. | 3.00 |
+| Item 89 — Read every report on Maven, beside each unit's status | [Epic 32](roadmap-detail.md#epic-32--get-status-from-every-unit-my-command-needs) — Get status from every unit my command needs | Delivery | — | nothing | 4 | Lets the component commands read why a unit is down from its own report, which is most of Epic 32 for them. | 2 | Epic 32's confidence is 80%. | 1 | A check of what reaches Maven, and, only if the reports don't, connecting them with the platform's own tools, which Palantir says is simple. | 8.00 |
 | Item 17 — Does any subscriber need to see which reports share an incident? | [Epic 19](roadmap-detail.md#epic-19--link-a-status-change-to-the-change-that-caused-it) — Link a status change to the change that caused it | Value | Before delivery | nothing | 2 | Epic 19 is deleted if no subscriber does, and its value is small, because subscribers haven't asked for reports to be grouped. | 3 | Only our belief. | 2 | Questions to watch officers and other subscribers, and a count of status reasons in the published dataset, now that [Epic 1](spec.md#epic-1--report-once-reach-every-subscriber), *Report once, reach every subscriber*, is live. | 3.00 |
-| Item 66 — Find the fix for a reported problem from its notification | [Epic 26](roadmap-detail.md#epic-26--get-the-problems-i-report-fixed-after-handoff) — Get the problems I report fixed after handoff | Delivery | — | nothing | 4 | The triage guide and escalation list are most of what lets the team taking over fix problems without Rise8. | 2 | Epic 26's confidence is 80%. | 3 | An entry for each kind of problem in the bug reports and incidents that have come in so far, an escalation list, and a link from each notification, written alongside the map from [Item 65](#item-65--find-the-warp-core-resource-behind-anything-on-a-unit-page), *Find the Warp Core resource behind anything on a unit page*. | 2.67 |
+| Item 90 — Get a new unit's status published without a code change | [Epic 32](roadmap-detail.md#epic-32--get-status-from-every-unit-my-command-needs) — Get status from every unit my command needs | Delivery | — | [Item 87](#item-87--get-a-new-reportable-offered-without-waiting-on-an-engineer), [Item 91](#item-91--report-from-a-page-generated-for-my-unit) | 5 | The whole of what Epic 32 is for: the units commands need publish their status. | 2 | Epic 32's confidence is 80%. | 2 | Adding a unit, its command and its reporters' permissions to the data Item 87 creates, and retiring one, with Warp Core's own tools, and releasing it. | 5.00 |
 | Item 84 — Do the published reports say what is broken and when it will be back? | [Epic 37](roadmap-detail.md#epic-37--see-which-part-of-a-system-is-broken) — See which part of a system is broken | Value | Before delivery | nothing | 2 | Epic 37 is deleted if status reasons already name the broken part or watch officers don't need it as its own value, and it adds a field to the published dataset, which can't be taken back once subscribers build on it, so it can't be delivered to find out. | 3 | Only one reader has asked for the broken part. Its operations cell asked instead for personnel and maintenance windows, which may add epics rather than change this one. | 2 | A count of status reasons in the published dataset, the component command's requirements when they arrive, and questions to watch officers at two commands. | 3.00 |
-| Item 78 — Get my report published after publishing fails | [Epic 14](roadmap-detail.md#epic-14--get-my-report-published-even-when-publishing-fails) — Get my report published even when publishing fails | Probe | — | nothing | 4 | The retry, the notification and the record of every attempt are most of Epic 14, and if Warp Core Secret gives no way to catch a failed publish, Epic 14 is rewritten. The slice can be taken down again, so the build at risk is no more than Epic 14's complexity of 4. Tests [A14](assumptions.md#reporting-a-status-change), *a failed publish can be detected and retried*. | 3 | A14's uncertainty: nobody has seen how publishing fails in Warp Core Secret. | 2 | The product team catches the failure in the block that publishes a report and retries it there, with low-code tools, on the copy of the product on NIPR before promoting it, and judges that easier than asking. | 6.00 |
+| Item 65 — Find the Warp Core resource behind anything on a unit page | [Epic 26](roadmap-detail.md#epic-26--get-the-problems-i-report-fixed-after-handoff) — Get the problems I report fixed after handoff | Delivery | — | nothing | 3 | The map every fix after handoff starts from, and [Item 66](#item-66--find-the-fix-for-a-reported-problem-from-its-notification), *Find the fix for a reported problem from its notification*, points at it. | 2 | Epic 26's confidence is 80%. | 2 | One entry per thing on a unit page, written with Warp Core's own tools. | 3.00 |
 | Item 83 — Where does the component command learn why a unit is down? | [Epic 32](roadmap-detail.md#epic-32--get-status-from-every-unit-my-command-needs) — Get status from every unit my command needs | Value | Before launch | nothing | 2 | Epic 32 is kept whatever the answer, but it is the baseline for 32.V3, and a component command that can't build its own view, or reads the status levels differently, adds an epic. Tests [A59](assumptions.md#reading-a-units-status), *a component command builds its own view of the reports*, and [A60](assumptions.md#reading-a-units-status), *readers know what each status level means*. | 3 | A59's and A60's uncertainty: the operations cell has a small staff, and a reader has already asked what one colour on their own pages means. | 2 | A review of the component command's pages from the links its staff send, and questions to its staff and watch officers. | 3.00 |
-| Item 79 — Keep my reports in submission order while one is retried | [Epic 14](roadmap-detail.md#epic-14--get-my-report-published-even-when-publishing-fails) — Get my report published even when publishing fails | Delivery | — | [Item 78](#item-78--get-my-report-published-after-publishing-fails) | 3 | Without it a retried report could replace a later one as its reportable's latest, so subscribers would see a status that is no longer true. | 2 | Epic 14's confidence is 80%. | 2 | Holding each reportable's later reports behind one being retried, and publishing them in order once it is published. | 3.00 |
+| Item 66 — Find the fix for a reported problem from its notification | [Epic 26](roadmap-detail.md#epic-26--get-the-problems-i-report-fixed-after-handoff) — Get the problems I report fixed after handoff | Delivery | — | nothing | 4 | The triage guide and escalation list are most of what lets the team taking over fix problems without Rise8. | 2 | Epic 26's confidence is 80%. | 3 | An entry for each kind of problem in the bug reports and incidents that have come in so far, an escalation list, and a link from each notification, written alongside the map from [Item 65](#item-65--find-the-warp-core-resource-behind-anything-on-a-unit-page), *Find the Warp Core resource behind anything on a unit page*. | 2.67 |
 | Item 43 — Does every part built with code have an owner after handoff? | [Epic 26](roadmap-detail.md#epic-26--get-the-problems-i-report-fixed-after-handoff) — Get the problems I report fixed after handoff | Feasibility | Before launch | nothing | 2 | The answer changes only who Epic 26's escalation list names, not what is built, though a part with no owner stops working after handoff. Tests [A36](assumptions.md#keeping-the-product-working), *every part built with code has an owner after handoff*. | 3 | A36's uncertainty: S9LA's leadership has not chosen among the owners the options brief sets out. | 2 | A decision from S9LA's leadership, and agreement from each owner it names. | 3.00 |
-| Item 80 — Get my report fixed sooner when one fault fails many | [Epic 14](roadmap-detail.md#epic-14--get-my-report-published-even-when-publishing-fails) — Get my report published even when publishing fails | Delivery | — | [Item 78](#item-78--get-my-report-published-after-publishing-fails) | 2 | A fault that fails many reports would otherwise bury the product team in notifications, a small part of Epic 14. | 2 | Epic 14's confidence is 80%. | 2 | Telling which failures share a fault, from Item 78's record of attempts, and a reminder while it lasts. | 2.00 |
+| Item 78 — Get my report published after publishing fails | [Epic 14](roadmap-detail.md#epic-14--get-my-report-published-even-when-publishing-fails) — Get my report published even when publishing fails | Probe | — | nothing | 4 | The retry, the notification and the record of every attempt are most of Epic 14, and if Warp Core Secret gives no way to catch a failed publish, Epic 14 is rewritten. The slice can be taken down again, so the build at risk is no more than Epic 14's complexity of 4. Tests [A14](assumptions.md#reporting-a-status-change), *a failed publish can be detected and retried*. | 3 | A14's uncertainty: nobody has seen how publishing fails in Warp Core Secret. | 2 | The product team catches the failure in the block that publishes a report and retries it there, with low-code tools, on the copy of the product on NIPR before promoting it, and judges that easier than asking. | 6.00 |
 | Item 59 — Can the end-to-end tests run in Warp Core Secret? | [Epic 34](spec.md#epic-34--get-changes-to-the-product-without-waiting-on-manual-testing) — Get changes to the product without waiting on manual testing | Feasibility | Anytime | nothing | 2 | Epic 34 is delivered, and gains a delivery item that runs the tests where reporters use the product if they can. Tests [A45](assumptions.md#keeping-the-product-working), *end-to-end tests can run in Warp Core Secret*. | 3 | A45's uncertainty: nobody has tried. | 2 | A small script on SIPR that opens a browser, then time carrying the tests' files and dependencies up from NIPR, because SIPR can't download them. | 3.00 |
-| Item 72 — Send a problem whatever groups I hold | [Epic 24](roadmap-detail.md#epic-24--tell-the-team-that-runs-the-product-when-something-is-wrong) — Tell the team that runs the product when something is wrong | Probe | — | nothing | 3 | Problems from a refused reporter never reach the product team, including faults in recording a status change (see [Epic 30](spec.md#epic-30--get-a-failed-submission-fixed-without-reporting-it), *Get a failed submission fixed without reporting it*), and [Item 51](#item-51--report-a-problem-with-the-unit-and-page-its-about) changes the same form. Tests [A54](assumptions.md#keeping-the-product-working), *every reporter can send a problem*. | 3 | A54's uncertainty: it already refuses one signed-in user. | 2 | Finding the Group parameter's cause in Warp Core and fixing it with low-code tools, unless the cause is in the shared identity service. | 4.50 |
+| Item 79 — Keep my reports in submission order while one is retried | [Epic 14](roadmap-detail.md#epic-14--get-my-report-published-even-when-publishing-fails) — Get my report published even when publishing fails | Delivery | — | [Item 78](#item-78--get-my-report-published-after-publishing-fails) | 3 | Without it a retried report could replace a later one as its reportable's latest, so subscribers would see a status that is no longer true. | 2 | Epic 14's confidence is 80%. | 2 | Holding each reportable's later reports behind one being retried, and publishing them in order once it is published. | 3.00 |
 | Item 60 — What is left when submitting in one go fails? | [Epic 28](spec.md#epic-28--report-an-incidents-status-changes-together) — Report an incident's status changes together | Feasibility | Anytime | nothing | 1 | Epic 28 is delivered, and gains a rule for what a failed submit in one go leaves, and a delivery item if the reporter is left stuck. Tests [A48](assumptions.md#reporting-a-status-change), *a failed submit in one go can be retried*. | 3 | A48's uncertainty: nobody knows what is left today. | 1 | The product team forces one failed submit on the copy of the product on NIPR. | 3.00 |
-| Item 52 — See what became of each problem I reported | [Epic 24](roadmap-detail.md#epic-24--tell-the-team-that-runs-the-product-when-something-is-wrong) — Tell the team that runs the product when something is wrong | Probe | — | nothing | 2 | The reporter's list is cut from Epic 24 if reporters don't open it, and Items 68 and 69 build on each problem's state. Tests [A41](assumptions.md#keeping-the-product-working), *reporters need to see what became of a problem*. | 2 | A41's uncertainty. | 2 | A state on each problem and a list for its reporter, built with low-code tools, and a count of follow-up questions from the product team's records. | 2.00 |
+| Item 80 — Get my report fixed sooner when one fault fails many | [Epic 14](roadmap-detail.md#epic-14--get-my-report-published-even-when-publishing-fails) — Get my report published even when publishing fails | Delivery | — | [Item 78](#item-78--get-my-report-published-after-publishing-fails) | 2 | A fault that fails many reports would otherwise bury the product team in notifications, a small part of Epic 14. | 2 | Epic 14's confidence is 80%. | 2 | Telling which failures share a fault, from Item 78's record of attempts, and a reminder while it lasts. | 2.00 |
 | Item 26 — Do subscribers call about invalidated reports? | [Epic 21](roadmap-detail.md#epic-21--say-why-i-invalidated-a-report) — Say why I invalidated a report | Value | Before delivery | nothing | 2 | Epic 21 is deleted if not. Its complexity is only 1, but it adds a field to the published dataset, which can't be undone once subscribers build on it, so it can't be delivered to find out. | 3 | Only our belief. | 3 | [Epic 11](spec.md#epic-11--invalidate-a-report-whose-status-change-was-wrong), *Invalidate a report whose status change was wrong*, is live, so questions to the units that invalidated a report, found in the product's data. | 2.00 |
-| Item 68 — Get each problem fixed with Rise8 during the handover period | [Epic 26](roadmap-detail.md#epic-26--get-the-problems-i-report-fixed-after-handoff) — Get the problems I report fixed after handoff | Delivery | — | [Item 52](#item-52--see-what-became-of-each-problem-i-reported), [Item 66](#item-66--find-the-fix-for-a-reported-problem-from-its-notification) | 3 | The handover period is how the team taking over learns each kind of fix, and 26.V1 to 26.V3 count what it records. | 2 | Epic 26's confidence is 80%. | 2 | Two fields on each fix, a reopen action, and guide entries added as fixes are made. | 3.00 |
+| Item 72 — Send a problem whatever groups I hold | [Epic 24](roadmap-detail.md#epic-24--tell-the-team-that-runs-the-product-when-something-is-wrong) — Tell the team that runs the product when something is wrong | Probe | — | nothing | 3 | Problems from a refused reporter never reach the product team, including faults in recording a status change (see [Epic 30](spec.md#epic-30--get-a-failed-submission-fixed-without-reporting-it), *Get a failed submission fixed without reporting it*), and [Item 51](#item-51--report-a-problem-with-the-unit-and-page-its-about) changes the same form. Tests [A54](assumptions.md#keeping-the-product-working), *every reporter can send a problem*. | 3 | A54's uncertainty: it already refuses one signed-in user. | 2 | Finding the Group parameter's cause in Warp Core and fixing it with low-code tools, unless the cause is in the shared identity service. | 4.50 |
 | Item 56 — Which units, and which of their statuses, do the component commands need? | [Epic 32](roadmap-detail.md#epic-32--get-status-from-every-unit-my-command-needs) — Get status from every unit my command needs | Value | Before launch | nothing | 3 | The answer decides which units, and which of their statuses, Epic 32 adds first, and is the baseline for 32.V1. It no longer decides whether Epic 32 is built, because the talks with the component commands so far are promising. | 2 | The electronic warfare units joining the product are likely among the first, but the commands may name others, or statuses they don't report today. | 3 | Meetings with several component commands, and with other commands as we meet them, with many conversations still to come. | 2.00 |
-| Item 69 — Get a missing reportable added from the triage guide after handoff | [Epic 26](roadmap-detail.md#epic-26--get-the-problems-i-report-fixed-after-handoff) — Get the problems I report fixed after handoff | Delivery | — | [Item 52](#item-52--see-what-became-of-each-problem-i-reported), [Item 66](#item-66--find-the-fix-for-a-reported-problem-from-its-notification) | 2 | One kind of problem, a missing reportable, though it is the one the feedback tool's problems use as their example. | 2 | Epic 26's confidence is 80%. | 5 | One guide entry, but it waits for [Epic 23](roadmap-detail.md#epic-23--keep-each-units-list-of-systems-as-data-not-code), *Keep each unit's list of systems as data, not code*, to go live, so that a reportable can be added as data without code. | 0.80 |
+| Item 52 — See what became of each problem I reported | [Epic 24](roadmap-detail.md#epic-24--tell-the-team-that-runs-the-product-when-something-is-wrong) — Tell the team that runs the product when something is wrong | Probe | — | nothing | 2 | The reporter's list is cut from Epic 24 if reporters don't open it, and Items 68 and 69 build on each problem's state. Tests [A41](assumptions.md#keeping-the-product-working), *reporters need to see what became of a problem*. | 2 | A41's uncertainty. | 2 | A state on each problem and a list for its reporter, built with low-code tools, and a count of follow-up questions from the product team's records. | 2.00 |
 | Item 41 — Is the team taking over cleared for every reportable? | [Epic 26](roadmap-detail.md#epic-26--get-the-problems-i-report-fixed-after-handoff) — Get the problems I report fixed after handoff | Feasibility | Before launch | nothing | 3 | Restricted reportables cannot be kept up to date after handoff if not, and [Item 67](#item-67--give-the-team-taking-over-the-access-it-needs), *Give the team taking over the access it needs*, waits for it, though Epic 26's complexity is 3, so less build is at risk than the handoff itself. Tests [A30](assumptions.md#keeping-the-product-working), *the team taking over is cleared for every reportable*. | 2 | A30's uncertainty: Rise8, the product team until handoff, is cleared for every reportable, so only the team taking over is in doubt. | 5 | Nothing can be compared until the product owner names the team taking over, which they have not yet done. | 1.20 |
 | Item 67 — Give the team taking over the access it needs | [Epic 26](roadmap-detail.md#epic-26--get-the-problems-i-report-fixed-after-handoff) — Get the problems I report fixed after handoff | Delivery | — | [Item 41](#item-41--is-the-team-taking-over-cleared-for-every-reportable) | 3 | Without access, the team taking over can fix nothing once Rise8 leaves. | 2 | Epic 26's confidence is 80%. | 2 | Granting permissions, markings and notifications with Warp Core's and the identity service's own tools, once the team is named and Item 41 is done. | 3.00 |
-| Item 51 — Report a problem with the unit and page it's about | [Epic 24](roadmap-detail.md#epic-24--tell-the-team-that-runs-the-product-when-something-is-wrong) — Tell the team that runs the product when something is wrong | Probe | — | [Item 72](#item-72--send-a-problem-whatever-groups-i-hold) | 1 | The unit and page save the product team a question, a small part of Epic 24, and are taken off again if it doesn't use them. Tests [A40](assumptions.md#keeping-the-product-working), *the product team needs the unit and page of each problem*. | 2 | A40's uncertainty. | 1 | Two fields the product fills in from where the form was opened, and a count of the problems the product team had to ask about. | 2.00 |
+| Item 68 — Get each problem fixed with Rise8 during the handover period | [Epic 26](roadmap-detail.md#epic-26--get-the-problems-i-report-fixed-after-handoff) — Get the problems I report fixed after handoff | Delivery | — | [Item 52](#item-52--see-what-became-of-each-problem-i-reported), [Item 66](#item-66--find-the-fix-for-a-reported-problem-from-its-notification) | 3 | The handover period is how the team taking over learns each kind of fix, and 26.V1 to 26.V3 count what it records. | 2 | Epic 26's confidence is 80%. | 2 | Two fields on each fix, a reopen action, and guide entries added as fixes are made. | 3.00 |
 | Item 88 — Does the team taking over know Palantir Foundry? | [Epic 26](roadmap-detail.md#epic-26--get-the-problems-i-report-fixed-after-handoff) — Get the problems I report fixed after handoff | Feasibility | Before launch | nothing | 3 | The triage guide is written for a reader who knows Foundry, because most triage needs coding experience, so if the team doesn't, the guide and the handover period change, though not the map. Tests [A64](assumptions.md#keeping-the-product-working), *the team taking over knows Palantir Foundry*. | 2 | A64's uncertainty: Foundry experience is the least we take the team to have, but nobody can check it until the product owner names the team. | 5 | Nothing can be asked until the product owner names the team taking over, which they have not yet done. | 1.20 |
-| Item 63 — See my stale drafts above the list | [Epic 27](roadmap-detail.md#epic-27--see-the-drafts-i-left-waiting) — See the drafts I left waiting | Probe | — | nothing | 2 | The whole of Epic 27, which is deleted if few drafts were stale before it went live. Tests Problem is real. | 3 | Only our belief that drafts wait because they are buried. | 2 | A small view built with low-code tools, and counts from the product's data before and after it goes live. | 3.00 |
+| Item 69 — Get a missing reportable added from the triage guide after handoff | [Epic 26](roadmap-detail.md#epic-26--get-the-problems-i-report-fixed-after-handoff) — Get the problems I report fixed after handoff | Delivery | — | [Item 52](#item-52--see-what-became-of-each-problem-i-reported), [Item 66](#item-66--find-the-fix-for-a-reported-problem-from-its-notification) | 2 | One kind of problem, a missing reportable, though it is the one the feedback tool's problems use as their example. | 2 | Epic 26's confidence is 80%. | 5 | One guide entry, but it waits for [Epic 23](roadmap-detail.md#epic-23--keep-each-units-list-of-systems-as-data-not-code), *Keep each unit's list of systems as data, not code*, to go live, so that a reportable can be added as data without code. | 0.80 |
 | Item 6 — Do reporters send the same status more than once? | [Epic 1](spec.md#epic-1--report-once-reach-every-subscriber) — Report once, reach every subscriber | Value | Anytime | nothing | 3 | Epic 1 is the product and is delivered, so the answer changes nothing we build, but it gives 1.V1 and 1.V2, the epic's *Outcome reached* cases, their baselines, the evidence leadership needs that the product changed reporting. | 1 | The product owner has described the re-sending, so the answer is unlikely to change the epic. | 3 | Counting a sample period of units' email and chat records. | 1.00 |
-| Item 64 — Be warned before I classify a report lower than its reportable | [Epic 29](roadmap-detail.md#epic-29--warn-me-before-i-classify-a-report-lower-than-its-reportable) — Warn me before I classify a report lower than its reportable | Probe | — | nothing | 2 | The whole of Epic 29, which is deleted if no report was classified lower by mistake. Tests Problem is real. | 3 | Nobody knows why a report would be classified lower on purpose. | 2 | A warning on the draft built with low-code tools, and counts from the published dataset before and after it goes live. | 3.00 |
+| Item 51 — Report a problem with the unit and page it's about | [Epic 24](roadmap-detail.md#epic-24--tell-the-team-that-runs-the-product-when-something-is-wrong) — Tell the team that runs the product when something is wrong | Probe | — | [Item 72](#item-72--send-a-problem-whatever-groups-i-hold) | 1 | The unit and page save the product team a question, a small part of Epic 24, and are taken off again if it doesn't use them. Tests [A40](assumptions.md#keeping-the-product-working), *the product team needs the unit and page of each problem*. | 2 | A40's uncertainty. | 1 | Two fields the product fills in from where the form was opened, and a count of the problems the product team had to ask about. | 2.00 |
 | Item 62 — What does a reportable missing from the product cost? | [Epic 23](roadmap-detail.md#epic-23--keep-each-units-list-of-systems-as-data-not-code) — Keep each unit's list of systems as data, not code | Value | Before launch | nothing | 2 | Epic 23 is rescored down if no change to a reportable must reach the product sooner than a change in code and a release could make it, but it is kept whatever the answer, because keeping reportables as data is needed whoever maintains the product. Its complexity is 1, so little build is at risk. | 1 | Changes are rare, and moving reportables into data is worth doing whatever a missing one costs, so the answer changes the epic's score, not whether we build it. | 2 | A question to the product owner, and questions to the reporters and watch officers of the units whose reportables changed most recently. | 1.00 |
+| Item 63 — See my stale drafts above the list | [Epic 27](roadmap-detail.md#epic-27--see-the-drafts-i-left-waiting) — See the drafts I left waiting | Probe | — | nothing | 2 | The whole of Epic 27, which is deleted if few drafts were stale before it went live. Tests Problem is real. | 3 | Only our belief that drafts wait because they are buried. | 2 | A small view built with low-code tools, and counts from the product's data before and after it goes live. | 3.00 |
+| Item 64 — Be warned before I classify a report lower than its reportable | [Epic 29](roadmap-detail.md#epic-29--warn-me-before-i-classify-a-report-lower-than-its-reportable) — Warn me before I classify a report lower than its reportable | Probe | — | nothing | 2 | The whole of Epic 29, which is deleted if no report was classified lower by mistake. Tests Problem is real. | 3 | Nobody knows why a report would be classified lower on purpose. | 2 | A warning on the draft built with low-code tools, and counts from the published dataset before and after it goes live. | 3.00 |
 | Item 73 — Be told how to fix a locked draft field | [Epic 18](roadmap-detail.md#epic-18--show-me-how-to-fix-a-wrong-status-change-on-a-draft) — Show me how to fix a wrong status change on a draft | Probe | — | nothing | 1 | The whole of Epic 18, which is deleted if reporters don't get stuck, but it moves no part of the vision, so little rides on it. Tests Problem is real. | 3 | Only our belief. | 2 | Guidance on the draft built with low-code tools, and counts of requests for help before and after it goes live. | 1.50 |
 | Item 74 — See that my report was published | [Epic 13](roadmap-detail.md#epic-13--know-my-report-was-published) — Know my report was published | Probe | — | nothing | 2 | The whole of Epic 13, which is deleted if reporters say they are already sure their reports were published, and how they know. Tests Problem is real. | 3 | Only our belief that reporters take publishing on trust. Few called to check or submitted twice before it went live. | 2 | A state of "Publishing" or "Published" read back from the published dataset, without the publish time, built with low-code tools, and asking reporters how sure they are before and after it goes live. | 3.00 |
 | Item 81 — See that my report is being retried | [Epic 14](roadmap-detail.md#epic-14--get-my-report-published-even-when-publishing-fails) — Get my report published even when publishing fails | Delivery | — | [Item 78](#item-78--get-my-report-published-after-publishing-fails), [Item 74](#item-74--see-that-my-report-was-published) | 2 | The reporter sees the retry instead of a report left on "Publishing", a small part of Epic 14. | 2 | Epic 14's confidence is 80%. | 1 | One more state on the publishing state Item 74, *See that my report was published*, shows, read from Item 78's record of attempts. | 4.00 |
@@ -136,6 +137,118 @@ Copied from Epic 33. The epic owns them, so a change is made there first.
 
 ---
 
+## Item 87 — Get a new reportable offered without waiting on an engineer
+
+**Epic** [Epic 23](roadmap-detail.md#epic-23--keep-each-units-list-of-systems-as-data-not-code) — Keep each unit's list of systems as data, not code · **Kind** Delivery · **For** unit reporter · **Covers** 23.1–23.7 · **Blocked by** nothing
+
+**As a** unit reporter, **I want** a reportable my unit gains, or a change to the status levels a reportable allows, offered to me once the product team adds it and releases it, without waiting on an engineer, **so that** I report it through the product instead of by phone or email.
+
+**Context**
+What each unit reports is set partly in the product's code: its reportables, each one's kind (OPSCAP or SYSCAP), status levels and classification. So every change needs an engineer and a release, and has taken the product team a few days. Until it is made, the reporter reports the reportable the old way and subscribers don't find it in the published dataset. This slice moves all of it into data that the product reads, so the product team makes each change with Warp Core's own data tools. It is all of Epic 23 but the page generated for a new unit, which Item 91 tries. A form for people outside the product team is [Epic 38](roadmap-detail.md#epic-38--add-my-units-reportables-without-the-product-team), *Add my unit's reportables without the product team*, and adding a whole unit with its command is [Epic 32](roadmap-detail.md#epic-32--get-status-from-every-unit-my-command-needs), *Get status from every unit my command needs*. The baseline for what a missing reportable costs is taken by [Item 62](#item-62--what-does-a-reportable-missing-from-the-product-cost), *What does a reportable missing from the product cost?*, before this slice launches.
+
+**We ship**
+- Units, their reportables, and each reportable's kind, status levels and classification are kept as data in Warp Core Secret, not in code, and every part of the product that offers, records or hides a reportable reads them from there (see [Epic 9](spec.md#epic-9--show-each-reportable-only-to-people-cleared-for-it), *Show each reportable only to people cleared for it*, and [Epic 10](spec.md#epic-10--record-a-status-change), *Record a status change*). The real status levels are classified and are entered only in Secret production. The NIPR copy and the tests use placeholder levels.
+- The product team adds, changes and retires them with Warp Core's own data tools, with no code change. Each change still reaches reporters through a release. Only the product team holds edit rights on the data, and a change by anyone else is refused.
+- Saving a reportable without a kind, status levels or classification is refused, and the missing value is named.
+- A retired reportable is no longer offered for new status changes. Its reports stay in the unit's history and in the published dataset.
+- Adding a reportable leaves the drafts already waiting unchanged.
+- It is built with Warp Core's low-code tools.
+
+**Out of scope**
+- A form for people outside the product team: Epic 38.
+- Adding a whole unit and the command with tactical control of it: Epic 32, in [Item 90](#item-90--get-a-new-units-status-published-without-a-code-change), *Get a new unit's status published without a code change*.
+- Measuring what a missing reportable costs: Item 62.
+- A unit page generated for a unit added as data: [Item 91](#item-91--report-from-a-page-generated-for-my-unit), *Report from a page generated for my unit*.
+
+**Test cases**
+Copied from Epic 23. The epic owns them, so a change is made there first.
+
+| ID | State | Given | When | Then |
+|---|---|---|---|---|
+| 23.1 | Success | Unit A gains System 4, which allows FMC and NMC | The product team adds System 4 to Unit A as SYSCAP, with its status levels and classification, in the data, releases the change, and the reporter then records a status change | System 4 is offered, with only FMC and NMC, and no code was changed |
+| 23.2 | Success | System 1 no longer allows PMC | The product team removes PMC from System 1 in the data | PMC is no longer offered for System 1. Its earlier PMC reports are unchanged |
+| 23.3 | Failure | A reportable for Unit A without a kind, status levels or classification (one case each) | The product team saves it in the data | Saving is refused and the missing value is named. Nothing new is offered to the reporter |
+| 23.4 | Failure | A user who is not on the product team | They try to change Unit A's reportables in the data | The change is refused, and Unit A's page is unchanged |
+| 23.5 | In progress | The reporter has a draft for System 1 waiting | The product team adds System 4 to Unit A | The draft is unchanged, and System 4 is offered for the next status change |
+| 23.6 | Reverted | System 4 has published reports | The product team retires it | System 4 is no longer offered for new status changes. Its reports stay in Unit A's history and in the published dataset |
+| 23.7 | Empty | Unit B has no reportables | The product team opens Unit B in the data | Unit B holds no reportables, and its page lists none |
+
+**Done when**
+- An automated test for each case above, citing its ID, fails against a stub and passes against the product.
+- No unit, reportable, kind, status level or classification is left in the product's code.
+- In Secret production, the product team adds a reportable to the test squad, removes a status level and retires a reportable with Warp Core's own data tools, and each is offered or withdrawn once released, with no code change.
+- Epic 23's *Problem* no longer says what a unit reports is set partly in code.
+
+---
+
+## Item 3 — Does the time of incident matter to the commands and other subscribers?
+
+**Epic** [Epic 10](spec.md#epic-10--record-a-status-change) — Record a status change · **Kind** Value · **For** watch officer · **Tests** [A61](assumptions.md#reporting-a-status-change), *commands need the current status, not the time of incident*, and [A53](assumptions.md#reporting-a-status-change), *the late reports are the ones commands need* · **Gate** Anytime · **Blocked by** nothing
+
+**We believe** the command with tactical control, the subscriber that matters most, needs each unit's current status rather than the exact time it changed (see A61), and hears of each change on the unit's call within the timing standard, so a report recorded days after the incident may cost it nothing, and may even be what the command expects. But no subscriber sees a change in the published dataset until the unit submits its report, so a report recorded days late leaves every subscriber that didn't get the call on the old status for days, and those may be the changes a command needed sooner (see A53). In the product's data from March to July 2026, a few units typically recorded a change hours or days after the incident, one of them about 5 days. The time of incident starts empty and must be chosen, so the many status changes recorded within a second or two of their time of incident were given that time by their reporters. Whether it is the real one is [Item 44](#item-44--why-are-reports-submitted-days-to-months-after-the-incident)'s question (see [A51](assumptions.md#reporting-a-status-change), *the time of incident is the real one*).
+
+**To find out** alongside Item 44, *Why are reports submitted days to months after the incident?*, and before its answer decides what we build, the product team lists the units with the longest recording delays from the product's data, and the command with tactical control of each from the activity dashboard in production, keeping both out of this repo. For each, it picks that unit's latest late reports, such as a handful recorded about a week after their incident, and asks the watch officers of that command, and of a few other subscribers that read the unit, such as HQ: did it matter that the report reached you that long after the incident, did you hear of the change sooner some other way, and do you read its time of incident, and for what? We also ask each command with tactical control when it expects the unit's report after the call, since that is the command's to set, not S9LA's. That says whether a report days later is what the command asked for.
+
+**We'll know** when the commands with tactical control of the slowest units, and the other subscribers asked, say whether those late reports and their times of incident mattered to them, and why. Their answers are what S9LA's leadership needs to set how up to date the published dataset must be. If they need only each unit's current status, close A61 as confirmed. If any of them needed a late report sooner, close A53 as confirmed. If a command expects the report by a set time after the call, the delays that matter to it are the ones past that time.
+
+**If not** if subscribers read the time of incident itself, close A61 as disproved, and tell Item 44 that a wrong time of incident misleads them as well as our measures. If none of them needed the late reports sooner, close A53 as disproved, rescore Epics 20 and 27 and Item 44 down, and ask the product owner whether Item 44 is still needed.
+
+---
+
+## Item 91 — Report from a page generated for my unit
+
+**Epic** [Epic 23](roadmap-detail.md#epic-23--keep-each-units-list-of-systems-as-data-not-code) — Keep each unit's list of systems as data, not code · **Kind** Probe · **For** unit reporter · **Tests** [A65](assumptions.md#keeping-the-product-working), *a unit's page can be generated from its data* · **Covers** 23.8 · **Blocked by** [Item 87](#item-87--get-a-new-reportable-offered-without-waiting-on-an-engineer)
+
+**As a** unit reporter in a unit newly added to the product, **I want** a unit page generated from my unit's data, **so that** I can report from the release that adds my unit, without waiting for a page to be built for it.
+
+**Context**
+A unit reports from its unit page. A unit added only as data has none until one is built for it, so adding a unit isn't only a data change. [Item 87](#item-87--get-a-new-reportable-offered-without-waiting-on-an-engineer), *Get a new reportable offered without waiting on an engineer*, moves units and reportables into data. This slice tries to generate a new unit's page from that data. The product team doesn't know whether Warp Core's low-code tools can do it, so it builds it to find out. [Item 90](#item-90--get-a-new-units-status-published-without-a-code-change), *Get a new unit's status published without a code change*, adds whole units for [Epic 32](roadmap-detail.md#epic-32--get-status-from-every-unit-my-command-needs), *Get status from every unit my command needs*, and needs it.
+
+**We ship**
+- A unit added as data gets a unit page generated from its data, listing its reportables with the status levels each allows, so its reporters can report from the release that adds it, with no page built for it.
+- The generated page asks the shared identity service for unit permission and shows each reportable only to users allowed to see its classification, as every unit page does (see [Epic 6](spec.md#epic-6--change-only-the-units-i-have-permission-for), *Change only the units I have permission for*, and [Epic 9](spec.md#epic-9--show-each-reportable-only-to-people-cleared-for-it), *Show each reportable only to people cleared for it*).
+- Units already in the product keep their pages, so the slice can be taken down again.
+- It is built with Warp Core's low-code tools.
+
+**Out of scope**
+- Adding a whole unit with its command and its reporters' permissions: Item 90.
+
+**Test cases**
+Copied from Epic 23. The epic owns them, so a change is made there first.
+
+| ID | State | Given | When | Then |
+|---|---|---|---|---|
+| 23.8 | Success | Unit C is added in the data with System 5, which allows FMC and NMC, and the change is released | A reporter with unit permission for Unit C opens the product | Unit C has a unit page, generated from its data, listing System 5, and they can record a status change of it |
+
+**We believe** a unit's page can be generated from its data with Warp Core's low-code tools, so a new unit needs no page built for it (see A65).
+
+**To find out** while building it, the product team generates a page for a placeholder unit added as data on the copy of the product on NIPR, then for a unit added to the test squad's data in Secret production, and records a status change from it, as case 23.8 asserts.
+
+**We'll know** when a reporter records, submits and corrects a status change from a generated page as they do from a page built for their unit. Close A65 as confirmed.
+
+**If not** close A65 as disproved, raise Epic 23's and Epic 32's complexity, since each new unit then needs a page built for it, and ask the product team what building one takes.
+
+**Done when**
+- An automated test for case 23.8, citing its ID, fails against a stub and passes against the product.
+- In Secret production, a unit added to the test squad's data gets a generated page once released, and a status change recorded from it reaches the published dataset.
+- Epic 23's *Problem* no longer says a unit added as data has nowhere to report from.
+
+---
+
+## Item 86 — Who should keep units and their reportables up to date?
+
+**Epic** [Epic 38](roadmap-detail.md#epic-38--add-my-units-reportables-without-the-product-team) — Add my unit's reportables without the product team · **Kind** Requirement · **For** unit reporter · **Tests** Problem is real · **Gate** Before delivery · **Blocked by** nothing
+
+**We believe** the product owner will name people outside the product team, at the command with tactical control or at the unit, to add units and their reportables and change the status levels they allow, so that the published dataset grows without the product team as the gate. Which of the options for who maintains the product leadership chooses decides it (see [the options brief](reports/2026-10-05-maintainer-options-brief.md)).
+
+**To find out** before Epic 38's delivery starts, once S9LA's leadership has given its steer on the options brief, we ask the product owner whether anyone outside the product team will keep units and reportables up to date, who, and for which units, and we ask those people whether they would.
+
+**We'll know** when the product owner names at least one person outside the product team, and that person says they would make the changes for their units. Who they are, and how their units' changes reach the product today, is the baseline for 38.V1, the epic's *Outcome reached* case.
+
+**If not** delete Epic 38: the product team keeps the data with Warp Core's own tools under [Epic 23](roadmap-detail.md#epic-23--keep-each-units-list-of-systems-as-data-not-code), *Keep each unit's list of systems as data, not code*, and no form is needed.
+
+---
+
 ## Item 89 — Read every report on Maven, beside each unit's status
 
 **Epic** [Epic 32](roadmap-detail.md#epic-32--get-status-from-every-unit-my-command-needs) — Get status from every unit my command needs · **Kind** Delivery · **For** watch officer · **Covers** 32.6–32.12 · **Blocked by** nothing
@@ -175,71 +288,28 @@ Copied from Epic 32. The epic owns them, so a change is made there first.
 
 ---
 
-## Item 3 — Does the time of incident matter to the commands and other subscribers?
+## Item 17 — Does any subscriber need to see which reports share an incident?
 
-**Epic** [Epic 10](spec.md#epic-10--record-a-status-change) — Record a status change · **Kind** Value · **For** watch officer · **Tests** [A61](assumptions.md#reporting-a-status-change), *commands need the current status, not the time of incident*, and [A53](assumptions.md#reporting-a-status-change), *the late reports are the ones commands need* · **Gate** Anytime · **Blocked by** nothing
+**Epic** [Epic 19](roadmap-detail.md#epic-19--link-a-status-change-to-the-change-that-caused-it) — Link a status change to the change that caused it · **Kind** Value · **For** watch officer · **Tests** Problem is real · **Gate** Before delivery · **Blocked by** nothing
 
-**We believe** the command with tactical control, the subscriber that matters most, needs each unit's current status rather than the exact time it changed (see A61), and hears of each change on the unit's call within the timing standard, so a report recorded days after the incident may cost it nothing, and may even be what the command expects. But no subscriber sees a change in the published dataset until the unit submits its report, so a report recorded days late leaves every subscriber that didn't get the call on the old status for days, and those may be the changes a command needed sooner (see A53). In the product's data from March to July 2026, a few units typically recorded a change hours or days after the incident, one of them about 5 days. The time of incident starts empty and must be chosen, so the many status changes recorded within a second or two of their time of incident were given that time by their reporters. Whether it is the real one is [Item 44](#item-44--why-are-reports-submitted-days-to-months-after-the-incident)'s question (see [A51](assumptions.md#reporting-a-status-change), *the time of incident is the real one*).
+**We believe** some subscriber needs to see which reports come from the same incident, and today the reporter explains the connection in each status reason or by phone. Reporters already record and submit an incident's changes together (see [Epic 28](spec.md#epic-28--report-an-incidents-status-changes-together), *Report an incident's status changes together*), but each reaches subscribers as its own report, and subscribers haven't asked for them to be grouped.
 
-**To find out** alongside Item 44, *Why are reports submitted days to months after the incident?*, and before its answer decides what we build, the product team lists the units with the longest recording delays from the product's data, and the command with tactical control of each from the activity dashboard in production, keeping both out of this repo. For each, it picks that unit's latest late reports, such as a handful recorded about a week after their incident, and asks the watch officers of that command, and of a few other subscribers that read the unit, such as HQ: did it matter that the report reached you that long after the incident, did you hear of the change sooner some other way, and do you read its time of incident, and for what? We also ask each command with tactical control when it expects the unit's report after the call, since that is the command's to set, not S9LA's. That says whether a report days later is what the command asked for.
+**To find out** we ask watch officers and the other subscribers, such as HQ, whether anyone groups reports by incident, for example for later analyses, who does it, why, and what else they would need. [Epic 1](spec.md#epic-1--report-once-reach-every-subscriber), *Report once, reach every subscriber*, is live, so we also count the status reasons in the published dataset over the sample period that refer to another reportable's change.
 
-**We'll know** when the commands with tactical control of the slowest units, and the other subscribers asked, say whether those late reports and their times of incident mattered to them, and why. Their answers are what S9LA's leadership needs to set how up to date the published dataset must be. If they need only each unit's current status, close A61 as confirmed. If any of them needed a late report sooner, close A53 as confirmed. If a command expects the report by a set time after the call, the delays that matter to it are the ones past that time.
+**We'll know** when a named subscriber groups reports by incident and says why. Their answer names Epic 19's user and what it must do, and the count is the baseline for 19.V1, the epic's *Outcome reached* case.
 
-**If not** if subscribers read the time of incident itself, close A61 as disproved, and tell Item 44 that a wrong time of incident misleads them as well as our measures. If none of them needed the late reports sooner, close A53 as disproved, rescore Epics 20 and 27 and Item 44 down, and ask the product owner whether Item 44 is still needed.
-
----
-
-## Item 87 — Get a new reportable offered without waiting on an engineer
-
-**Epic** [Epic 23](roadmap-detail.md#epic-23--keep-each-units-list-of-systems-as-data-not-code) — Keep each unit's list of systems as data, not code · **Kind** Delivery · **For** unit reporter · **Covers** 23.1–23.7 · **Blocked by** nothing
-
-**As a** unit reporter, **I want** a reportable my unit gains, or a change to the status levels a reportable allows, offered to me once the product team adds it and releases it, without waiting on an engineer, **so that** I report it through the product instead of by phone or email.
-
-**Context**
-What each unit reports is set partly in the product's code: its reportables, each one's kind (OPSCAP or SYSCAP), status levels and classification. So every change needs an engineer and a release, and has taken the product team a few days. Until it is made, the reporter reports the reportable the old way and subscribers don't find it in the published dataset. This slice moves all of it into data that the product reads, so the product team makes each change with Warp Core's own data tools. It is the whole of Epic 23. A form for people outside the product team is [Epic 38](roadmap-detail.md#epic-38--add-my-units-reportables-without-the-product-team), *Add my unit's reportables without the product team*, and adding a whole unit with its command is [Epic 32](roadmap-detail.md#epic-32--get-status-from-every-unit-my-command-needs), *Get status from every unit my command needs*. The baseline for what a missing reportable costs is taken by [Item 62](#item-62--what-does-a-reportable-missing-from-the-product-cost), *What does a reportable missing from the product cost?*, before this slice launches.
-
-**We ship**
-- Units, their reportables, and each reportable's kind, status levels and classification are kept as data in Warp Core Secret, not in code, and every part of the product that offers, records or hides a reportable reads them from there (see [Epic 9](spec.md#epic-9--show-each-reportable-only-to-people-cleared-for-it), *Show each reportable only to people cleared for it*, and [Epic 10](spec.md#epic-10--record-a-status-change), *Record a status change*). The real status levels are classified and are entered only in Secret production. The NIPR copy and the tests use placeholder levels.
-- The product team adds, changes and retires them with Warp Core's own data tools, with no code change. Each change still reaches reporters through a release. Only the product team holds edit rights on the data, and a change by anyone else is refused.
-- Saving a reportable without a kind, status levels or classification is refused, and the missing value is named.
-- A retired reportable is no longer offered for new status changes. Its reports stay in the unit's history and in the published dataset.
-- Adding a reportable leaves the drafts already waiting unchanged.
-- It is built with Warp Core's low-code tools.
-
-**Out of scope**
-- A form for people outside the product team: Epic 38.
-- Adding a whole unit and the command with tactical control of it: Epic 32, in [Item 90](#item-90--get-a-new-units-status-published-without-a-code-change), *Get a new unit's status published without a code change*.
-- Measuring what a missing reportable costs: Item 62.
-
-**Test cases**
-Copied from Epic 23. The epic owns them, so a change is made there first.
-
-| ID | State | Given | When | Then |
-|---|---|---|---|---|
-| 23.1 | Success | Unit A gains System 4, which allows FMC and NMC | The product team adds System 4 to Unit A as SYSCAP, with its status levels and classification, in the data, releases the change, and the reporter then records a status change | System 4 is offered, with only FMC and NMC, and no code was changed |
-| 23.2 | Success | System 1 no longer allows PMC | The product team removes PMC from System 1 in the data | PMC is no longer offered for System 1. Its earlier PMC reports are unchanged |
-| 23.3 | Failure | A reportable for Unit A without a kind, status levels or classification (one case each) | The product team saves it in the data | Saving is refused and the missing value is named. Nothing new is offered to the reporter |
-| 23.4 | Failure | A user who is not on the product team | They try to change Unit A's reportables in the data | The change is refused, and Unit A's page is unchanged |
-| 23.5 | In progress | The reporter has a draft for System 1 waiting | The product team adds System 4 to Unit A | The draft is unchanged, and System 4 is offered for the next status change |
-| 23.6 | Reverted | System 4 has published reports | The product team retires it | System 4 is no longer offered for new status changes. Its reports stay in Unit A's history and in the published dataset |
-| 23.7 | Empty | Unit B has no reportables | The product team opens Unit B in the data | Unit B holds no reportables, and its page lists none |
-
-**Done when**
-- An automated test for each case above, citing its ID, fails against a stub and passes against the product.
-- No unit, reportable, kind, status level or classification is left in the product's code.
-- In Secret production, the product team adds a reportable to the test squad, removes a status level and retires a reportable with Warp Core's own data tools, and each is offered or withdrawn once released, with no code change.
-- Epic 23's *Problem* no longer says what a unit reports is set partly in code.
+**If not** delete Epic 19.
 
 ---
 
 ## Item 90 — Get a new unit's status published without a code change
 
-**Epic** [Epic 32](roadmap-detail.md#epic-32--get-status-from-every-unit-my-command-needs) — Get status from every unit my command needs · **Kind** Delivery · **For** watch officer · **Covers** 32.1–32.5 · **Blocked by** [Item 87](#item-87--get-a-new-reportable-offered-without-waiting-on-an-engineer)
+**Epic** [Epic 32](roadmap-detail.md#epic-32--get-status-from-every-unit-my-command-needs) — Get status from every unit my command needs · **Kind** Delivery · **For** watch officer · **Covers** 32.1–32.5 · **Blocked by** [Item 87](#item-87--get-a-new-reportable-offered-without-waiting-on-an-engineer), [Item 91](#item-91--report-from-a-page-generated-for-my-unit)
 
 **As a** watch officer, **I want** a unit my command needs added to the product as data, with the command that has tactical control of it, **so that** I read its status in my command's products instead of calling it.
 
 **Context**
-Today the product team adds each unit in the product's code, with a release. Item 87, *Get a new reportable offered without waiting on an engineer*, moves units and their reportables into data. This slice adds a whole unit that way, with the command that has tactical control of it and its reporters' permissions, and retires a unit that stops reporting. The first units are the electronic warfare units CFC is presenting to component commands, in the order [Item 56](#item-56--which-units-and-which-of-their-statuses-do-the-component-commands-need), *Which units, and which of their statuses, do the component commands need?*, gives. [Item 89](#item-89--read-every-report-on-maven-beside-each-units-status), *Read every report on Maven, beside each unit's status*, gets their reports to Maven.
+Today the product team adds each unit in the product's code, with a release. Item 87, *Get a new reportable offered without waiting on an engineer*, moves units and their reportables into data, and Item 91, *Report from a page generated for my unit*, generates a new unit's page from it. This slice adds a whole unit that way, with the command that has tactical control of it and its reporters' permissions, and retires a unit that stops reporting. The first units are the electronic warfare units CFC is presenting to component commands, in the order [Item 56](#item-56--which-units-and-which-of-their-statuses-do-the-component-commands-need), *Which units, and which of their statuses, do the component commands need?*, gives. [Item 89](#item-89--read-every-report-on-maven-beside-each-units-status), *Read every report on Maven, beside each unit's status*, gets their reports to Maven.
 
 **We ship**
 - The product team adds a unit with its reportables as data, with Warp Core's own data tools, with no code change. It still reaches reporters through a release. Only the product team holds edit rights on the data, and a unit added by anyone else is refused.
@@ -271,17 +341,17 @@ Copied from Epic 32. The epic owns them, so a change is made there first.
 
 ---
 
-## Item 86 — Who should keep units and their reportables up to date?
+## Item 84 — Do the published reports say what is broken and when it will be back?
 
-**Epic** [Epic 38](roadmap-detail.md#epic-38--add-my-units-reportables-without-the-product-team) — Add my unit's reportables without the product team · **Kind** Requirement · **For** unit reporter · **Tests** Problem is real · **Gate** Before delivery · **Blocked by** nothing
+**Epic** [Epic 37](roadmap-detail.md#epic-37--see-which-part-of-a-system-is-broken) — See which part of a system is broken · **Kind** Value · **For** watch officer · **Tests** Problem is real · **Gate** Before delivery · **Blocked by** nothing
 
-**We believe** the product owner will name people outside the product team, at the command with tactical control or at the unit, to add units and their reportables and change the status levels they allow, so that the published dataset grows without the product team as the gate. Which of the options for who maintains the product leadership chooses decides it (see [the options brief](reports/2026-10-05-maintainer-options-brief.md)).
+**We believe** watch officers need to know which part of a system is broken, when it will be back and what is being done, and that the report fields give them the last two, in the ETRO and the actions taken, but not the first as a value their products can show. SPACEFOR-NORTH, a component command, asked on 30 September 2026 to go from a system's status to which part is broken, the fix time and its maintenance history. Its staff are writing down, with the units being presented to it, what they need reported, and agreed to send it to the product team. In a follow-up, its new operations cell asked, at the most basic level, for OPSCAP and SYSCAP, personnel and maintenance windows, and the component command will send example dashboards before saying what data it needs.
 
-**To find out** before Epic 38's delivery starts, once S9LA's leadership has given its steer on the options brief, we ask the product owner whether anyone outside the product team will keep units and reportables up to date, who, and for which units, and we ask those people whether they would.
+**To find out** before Epic 37's delivery starts, we read SPACEFOR-NORTH's requirements and example dashboards when they arrive. We count, from the published dataset over the sample period, the reports of SYSCAP reportables below FMC whose status reason names a part of the system. We ask watch officers at SPACEFOR-NORTH and at CSpOC to read a sample of published reports and say what is missing, how often they asked a unit or CSpOC which part was broken, and what they mean by a system's maintenance history, personnel and maintenance windows.
 
-**We'll know** when the product owner names at least one person outside the product team, and that person says they would make the changes for their units. Who they are, and how their units' changes reach the product today, is the baseline for 38.V1, the epic's *Outcome reached* case.
+**We'll know** when watch officers say which part is broken is what the reports leave out, and few status reasons name it. That confirms Epic 37's problem, and the share and the count of questions are the baselines for 37.V1, the epic's *Outcome reached* case.
 
-**If not** delete Epic 38: the product team keeps the data with Warp Core's own tools under [Epic 23](roadmap-detail.md#epic-23--keep-each-units-list-of-systems-as-data-not-code), *Keep each unit's list of systems as data, not code*, and no form is needed.
+**If not** if status reasons already name the part, or watch officers don't need it as its own value, delete Epic 37. If by maintenance history they mean a reportable's earlier reports, show them where those are in the published reports. If they mean records kept in a maintenance system, add an epic to the roadmap to publish them. If they need the status of a unit's personnel, or its planned maintenance windows, add an epic to the roadmap for each.
 
 ---
 
@@ -317,17 +387,17 @@ Copied from Epic 26. The epic owns them, so a change is made there first.
 
 ---
 
-## Item 17 — Does any subscriber need to see which reports share an incident?
+## Item 83 — Where does the component command learn why a unit is down?
 
-**Epic** [Epic 19](roadmap-detail.md#epic-19--link-a-status-change-to-the-change-that-caused-it) — Link a status change to the change that caused it · **Kind** Value · **For** watch officer · **Tests** Problem is real · **Gate** Before delivery · **Blocked by** nothing
+**Epic** [Epic 32](roadmap-detail.md#epic-32--get-status-from-every-unit-my-command-needs) — Get status from every unit my command needs · **Kind** Value · **For** watch officer · **Tests** Problem is real, [A59](assumptions.md#reading-a-units-status), *a component command builds its own view of the reports*, and [A60](assumptions.md#reading-a-units-status), *readers know what each status level means* · **Gate** Before launch · **Blocked by** nothing
 
-**We believe** some subscriber needs to see which reports come from the same incident, and today the reporter explains the connection in each status reason or by phone. Reporters already record and submit an incident's changes together (see [Epic 28](spec.md#epic-28--report-an-incidents-status-changes-together), *Report an incident's status changes together*), but each reaches subscribers as its own report, and subscribers haven't asked for them to be grouped.
+**We believe** a component command building on Maven can show that a unit's reportable is down but not why, and learns why second-hand. SPACEFOR-NORTH, a component command, told us on 30 September 2026 that its products show only a colour for a unit's status, and that it learns why from CSpOC, second-hand reporting and status scraped from another command's page. Its staff agreed to send links to its page on Maven and to the page it scrapes. In a follow-up, its staff said they pull unit status from many places, including chat, three times a week to brief their commander, and its new operations cell, which has a small staff, said it updates its status page on Maven by hand from each status email. We also believe the component command's own team would add the published reports to its products once they reach Maven (see A59), and that watch officers read each status level as the unit that reported it meant it (see A60), though the command with tactical control sets the levels, and SPACEFOR-NORTH's staff asked what a white status is.
 
-**To find out** we ask watch officers and the other subscribers, such as HQ, whether anyone groups reports by incident, for example for later analyses, who does it, why, and what else they would need. [Epic 1](spec.md#epic-1--report-once-reach-every-subscriber), *Report once, reach every subscriber*, is live, so we also count the status reasons in the published dataset over the sample period that refer to another reportable's change.
+**To find out** alongside Epic 32's delivery, and before it launches, the product team reviews SPACEFOR-NORTH's pages from the links its staff send, and lists where each shows unit status and its reasons from. It asks SPACEFOR-NORTH's staff who builds their page on Maven and whether they could add the published reports to it, and whether the operations cell could build its status page on the published dataset instead of by hand. It lists every colour or level their pages show, and asks their watch officers which status level each stands for and what it means, to compare with the levels the reportables allow.
 
-**We'll know** when a named subscriber groups reports by incident and says why. Their answer names Epic 19's user and what it must do, and the count is the baseline for 19.V1, the epic's *Outcome reached* case.
+**We'll know** when the product team has the list of SPACEFOR-NORTH's sources for unit status and its reasons. If they are second-hand, the problem is confirmed, and the list is the baseline for 32.V3, the epic's *Outcome reached* case for the component commands. If SPACEFOR-NORTH's team says it can add the reports to its page, close A59 as confirmed. If their watch officers read each level as the reportables define it, close A60 as confirmed.
 
-**If not** delete Epic 19.
+**If not** if SPACEFOR-NORTH already learns why from the published reports, drop 32.V3 from Epic 32. If their team cannot build a view of them, close A59 as disproved and ask the product owner what the component command needs, since *What subscribers build* in spec.md leaves the view to subscribers. If their watch officers read the levels differently, close A60 as disproved and add an epic to the roadmap to publish what each status level means, with its classification.
 
 ---
 
@@ -374,17 +444,17 @@ Copied from Epic 26. The epic owns them, so a change is made there first.
 
 ---
 
-## Item 84 — Do the published reports say what is broken and when it will be back?
+## Item 43 — Does every part built with code have an owner after handoff?
 
-**Epic** [Epic 37](roadmap-detail.md#epic-37--see-which-part-of-a-system-is-broken) — See which part of a system is broken · **Kind** Value · **For** watch officer · **Tests** Problem is real · **Gate** Before delivery · **Blocked by** nothing
+**Epic** [Epic 26](roadmap-detail.md#epic-26--get-the-problems-i-report-fixed-after-handoff) — Get the problems I report fixed after handoff · **Kind** Feasibility · **For** unit reporter · **Tests** [A36](assumptions.md#keeping-the-product-working), *every part built with code has an owner after handoff* · **Gate** Before launch · **Blocked by** nothing
 
-**We believe** watch officers need to know which part of a system is broken, when it will be back and what is being done, and that the report fields give them the last two, in the ETRO and the actions taken, but not the first as a value their products can show. SPACEFOR-NORTH, a component command, asked on 30 September 2026 to go from a system's status to which part is broken, the fix time and its maintenance history. Its staff are writing down, with the units being presented to it, what they need reported, and agreed to send it to the product team. In a follow-up, its new operations cell asked, at the most basic level, for OPSCAP and SYSCAP, personnel and maintenance windows, and the component command will send example dashboards before saying what data it needs.
+**We believe** every part of the product that the product team cannot change without code has an owner who will fix it after handoff. Who that is, is a decision for S9LA's leadership, set out in [the options brief](reports/2026-10-05-maintainer-options-brief.md): Rise8 on a small retainer, the platform developers who already build CSpOC's and NSDC's products, another contractor, or a named owner for each part, such as the platform owners or the owners of the shared identity service.
 
-**To find out** before Epic 37's delivery starts, we read SPACEFOR-NORTH's requirements and example dashboards when they arrive. We count, from the published dataset over the sample period, the reports of SYSCAP reportables below FMC whose status reason names a part of the system. We ask watch officers at SPACEFOR-NORTH and at CSpOC to read a sample of published reports and say what is missing, how often they asked a unit or CSpOC which part was broken, and what they mean by a system's maintenance history, personnel and maintenance windows.
+**To find out** before handoff, we ask S9LA's leadership, with the options brief, who owns each part of the product built with code, and ask each owner it names to agree to fix their part. The parts include the live permission check of [Epic 6](spec.md#epic-6--change-only-the-units-i-have-permission-for), *Change only the units I have permission for*, including who creates the groups and permissions an update to the shared identity service expects, as Rise8 did in summer 2026 while several units could not report for a day or two, the failure notifications of [Epic 30](spec.md#epic-30--get-a-failed-submission-fixed-without-reporting-it), *Get a failed submission fixed without reporting it*, the activity dashboards of [Epic 31](spec.md#epic-31--keep-reports-reaching-my-commands-network), *Keep reports reaching my command's network*, if they are built with code, and the end-to-end tests of [Epic 34](spec.md#epic-34--get-changes-to-the-product-without-waiting-on-manual-testing), *Get changes to the product without waiting on manual testing*.
 
-**We'll know** when watch officers say which part is broken is what the reports leave out, and few status reasons name it. That confirms Epic 37's problem, and the share and the count of questions are the baselines for 37.V1, the epic's *Outcome reached* case.
+**We'll know** when every part has an owner who agrees, Rise8 or another. Close A36 as confirmed, and if Rise8 keeps any part, correct the glossary's *Product team* entry to say which.
 
-**If not** if status reasons already name the part, or watch officers don't need it as its own value, delete Epic 37. If by maintenance history they mean a reportable's earlier reports, show them where those are in the published reports. If they mean records kept in a maintenance system, add an epic to the roadmap to publish them. If they need the status of a unit's personnel, or its planned maintenance windows, add an epic to the roadmap for each.
+**If not** close A36 as disproved, and take each part with no owner back to S9LA's leadership, to rebuild with low-code tools or name another owner from the options brief. Either way, the escalation list from [Item 66](#item-66--find-the-fix-for-a-reported-problem-from-its-notification), *Find the fix for a reported problem from its notification*, names only owners who agreed.
 
 ---
 
@@ -437,98 +507,6 @@ Copied from Epic 14. The epic owns them, so a change is made there first.
 - An automated test for each of cases 14.1, 14.2, 14.3, 14.6, 14.8, 14.9 and 14.11, citing its ID, fails against a stub and passes against the product. Publishing to the published dataset is mocked, because it crosses the system boundary.
 - In the running product on Warp Core Secret, a report on the test squad whose publish is made to fail is retried and published exactly once, and one the published dataset refuses notifies the product team.
 - Epic 14's *Problem* no longer says the product team hasn't seen how publishing fails in Warp Core Secret.
-
----
-
-## Item 83 — Where does the component command learn why a unit is down?
-
-**Epic** [Epic 32](roadmap-detail.md#epic-32--get-status-from-every-unit-my-command-needs) — Get status from every unit my command needs · **Kind** Value · **For** watch officer · **Tests** Problem is real, [A59](assumptions.md#reading-a-units-status), *a component command builds its own view of the reports*, and [A60](assumptions.md#reading-a-units-status), *readers know what each status level means* · **Gate** Before launch · **Blocked by** nothing
-
-**We believe** a component command building on Maven can show that a unit's reportable is down but not why, and learns why second-hand. SPACEFOR-NORTH, a component command, told us on 30 September 2026 that its products show only a colour for a unit's status, and that it learns why from CSpOC, second-hand reporting and status scraped from another command's page. Its staff agreed to send links to its page on Maven and to the page it scrapes. In a follow-up, its staff said they pull unit status from many places, including chat, three times a week to brief their commander, and its new operations cell, which has a small staff, said it updates its status page on Maven by hand from each status email. We also believe the component command's own team would add the published reports to its products once they reach Maven (see A59), and that watch officers read each status level as the unit that reported it meant it (see A60), though the command with tactical control sets the levels, and SPACEFOR-NORTH's staff asked what a white status is.
-
-**To find out** alongside Epic 32's delivery, and before it launches, the product team reviews SPACEFOR-NORTH's pages from the links its staff send, and lists where each shows unit status and its reasons from. It asks SPACEFOR-NORTH's staff who builds their page on Maven and whether they could add the published reports to it, and whether the operations cell could build its status page on the published dataset instead of by hand. It lists every colour or level their pages show, and asks their watch officers which status level each stands for and what it means, to compare with the levels the reportables allow.
-
-**We'll know** when the product team has the list of SPACEFOR-NORTH's sources for unit status and its reasons. If they are second-hand, the problem is confirmed, and the list is the baseline for 32.V3, the epic's *Outcome reached* case for the component commands. If SPACEFOR-NORTH's team says it can add the reports to its page, close A59 as confirmed. If their watch officers read each level as the reportables define it, close A60 as confirmed.
-
-**If not** if SPACEFOR-NORTH already learns why from the published reports, drop 32.V3 from Epic 32. If their team cannot build a view of them, close A59 as disproved and ask the product owner what the component command needs, since *What subscribers build* in spec.md leaves the view to subscribers. If their watch officers read the levels differently, close A60 as disproved and add an epic to the roadmap to publish what each status level means, with its classification.
-
----
-
-## Item 79 — Keep my reports in submission order while one is retried
-
-**Epic** [Epic 14](roadmap-detail.md#epic-14--get-my-report-published-even-when-publishing-fails) — Get my report published even when publishing fails · **Kind** Delivery · **For** unit reporter · **Covers** 14.4, 14.5 · **Blocked by** [Item 78](#item-78--get-my-report-published-after-publishing-fails)
-
-**As a** unit reporter, **I want** my reports for a reportable published in the order I submitted them, even while an earlier one is being retried, **so that** subscribers see my latest report as the reportable's latest.
-
-**Context**
-Item 78, *Get my report published after publishing fails*, retries a report whose publish failed, and publishes it once the fault clears or the product team fixes it. On its own, a later report for the same reportable could be published first, and the earlier one would then replace it as the latest. This slice keeps each reportable's reports in submission order. [Item 80](#item-80--get-my-report-fixed-sooner-when-one-fault-fails-many), *Get my report fixed sooner when one fault fails many*, and [Item 81](#item-81--see-that-my-report-is-being-retried), *See that my report is being retried*, build the rest of Epic 14.
-
-**We ship**
-- While a report is being retried, later reports for the same reportable wait behind it, and are published after it in the order they were submitted, so the last one submitted stays the latest.
-- Once publishing resumes, because the product team has fixed the fault or it has cleared, every waiting report is published exactly once, in submission order.
-- Each waiting report stays in the private dataset until it is published.
-- It is built with Warp Core's low-code tools only, so the product team can keep it working after handoff.
-
-**Out of scope**
-- Retrying a failed report and notifying the product team: Item 78.
-- Why a later report waits: it shows "Publishing", as [Item 74](#item-74--see-that-my-report-was-published), *See that my report was published*, shows any report not yet published, and nothing says why.
-
-**Test cases**
-Copied from Epic 14. The epic owns them, so a change is made there first.
-
-| ID | State | Given | When | Then |
-|---|---|---|---|---|
-| 14.4 | In progress | An earlier report for System 1 is being retried | A later report for System 1 is submitted | Both are published in the order they were submitted, and the later one stays the latest |
-| 14.5 | Success | The product team has fixed a publishing fault | Publishing resumes | Every waiting report appears in the published dataset exactly once, in submission order |
-
-**Done when**
-- An automated test for each of cases 14.4 and 14.5, citing its ID, fails against a stub and passes against the product.
-- In the running product, on the test squad, a later report submitted while an earlier one is retried is published after it, and stays the latest.
-
----
-
-## Item 43 — Does every part built with code have an owner after handoff?
-
-**Epic** [Epic 26](roadmap-detail.md#epic-26--get-the-problems-i-report-fixed-after-handoff) — Get the problems I report fixed after handoff · **Kind** Feasibility · **For** unit reporter · **Tests** [A36](assumptions.md#keeping-the-product-working), *every part built with code has an owner after handoff* · **Gate** Before launch · **Blocked by** nothing
-
-**We believe** every part of the product that the product team cannot change without code has an owner who will fix it after handoff. Who that is, is a decision for S9LA's leadership, set out in [the options brief](reports/2026-10-05-maintainer-options-brief.md): Rise8 on a small retainer, the platform developers who already build CSpOC's and NSDC's products, another contractor, or a named owner for each part, such as the platform owners or the owners of the shared identity service.
-
-**To find out** before handoff, we ask S9LA's leadership, with the options brief, who owns each part of the product built with code, and ask each owner it names to agree to fix their part. The parts include the live permission check of [Epic 6](spec.md#epic-6--change-only-the-units-i-have-permission-for), *Change only the units I have permission for*, including who creates the groups and permissions an update to the shared identity service expects, as Rise8 did in summer 2026 while several units could not report for a day or two, the failure notifications of [Epic 30](spec.md#epic-30--get-a-failed-submission-fixed-without-reporting-it), *Get a failed submission fixed without reporting it*, the activity dashboards of [Epic 31](spec.md#epic-31--keep-reports-reaching-my-commands-network), *Keep reports reaching my command's network*, if they are built with code, and the end-to-end tests of [Epic 34](spec.md#epic-34--get-changes-to-the-product-without-waiting-on-manual-testing), *Get changes to the product without waiting on manual testing*.
-
-**We'll know** when every part has an owner who agrees, Rise8 or another. Close A36 as confirmed, and if Rise8 keeps any part, correct the glossary's *Product team* entry to say which.
-
-**If not** close A36 as disproved, and take each part with no owner back to S9LA's leadership, to rebuild with low-code tools or name another owner from the options brief. Either way, the escalation list from [Item 66](#item-66--find-the-fix-for-a-reported-problem-from-its-notification), *Find the fix for a reported problem from its notification*, names only owners who agreed.
-
----
-
-## Item 80 — Get my report fixed sooner when one fault fails many
-
-**Epic** [Epic 14](roadmap-detail.md#epic-14--get-my-report-published-even-when-publishing-fails) — Get my report published even when publishing fails · **Kind** Delivery · **For** unit reporter · **Covers** 14.10 · **Blocked by** [Item 78](#item-78--get-my-report-published-after-publishing-fails)
-
-**As a** unit reporter, **I want** the product team told once about a fault that fails many reports, with every report listed, **so that** they fix the fault that holds my report instead of working through a notification per report.
-
-**Context**
-Item 78, *Get my report published after publishing fails*, notifies the product team about each report whose retries keep failing. A fault such as the platform being unavailable fails every report submitted while it lasts, so the product team would get one notification per report. This slice sends one per fault. [Item 79](#item-79--keep-my-reports-in-submission-order-while-one-is-retried), *Keep my reports in submission order while one is retried*, and [Item 81](#item-81--see-that-my-report-is-being-retried), *See that my report is being retried*, build the rest of Epic 14.
-
-**We ship**
-- Reports failed by the same fault send the product team one notification in the product, listing every report, with the failure and the steps to fix it in Warp Core's own tools.
-- While the fault lasts, the product team gets a reminder at a set interval, listing the reports still waiting, not a new notification per report.
-- It is built with Warp Core's low-code tools only, so the product team can keep it working after handoff.
-
-**Out of scope**
-- Retrying, and the notification for a single failed report: Item 78.
-- A stop in publishing to a whole network: the activity dashboard already shows it (see [Epic 31](spec.md#epic-31--keep-reports-reaching-my-commands-network), *Keep reports reaching my command's network*).
-
-**Test cases**
-Copied from Epic 14. The epic owns them, so a change is made there first.
-
-| ID | State | Given | When | Then |
-|---|---|---|---|---|
-| 14.10 | Failure | One publishing fault fails the reports of Unit A and Unit B | Retrying still fails after the set number of retries | The product team gets one notification listing both reports, then a reminder at the set interval while the fault lasts, not a notification per report |
-
-**Done when**
-- An automated test for case 14.10, citing its ID, fails against a stub and passes against the product.
-- In the running product, two reports on the test squad failed by one staged fault give the product team one notification listing both.
 
 ---
 
@@ -588,6 +566,98 @@ The try succeeds step by step when:
 
 ---
 
+## Item 79 — Keep my reports in submission order while one is retried
+
+**Epic** [Epic 14](roadmap-detail.md#epic-14--get-my-report-published-even-when-publishing-fails) — Get my report published even when publishing fails · **Kind** Delivery · **For** unit reporter · **Covers** 14.4, 14.5 · **Blocked by** [Item 78](#item-78--get-my-report-published-after-publishing-fails)
+
+**As a** unit reporter, **I want** my reports for a reportable published in the order I submitted them, even while an earlier one is being retried, **so that** subscribers see my latest report as the reportable's latest.
+
+**Context**
+Item 78, *Get my report published after publishing fails*, retries a report whose publish failed, and publishes it once the fault clears or the product team fixes it. On its own, a later report for the same reportable could be published first, and the earlier one would then replace it as the latest. This slice keeps each reportable's reports in submission order. [Item 80](#item-80--get-my-report-fixed-sooner-when-one-fault-fails-many), *Get my report fixed sooner when one fault fails many*, and [Item 81](#item-81--see-that-my-report-is-being-retried), *See that my report is being retried*, build the rest of Epic 14.
+
+**We ship**
+- While a report is being retried, later reports for the same reportable wait behind it, and are published after it in the order they were submitted, so the last one submitted stays the latest.
+- Once publishing resumes, because the product team has fixed the fault or it has cleared, every waiting report is published exactly once, in submission order.
+- Each waiting report stays in the private dataset until it is published.
+- It is built with Warp Core's low-code tools only, so the product team can keep it working after handoff.
+
+**Out of scope**
+- Retrying a failed report and notifying the product team: Item 78.
+- Why a later report waits: it shows "Publishing", as [Item 74](#item-74--see-that-my-report-was-published), *See that my report was published*, shows any report not yet published, and nothing says why.
+
+**Test cases**
+Copied from Epic 14. The epic owns them, so a change is made there first.
+
+| ID | State | Given | When | Then |
+|---|---|---|---|---|
+| 14.4 | In progress | An earlier report for System 1 is being retried | A later report for System 1 is submitted | Both are published in the order they were submitted, and the later one stays the latest |
+| 14.5 | Success | The product team has fixed a publishing fault | Publishing resumes | Every waiting report appears in the published dataset exactly once, in submission order |
+
+**Done when**
+- An automated test for each of cases 14.4 and 14.5, citing its ID, fails against a stub and passes against the product.
+- In the running product, on the test squad, a later report submitted while an earlier one is retried is published after it, and stays the latest.
+
+---
+
+## Item 60 — What is left when submitting in one go fails?
+
+**Epic** [Epic 28](spec.md#epic-28--report-an-incidents-status-changes-together) — Report an incident's status changes together · **Kind** Feasibility · **For** unit reporter · **Tests** [A48](assumptions.md#reporting-a-status-change), *a failed submit in one go can be retried* · **Gate** Anytime · **Blocked by** nothing
+
+**We believe** that when a reporter records status changes and submits their reports in one go, and submitting fails after the status changes are saved, the reporter can still submit those reports, or nothing is left saved and they record them again.
+
+**To find out** the product team, on the copy of the product on NIPR with placeholder data, records two status changes and submits their reports in one go, makes submitting fail after the status changes are saved, and looks at what the unit page offers the reporter and what the private dataset holds.
+
+**We'll know** when the reporter can submit the reports again, or the private dataset holds no status change from the failed attempt. Close A48 as confirmed, and add to Epic 28's output and test cases what a failed submit in one go leaves.
+
+**If not** close A48 as disproved, ask the product owner what the reporter should be left with, such as a draft for each status change, and add a delivery item to Epic 28 for it.
+
+---
+
+## Item 80 — Get my report fixed sooner when one fault fails many
+
+**Epic** [Epic 14](roadmap-detail.md#epic-14--get-my-report-published-even-when-publishing-fails) — Get my report published even when publishing fails · **Kind** Delivery · **For** unit reporter · **Covers** 14.10 · **Blocked by** [Item 78](#item-78--get-my-report-published-after-publishing-fails)
+
+**As a** unit reporter, **I want** the product team told once about a fault that fails many reports, with every report listed, **so that** they fix the fault that holds my report instead of working through a notification per report.
+
+**Context**
+Item 78, *Get my report published after publishing fails*, notifies the product team about each report whose retries keep failing. A fault such as the platform being unavailable fails every report submitted while it lasts, so the product team would get one notification per report. This slice sends one per fault. [Item 79](#item-79--keep-my-reports-in-submission-order-while-one-is-retried), *Keep my reports in submission order while one is retried*, and [Item 81](#item-81--see-that-my-report-is-being-retried), *See that my report is being retried*, build the rest of Epic 14.
+
+**We ship**
+- Reports failed by the same fault send the product team one notification in the product, listing every report, with the failure and the steps to fix it in Warp Core's own tools.
+- While the fault lasts, the product team gets a reminder at a set interval, listing the reports still waiting, not a new notification per report.
+- It is built with Warp Core's low-code tools only, so the product team can keep it working after handoff.
+
+**Out of scope**
+- Retrying, and the notification for a single failed report: Item 78.
+- A stop in publishing to a whole network: the activity dashboard already shows it (see [Epic 31](spec.md#epic-31--keep-reports-reaching-my-commands-network), *Keep reports reaching my command's network*).
+
+**Test cases**
+Copied from Epic 14. The epic owns them, so a change is made there first.
+
+| ID | State | Given | When | Then |
+|---|---|---|---|---|
+| 14.10 | Failure | One publishing fault fails the reports of Unit A and Unit B | Retrying still fails after the set number of retries | The product team gets one notification listing both reports, then a reminder at the set interval while the fault lasts, not a notification per report |
+
+**Done when**
+- An automated test for case 14.10, citing its ID, fails against a stub and passes against the product.
+- In the running product, two reports on the test squad failed by one staged fault give the product team one notification listing both.
+
+---
+
+## Item 26 — Do subscribers call about invalidated reports?
+
+**Epic** [Epic 21](roadmap-detail.md#epic-21--say-why-i-invalidated-a-report) — Say why I invalidated a report · **Kind** Value · **For** unit reporter · **Tests** Problem is real · **Gate** Before delivery · **Blocked by** nothing
+
+**We believe** subscribers cannot tell why a report was invalidated, or whether a replacement is coming, and call the unit to ask in the middle of the incident.
+
+**To find out** now that [Epic 11](spec.md#epic-11--invalidate-a-report-whose-status-change-was-wrong), *Invalidate a report whose status change was wrong*, is live, we count over the sample period the calls and messages that units which invalidated a report got asking about it.
+
+**We'll know** when some are found. The count is the baseline for 21.V1, the epic's *Outcome reached* case.
+
+**If not** delete Epic 21.
+
+---
+
 ## Item 72 — Send a problem whatever groups I hold
 
 **Epic** [Epic 24](roadmap-detail.md#epic-24--tell-the-team-that-runs-the-product-when-something-is-wrong) — Tell the team that runs the product when something is wrong · **Kind** Probe · **For** unit reporter · **Covers** 24.7 · **Blocked by** nothing · **Tests** [A54](assumptions.md#keeping-the-product-working), *every reporter can send a problem*
@@ -629,17 +699,17 @@ Copied from Epic 24. The epic owns them, so a change is made there first.
 
 ---
 
-## Item 60 — What is left when submitting in one go fails?
+## Item 56 — Which units, and which of their statuses, do the component commands need?
 
-**Epic** [Epic 28](spec.md#epic-28--report-an-incidents-status-changes-together) — Report an incident's status changes together · **Kind** Feasibility · **For** unit reporter · **Tests** [A48](assumptions.md#reporting-a-status-change), *a failed submit in one go can be retried* · **Gate** Anytime · **Blocked by** nothing
+**Epic** [Epic 32](roadmap-detail.md#epic-32--get-status-from-every-unit-my-command-needs) — Get status from every unit my command needs · **Kind** Value · **For** watch officer · **Tests** Problem is real · **Gate** Before launch · **Blocked by** nothing
 
-**We believe** that when a reporter records status changes and submits their reports in one go, and submitting fails after the status changes are saved, the reporter can still submit those reports, or nothing is left saved and they record them again.
+**We believe** the component commands that Combat Forces Command's units are presented to depend on the status of units that don't publish to the published dataset yet, such as the electronic warfare units now joining the product, and their watch officers get it second-hand, by phone, chat, email or from other commands' pages, so each of those units is asked for its status by every command that needs it. The talks with those component commands so far are promising.
 
-**To find out** the product team, on the copy of the product on NIPR with placeholder data, records two status changes and submits their reports in one go, makes submitting fail after the status changes are saved, and looks at what the unit page offers the reporter and what the private dataset holds.
+**To find out** alongside Epic 32's delivery, and before it launches, we keep meeting the component commands that the electronic warfare units are presented to, and the other commands beyond CSpOC and NSDC that could start reading the published dataset, such as CENTCOM, INDOPACOM and SPACEFOR-NORTH, as we meet them. We ask their watch officers which of Combat Forces Command's units they need status from, which of those units' statuses they need, how they get each one's status today, how often they call or message it, and whether they would read it from the published dataset in their own products.
 
-**We'll know** when the reporter can submit the reports again, or the private dataset holds no status change from the failed attempt. Close A48 as confirmed, and add to Epic 28's output and test cases what a failed submit in one go leaves.
+**We'll know** when the commands have named the units and statuses they need, and say they would read them from the published dataset. The units, their statuses, and how often each is called or messaged, are the baseline for 32.V1, the epic's *Outcome reached* case, and the order in which Epic 32 adds units.
 
-**If not** close A48 as disproved, ask the product owner what the reporter should be left with, such as a draft for each status change, and add a delivery item to Epic 28 for it.
+**If not** if a command names no unit beyond those that publish today, we leave it out of 32.V1. If none of them does, we rescore Epic 32 and ask the product owner whether the product should stay with the units it serves today.
 
 ---
 
@@ -692,98 +762,6 @@ Copied from Epic 24. The epic owns them, so a change is made there first.
 
 ---
 
-## Item 26 — Do subscribers call about invalidated reports?
-
-**Epic** [Epic 21](roadmap-detail.md#epic-21--say-why-i-invalidated-a-report) — Say why I invalidated a report · **Kind** Value · **For** unit reporter · **Tests** Problem is real · **Gate** Before delivery · **Blocked by** nothing
-
-**We believe** subscribers cannot tell why a report was invalidated, or whether a replacement is coming, and call the unit to ask in the middle of the incident.
-
-**To find out** now that [Epic 11](spec.md#epic-11--invalidate-a-report-whose-status-change-was-wrong), *Invalidate a report whose status change was wrong*, is live, we count over the sample period the calls and messages that units which invalidated a report got asking about it.
-
-**We'll know** when some are found. The count is the baseline for 21.V1, the epic's *Outcome reached* case.
-
-**If not** delete Epic 21.
-
----
-
-## Item 68 — Get each problem fixed with Rise8 during the handover period
-
-**Epic** [Epic 26](roadmap-detail.md#epic-26--get-the-problems-i-report-fixed-after-handoff) — Get the problems I report fixed after handoff · **Kind** Delivery · **For** unit reporter · **Covers** 26.4, 26.5 · **Blocked by** [Item 52](#item-52--see-what-became-of-each-problem-i-reported), *See what became of each problem I reported*, [Item 66](#item-66--find-the-fix-for-a-reported-problem-from-its-notification), *Find the fix for a reported problem from its notification*
-
-**As a** unit reporter, **I want** Rise8 and the team taking over to fix my problems together until that team can fix each kind alone, **so that** my problems keep getting fixed once Rise8 leaves.
-
-**Context**
-Item 52 gives each problem a state, open, fixed or withdrawn, that the product team changes and the reporter sees, but a fixed problem can't be reopened. Item 66 writes the triage guide. This slice records, for each fix, when it was made and whether the product team could have made it without Rise8, which 26.V1 to 26.V3, Epic 26's validation cases, count. It also reopens a problem whose fix is undone, and adds a guide entry for each kind of problem the guide lacked. The handover period ends when the team taking over has fixed each kind on its own (26.V3), and its length rests on [A35](assumptions.md#keeping-the-product-working), *the product team can learn to fix problems without Rise8*.
-
-**We ship**
-- When the product team marks a problem fixed, the product records when, and whether the product team could have made the fix without Rise8. The reporter still sees it as fixed, as Item 52 shows it.
-- A fix of a kind the triage guide had no entry for adds an entry to the guide.
-- When the product team undoes a fix from Warp Core's change history, they reopen its problem, and the reporter sees it as open again.
-- It is built with Warp Core's low-code tools only, so the product team can keep it working after handoff.
-
-**Out of scope**
-- Deciding when the handover period ends: 26.V3 measures it.
-- A reply from the product team to the reporter, or reopening a withdrawn problem: nothing in Epic 26 asks for them.
-
-**Test cases**
-Copied from Epic 26. The epic owns them, so a change is made there first.
-
-| ID | State | Given | When | Then |
-|---|---|---|---|---|
-| 26.4 | In progress | During the handover period, a reporter reports a problem | Rise8 and the product team fix it together | The fix is recorded with when it was fixed and whether the product team could have made it alone, and the triage guide gains an entry if it had none |
-| 26.5 | Reverted | The product team's fix breaks Unit A's page | They undo it from the change history in Warp Core | Unit A's page is as it was before the fix, and the problem shows as open again |
-
-**Done when**
-- An automated test for each case above, citing its ID, fails against a stub and passes against the product.
-- In the running product, a problem marked fixed shows when and whether the product team could have fixed it alone, and a problem whose fix is undone shows as open again to its reporter.
-
----
-
-## Item 56 — Which units, and which of their statuses, do the component commands need?
-
-**Epic** [Epic 32](roadmap-detail.md#epic-32--get-status-from-every-unit-my-command-needs) — Get status from every unit my command needs · **Kind** Value · **For** watch officer · **Tests** Problem is real · **Gate** Before launch · **Blocked by** nothing
-
-**We believe** the component commands that Combat Forces Command's units are presented to depend on the status of units that don't publish to the published dataset yet, such as the electronic warfare units now joining the product, and their watch officers get it second-hand, by phone, chat, email or from other commands' pages, so each of those units is asked for its status by every command that needs it. The talks with those component commands so far are promising.
-
-**To find out** alongside Epic 32's delivery, and before it launches, we keep meeting the component commands that the electronic warfare units are presented to, and the other commands beyond CSpOC and NSDC that could start reading the published dataset, such as CENTCOM, INDOPACOM and SPACEFOR-NORTH, as we meet them. We ask their watch officers which of Combat Forces Command's units they need status from, which of those units' statuses they need, how they get each one's status today, how often they call or message it, and whether they would read it from the published dataset in their own products.
-
-**We'll know** when the commands have named the units and statuses they need, and say they would read them from the published dataset. The units, their statuses, and how often each is called or messaged, are the baseline for 32.V1, the epic's *Outcome reached* case, and the order in which Epic 32 adds units.
-
-**If not** if a command names no unit beyond those that publish today, we leave it out of 32.V1. If none of them does, we rescore Epic 32 and ask the product owner whether the product should stay with the units it serves today.
-
----
-
-## Item 69 — Get a missing reportable added from the triage guide after handoff
-
-**Epic** [Epic 26](roadmap-detail.md#epic-26--get-the-problems-i-report-fixed-after-handoff) — Get the problems I report fixed after handoff · **Kind** Delivery · **For** unit reporter · **Covers** 26.1 · **Blocked by** [Item 52](#item-52--see-what-became-of-each-problem-i-reported), *See what became of each problem I reported*, [Item 66](#item-66--find-the-fix-for-a-reported-problem-from-its-notification), *Find the fix for a reported problem from its notification*
-
-**As a** unit reporter, **I want** a reportable missing from my unit's page to be added by the team that runs the product, from the triage guide, **so that** I report it through the product after handoff without waiting for Rise8.
-
-**Context**
-A missing reportable is the example the feedback tool's problems use (see case 24.1, *a problem recorded with its unit and page*). Adding one takes code today. Keeping reportables as data, so the product team adds one with Warp Core's own data tools and no code change, is [Epic 23](roadmap-detail.md#epic-23--keep-each-units-list-of-systems-as-data-not-code), *Keep each unit's list of systems as data, not code*. Its delivery hasn't started; once it has, its delivery items go into this item's *Blocked by*. This slice adds the triage guide's entry for a missing reportable, which says how to add one in the data, and checks that the product team can follow it from the problem to the fix.
-
-**We ship**
-- The triage guide's entry for a missing reportable, or a missing status level of one, says to add it in the data with Warp Core's own data tools (see Epic 23), and who holds edit rights on it.
-- The product team adds the reportable in the data and marks the problem fixed, and the reporter sees the problem fixed and can record a status change of the new reportable.
-- The entry is written with Warp Core's own tools, like the rest of the guide.
-
-**Out of scope**
-- Keeping units and reportables as data: Epic 23. A form for people outside the product team: [Epic 38](roadmap-detail.md#epic-38--add-my-units-reportables-without-the-product-team), *Add my unit's reportables without the product team*.
-- A reportable whose classification nobody on the product team is cleared for: [Item 67](#item-67--give-the-team-taking-over-the-access-it-needs), *Give the team taking over the access it needs*, names its owner instead.
-
-**Test cases**
-Copied from Epic 26. The epic owns them, so a change is made there first.
-
-| ID | State | Given | When | Then |
-|---|---|---|---|---|
-| 26.1 | Success | After handoff, a reporter reports "System 4 is missing" | The product team follows the triage guide from the notification | They add System 4 as data, with Warp Core's own data tools (see Epic 23, *Keep each unit's list of systems as data, not code*), and mark the problem fixed, without Rise8. The reporter sees it fixed |
-
-**Done when**
-- An automated test for 26.1, citing its ID, fails against a stub guide with no entry for a missing reportable and passes against the product.
-- In the running product, a member of the team taking over adds a missing reportable from the guide's entry, without Rise8, and its reporter sees the problem fixed.
-
----
-
 ## Item 41 — Is the team taking over cleared for every reportable?
 
 **Epic** [Epic 26](roadmap-detail.md#epic-26--get-the-problems-i-report-fixed-after-handoff) — Get the problems I report fixed after handoff · **Kind** Feasibility · **For** unit reporter · **Tests** [A30](assumptions.md#keeping-the-product-working), *the team taking over is cleared for every reportable* · **Gate** Before launch · **Blocked by** nothing
@@ -826,6 +804,98 @@ Copied from Epic 26. The epic owns them, so a change is made there first.
 **Done when**
 - An automated test for 26.8, citing its ID, fails against a stub that withholds one permission, marking or notification, and passes against the product, for a placeholder team on the copy of the product on NIPR.
 - In Secret production, each named member of the team taking over opens a unit page, sees every reportable they are cleared for, and receives a test problem notification.
+
+---
+
+## Item 68 — Get each problem fixed with Rise8 during the handover period
+
+**Epic** [Epic 26](roadmap-detail.md#epic-26--get-the-problems-i-report-fixed-after-handoff) — Get the problems I report fixed after handoff · **Kind** Delivery · **For** unit reporter · **Covers** 26.4, 26.5 · **Blocked by** [Item 52](#item-52--see-what-became-of-each-problem-i-reported), *See what became of each problem I reported*, [Item 66](#item-66--find-the-fix-for-a-reported-problem-from-its-notification), *Find the fix for a reported problem from its notification*
+
+**As a** unit reporter, **I want** Rise8 and the team taking over to fix my problems together until that team can fix each kind alone, **so that** my problems keep getting fixed once Rise8 leaves.
+
+**Context**
+Item 52 gives each problem a state, open, fixed or withdrawn, that the product team changes and the reporter sees, but a fixed problem can't be reopened. Item 66 writes the triage guide. This slice records, for each fix, when it was made and whether the product team could have made it without Rise8, which 26.V1 to 26.V3, Epic 26's validation cases, count. It also reopens a problem whose fix is undone, and adds a guide entry for each kind of problem the guide lacked. The handover period ends when the team taking over has fixed each kind on its own (26.V3), and its length rests on [A35](assumptions.md#keeping-the-product-working), *the product team can learn to fix problems without Rise8*.
+
+**We ship**
+- When the product team marks a problem fixed, the product records when, and whether the product team could have made the fix without Rise8. The reporter still sees it as fixed, as Item 52 shows it.
+- A fix of a kind the triage guide had no entry for adds an entry to the guide.
+- When the product team undoes a fix from Warp Core's change history, they reopen its problem, and the reporter sees it as open again.
+- It is built with Warp Core's low-code tools only, so the product team can keep it working after handoff.
+
+**Out of scope**
+- Deciding when the handover period ends: 26.V3 measures it.
+- A reply from the product team to the reporter, or reopening a withdrawn problem: nothing in Epic 26 asks for them.
+
+**Test cases**
+Copied from Epic 26. The epic owns them, so a change is made there first.
+
+| ID | State | Given | When | Then |
+|---|---|---|---|---|
+| 26.4 | In progress | During the handover period, a reporter reports a problem | Rise8 and the product team fix it together | The fix is recorded with when it was fixed and whether the product team could have made it alone, and the triage guide gains an entry if it had none |
+| 26.5 | Reverted | The product team's fix breaks Unit A's page | They undo it from the change history in Warp Core | Unit A's page is as it was before the fix, and the problem shows as open again |
+
+**Done when**
+- An automated test for each case above, citing its ID, fails against a stub and passes against the product.
+- In the running product, a problem marked fixed shows when and whether the product team could have fixed it alone, and a problem whose fix is undone shows as open again to its reporter.
+
+---
+
+## Item 88 — Does the team taking over know Palantir Foundry?
+
+**Epic** [Epic 26](roadmap-detail.md#epic-26--get-the-problems-i-report-fixed-after-handoff) — Get the problems I report fixed after handoff · **Kind** Feasibility · **For** unit reporter · **Tests** [A64](assumptions.md#keeping-the-product-working), *the team taking over knows Palantir Foundry* · **Gate** Before launch · **Blocked by** nothing
+
+**We believe** that, at minimum, the team taking over the product has experience with Palantir Foundry, the platform Warp Core runs on. The product team judges that most triage needs coding experience, so the triage guide from [Item 66](#item-66--find-the-fix-for-a-reported-problem-from-its-notification), *Find the fix for a reported problem from its notification*, is written for a reader who knows Foundry, and passes fixes that need code to the escalation list.
+
+**To find out** once the product owner names the team taking over, which they have not yet done, we ask each member what they have built or changed in Foundry, alongside the check of their clearances in [Item 41](#item-41--is-the-team-taking-over-cleared-for-every-reportable), *Is the team taking over cleared for every reportable?*
+
+**We'll know** when each member who will triage problems has built or changed resources in Foundry, such as datasets, pipelines, forms or pages. Close A64 as confirmed.
+
+**If not** close A64 as disproved, add teaching Foundry to the handover period from [Item 68](#item-68--get-each-problem-fixed-with-rise8-during-the-handover-period), *Get each problem fixed with Rise8 during the handover period*, and rescore Epic 26.
+
+---
+
+## Item 69 — Get a missing reportable added from the triage guide after handoff
+
+**Epic** [Epic 26](roadmap-detail.md#epic-26--get-the-problems-i-report-fixed-after-handoff) — Get the problems I report fixed after handoff · **Kind** Delivery · **For** unit reporter · **Covers** 26.1 · **Blocked by** [Item 52](#item-52--see-what-became-of-each-problem-i-reported), *See what became of each problem I reported*, [Item 66](#item-66--find-the-fix-for-a-reported-problem-from-its-notification), *Find the fix for a reported problem from its notification*
+
+**As a** unit reporter, **I want** a reportable missing from my unit's page to be added by the team that runs the product, from the triage guide, **so that** I report it through the product after handoff without waiting for Rise8.
+
+**Context**
+A missing reportable is the example the feedback tool's problems use (see case 24.1, *a problem recorded with its unit and page*). Adding one takes code today. Keeping reportables as data, so the product team adds one with Warp Core's own data tools and no code change, is [Epic 23](roadmap-detail.md#epic-23--keep-each-units-list-of-systems-as-data-not-code), *Keep each unit's list of systems as data, not code*. Its delivery hasn't started; once it has, its delivery items go into this item's *Blocked by*. This slice adds the triage guide's entry for a missing reportable, which says how to add one in the data, and checks that the product team can follow it from the problem to the fix.
+
+**We ship**
+- The triage guide's entry for a missing reportable, or a missing status level of one, says to add it in the data with Warp Core's own data tools (see Epic 23), and who holds edit rights on it.
+- The product team adds the reportable in the data and marks the problem fixed, and the reporter sees the problem fixed and can record a status change of the new reportable.
+- The entry is written with Warp Core's own tools, like the rest of the guide.
+
+**Out of scope**
+- Keeping units and reportables as data: Epic 23. A form for people outside the product team: [Epic 38](roadmap-detail.md#epic-38--add-my-units-reportables-without-the-product-team), *Add my unit's reportables without the product team*.
+- A reportable whose classification nobody on the product team is cleared for: [Item 67](#item-67--give-the-team-taking-over-the-access-it-needs), *Give the team taking over the access it needs*, names its owner instead.
+
+**Test cases**
+Copied from Epic 26. The epic owns them, so a change is made there first.
+
+| ID | State | Given | When | Then |
+|---|---|---|---|---|
+| 26.1 | Success | After handoff, a reporter reports "System 4 is missing" | The product team follows the triage guide from the notification | They add System 4 as data, with Warp Core's own data tools (see Epic 23, *Keep each unit's list of systems as data, not code*), and mark the problem fixed, without Rise8. The reporter sees it fixed |
+
+**Done when**
+- An automated test for 26.1, citing its ID, fails against a stub guide with no entry for a missing reportable and passes against the product.
+- In the running product, a member of the team taking over adds a missing reportable from the guide's entry, without Rise8, and its reporter sees the problem fixed.
+
+---
+
+## Item 6 — Do reporters send the same status more than once?
+
+**Epic** [Epic 1](spec.md#epic-1--report-once-reach-every-subscriber) — Report once, reach every subscriber · **Kind** Value · **For** unit reporter · **Tests** Problem is real · **Gate** Anytime · **Blocked by** nothing
+
+**We believe** reporters re-send the same status to several recipients and channels after calling the command with tactical control, and each copy takes them away from the incident.
+
+**To find out** we take the units' own email and chat records over a sample period before the product was in use, and count how many recipients and channels each status was sent to after the call to the command with tactical control, and the time from the incident to the last copy. Copies sent by phone aren't in the records, so the counts are a floor.
+
+**We'll know** when they send the same status to more than one recipient or channel. The counts and times are the baselines for 1.V1 and 1.V2, the epic's *Outcome reached* cases.
+
+**If not** ask the product owner whether one published dataset is still worth it for subscribers alone, and rewrite Epic 1's user outcome.
 
 ---
 
@@ -873,17 +943,17 @@ Copied from Epic 24. The epic owns them, so a change is made there first.
 
 ---
 
-## Item 88 — Does the team taking over know Palantir Foundry?
+## Item 62 — What does a reportable missing from the product cost?
 
-**Epic** [Epic 26](roadmap-detail.md#epic-26--get-the-problems-i-report-fixed-after-handoff) — Get the problems I report fixed after handoff · **Kind** Feasibility · **For** unit reporter · **Tests** [A64](assumptions.md#keeping-the-product-working), *the team taking over knows Palantir Foundry* · **Gate** Before launch · **Blocked by** nothing
+**Epic** [Epic 23](roadmap-detail.md#epic-23--keep-each-units-list-of-systems-as-data-not-code) — Keep each unit's list of systems as data, not code · **Kind** Value · **For** unit reporter · **Tests** Problem is real · **Gate** Before launch · **Blocked by** nothing
 
-**We believe** that, at minimum, the team taking over the product has experience with Palantir Foundry, the platform Warp Core runs on. The product team judges that most triage needs coding experience, so the triage guide from [Item 66](#item-66--find-the-fix-for-a-reported-problem-from-its-notification), *Find the fix for a reported problem from its notification*, is written for a reader who knows Foundry, and passes fixes that need code to the escalation list.
+**We believe** changes to units' reportables are rare, but some must reach the product when they happen, such as the status levels a new command sets when it takes tactical control of a unit. Until the product has them, the reporter reports those reportables the old way, and subscribers reading the published dataset find a reportable missing, or a status in levels the command no longer uses, and call the unit. Whoever maintains the product, a change that needs code waits longest, and with no engineer on the product team it could wait until one is found (see [A29](assumptions.md#keeping-the-product-working), *the team taking over uses only low-code tools*).
 
-**To find out** once the product owner names the team taking over, which they have not yet done, we ask each member what they have built or changed in Foundry, alongside the check of their clearances in [Item 41](#item-41--is-the-team-taking-over-cleared-for-every-reportable), *Is the team taking over cleared for every reportable?*
+**To find out** before Epic 23 launches, so the baseline comes from today's reporting, we ask the product owner which changes to a unit's reportables must reach the product, and by when. We ask the reporters and watch officers of the units whose reportables changed most recently how they reported and read those reportables during the days the product lacked them.
 
-**We'll know** when each member who will triage problems has built or changed resources in Foundry, such as datasets, pipelines, forms or pages. Close A64 as confirmed.
+**We'll know** when some changes must reach the product sooner than a change in code and a release could make them, or reporters reported outside the product and watch officers called the unit while it lacked them. How they reported during that wait is the baseline for 23.V1, the epic's *Outcome reached* case.
 
-**If not** close A64 as disproved, add teaching Foundry to the handover period from [Item 68](#item-68--get-each-problem-fixed-with-rise8-during-the-handover-period), *Get each problem fixed with Rise8 during the handover period*, and rescore Epic 26.
+**If not** rescore Epic 23 down. It is kept, because keeping reportables as data is needed whoever maintains the product, but its Value falls to what a change without code saves.
 
 ---
 
@@ -936,20 +1006,6 @@ Copied from Epic 27. The epic owns them, so a change is made there first.
 
 ---
 
-## Item 6 — Do reporters send the same status more than once?
-
-**Epic** [Epic 1](spec.md#epic-1--report-once-reach-every-subscriber) — Report once, reach every subscriber · **Kind** Value · **For** unit reporter · **Tests** Problem is real · **Gate** Anytime · **Blocked by** nothing
-
-**We believe** reporters re-send the same status to several recipients and channels after calling the command with tactical control, and each copy takes them away from the incident.
-
-**To find out** we take the units' own email and chat records over a sample period before the product was in use, and count how many recipients and channels each status was sent to after the call to the command with tactical control, and the time from the incident to the last copy. Copies sent by phone aren't in the records, so the counts are a floor.
-
-**We'll know** when they send the same status to more than one recipient or channel. The counts and times are the baselines for 1.V1 and 1.V2, the epic's *Outcome reached* cases.
-
-**If not** ask the product owner whether one published dataset is still worth it for subscribers alone, and rewrite Epic 1's user outcome.
-
----
-
 ## Item 64 — Be warned before I classify a report lower than its reportable
 
 **Epic** [Epic 29](roadmap-detail.md#epic-29--warn-me-before-i-classify-a-report-lower-than-its-reportable) — Warn me before I classify a report lower than its reportable · **Kind** Probe · **For** unit reporter · **Covers** 29.1–29.6 · **Blocked by** nothing · **Tests** Problem is real
@@ -995,20 +1051,6 @@ Copied from Epic 29. The epic owns them, so a change is made there first.
 - An automated test for each case above, citing its ID, fails against a stub and passes against the product.
 - In the running product, a draft with a report classification lower than its reportable's shows the warning, and still submits.
 - The baseline is counted from the product's data before it goes live.
-
----
-
-## Item 62 — What does a reportable missing from the product cost?
-
-**Epic** [Epic 23](roadmap-detail.md#epic-23--keep-each-units-list-of-systems-as-data-not-code) — Keep each unit's list of systems as data, not code · **Kind** Value · **For** unit reporter · **Tests** Problem is real · **Gate** Before launch · **Blocked by** nothing
-
-**We believe** changes to units' reportables are rare, but some must reach the product when they happen, such as the status levels a new command sets when it takes tactical control of a unit. Until the product has them, the reporter reports those reportables the old way, and subscribers reading the published dataset find a reportable missing, or a status in levels the command no longer uses, and call the unit. Whoever maintains the product, a change that needs code waits longest, and with no engineer on the product team it could wait until one is found (see [A29](assumptions.md#keeping-the-product-working), *the team taking over uses only low-code tools*).
-
-**To find out** before Epic 23 launches, so the baseline comes from today's reporting, we ask the product owner which changes to a unit's reportables must reach the product, and by when. We ask the reporters and watch officers of the units whose reportables changed most recently how they reported and read those reportables during the days the product lacked them.
-
-**We'll know** when some changes must reach the product sooner than a change in code and a release could make them, or reporters reported outside the product and watch officers called the unit while it lacked them. How they reported during that wait is the baseline for 23.V1, the epic's *Outcome reached* case.
-
-**If not** rescore Epic 23 down. It is kept, because keeping reportables as data is needed whoever maintains the product, but its Value falls to what a change without code saves.
 
 ---
 
