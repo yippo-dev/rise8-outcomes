@@ -474,7 +474,7 @@ Every published report, and every version of it, is kept, so what was reported a
 At shift handover, what the unit has reported lives in the outgoing reporter's inbox, chat and memory. The incoming reporter has to ask them or search for it, and may report a change again or not know a reportable's reported status. We believe this, but haven't confirmed it with users.
 
 **Output**
-- A history for each unit, listing every report newest submission first. Each report is shown as its latest version, with its reportable, status, time of incident, report fields, reporter and submission time.
+- A history for each unit, listing every report newest submission first. Each report is shown as its latest version, with its reportable, status, time of incident, report fields, reporter and submission time. Each report field is shown under its own name, as it was submitted.
 - An invalidated report stays in the list, marked invalid (see Epic 11, *Invalidate a report whose status change was wrong*).
 - Selecting a report shows every version of it (see Epic 12, *See every version of a report*).
 
@@ -502,6 +502,7 @@ Tested by discovery items: none. Epic 5 was in use before its problem was measur
 | 5.4 | Failure | Unit A's history cannot be loaded | The reporter opens it | They are told it could not be loaded. Nothing is shown as if it were the full history |
 | 5.5 | In progress | Unit A's history is still loading | The reporter is waiting | It is shown as loading, not as having no reports |
 | 5.6 | Success | A reporter has invalidated one of Unit A's reports | The reporter opens Unit A's history | The report is still listed, marked invalid |
+| 5.7 | Success | Unit A has submitted a report whose status reason and another report field hold different text | The reporter opens Unit A's history | Each report field shows its own text under its own name, the same as in the published dataset |
 
 ---
 
