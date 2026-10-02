@@ -97,18 +97,19 @@ file:
    also cover a **Reverted** case: *Then* shows what is left once it is undone.
    Give the inputs in *Given* and the observable output in *Then*.
 
-**Group epics by theme.** spec.md and roadmap.md group their
-epics under the same `# <theme>` headings, each with a one-line
-intro. Within a theme, epics follow the order the user meets them, so their
-numbers are not in sequence. A theme with nothing in a file is left out of that
-file. backlog.md has no groups: its items are in one list in priority order
-(see *Backlog item format*).
+**Group delivered epics by theme.** spec.md groups its epics under
+`# <theme>` headings, each with a one-line intro. Within a theme, epics follow
+the order the user meets them, so their numbers are not in sequence.
+roadmap.md and backlog.md have no groups: after its priority table, each holds
+its epics or items in one list, in the table's order, separated by `---`
+rules. Reorder them whenever the table is re-sorted.
 
 **One epic, one outcome.** An epic has one user, one problem and one user
 outcome. If its output solves a second problem, or its user outcome has a
 second change in behaviour, or it serves a second kind of user, split it into
 its own epic. Give the new epic the next unused number, put it at the end of
-its theme, and link the two with "see Epic N".
+its theme in spec.md or at its place in roadmap.md's priority order, and link
+the two with "see Epic N".
 
 ## Backlog item format
 
@@ -398,8 +399,9 @@ listed but only the few that matter most ask for their time now.
 ## Assumptions format
 
 assumptions.md has one table per theme under its own `## <theme>` heading,
-for open rows only. The themes are spec.md's, and a row sits under the
-theme of the epic whose risk it carries. Closed rows live in the `## Closed`
+for open rows only. The themes are spec.md's, plus one for a roadmap epic
+that fits none of them, and a row sits under the theme of the epic whose risk
+it carries. Closed rows live in the `## Closed`
 table of archive/closed-assumptions.md. Every table has the columns `ID | Date
 opened | Assumption | Risk | Addressed by | Severity | Uncertainty | Priority |
 Date closed | Disposition`. The file's header defines each column.
@@ -429,8 +431,8 @@ roadmap.md opens with a `## Priority` table that ranks every roadmap epic,
 with the columns `Epic | Value | Why this value | Confidence | Why this
 confidence | Complexity | Why this complexity | Score`. Each *Why* column
 justifies the number to its left.
-The epics themselves stay grouped by theme, in the order the user meets them,
-so the table is the only place the ranking lives.
+The epics follow it in the table's order (see *Group delivered epics by
+theme*), so the table is the only place the ranking is decided.
 
 - **Value (1–5).** Reach and impact together, judged against spec.md's
   *Vision*: how many users it helps, how often, and how far it moves the
@@ -511,7 +513,7 @@ unblock other work, and to ask first only what a slice can't answer.
    table once its *Before delivery* items are done, or sooner with a probe
    (see *Deliver to learn*): gate its open discovery items
    and add its delivery items. Once every one of them is done and verified in
-   the running product, move the epic to the end of its theme in spec.md, keep
+   the running product, move the epic to the end of the theme it fits in spec.md, keep
    its number and case IDs, and delete its priority row.
 2. **Watch each new test fail on its own assertion**, against a stub that
    returns a wrong answer. An import error or a missing file doesn't count. A
@@ -544,8 +546,8 @@ unblock other work, and to ask first only what a slice can't answer.
      Withdraw any row whose item and epic were deleted, unless something else
      now tests it.
      Rescore open rows the change affected, and re-sort. Do the same for
-     roadmap.md's and backlog.md's priority tables, then reorder backlog.md's
-     items to match.
+     roadmap.md's and backlog.md's priority tables, then reorder roadmap.md's
+     epics and backlog.md's items to match.
    - Check every epic in spec.md and roadmap.md still has all seven parts, all
      four test states, a Reverted case for every state that can be undone, and
      exactly one problem and one user outcome. Check that its validation cases

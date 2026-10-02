@@ -11,7 +11,7 @@ The open assumptions and risks that the product team can do something about. Eac
 - **Date closed.** When the assumption was confirmed, disproved or withdrawn. Blank while it is open.
 - **Disposition.** How it closed: *Confirmed*, *Disproved* or *Withdrawn*, then who settled it and where the answer now lives in the spec. Blank while it is open.
 
-Open assumptions are grouped under spec.md's themes, each under the theme of the epic whose risk it carries, and sorted by priority, highest first. Ties go to the higher severity, then the older date. Closed assumptions are in [archive/closed-assumptions.md](archive/closed-assumptions.md), most recently closed first.
+Open assumptions are grouped under spec.md's themes, plus one for roadmap epics that fit none of them, each under the theme of the epic whose risk it carries, and sorted by priority, highest first. Ties go to the higher severity, then the older date. Closed assumptions are in [archive/closed-assumptions.md](archive/closed-assumptions.md), most recently closed first.
 
 ## Reporting a status change
 
