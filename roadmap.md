@@ -209,7 +209,7 @@ Those component commands build their dashboards on Maven, the joint force's inst
 
 Value 2 · Confidence 80% · Complexity 3 · Score 0.53
 
-**The problem.** A change reporters can see can already be switched on or off for chosen people. A change behind the scenes, such as a new version of the step that records a status change or a new notification, can only be undone by rebuilding and releasing the product. In 2026 one such release, notifications to watch officers, stopped every reporter in the group it went to from reporting for seven days, mostly because nobody knew. Since then, failure notifications and automated end-to-end tests catch that kind of fault much sooner.
+**The problem.** A change reporters can see can already be switched on or off for chosen people. A change behind the scenes, such as a new version of the step that records a status change or a new notification, can only be undone by rebuilding and releasing the product. In 2026 one such release, notifications to the Space Base Delta 2 Command Post, stopped every reporter in the group it went to from reporting for seven days, mostly because nobody knew. Since then, failure notifications and automated end-to-end tests catch that kind of fault much sooner.
 
 **What we would do.** Put each behind-the-scenes change behind a switch, a feature flag, that gives the change only to a chosen group of users. Everyone else keeps what they had, and so does anyone the product can't check. The team adds or removes users without a release, empties the group to switch the change off, and removes the flag once the change has reached everyone. A change to shared data, such as a new field in the data commands read, can't go behind a flag.
 
