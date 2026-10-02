@@ -24,10 +24,10 @@ Several epics have a question in front of them that could take them off this lis
 4. Epic 32 — Get the status of MD3's units presented to my command · Value 5 · Confidence 50% · Complexity 2 · Score 1.25
 5. Epic 14 — Get my report published even when publishing fails · Value 5 · Confidence 80% · Complexity 4 · Score 1.00
 6. Epic 24 — Tell the team that runs the product when something is wrong · Value 2 · Confidence 50% · Complexity 1 · Score 1.00
-7. Epic 27 — See the drafts I left waiting · Value 2 · Confidence 50% · Complexity 1 · Score 1.00
-8. Epic 29 — Warn me before I classify a report lower than its reportable · Value 2 · Confidence 50% · Complexity 1 · Score 1.00
-9. Epic 21 — Say why I invalidated a report · Value 2 · Confidence 50% · Complexity 1 · Score 1.00
-10. Epic 18 — Show me how to fix a wrong status change on a draft · Value 1 · Confidence 50% · Complexity 1 · Score 0.50
+7. Epic 39 — Know my problem is being worked on · Value 2 · Confidence 50% · Complexity 1 · Score 1.00
+8. Epic 27 — See the drafts I left waiting · Value 2 · Confidence 50% · Complexity 1 · Score 1.00
+9. Epic 29 — Warn me before I classify a report lower than its reportable · Value 2 · Confidence 50% · Complexity 1 · Score 1.00
+10. Epic 21 — Say why I invalidated a report · Value 2 · Confidence 50% · Complexity 1 · Score 1.00
 
 ---
 
@@ -135,17 +135,39 @@ Value 5 · Confidence 80% · Complexity 4 · Score 1.00
 
 Value 2 · Confidence 50% · Complexity 1 · Score 1.00
 
-**The problem.** Every unit page already has a feedback tool, and reporters have used it to report problems. But it doesn't record which unit or page the reporter was on, so the team has to ask. It notifies the team only inside the product, where a problem waits until someone looks: when submitting broke, reporters' problems waited several days, because one person checked, two days a week. And the reporter can't see what became of their problem. After handoff, reporters may not know who the new team is or how to reach them.
+**The problem.** Every unit page already has a feedback tool, and reporters have used it to report problems. It records who sent each problem and when, but not which unit or page they were on, so the team has to ask. It notifies the team only inside the product, where a problem waits until someone looks: when submitting broke, reporters' problems waited several days, because one person checked, two days a week. After handoff, reporters may not know who the new team is or how to reach them.
 
-**What we would do.** Record the unit, the page, the reporter and the time with each problem. Show each reporter the problems they have sent and whether each is open, fixed or withdrawn.
+**What we would do.** Record the unit and the page with each problem, beside who sent it and when, which the tool records already.
 
-**Why it matters (Value 2 of 5).** A little, toward a product that sustains itself. The tool already exists, so what is left saves the team a question and the reporter a follow-up. It is also how a failure in recording a status change reaches the team, since that step isn't monitored.
+**Why it matters (Value 2 of 5).** A little, toward a product that sustains itself. The tool already exists, so what is left saves the team a question. Most of the value is in problems reaching the team at all, quickly and after handoff, which we check as we go. It is also how a failure in recording a status change reaches the team, since that step isn't monitored. Showing reporters what became of their problems is its own piece of work, Epic 39, *Know my problem is being worked on*.
 
-**How sure we are (Confidence 50%).** Whether the missing pieces are needed is our belief. Each ships as a small probe that counts its own use, so we learn as we go rather than ask first.
+**How sure we are (Confidence 50%).** Whether the team needs the unit and page is our belief. It ships as a small probe that counts its own use, so we learn as we go rather than ask first.
 
-**How hard it is (Complexity 1 of 5).** The form is built, and every signed-in reporter can send a problem through it. The rest is within Warp Core's low-code tools.
+**How hard it is (Complexity 1 of 5).** The form is built, and every signed-in reporter can send a problem through it. What is left is two fields, within Warp Core's low-code tools.
 
-**Next step.** Record the unit and page, and count how often the team actually uses them. Alongside it, build the reporter's list, counting how often reporters open it. Anything nobody uses, we take out again.
+**What we are assuming.** That the team sees each problem soon enough from its notification inside the product. If not, problems wait unseen, so we compare when each problem was sent with when the team picked it up, and if they wait too long we would also notify the team another way. And that after handoff, reporters know who runs the product and how to reach them. If not, problems go to people who have left, so we will ask reporters at each unit once the product is handed over.
+
+**Next step.** Record the unit and page, and count how often the team actually uses them. If it doesn't, we take them out again.
+
+---
+
+## Epic 39 — Know my problem is being worked on
+
+Value 2 · Confidence 50% · Complexity 1 · Score 1.00
+
+**The problem.** Once a reporter sends a problem through the feedback tool, they can't see it again. The product's list of what's new tells every user what was released and fixed, but it isn't written for them, and says nothing of a problem still open. So a reporter can't tell whether anyone is working on their problem. We believe they then ask the team, or stop using the part of the product that broke and report its status by phone or email instead. No reporter has told us this yet.
+
+**What we would do.** Give each problem a state: open when it is sent, fixed when the team marks it so, or withdrawn when the reporter finds it was their own mistake. Show each reporter the problems they have sent and the state of each, and count how often reporters open that list.
+
+**Why it matters (Value 2 of 5).** A little, toward publishing once and reaching everyone. It doesn't get problems reported or fixed. It builds the reporter's confidence that their problem is being worked on, so they keep reporting through the product, where every reader sees the report, rather than by phone or email, where nobody else does. The work to keep problems fixed after handoff, Epic 26, *Get the problems I report fixed after handoff*, also records each fix against the state this adds.
+
+**How sure we are (Confidence 50%).** Whether reporters need it is our belief, and the list of what's new already says what was fixed.
+
+**How hard it is (Complexity 1 of 5).** A state on each problem and a list for its reporter, on the form that is already built, within Warp Core's low-code tools.
+
+**What we are assuming.** That reporters who reported a problem need to see what became of it. If they don't, we build something nobody uses, so we ship the list as a probe and count how often reporters open it.
+
+**Next step.** Count from the team's records the follow-up questions reporters have asked about problems they sent. Then ship the list and count both again. If reporters don't open it, and follow-up questions don't fall, we take it down and recommend dropping the epic.
 
 ---
 
@@ -202,21 +224,3 @@ Value 2 · Confidence 50% · Complexity 1 · Score 1.00
 **What we are assuming.** That a field added on the SECRET network crosses safely to the TOP SECRET network before that network has the change. The one time reports stopped crossing, the only command reading there kept each unit's current status, which is all it uses. Even so, we will ask Palantir how to add a field safely before we add one.
 
 **Next step.** Count the calls and messages readers get about invalidated reports.
-
----
-
-## Epic 18 — Show me how to fix a wrong status change on a draft
-
-Value 1 · Confidence 50% · Complexity 1 · Score 0.50
-
-**The problem.** Once a reporter records a status change, the product holds it as a draft until they submit it. The draft's system, status and time of incident are locked. A reporter who got one wrong and tries to change it finds it locked, and may not know that the fix is to dismiss the draft and record the status change again. This is only our belief: no reporter has told us they got stuck.
-
-**What we would do.** When a reporter tries to change a locked part of a draft, tell them to dismiss it and record a new status change, and offer both. Before they dismiss it, warn them that the report details they have already filled in won't carry over. The product counts each time the guidance is shown, and whether the reporter then dismissed the draft.
-
-**Why it matters (Value 1 of 5).** It moves no part of the vision directly. It helps only reporters who get a status change wrong before submitting, and they fix it anyway, only more slowly, by asking for help. It ranks this high only because it is cheap.
-
-**How sure we are (Confidence 50%).** We haven't confirmed the problem with reporters. We will find out by shipping the guidance as a probe, and counting the requests for help before and after it.
-
-**How hard it is (Complexity 1 of 5).** Guidance and a warning on top of the dismiss and record buttons the product already has, built with the platform's low-code tools and easy to take down again.
-
-**Next step.** Count the product team's requests for help with a locked draft, then ship the guidance and count again. If the guidance is rarely shown, and nobody asked for help before, we take it down and recommend dropping the epic.
