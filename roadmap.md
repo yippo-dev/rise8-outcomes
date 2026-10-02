@@ -146,7 +146,7 @@ Value 4 · Confidence 50% · Complexity 2 · Score 1.00
 
 **How sure we are (Confidence 50%).** Two groups of staff at one component command confirmed the problem. But whether the reports already reach Maven is unknown, and if they do, there is nothing for us to build: the command's team can build its view today, and we would drop this epic.
 
-**How hard it is (Complexity 2 of 5).** S9LA tells us the way the product publishes makes sending its data to another instance of the platform simple, and this adds no field. The one thing we haven't checked is that each report's classification controls who sees it on Maven as it does on Warp Core.
+**How hard it is (Complexity 2 of 5).** Palantir tells us the way the product publishes makes sending its data to another instance of its platform simple, and this adds no field. Maven and Warp Core are both Palantir Foundry, so each report's classification controls who sees it on Maven as it does on Warp Core.
 
 **What we are assuming.** That the units CFC is presenting to the component command will start reporting through the product once their command can read what it needs; they have told us they won't switch before then. That the command has a team with the time to build its own view, which its small new operations cell makes us less sure of. And that readers there know what each status level means. Its staff asked us what a white status on their pages means, so we will ask its watch officers what they take each colour to mean.
 
