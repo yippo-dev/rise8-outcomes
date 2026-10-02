@@ -75,6 +75,7 @@ Value 4 · Confidence 50% · Complexity 1 · Score 2.00
 **What we are assuming.** That every change to the lists, including re-marking an item's classification, can be made with the platform's own data tools and no code. We will check by making one change of each kind on our test squad, and if one still needs code, we move that into data too. And that a team taking over, if there is one, can use those tools, which we will check with them before any handoff.
 
 **Next step.** Ask the product owner, and the reporters and watch officers of the units whose lists changed most recently, what a missing item cost them, which gives us the measure to compare against once the lists are data. Whatever the answer, moving the lists out of code is worth doing, so the question no longer holds the work up.
+
 ---
 
 ## Epic 26 — Get the problems I report fixed after handoff
@@ -112,6 +113,7 @@ Value 5 · Confidence 50% · Complexity 2 · Score 1.25
 **How hard it is (Complexity 2 of 5).** Once the lists are data under Epic 23, *Report a new reportable without waiting for a release*, adding a unit is a data change, plus recording its command and setting up its reporters' permissions. We don't know whether someone outside Rise8 can onboard a unit without help, and if the product owner names someone outside the product team, it needs the form from Epic 38.
 
 **Next step.** Ask the commands beyond CSpOC and NSDC which units they need status from that don't publish yet, as we meet them. If none, we drop the epic.
+
 ---
 
 ## Epic 14 — Get my report published even when publishing fails
@@ -299,6 +301,7 @@ Value 3 · Confidence 50% · Complexity 4 · Score 0.38
 **What we are assuming.** That a form safe enough for people outside the product team can be built with the platform's low-code tools. If it can't, it would need code, and then an owner for that code after any handoff, and we would rescore this. We will know once we start building it.
 
 **Next step.** Ask the product owner, as part of deciding who maintains the product, whether anyone outside the product team will keep the lists up to date. If nobody will, we drop this epic.
+
 ---
 
 ## Epic 13 — Know my report was published

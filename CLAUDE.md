@@ -298,6 +298,8 @@ survives the copy:
   for a script someone must copy exactly, such as one run on a SIPR machine.
 - Don't use HTML other than `<br>` in a table cell, checkboxes (`- [ ]`),
   nested lists, footnotes, or pipes inside table cells.
+- Leave a blank line before every `---` rule. A line of text directly above
+  one turns into a heading, so the whole paragraph shows large and bold.
 - Keep every table row on one line. A line break ends the row, so the table
   breaks in the markdown preview. To list several points in one cell, start
   each with `•` and put `<br>` before every point but the first, so each
