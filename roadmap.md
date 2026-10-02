@@ -19,15 +19,15 @@ Several epics have a question in front of them that could take them off this lis
 ## The order
 
 1. Epic 33 — See 2 NWS's status now it is released to allies · Value 3 · Confidence 100% · Complexity 1 · Score 3.00
-2. Epic 26 — Get the problems I report fixed after handoff · Value 5 · Confidence 80% · Complexity 3 · Score 1.33
-3. Epic 23 — Keep each unit's list of systems as data, not code · Value 5 · Confidence 50% · Complexity 2 · Score 1.25
-4. Epic 32 — Get the status of MD3's units presented to my command · Value 5 · Confidence 50% · Complexity 2 · Score 1.25
-5. Epic 14 — Get my report published even when publishing fails · Value 5 · Confidence 80% · Complexity 4 · Score 1.00
-6. Epic 24 — Tell the team that runs the product when something is wrong · Value 2 · Confidence 50% · Complexity 1 · Score 1.00
-7. Epic 39 — Know my problem is being worked on · Value 2 · Confidence 50% · Complexity 1 · Score 1.00
-8. Epic 27 — See the drafts I left waiting · Value 2 · Confidence 50% · Complexity 1 · Score 1.00
-9. Epic 29 — Warn me before I classify a report lower than its reportable · Value 2 · Confidence 50% · Complexity 1 · Score 1.00
-10. Epic 21 — Say why I invalidated a report · Value 2 · Confidence 50% · Complexity 1 · Score 1.00
+2. Epic 40 — Open the OPSCAP dashboard at the tab I need · Value 2 · Confidence 80% · Complexity 1 · Score 1.60
+3. Epic 26 — Get the problems I report fixed after handoff · Value 5 · Confidence 80% · Complexity 3 · Score 1.33
+4. Epic 23 — Keep each unit's list of systems as data, not code · Value 5 · Confidence 50% · Complexity 2 · Score 1.25
+5. Epic 32 — Get the status of MD3's units presented to my command · Value 5 · Confidence 50% · Complexity 2 · Score 1.25
+6. Epic 14 — Get my report published even when publishing fails · Value 5 · Confidence 80% · Complexity 4 · Score 1.00
+7. Epic 24 — Tell the team that runs the product when something is wrong · Value 2 · Confidence 50% · Complexity 1 · Score 1.00
+8. Epic 39 — Know my problem is being worked on · Value 2 · Confidence 50% · Complexity 1 · Score 1.00
+9. Epic 27 — See the drafts I left waiting · Value 2 · Confidence 50% · Complexity 1 · Score 1.00
+10. Epic 29 — Warn me before I classify a report lower than its reportable · Value 2 · Confidence 50% · Complexity 1 · Score 1.00
 
 ---
 
@@ -48,6 +48,26 @@ Value 3 · Confidence 100% · Complexity 1 · Score 3.00
 **What we are assuming.** That reporters at 2 NWS will now mark their reports REL TO FVEY as well. If they keep marking them NOFORN, allies will see each status change but not the reason behind it, so we will count how many reports still carry NOFORN after the change.
 
 **Next step.** Release the change on 6 October 2026 at 10:00 Mountain Time, and watch the product for four hours afterwards. Then ask allied watch officers whether they now read 2 NWS's status in their own products.
+
+---
+
+## Epic 40 — Open the OPSCAP dashboard at the tab I need
+
+Value 2 · Confidence 80% · Complexity 1 · Score 1.60
+
+**The problem.** CSpOC's watch officers read units' status in their own products, and one of them, BLUESTAT, links to our OPSCAP dashboard. The dashboard has one link, which opens its main page, so each time a watch officer follows it they have to click through its tabs to the detail they need. Dustin at CSpOC, who is building CSpOC's own dashboard, OPS 360, asked for links that open ours at one section or tab.
+
+**What we would do.** Let a link name the tab and subtab the dashboard opens at. The dashboard's address changes as a user moves between tabs, so they can save it, share it or put it in their own product, and come back to the same view. A link that names a tab the dashboard doesn't have, or is mistyped, opens the main page, never an error. Nothing else changes: the dashboard shows the same data, writes nothing, and shows each user only what they are cleared to see. Leadership agreed that, alongside the links, we help CSpOC build its own view in OPS 360 from the published data, and that the dashboard stays as we built it: we don't build custom views on it for anyone.
+
+**Why it matters (Value 2 of 5).** It helps CSpOC's watch officers reach the detail behind a unit's status sooner, which makes the data a little more relevant to their mission. It doesn't move any reader to read the data in its own product, and a reader who relies on our dashboard may ask us to shape it to its mission, which works against publishing once to everyone. So the value is low, and the line we draw on custom views matters.
+
+**How sure we are (Confidence 80%).** CSpOC asked for the links, so we know the problem is real. What we don't know is how many watch officers will use them, rather than a view of their own in OPS 360.
+
+**How hard it is (Complexity 1 of 5).** It changes only which of the dashboard's existing tabs opens. There is no new data, nothing written and no change to who sees what. If it goes wrong, we restore the dashboard's previous version in under 10 minutes.
+
+**What we are assuming.** That CSpOC's own team can build the view its watch officers need in OPS 360 from the published data and the platform's existing views for reading reports, and keep it up, because CSpOC rarely changes which systems and statuses it wants. CSpOC's team worries such a view would be hard to keep up. If it can't, our dashboard stays where CSpOC reads the detail, and every new reader may ask the same of us. We will check by working alongside OPS 360's developer as they build it.
+
+**Next step.** Release the links on 6 October 2026 at 10:00 Mountain Time. Before and after, we open every tab's link as an allied reader would and check it opens where it should. Alongside, we start working with OPS 360's developer on CSpOC's own view. Then we ask CSpOC's watch officers how they reach the detail they need, and if they read it in OPS 360 instead, we ask the product owner whether the links should stay.
 
 ---
 
@@ -204,23 +224,3 @@ Value 2 · Confidence 50% · Complexity 1 · Score 1.00
 **How hard it is (Complexity 1 of 5).** One comparison of two classifications and a warning, within the low-code tools, which can be taken down again.
 
 **Next step.** Ship the warning as a probe and count the reports marked lower than their system before and after. If none were mistakes, we drop the epic.
-
----
-
-## Epic 21 — Say why I invalidated a report
-
-Value 2 · Confidence 50% · Complexity 1 · Score 1.00
-
-**The problem.** When a reporter invalidates a report because its system, status or time was wrong, readers see only that it is invalid. They can't tell why, or whether a corrected report is coming, so they may phone the unit in the middle of an incident.
-
-**What we would do.** Ask for a reason when a report is invalidated, require it, and publish it with the invalidated version.
-
-**Why it matters (Value 2 of 5).** A little. Invalidations should be rare, and the value is the calls it saves.
-
-**How sure we are (Confidence 50%).** We haven't confirmed the problem with readers. Invalidation is live, so we can count the calls now. We can't test this one by shipping it, because the reason would be a new field in the data commands build on, and once they build on a field we can't take it back.
-
-**How hard it is (Complexity 1 of 5).** One required field on a version the product already saves and publishes.
-
-**What we are assuming.** That a field added on the SECRET network crosses safely to the TOP SECRET network before that network has the change. The one time reports stopped crossing, the only command reading there kept each unit's current status, which is all it uses. Even so, we will ask Palantir how to add a field safely before we add one.
-
-**Next step.** Count the calls and messages readers get about invalidated reports.
