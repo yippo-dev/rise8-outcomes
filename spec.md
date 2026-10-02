@@ -475,7 +475,7 @@ Every published report, and every version of it, is kept, so what was reported a
 At shift handover, what the unit has reported lives in the outgoing reporter's inbox, chat and memory. The incoming reporter has to ask them or search for it, and may report a change again or not know a reportable's reported status. We believe this, but haven't confirmed it with users.
 
 **Output**
-- A history for each unit, listing every report newest submission first. Each report is shown as its latest version, with its reportable, status, time of incident, report fields, reporter and submission time. The status reason and status changed by are each shown under their own name, as in the published dataset.
+- A history for each unit, listing every report newest submission first. Each report is shown as its latest version, with its reportable, status, time of incident, report fields, reporter and submission time. The history names each value as a report's versions do (see Epic 12, *See every version of a report*): the status reason as *Status Reason*, the user who changed the status as *Status Changed By*, the latest version's submitter as *Submitted By* and its submission time as *Updated At*, and the report's submission time as *Originally Submitted At*.
 - An invalidated report stays in the list, marked invalid (see Epic 11, *Invalidate a report whose status change was wrong*).
 - Selecting a report shows every version of it (see Epic 12, *See every version of a report*).
 
@@ -503,7 +503,7 @@ Tested by discovery items: none. Epic 5 was in use before its problem was measur
 | 5.4 | Failure | Unit A's history cannot be loaded | The reporter opens it | They are told it could not be loaded. Nothing is shown as if it were the full history |
 | 5.5 | In progress | Unit A's history is still loading | The reporter is waiting | It is shown as loading, not as having no reports |
 | 5.6 | Success | A reporter has invalidated one of Unit A's reports | The reporter opens Unit A's history | The report is still listed, marked invalid |
-| 5.7 | Success | User 1 recorded a status change of System 1 of Unit A, and its report was submitted with a status reason | The reporter opens Unit A's history | The status reason shows under *Status reason*, and User 1 under *Status changed by*, the same as in the published dataset |
+| 5.7 | Success | User 1 recorded a status change of System 1 of Unit A. User 2 submitted its report with a status reason, and User 3 later corrected it | The reporter opens Unit A's history | The status reason shows under *Status Reason* and User 1 under *Status Changed By*, the same as in the published dataset. User 3 shows under *Submitted By*, the correction's submission time under *Updated At*, and User 2's under *Originally Submitted At*. No label reads *Status Changed Due To*, *Current As Of* or *Report Submitted By* |
 
 ---
 
@@ -515,7 +515,7 @@ Tested by discovery items: none. Epic 5 was in use before its problem was measur
 A unit's history shows each report as its latest version (see Epic 5, *Look back at what was reported*). A command or HQ asks the unit what it reported and when, often about a decision made on a version that was later corrected. The reporter has to search email and chat for what the report said at the time. We believe this, but haven't confirmed it with users.
 
 **Output**
-- Selecting a report in a unit's history lists every version of it, newest submission first, each with its report fields, reporter and submission time.
+- Selecting a report in a unit's history lists every version of it, newest submission first, each with its report fields, reporter and submission time. Each version names its submitter *Submitted By* and its submission time *Updated At*, as the unit's history does.
 - The latest version is marked as the one subscribers see. An invalidation shows as the latest version (see Epic 11, *Invalidate a report whose status change was wrong*).
 
 **User outcome**
@@ -541,6 +541,7 @@ Tested by discovery items: none. Epic 12 was in use before its problem was measu
 | 12.3 | Empty | A report has never been corrected | The reporter selects it | One version is listed, and the report says it has not been corrected |
 | 12.4 | Failure | A report's versions cannot be loaded | The reporter selects it | They are told the versions could not be loaded. Nothing is shown as if the report had only one version |
 | 12.5 | In progress | A report's versions are still loading | The reporter is waiting | They are shown as loading |
+| 12.6 | Success | User 2 submitted a report in Unit A's history, and User 3 later corrected it | The reporter selects it | The correction shows User 3 under *Submitted By* and the first version shows User 2, each with its own submission time under *Updated At*. No label reads *Created By* |
 
 ---
 
