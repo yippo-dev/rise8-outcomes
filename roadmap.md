@@ -27,7 +27,7 @@ Several epics have a question in front of them that could take them off this lis
 7. Epic 27 — See the drafts I left waiting · Value 2 · Confidence 50% · Complexity 1 · Score 1.00
 8. Epic 29 — Warn me before I classify a report lower than its reportable · Value 2 · Confidence 50% · Complexity 1 · Score 1.00
 9. Epic 21 — Say why I invalidated a report · Value 2 · Confidence 50% · Complexity 1 · Score 1.00
-10. Epic 35 — Keep reporting when a behind-the-scenes change goes wrong · Value 2 · Confidence 80% · Complexity 3 · Score 0.53
+10. Epic 18 — Show me how to fix a wrong status change on a draft · Value 1 · Confidence 50% · Complexity 1 · Score 0.50
 
 ---
 
@@ -109,7 +109,7 @@ Those component commands build their dashboards on Maven, the joint force's inst
 
 **What we are assuming.** That MD3's units will start reporting through the product once their component command can read what it needs; they have told us they won't switch before then. That the command has a team with the time to build its own view of the reports, which its small new operations cell makes us less sure of. And that readers there know what each status level means. Its staff asked us what a white status on their pages means, so we will ask its watch officers what they take each colour to mean.
 
-**Next step.** Make sure the full reports reach Maven, which should be a check rather than new work, and add MD3's units once Epic 23, *Keep each unit's list of systems as data, not code*, has moved units' lists into data and tried generating a unit's page, building the page by hand if that fails. Meanwhile, keep asking each component command MD3's units are presented to which of those units, and which of their statuses, it needs. We are keeping this epic. Their answers decide which units we add first, and tell us how the commands get those units' status today, so we can show the difference once the units publish. Alongside, review SPACEFOR-NORTH's pages from the links its staff send us, to see where they learn why a unit is down today, and ask its staff who would build their view of the reports and what each colour on their pages means.
+**Next step.** Make sure the full reports reach Maven, which should be a check rather than new work, and add MD3's units once Epic 23, *Keep each unit's list of systems as data, not code*, has moved units' lists into data and tried generating a unit's page, building the page by hand if that fails. Meanwhile, keep asking each component command MD3's units are presented to which of those units, and which of their statuses, it needs. Their answers decide which units we add first, and tell us how the commands get those units' status today, so we can show the difference once the units publish. Alongside, review SPACEFOR-NORTH's pages from the links its staff send us, to see where they learn why a unit is down today, and ask its staff who would build their view of the reports and what each colour on their pages means.
 
 ---
 
@@ -205,18 +205,18 @@ Value 2 · Confidence 50% · Complexity 1 · Score 1.00
 
 ---
 
-## Epic 35 — Keep reporting when a behind-the-scenes change goes wrong
+## Epic 18 — Show me how to fix a wrong status change on a draft
 
-Value 2 · Confidence 80% · Complexity 3 · Score 0.53
+Value 1 · Confidence 50% · Complexity 1 · Score 0.50
 
-**The problem.** A change reporters can see can already be switched on or off for chosen people. A change behind the scenes, such as a new version of the step that records a status change or a new notification, can only be undone by rebuilding and releasing the product. In 2026 one such release, notifications to the Space Base Delta 2 Command Post, stopped every reporter in the group it went to from reporting for seven days, mostly because nobody knew. Since then, failure notifications and automated end-to-end tests catch that kind of fault much sooner.
+**The problem.** Once a reporter records a status change, the product holds it as a draft until they submit it. The draft's system, status and time of incident are locked. A reporter who got one wrong and tries to change it finds it locked, and may not know that the fix is to dismiss the draft and record the status change again. This is only our belief: no reporter has told us they got stuck.
 
-**What we would do.** Put each behind-the-scenes change behind a switch, a feature flag, that gives the change only to a chosen group of users. Everyone else keeps what they had, and so does anyone the product can't check. The team adds or removes users without a release, empties the group to switch the change off, and removes the flag once the change has reached everyone. A change to shared data, such as a new field in the data commands read, can't go behind a flag.
+**What we would do.** When a reporter tries to change a locked part of a draft, tell them to dismiss it and record a new status change, and offer both. Before they dismiss it, warn them that the report details they have already filled in won't carry over. The product counts each time the guidance is shown, and whether the reporter then dismissed the draft.
 
-**Why it matters (Value 2 of 5).** A little, toward a product that keeps working. With today's safeguards a flag would have saved only the time from finding the fault to undoing it. Most of the changes we plan are ones reporters see, which we can already switch, or new fields, which a flag can't hold back. The two behind-the-scenes changes on this roadmap, retrying a failed publish and starting a draft from a system's own status, run with no user to check.
+**Why it matters (Value 1 of 5).** It moves no part of the vision directly. It helps only reporters who get a status change wrong before submitting, and they fix it anyway, only more slowly, by asking for help. It ranks this high only because it is cheap.
 
-**How sure we are (Confidence 80%).** We counted it from our records of the year's faults and our planned changes rather than asking reporters. Our proof of concept showed that adding or removing a user switches the change for them at once. It did not show that a flag contains a change that overloads something every user shares, or what flags cost to keep.
+**How sure we are (Confidence 50%).** We haven't confirmed the problem with reporters. We will find out by shipping the guidance as a probe, and counting the requests for help before and after it.
 
-**How hard it is (Complexity 3 of 5).** A shared check, a call in each flagged change, and tests for users in and out of the group, failed look-ups, shared systems and switching off. Each flag adds clean-up work, and a check built with code needs an owner after handoff.
+**How hard it is (Complexity 1 of 5).** Guidance and a warning on top of the dismiss and record buttons the product already has, built with the platform's low-code tools and easy to take down again.
 
-**Next step.** Nothing, until S9LA's leadership decides whether to fund a limited pilot. We recommend against one for now. If leadership chooses a pilot, it would first test whether a change tried on one user can still overload something shared, and record the hours flags really take.
+**Next step.** Count the product team's requests for help with a locked draft, then ship the guidance and count again. If the guidance is rarely shown, and nobody asked for help before, we take it down and recommend dropping the epic.
