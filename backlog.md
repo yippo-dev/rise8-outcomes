@@ -259,11 +259,11 @@ Copied from Epic 32. The epic owns them, so a change is made there first.
 
 | ID | State | Given | When | Then |
 |---|---|---|---|---|
-| 32.1 | Success | Unit C is not in the product. Command 1 has tactical control of it, and it has System 5, which allows FMC and NMC | The product team, or someone the product owner named, adds Unit C with System 5 and Command 1, and a reporter with unit permission for Unit C records and submits a status change of System 5 | The report appears in the published dataset, and each network's activity dashboard shows Unit C's activity under Command 1 |
-| 32.2 | Failure | A user who is neither on the product team nor named by the product owner | They try to add a unit, in the data or through the form | No change is offered, and a unit added anyway is refused |
+| 32.1 | Success | Unit C is not in the product. Command 1 has tactical control of it, and it has System 5, which allows FMC and NMC | The product team adds Unit C with System 5 and Command 1, and a reporter with unit permission for Unit C records and submits a status change of System 5 | The report appears in the published dataset, and each network's activity dashboard shows Unit C's activity under Command 1 |
+| 32.2 | Failure | A user who is not on the product team | They try to add a unit in the data | No change is offered, and a unit added anyway is refused |
 | 32.3 | In progress | Unit C has been added, and a user has no unit permission for it yet | They open Unit C's page | The page is read-only, and says they have no unit permission and how to request it from the identity service |
 | 32.4 | Empty | Unit C has been added with no reportables | A reporter with unit permission for Unit C opens its page | No reportables are listed, and no status change can be recorded |
-| 32.5 | Reverted | Unit C has published reports, and it stops reporting through the product | The product team, or someone the product owner named, retires Unit C | Unit C is no longer offered for new status changes. Its reports stay in its history and in the published dataset |
+| 32.5 | Reverted | Unit C has published reports, and it stops reporting through the product | The product team retires Unit C | Unit C is no longer offered for new status changes. Its reports stay in its history and in the published dataset |
 
 **Done when**
 - An automated test for each case above, citing its ID, fails against a stub and passes against the product.
