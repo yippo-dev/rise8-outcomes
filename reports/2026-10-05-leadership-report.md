@@ -184,7 +184,7 @@ These are next week's plans, in the order we've ranked our work, which weighs ho
 
 ### Keeping the product working
 
-- **Map what the product is made of.** For everything a reporter sees on a unit's page, such as its systems and their status, its drafts and its history, we'll write down which part of the platform is behind it and what that part does. The map lives on the platform beside the product, and is written with the platform's own tools, so whoever maintains it can keep it up to date. A guide to fixing each kind of problem reporters send builds on it next. Alongside, we'll put to our product owner who should own each part of the product built with code if it's handed over.
+- **Map what the product is made of.** For everything a reporter sees on a unit's page, such as its systems and their status, its drafts and its history, we'll write down which part of the platform is behind it and what that part does. The map lives on the platform beside the product, and is written with the platform's own tools, so whoever maintains it can keep it up to date. A guide to fixing each kind of problem builds on it, and we can start it now from the bug reports and incidents that have come in so far. Alongside, we'll put to our product owner who should own each part of the product built with code if it's handed over.
 
 ### What waits until these are done
 
