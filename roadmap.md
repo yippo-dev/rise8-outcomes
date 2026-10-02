@@ -41,11 +41,11 @@ Several epics have a question in front of them that could take them off this lis
 
 Value 3 · Confidence 100% · Complexity 1 · Score 3.00
 
-**The problem.** Everything two units report was marked SECRET with the NOFORN caveat, so allied watch officers who read our data could see nothing of either unit. An order has now released one of the two to allies. Reporters can't change a unit's classification markings themselves, so the product team has to.
+**The problem.** Every system two units report on, and every status change of those systems, was marked SECRET with the NOFORN caveat. The written reports behind those changes carry whatever marking their reporter gave them, so an allied watch officer who read our data could read a report's text but not what it was about: not which OPSCAP or SYSCAP reportable had changed, not its new status level, and not the time of the incident. An order has now released one of the two units to allies. Reporters can't change a unit's classification markings themselves, so the product team has to.
 
 **What we would do.** Re-mark everything that unit reports on from NOFORN to REL TO FVEY, the caveat that releases data to the Five Eyes allies, since data can't be released with no caveat at all. Every status change the unit has ever recorded takes the new marking with it, so allies see the unit's current status straight away. The written reports behind those changes keep whatever marking their reporter gave them, so allies read a report's text only where the reporter marked it releasable. We would re-mark our test squad the same way. It is a pretend unit only the product team can see, and matching it to the released unit lets us reproduce any problem an ally runs into. The unit the order left out keeps NOFORN.
 
-**Why it matters (Value 3 of 5).** Allies start reading this unit's status from the same data as every other reader, which is what publishing once is for. It reaches one unit, so the value is middling rather than high.
+**Why it matters (Value 3 of 5).** Allies already read our data. After the change, this unit's reports mean something to them: they see which reportable changed, to what status and when, from the same data as every other reader, which is what publishing once is for. It is one unit's reports that become useful to them, so the value is middling rather than high.
 
 **How sure we are (Confidence 100%).** The order names the unit, and the product owner has confirmed it covers every status change the unit has recorded. We have released other units to allies the same way before, and we know the platform's markings hide and show data as they should.
 

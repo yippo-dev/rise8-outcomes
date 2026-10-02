@@ -9,8 +9,8 @@ Score = (Value × Confidence) ÷ Complexity, highest first. Value (1–5) is how
 Leadership is handing the product to another product team, which changes it only with Warp Core's low-code tools (see [A29](assumptions.md#keeping-the-product-working), *the team taking over uses only low-code tools*). Complexity therefore also counts anything an epic needs beyond those tools, because after handoff nobody can maintain it.
 
 **1. Epic 33 — See the status of units released to allies** · Score 3.00
-- **Value 3.** The vision's *publish once, reach everyone* and *mission relevant*. Allied stakeholders read the published dataset, but see nothing of the last two units whose reportables carry the NOFORN caveat, and an order now releases one of them to allies, every status change included, so allies see each reportable's current status at once. It reaches only that one unit, because the other stays with the NOFORN caveat, and its reports keep the classification each reporter gave them. Addresses [A44](assumptions.md#who-may-change-and-see-a-units-data), *reporters drop the NOFORN caveat on the released units' reports*, and [A49](assumptions.md#who-may-change-and-see-a-units-data), *allied stakeholders tell the test squad from a real unit*.
-- **Confidence 100%.** Allied stakeholders could not see the two units, the order names only one of them, the product owner says it covers every status change the unit has recorded, Warp Core markings are known to hide and show them, and the product team has already released other units the same way, with the REL TO FVEY caveat, because they cannot be released with no caveat.
+- **Value 3.** The vision's *publish once, reach everyone* and *mission relevant*. Allied stakeholders read the published dataset, but of the two units whose reportables carry the NOFORN caveat they see only the text of the reports each reporter released, without the reportable, its status level or the time of incident. An order now releases one of them to allies, every status change included, so allies see each reportable's current status at once. It reaches only that one unit, because the other stays with the NOFORN caveat, and its reports keep the classification each reporter gave them. Addresses [A44](assumptions.md#who-may-change-and-see-a-units-data), *reporters drop the NOFORN caveat on the released units' reports*, and [A49](assumptions.md#who-may-change-and-see-a-units-data), *allied stakeholders tell the test squad from a real unit*.
+- **Confidence 100%.** Allied stakeholders could not see the two units' reportables or status changes, the order names only one of them, the product owner says it covers every status change the unit has recorded, Warp Core markings are known to hide and show them, and the product team has already released other units the same way, with the REL TO FVEY caveat, because they cannot be released with no caveat.
 - **Complexity 1.** A change to the classification of one unit's and the test squad's reportables, which Rise8 can make now, with no new feature. After handoff, a later order needs the form from [Epic 23](#epic-23--report-a-new-reportable-without-waiting-for-a-release), *Report a new reportable without waiting for a release*.
 
 **2. Epic 26 — Get the problems I report fixed after handoff** · Score 1.33
@@ -100,7 +100,7 @@ Leadership is handing the product to another product team, which changes it only
 **As a** watch officer at an allied stakeholder, **I want** the status changes of units released to allies shown to me in the published dataset, **so that** I read their status in my own products like every other subscriber.
 
 **Problem**
-Every reportable of two units was classified SECRET with the NOFORN caveat, so their status changes carried it too, and allied stakeholders reading the published dataset could not see them (see [Epic 9](spec.md#epic-9--show-each-reportable-only-to-people-cleared-for-it), *Show each reportable only to people cleared for it*, in spec.md). An order now directs that one of the two units be released to allies. The other is not released, and stays the only unit with the NOFORN caveat. The released unit cannot be released with no caveat, so it is classified SECRET with the REL TO FVEY caveat, as the product team did before for other units whose reports allies could not read. The order covers every status change the released unit has recorded, earlier ones included, but not their reports, which keep the classification each reporter gave them. Reporters cannot change a reportable's classification, so the product team has to.
+Every reportable of two units was classified SECRET with the NOFORN caveat, so their status changes carried it too, and allied stakeholders reading the published dataset could not see them. Each report keeps the classification its reporter gave it, so where a reporter released it, an allied stakeholder could read the report's fields but not which reportable had changed, its status level or the time of incident (see [Epic 9](spec.md#epic-9--show-each-reportable-only-to-people-cleared-for-it), *Show each reportable only to people cleared for it*, in spec.md, whose case 9.3 shows a report classified lower than its reportable). An order now directs that one of the two units be released to allies. The other is not released, and stays the only unit with the NOFORN caveat. The released unit cannot be released with no caveat, so it is classified SECRET with the REL TO FVEY caveat, as the product team did before for other units whose status changes allies could not see. The order covers every status change the released unit has recorded, earlier ones included, but not their reports, which keep the classification each reporter gave them. Reporters cannot change a reportable's classification, so the product team has to.
 
 **Output**
 - The product team changes every reportable of the units the order names from SECRET with the NOFORN caveat to SECRET with the REL TO FVEY caveat, which releases them to allied stakeholders. No other real unit's reportables change: the unit the order leaves out keeps the NOFORN caveat, and every other one already has the REL TO FVEY caveat.
@@ -111,7 +111,7 @@ Every reportable of two units was classified SECRET with the NOFORN caveat, so t
 - Each published report keeps its own classification and its status change's, so the released units' reports that still carry the NOFORN caveat can be counted.
 
 **User outcome**
-The allied watch officer reads the released unit's status changes in their own products from the published dataset, instead of having none of them.
+The allied watch officer reads the released unit's status changes in their own products from the published dataset, instead of report text with no reportable, status level or time of incident.
 
 **Impact**
 Allied stakeholders act on the same reports as every other subscriber, so the released unit publishes once to them too.
@@ -119,7 +119,7 @@ Allied stakeholders act on the same reports as every other subscriber, so the re
 **Validation signal**
 
 **33.V1 · Outcome reached**
-- **Given:** Watch officers at the allied stakeholders who could not see the released unit, named by the product owner
+- **Given:** Watch officers at the allied stakeholders who could not see the released unit's status changes, named by the product owner
 - **When:** Over the sample period after the change, we ask them how they got each of the released unit's status changes
 - **Then:** They read them in their own products from the published dataset
 - **If not:** Ask them what still stops them, and change the epic
@@ -136,7 +136,7 @@ Allied stakeholders act on the same reports as every other subscriber, so the re
 - **Then:** It hasn't, or they knew it was not a real unit. Close A49 as confirmed
 - **If not:** Close A49 as disproved, and ask the product owner whether the test squad goes back to the NOFORN caveat
 
-Tested by discovery items: none. [Item 57](archive/done-items.md#done), *Does the order release what the two units reported before it?*, is done: the order covers every status change, earlier ones included, and leaves reports as they are. It has no *Problem is real* item: allied stakeholders could not see the two units, and the order to release one of them confirms the problem for it, so 33.V1 measures the outcome directly, without a baseline.
+Tested by discovery items: none. [Item 57](archive/done-items.md#done), *Does the order release what the two units reported before it?*, is done: the order covers every status change, earlier ones included, and leaves reports as they are. It has no *Problem is real* item: allied stakeholders could not see the two units' reportables or status changes, and the order to release one of them confirms the problem for it, so 33.V1 measures the outcome directly, without a baseline.
 
 **Test cases**
 
@@ -173,7 +173,7 @@ Tested by discovery items: none. [Item 57](archive/done-items.md#done), *Does th
 **33.8 · Success**
 - **Given:** Unit B's System 3 is classified SECRET with the NOFORN caveat, and the order does not name Unit B
 - **When:** The product team changes Unit A's reportables to SECRET with the REL TO FVEY caveat
-- **Then:** System 3 and its status changes keep the NOFORN caveat, and a user from an allied stakeholder reading the published dataset sees nothing of Unit B
+- **Then:** System 3 and its status changes keep the NOFORN caveat, and a user from an allied stakeholder reading the published dataset sees neither System 3 nor its status changes
 
 ---
 
