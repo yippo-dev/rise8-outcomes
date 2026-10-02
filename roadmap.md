@@ -113,17 +113,17 @@ Value 5 · Confidence 80% · Complexity 4 · Score 1.00
 
 Value 2 · Confidence 50% · Complexity 1 · Score 1.00
 
-**The problem.** Every unit page already has a feedback tool, and reporters have used it to report problems. But it doesn't record which unit or page the reporter was on, so the team has to ask. It notifies the team only inside the product, where a problem waits until someone looks: when submitting broke, reporters' problems waited several days, because one person checked, two days a week. It refuses at least one signed-in user with an error about a "Group" that doesn't say what to change, and we don't know whether it refuses reporters too. And the reporter can't see what became of their problem. After handoff, reporters may not know who the new team is or how to reach them.
+**The problem.** Every unit page already has a feedback tool, and reporters have used it to report problems. But it doesn't record which unit or page the reporter was on, so the team has to ask. It notifies the team only inside the product, where a problem waits until someone looks: when submitting broke, reporters' problems waited several days, because one person checked, two days a week. And the reporter can't see what became of their problem. After handoff, reporters may not know who the new team is or how to reach them.
 
-**What we would do.** Make sure every signed-in reporter can send a problem, whatever groups they hold. Record the unit, the page, the reporter and the time with each problem. Show each reporter the problems they have sent and whether each is open, fixed or withdrawn.
+**What we would do.** Record the unit, the page, the reporter and the time with each problem. Show each reporter the problems they have sent and whether each is open, fixed or withdrawn.
 
 **Why it matters (Value 2 of 5).** A little, toward a product that sustains itself. The tool already exists, so what is left saves the team a question and the reporter a follow-up. It is also how a failure in recording a status change reaches the team, since that step isn't monitored.
 
 **How sure we are (Confidence 50%).** Whether the missing pieces are needed is our belief. Each ships as a small probe that counts its own use, so we learn as we go rather than ask first.
 
-**How hard it is (Complexity 1 of 5).** The form is built. The rest is within Warp Core's low-code tools, unless the refusal turns out to come from the sign-in and permissions service.
+**How hard it is (Complexity 1 of 5).** The form is built, and every signed-in reporter can send a problem through it. The rest is within Warp Core's low-code tools.
 
-**Next step.** Fix the refusal first and find its cause. Then record the unit and page, and count how often the team actually uses them. Then the reporter's list, counting how often reporters open it. Anything nobody uses, we take out again.
+**Next step.** Record the unit and page, and count how often the team actually uses them. Alongside it, build the reporter's list, counting how often reporters open it. Anything nobody uses, we take out again.
 
 ---
 
