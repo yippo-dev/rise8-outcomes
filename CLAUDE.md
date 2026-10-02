@@ -11,7 +11,8 @@ products. The epics in spec.md come first. Code follows them.
 | file | holds |
 |---|---|
 | [spec.md](spec.md) | the vision, users, glossary, and the delivered epics with their test cases: the product as it is, plus any change a delivery item is building. Read it first |
-| [roadmap.md](roadmap.md) | epics not yet delivered, including those being delivered, in the same format, ranked by score. Untested until their delivery starts |
+| [roadmap.md](roadmap.md) | the roadmap as S9LA and other government stakeholders read it: every epic in roadmap-detail.md, in the same order, with its problem, what we would build, its value, confidence, complexity and next step in plain words, and a link to its detail. It names no item, assumption or case ID (see *Stakeholder roadmap format*) |
+| [roadmap-detail.md](roadmap-detail.md) | the product team's roadmap: epics not yet delivered, including those being delivered, in the same format as spec.md's, ranked by score with the reasons for each number. Untested until their delivery starts |
 | [backlog.md](backlog.md) | open items in one list, in priority order: the discovery that settles whether an epic's problem is real, whether it can be built and what it must do, the delivery stories that build roadmap epics or change delivered ones, and upkeep that changes how the product is built but not what it does |
 | [assumptions.md](assumptions.md) | the open assumptions and risks that items or epics' validation cases test, scored by priority |
 | archive/ | what is finished, so the working files don't keep growing: [done-items.md](archive/done-items.md) for done and withdrawn items, [closed-assumptions.md](archive/closed-assumptions.md) for closed assumptions, archive/reports/ for leadership reports once sent |
@@ -19,8 +20,9 @@ products. The epics in spec.md come first. Code follows them.
 | README.md | how a person sets up and runs the repo, once there is code |
 | CLAUDE.md | how we write epics, items, code and tests (this file) |
 
-An epic lives in exactly one of spec.md or roadmap.md. It moves from
-roadmap.md to spec.md when it is delivered. An unconfirmed belief
+An epic lives in exactly one of spec.md or roadmap-detail.md. It moves from
+roadmap-detail.md to spec.md when it is delivered. roadmap.md tells every
+roadmap-detail.md epic, and nothing else, in plain words. An unconfirmed belief
 goes in assumptions.md only when an item or a validation case tests it, never
 in an epic.
 
@@ -33,7 +35,7 @@ decide into spec.md or the README. A test works it out instead.
 ## Epic format
 
 Every epic has these parts, in this order, under its own `## Epic N — <title>`
-heading, with case IDs such as `7.3`. Epic numbers are never reused, in either
+heading, with case IDs such as `7.3`. Epic numbers are never reused, in any
 file:
 
 1. **As a / I want / so that**, in one sentence.
@@ -100,7 +102,7 @@ file:
 **Group delivered epics by theme.** spec.md groups its epics under
 `# <theme>` headings, each with a one-line intro. Within a theme, epics follow
 the order the user meets them, so their numbers are not in sequence.
-roadmap.md and backlog.md have no groups: after its priority list or table,
+roadmap-detail.md and backlog.md have no groups: after its priority list or table,
 each holds its epics or items in one list, in the same order, separated by
 `---` rules. Reorder them whenever the priority is re-sorted.
 
@@ -108,7 +110,7 @@ each holds its epics or items in one list, in the same order, separated by
 outcome. If its output solves a second problem, or its user outcome has a
 second change in behaviour, or it serves a second kind of user, split it into
 its own epic. Give the new epic the next unused number, put it at the end of
-its theme in spec.md or at its place in roadmap.md's priority order, and link
+its theme in spec.md or at its place in roadmap-detail.md's priority order, and link
 the two with "see Epic N".
 
 ## Backlog item format
@@ -300,15 +302,15 @@ survives the copy:
   breaks in the markdown preview. To list several points in one cell, start
   each with `•` and put `<br>` before every point but the first, so each
   shows on its own line in the preview.
-- roadmap.md has no tables, because the user copies it into Palantir Foundry
-  for the product owner, and tables don't survive that copy. Write each of
-  its validation and test cases as a bold line with its ID and its Signal
-  or State (`**7.V1 · Outcome reached**`, `**7.1 · Success**`), followed by
-  one bullet per remaining field (`- **Given:** …`), with a blank line
-  between cases. Its priority list has the same shape (see *Roadmap
-  priority format*). When an epic moves to spec.md, its cases become table
-  rows with the same fields, and a delivery item copies them into backlog.md
-  as table rows.
+- roadmap.md and roadmap-detail.md have no tables, because the user copies
+  them into Palantir Foundry for the product owner, and tables don't survive
+  that copy. In roadmap-detail.md, write each validation and test case as a
+  bold line with its ID and its Signal or State (`**7.V1 · Outcome
+  reached**`, `**7.1 · Success**`), followed by one bullet per remaining
+  field (`- **Given:** …`), with a blank line between cases. Its priority
+  list has the same shape (see *Roadmap priority format*). When an epic
+  moves to spec.md, its cases become table rows with the same fields, and a
+  delivery item copies them into backlog.md as table rows.
 - Each epic or item must read on its own, starting from its `##` heading. It
   may point at another one ("see Epic 7, *Hold a status change until it's
   confirmed*") but never depends on text outside it.
@@ -375,6 +377,15 @@ listed but only the few that matter most ask for their time now.
   because subscribers read the published dataset. Tests and fixtures use
   placeholder values, such as FMC, PMC, NMC and Standby for status levels,
   and Command 1 and Command 2 for commands.
+- **Write for a person with a few minutes.** Every document is written as a
+  person would explain it to a colleague: short sentences, one idea each,
+  "because" and "so" rather than chains of nouns, and the evidence named
+  (who told us, when, what the data showed). Use a technical term when it
+  says the thing more exactly than plain words would, such as NOFORN, Maven
+  or low-code, and explain it in passing the first time a reader who isn't
+  on the team meets it. roadmap.md and the leadership reports are read by
+  government stakeholders, so they name no item, assumption or case ID, and
+  say what each assumption is in words instead.
 - **Serve the vision.** spec.md's *Vision* says what the product is for, in
   four parts. Every epic moves at least one of them, or says in its roadmap
   *Why this value* that it moves none directly and scores low for it. Only the
@@ -404,6 +415,22 @@ listed but only the few that matter most ask for their time now.
   case 6.5, *refused while the identity service is unreachable*"). A case in
   its own epic, and a priority table's *Item* column, which already holds the
   question, need no name.
+- **Link every ID to where it lives.** In spec.md, roadmap-detail.md,
+  backlog.md and assumptions.md, the first mention of an epic, item or
+  assumption in an epic, item, priority entry or table row is a link on the
+  ID, with the name in italics after it: an epic to its heading in spec.md
+  or roadmap-detail.md, an item to its heading in backlog.md, or to
+  archive/done-items.md once it is done, and an assumption to its theme's
+  table in assumptions.md, or to archive/closed-assumptions.md once it is
+  closed ("[A19](assumptions.md#keeping-the-product-working), *publishing
+  counts as reporting to the command*"). Later mentions in the same epic,
+  item or row are plain text, and so are headings and an epic's or item's
+  mentions of itself. An anchor is the heading as the markdown preview slugs
+  it: lower case, spaces as hyphens, punctuation removed
+  (`#epic-7--hold-a-status-change-until-its-confirmed`). When a heading, a
+  theme or a file changes, every link to it changes too. CLAUDE.md,
+  roadmap.md, the archive and the reports carry no such links; roadmap.md
+  links only to epic entries, in itself and in roadmap-detail.md.
 
 ## Assumptions format
 
@@ -436,7 +463,7 @@ Date closed | Disposition`. The file's header defines each column.
 
 ## Roadmap priority format
 
-roadmap.md opens with a `## Priority` list that ranks every roadmap epic,
+roadmap-detail.md opens with a `## Priority` list that ranks every roadmap epic,
 with no table (see *Preview formatting*). Each entry is a bold line with its
 rank, epic and score, then a bullet each for Value, Confidence and
 Complexity, each giving the number and the reason for it:
@@ -475,6 +502,47 @@ complexity*.
   items is done, when an assumption it depends on closes, or when an epic it
   depends on is delivered, and re-sort. A *Problem is real* item that fails
   deletes the epic.
+
+## Stakeholder roadmap format
+
+roadmap.md is the roadmap as S9LA and other government stakeholders read
+it, and the one copied for them into Palantir Foundry. It holds the same
+epics as roadmap-detail.md, in the same order, with the same numbers, and
+nothing else. Change it in the same commit as any change to
+roadmap-detail.md's priority list or epics, and never write a number, date
+or fact in it that roadmap-detail.md doesn't hold.
+
+It opens with what it is and who it is for, then `## How we rank the work`,
+which explains Value, Confidence, Complexity and Score in plain words,
+including why anything that needs code after handoff raises Complexity, and
+what a probe is. Then `## The order`, a numbered list with each epic's
+title, linked to its entry, and its four numbers. Then one
+`## Epic N — <title>` entry per epic, in rank order, separated by `---`
+rules, each with these parts:
+
+1. A line with the four numbers and a link, *Full detail*, to the epic's
+   heading in roadmap-detail.md.
+2. **The problem.** What stops the user today and the evidence we have for
+   it: who told us, when, and what the product's data shows.
+3. **What we would do.** The output, in words a reader who has never seen
+   the product can follow.
+4. **Why it matters (Value N of 5).** Who it reaches, how often, and which
+   parts of the vision it moves, named in words.
+5. **How sure we are (Confidence N%).** What we know and what is only our
+   belief.
+6. **How hard it is (Complexity N of 5).** Why that number, including what
+   would need code after handoff.
+7. **What we are assuming.** Only when the epic depends on open
+   assumptions: each stated as something we take to be true, what goes
+   wrong if it isn't, and how we will check it, never by ID.
+8. **Next step.** What we do next for the epic, from its items in
+   backlog.md, in words, and what the answer would change: build it, drop
+   it or rescore it. A decision that is leadership's says so.
+
+It names no item, assumption or case ID. Epic numbers appear only in
+headings, in *The order*, and when an entry points at another epic, as a
+link to that entry. It has no tables (see *Preview formatting*), and every
+entry reads on its own.
 
 ## Backlog priority format
 
@@ -528,13 +596,14 @@ unblock other work, and to ask first only what a slice can't answer.
    the same commit. Build only what a delivery item names. Work backlog.md's priority table from the top, taking
    up as many ready items, discovery and delivery side by side, as the team
    can work at once, unless the product owner says otherwise. Each done item rescores its epic in
-   roadmap.md. Start delivering the roadmap epic at the top of roadmap.md's
-   priority list once its *Before delivery* items are done, or sooner with a probe
+   roadmap-detail.md, and roadmap.md with it. Start delivering the roadmap
+   epic at the top of roadmap-detail.md's priority list once its *Before
+   delivery* items are done, or sooner with a probe
    (see *Deliver to learn*): gate its open discovery items
    and add its delivery items. Once every one of them is done and verified in
    the running product, move the epic to the end of the theme it fits in spec.md, keep
    its number and case IDs, turn its cases into tables, and delete its
-   priority entry.
+   priority entry and its roadmap.md entry.
 2. **Watch each new test fail on its own assertion**, against a stub that
    returns a wrong answer. An import error or a missing file doesn't count. A
    test that passes against the stub asserts nothing.
@@ -555,20 +624,25 @@ unblock other work, and to ask first only what a slice can't answer.
 7. **Update the README** only when something a person types or sees changes,
    and run every command you put in it.
 8. **Clean up every document before committing**: spec.md, roadmap.md,
-   backlog.md, assumptions.md, archive/, README.md, this file, and the tests'
+   roadmap-detail.md, backlog.md, assumptions.md, archive/, README.md, this file, and the tests'
    names, docstrings and comments. Archived rows are history: fix a broken
    link in them, but never rewrite their result.
    - Grep all of them for the terms the change touched, and fix every sentence
      it made false.
+   - Check that every link to an epic, item or assumption still resolves,
+     and that roadmap.md still tells every roadmap-detail.md epic, in its
+     order, with its numbers.
    - Merge repeats, and cut history except the case that motivated a rule.
    - Reread assumptions.md. Close any row that has been confirmed, disproved or
      withdrawn, and move the answer into the glossary or the epic it affects.
      Withdraw any row whose item and epic were deleted, unless something else
      now tests it.
      Rescore open rows the change affected, and re-sort. Do the same for
-     roadmap.md's priority list and backlog.md's priority table, then reorder
-     roadmap.md's epics and backlog.md's items to match.
-   - Check every epic in spec.md and roadmap.md still has all seven parts, all
+     roadmap-detail.md's priority list and backlog.md's priority table, then
+     reorder roadmap-detail.md's epics and backlog.md's items to match, and
+     rewrite roadmap.md's order and entries to match (see *Stakeholder
+     roadmap format*).
+   - Check every epic in spec.md and roadmap-detail.md still has all seven parts, all
      four test states, a Reverted case for every state that can be undone, and
      exactly one problem and one user outcome. Check that its validation cases
      and items cover both signals and each assumption it must test, and
