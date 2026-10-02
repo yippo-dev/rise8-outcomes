@@ -223,7 +223,7 @@ Tested by discovery items in [backlog.md](backlog.md): Item 56 (Problem is real)
 
 ## Epic 14 — Get my report published even when publishing fails
 
-**As a** unit reporter, **I want** the product to keep trying to publish my report if publishing fails, and to get it fixed if it keeps failing, **so that** my report still reaches every subscriber without my submitting it again.
+**As a** unit reporter, **I want** the product to retry publishing my report a few times if publishing fails, and to get it fixed if it keeps failing, **so that** my report still reaches every subscriber without my submitting it again.
 
 **Problem**
 A submitted report is saved in the private dataset and then published to the published dataset. If publishing fails, the reporter has no way to know it or fix it, so subscribers may never see the change. Publishing has failed: data stopped reaching Warp Core Top Secret, and the activity dashboard caught it (see [Epic 31](spec.md#epic-31--keep-reports-reaching-my-commands-network), *Keep reports reaching my command's network*, in spec.md). The dashboard shows a stop on a whole network, but not one report that failed, and nothing retries it. The product team expects to catch a failed publish in the product and retry it, but hasn't yet seen how publishing fails in Warp Core Secret (see [A14](assumptions.md#reporting-a-status-change), *a failed publish can be detected and retried*). After handoff, the product team fixing it will not write code (see [A33](assumptions.md#reporting-a-status-change), *a failed publish can be fixed without code*).
@@ -231,9 +231,8 @@ A submitted report is saved in the private dataset and then published to the pub
 **Output**
 - If a submitted report cannot be published because of a fault that can clear on its own, such as a timeout or the platform being unavailable, the product retries on the reporter's behalf, waiting longer before each retry. The report stays in the private dataset and is never lost.
 - Each version is published once, by its identity, so a retry never adds a second copy of a version that was published before its attempt reported a failure.
-- If retrying still fails after a set number of retries, or the fault is one retrying cannot clear, such as a report the published dataset refuses, the product team is notified with the report, the failure and the steps to fix it in Warp Core's own tools, so they can get the report to subscribers as soon as possible. A fault that retrying cannot clear is not retried.
-- After the product team is notified, the product keeps retrying a fault that can clear on its own, less often, so a fault that clears needs nobody to fix it.
-- A fault that fails several reports sends the product team one notification listing them, and a reminder at a set interval while it lasts, not one notification per report.
+- If retrying still fails after a set number of retries, or the fault is one retrying cannot clear, such as a report the published dataset refuses, the product team is notified with the report, the failure and the steps to fix it in Warp Core's own tools, so they can get the report to subscribers as soon as possible. The product then stops retrying the report, and it waits in the private dataset until the product team publishes it. A fault that retrying cannot clear is not retried.
+- A fault that fails several reports sends the product team one notification listing them, and a reminder at a set interval until they are published, not one notification per report.
 - The private dataset records every attempt to publish a report: its version, the attempt number, the time and the error, so the product team can see what failed and how often.
 - Reports for the same reportable are published in the order they were submitted, so a retried report never replaces a later one.
 - While a report is being retried, the reporter sees it as "Not published yet", and that it is being retried, where [Epic 13](#epic-13--know-my-report-was-published), *Know my report was published*, shows its publishing state.
@@ -266,8 +265,8 @@ Tested in [backlog.md](backlog.md) by [Item 78](backlog.md#item-78--get-my-repor
 | 14.7 | Failure | Publishing Unit A's report has failed, and the product is retrying it | The reporter views the report | It shows "Not published yet" and that it is being retried |
 | 14.8 | In progress | Publishing Unit A's report has failed twice | The product retries a third time | The private dataset holds a record of each of the three attempts, with the report's version, the attempt number, its time and its error |
 | 14.9 | Failure | Publishing Unit A's report fails with a fault retrying cannot clear, such as a report the published dataset refuses | The product handles the failure | It does not retry. The product team is notified at once with the report, the failure and the steps to fix it. The report stays in the private dataset |
-| 14.10 | Failure | One publishing fault fails the reports of Unit A and Unit B | Retrying still fails after the set number of retries | The product team gets one notification listing both reports, then a reminder at the set interval while the fault lasts, not a notification per report |
-| 14.11 | Success | Publishing Unit A's report kept failing, and the product team has been notified | The fault clears without anyone fixing it | The product's next retry publishes the report exactly once |
+| 14.10 | Failure | One publishing fault fails the reports of Unit A and Unit B | Retrying still fails after the set number of retries | The product team gets one notification listing both reports, then a reminder at the set interval until both are published, not a notification per report |
+| 14.11 | Failure | Publishing Unit A's report has failed the set number of retries, and the product team has been notified | The fault clears without anyone fixing it | The product does not retry again. The report stays in the private dataset, unpublished, until the product team publishes it |
 
 ---
 
