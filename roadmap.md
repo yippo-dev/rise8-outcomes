@@ -18,7 +18,7 @@ Several epics have a question in front of them that could take them off this lis
 ## The order
 
 1. Epic 33 — See the status of units released to allies · Value 3 · Confidence 100% · Complexity 1 · Score 3.00
-2. Epic 23 — Report a new reportable without waiting for a release · Value 4 · Confidence 50% · Complexity 1 · Score 2.00
+2. Epic 23 — Keep each unit's list of systems as data, not code · Value 4 · Confidence 50% · Complexity 1 · Score 2.00
 3. Epic 26 — Get the problems I report fixed after handoff · Value 5 · Confidence 80% · Complexity 3 · Score 1.33
 4. Epic 32 — Get status from every unit my command needs · Value 5 · Confidence 50% · Complexity 2 · Score 1.25
 5. Epic 14 — Get my report published even when publishing fails · Value 5 · Confidence 80% · Complexity 4 · Score 1.00
@@ -50,7 +50,7 @@ Value 3 · Confidence 100% · Complexity 1 · Score 3.00
 
 **How sure we are (Confidence 100%).** The order names the unit, and the product owner has confirmed it covers every status change the unit has recorded. We have released other units to allies the same way before, and we know the platform's markings hide and show data as they should.
 
-**How hard it is (Complexity 1 of 5).** A change to the classification settings of one unit and the test squad, which we can make now. No new feature. Once the lists of what each unit reports are data, under Epic 23, *Report a new reportable without waiting for a release*, an order like this is a data change, made by whoever maintains the product with the platform's own tools, or through the form described under Epic 38, *Add my unit's reportables without the product team*, by someone the product owner names.
+**How hard it is (Complexity 1 of 5).** A change to the classification settings of one unit and the test squad, which we can make now. No new feature. Once the lists of what each unit reports are data, under Epic 23, *Keep each unit's list of systems as data, not code*, an order like this is a data change, made by whoever maintains the product with the platform's own tools, or through the form described under Epic 38, *Add my unit's reportables without the product team*, by someone the product owner names.
 
 **What we are assuming.** That reporters at the released unit will now mark their reports REL TO FVEY as well. If they keep marking them NOFORN, allies will see each status change but not the reason behind it, so we will count how many reports still carry NOFORN after the change.
 
@@ -58,15 +58,15 @@ Value 3 · Confidence 100% · Complexity 1 · Score 3.00
 
 ---
 
-## Epic 23 — Report a new reportable without waiting for a release
+## Epic 23 — Keep each unit's list of systems as data, not code
 
 Value 4 · Confidence 50% · Complexity 1 · Score 2.00
 
 **The problem.** What a unit reports changes over time. It takes on a new system, retires one, or moves under a new command, and each command has its own set of status levels. The product owner gets such a request less than once a quarter, usually as a batch, and each has taken the product team a few days, because the list of what each unit reports lives partly in the product's code, so every change needs an engineer and a release. Until it is made, the reporter reports the new system the old way and it is missing from the data commands read. Whoever maintains the product, a change that needs code waits longest, and if the product were handed to a team that doesn't write code, it could wait until an engineer is found.
 
-**What we would do.** Keep each unit, what it reports, the status levels each item allows and its classification as data in Warp Core, not in code, so the product team changes them with the platform's own data tools. No code change, no release. A retired item is no longer offered to reporters, but its history stays. The real status levels are classified and are entered only in the live Secret system. A form that lets people outside the product team make the same changes is a separate piece of work, Epic 38, *Add my unit's reportables without the product team*.
+**What we would do.** Move the list of each unit, what it reports, the status levels each item allows and its classification out of the product's code and into data in Warp Core, which the product reads. That is configuration, not a new feature: no new screen, and nothing changes for the reporter. Afterwards the product team changes a unit's list with the platform's own data tools, with no engineer and no release. A retired item is no longer offered to reporters, but its history stays. The real status levels are classified and are entered only in the live Secret system.
 
-**Why it matters (Value 4 of 5).** Changes are rare, so the reach is small, but every gap keeps something out of the data, and today every change needs a release. Whole units are joining too: the electronic warfare units CFC is presenting to component commands are being added now, each with its own list. Keeping the lists as data is needed whoever maintains the product, Rise8 included, and it is how we would add a new unit under Epic 32, *Get status from every unit my command needs*.
+**Why it matters (Value 4 of 5).** On its own, little: these changes come less than once a quarter. Its value is in what it makes possible, toward a product that is *self-sustaining* and *mission relevant*. Adding a whole unit becomes a data change, which is how we would grow the data under Epic 32, *Get status from every unit my command needs*, starting with the electronic warfare units CFC is presenting to component commands, which are joining now. A team that doesn't write code could keep the lists up to date, if the product is handed over. An order to re-mark a unit's classification, like Epic 33, *See the status of units released to allies*, becomes a data edit. And a form for people outside the product team, Epic 38, *Add my unit's reportables without the product team*, needs the lists to be data first. Meanwhile, every change the product lacks keeps something out of the data commands read.
 
 **How sure we are (Confidence 50%).** The product owner has confirmed how often these changes come. We have not confirmed which of them must reach the product quickly, or what a missing item costs the unit and its commands in the meantime, and nobody has yet made every kind of change with the platform's data tools alone.
 
@@ -110,7 +110,7 @@ Value 5 · Confidence 50% · Complexity 2 · Score 1.25
 
 **How sure we are (Confidence 50%).** It is our belief that commands need status from units that don't publish yet. Most commands are still to meet.
 
-**How hard it is (Complexity 2 of 5).** Once the lists are data under Epic 23, *Report a new reportable without waiting for a release*, adding a unit is a data change, plus recording its command and setting up its reporters' permissions. We don't know whether someone outside Rise8 can onboard a unit without help, and if the product owner names someone outside the product team, it needs the form from Epic 38.
+**How hard it is (Complexity 2 of 5).** Once the lists are data under Epic 23, *Keep each unit's list of systems as data, not code*, adding a unit is a data change, plus recording its command and setting up its reporters' permissions. We don't know whether someone outside Rise8 can onboard a unit without help, and if the product owner names someone outside the product team, it needs the form from Epic 38.
 
 **Next step.** Ask the commands beyond CSpOC and NSDC which units they need status from that don't publish yet, as we meet them. If none, we drop the epic.
 
@@ -288,7 +288,7 @@ Value 4 · Confidence 50% · Complexity 5 · Score 0.40
 
 Value 3 · Confidence 50% · Complexity 4 · Score 0.38
 
-**The problem.** Once the lists of what each unit reports are data, under Epic 23, *Report a new reportable without waiting for a release*, the product team can change them with the platform's own data tools. People outside the product team can't be given those tools: they assume someone who knows the product's data, they would let a mistake through, such as an item with the wrong classification, which could show it to someone not cleared for it, and they would open all of the product's data to anyone who makes one change. So every change still waits on the product team, and the data grows only as fast as it does.
+**The problem.** Once the lists of what each unit reports are data, under Epic 23, *Keep each unit's list of systems as data, not code*, the product team can change them with the platform's own data tools. People outside the product team can't be given those tools: they assume someone who knows the product's data, they would let a mistake through, such as an item with the wrong classification, which could show it to someone not cleared for it, and they would open all of the product's data to anyone who makes one change. So every change still waits on the product team, and the data grows only as fast as it does.
 
 **What we would do.** A form in the product through which a person the product owner names, at a command or a unit, adds an item to a unit's list with its kind, status levels and classification, changes the levels an item allows, or retires one, with no code change or release. The form refuses an item with anything missing, offers only the classifications the person is cleared for, lets each named person change only their own units, and records who made each change and when.
 
