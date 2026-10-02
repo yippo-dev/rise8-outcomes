@@ -7,7 +7,7 @@ In this brief, "we" and "Rise8" mean the Rise8 engineers and product people who 
 ## In short
 
 - Someone has to keep the product matching the units and keep it working. Today that is Rise8, for everything. S9LA's leadership is exploring handing the product to another team. Nothing is decided and no date is set, but it is likely enough that much of the top of our roadmap is preparation for it.
-- There are three options: Rise8 stays the maintainer, another team takes over, or the commands keep their own units' entries themselves. Each gains and costs something different, and they are set out below.
+- There are three options, and the first splits in two: Rise8 stays the maintainer, either as a full team that keeps building or on a small retainer while it works on other projects; another team takes over; or the commands keep their own units' entries themselves. Each gains and costs something different, and they are set out below.
 - The options point to a fourth: the product is two layers, the data about units and what they report, and the product itself. The first can go to whoever knows the units. The second needs an engineer sometimes, whoever that is.
 - The vision holds with or without Rise8, provided "self-sustaining" means that no change to the data needs an engineer. What we would question is Rise8 staying as the gate on a list that changes a few times a year.
 - We have not re-ranked our work against any option. We want to discuss them together first, then with you.
@@ -30,15 +30,31 @@ The work splits into two layers, and the options differ by who holds each.
 
 ## Option 1 — Rise8 stays the maintainer
 
-Rise8 keeps both layers for as long as the product runs: it adds and removes units and what they report, fixes problems and keeps the code working.
+Rise8 keeps both layers for as long as the product runs: it adds and removes units and what they report, fixes problems and keeps the code working. How much of our time that takes decides what this option really costs, so that comes first, and then the option splits in two.
 
-**Why we would.** It is the safest for the product. We built it, we know where each problem comes from, and we are cleared for everything every unit reports. We can keep improving it, and the improvements that matter most next, starting reports from systems' own status and getting the reports onto the joint platform the combatant commands use, need engineers. Nothing has to be documented or handed over, so the handoff preparation at the top of our roadmap could stop, and that time could go to making the data up to date and reaching more commands.
+**How much time maintaining takes.** Less than it sounds. Changes to what units report come less than once a quarter, usually as a batch, and each has taken a few days because what a unit reports is partly in code. Once the form that keeps it as data exists, each takes hours. Faults that needed an engineer this year: three. The sign-in and permissions update took a day or two to put right. A release of notifications stopped a group of reporters for 7 days, mostly because nobody knew. The hidden character took two months to notice. Problems reporters send through the product's feedback tool come now and then, not weekly. So maintaining is a few days a quarter and the occasional fault. Building is what fills an engineering team's time, not maintaining. That means the cost of Rise8 staying is not the time maintenance takes. It is what the rest of the time is for, and that gives two versions of this option.
 
-**What we would gain.** Speed and quality for as long as the contract lasts, and a team able to take on the harder work the vision still needs.
+### Option 1a — Rise8 stays as a full team and keeps building
 
-**What it costs.** The product never becomes self-sustaining. Every new unit and every change waits on Rise8, so the data grows only as fast as one contractor team, and stops growing if the contract ends. Engineers spend their time as the gate on a list that changes a few times a year, which is the least valuable use of them. S9LA keeps paying an engineering team for work that is mostly not engineering. And it is not what we set out to do: we would rather finish this product and move to work where we can do more good.
+**Why we would.** It is the safest for the product, and it is the only option that keeps engineers on the work the vision still needs. We built it, we know where each problem comes from, and we are cleared for everything every unit reports. The improvements that matter most next, finding out why reports are late and fixing it, starting reports from systems' own status, and getting the reports onto the joint platform the combatant commands use, all need engineers. Nothing has to be documented or handed over, so the handoff preparation at the top of our roadmap could stop, and that time could go to making the data up to date and reaching more commands. Maintenance comes with the team at no extra cost.
+
+**What we would gain.** Speed and quality for as long as the contract lasts, and the remaining engineering done by the team that knows the product.
+
+**What it costs.** The product never becomes self-sustaining. Every new unit and every change waits on Rise8, so the data grows only as fast as one contractor team, and stops growing if the contract ends. And S9LA pays for an engineering team, so this option is worth it only while there is engineering worth funding. The question it puts to leadership is whether the roadmap's remaining engineering is worth that, not whether maintenance is. Once that engineering is done, this option turns into Option 1b.
 
 **For the vision.** The vision says the product grows without S9LA having to add each unit, and keeps working after a handoff. With Rise8 as the permanent gate, that part is not met, so it would need rewriting.
+
+### Option 1b — Rise8 stays on a small retainer and works on other projects
+
+Rise8 keeps the product working and makes the rare data changes, on a few days a quarter, while most of the team moves to other projects. The form, the map and the guide are still worth building, because they make the retainer smaller.
+
+**Why we would.** It fits the numbers. A few days a quarter doesn't justify a team, and it doesn't need a handover either: nothing has to be documented for someone else, nobody new has to be cleared, and the engineers who know the product are still the ones who fix it. We get to move to work where we believe we can do more good, without the product losing its maintainer. It is also the fallback under every other option, because the parts built with code need an engineer under all of them.
+
+**What we would gain.** Most of our time back, for other projects, at the lowest risk to the product.
+
+**What it costs.** The product still depends on Rise8, so it grows only as Rise8 gets to it, and it stops growing if the retainer ends. Rare work is slow work: a change that comes once a quarter waits for someone to be free and to remember how, so a unit joining may wait days rather than hours. Nobody is building the rest of the vision, so the data gets no more up to date and reaches no more commands unless someone else funds that. And it needs a contract shaped for it, which S9LA would have to want.
+
+**For the vision.** As for Option 1a, self-sustaining would need rewriting, unless the data layer goes to the commands, as in Option 3, and the retainer keeps only the product layer. That is the split the fourth way below describes.
 
 ## Option 2 — Hand the product to another maintainer
 
@@ -66,7 +82,7 @@ The command with tactical control of a unit, or the unit itself, adds its own un
 
 ## A fourth way, which the options point to: split the two layers
 
-The three options treat the product as one thing. It is two. The data layer can go to whoever knows the units: the commands if they will take it, a named team if they won't. The product layer needs an engineer sometimes, whether that is Rise8 on a small retainer, the platform developers who already build CSpOC's and NSDC's products, or a named owner for each part built with code. The form, the map and the guide serve any split. What changes is who we give them to.
+The three options treat the product as one thing. It is two. The data layer can go to whoever knows the units: the commands if they will take it, a named team if they won't. The product layer needs an engineer sometimes, whether that is Rise8 on a small retainer, as in Option 1b, the platform developers who already build CSpOC's and NSDC's products, or a named owner for each part built with code. The form, the map and the guide serve any split. What changes is who we give them to.
 
 ## Is the vision still sound?
 
@@ -83,13 +99,14 @@ We think so, with one correction. "Publish once, read anywhere" doesn't need Ris
 
 We have not re-ranked our work. Once we have discussed this together, we would:
 
-- **Under Option 1,** move handoff preparation down, since nobody is being handed to, and move up the work that needs engineers, such as starting reports from systems' own status and reaching the joint platform. The vision's self-sustaining part would be rewritten.
+- **Under Option 1a,** move handoff preparation down, since nobody is being handed to, and move up the work that needs engineers, such as starting reports from systems' own status and reaching the joint platform. The vision's self-sustaining part would be rewritten.
+- **Under Option 1b,** build the form first, so the retainer is as small as it can be, keep only the handoff documents that help us fix things quickly, and take the rest of the roadmap to leadership to decide whether anyone builds it.
 - **Under Option 2,** keep the order roughly as it is. The map, the guide, the escalation list, the form and the handover period stay at the top, and we press for the team to be named so we can test with them.
 - **Under Option 3,** move the form and unit onboarding up, hand them to named people at commands first, and shape the handoff work around a small team that keeps the product working rather than a full maintainer. We would add the question of whether commands will do it, answered by letting one try.
 
 ## What we need from S9LA's leadership
 
 - Where you are leaning, and by when you expect to know.
-- Whether you want Rise8 to keep running the product, hand it to a team you name, let the commands keep their own entries, or a mix of these.
+- Whether you want Rise8 to keep running the product as a full team that keeps building, or on a small retainer, to hand it to a team you name, to let the commands keep their own entries, or a mix of these.
 - If a handoff: who the team is, so we can test with them.
 - Whether "self-sustaining" in the vision means without Rise8, or without an engineer.
