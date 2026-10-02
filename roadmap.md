@@ -52,7 +52,7 @@ Value 3 · Confidence 100% · Complexity 1 · Score 3.00
 
 **How hard it is (Complexity 1 of 5).** A change to the classification settings of one unit and the test squad, which we can make now. No new feature. Once the lists of what each unit reports are data, under Epic 23, *Report a new reportable without waiting for a release*, an order like this is a data change, made by whoever maintains the product with the platform's own tools, or through the form described under Epic 38, *Add my unit's reportables without the product team*, by someone the product owner names.
 
-**What we are assuming.** That reporters at the released unit will now mark their reports REL TO FVEY as well. If they keep marking them NOFORN, allies will see each status change but not the reason behind it, so we will count how many reports still carry NOFORN after the change. We are also assuming allies will recognise the test squad as not a real unit, which we will ask them.
+**What we are assuming.** That reporters at the released unit will now mark their reports REL TO FVEY as well. If they keep marking them NOFORN, allies will see each status change but not the reason behind it, so we will count how many reports still carry NOFORN after the change.
 
 **Next step.** Make the change. It is at the top of our backlog.
 
