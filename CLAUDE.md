@@ -488,6 +488,14 @@ ranking is decided.
   rises as the epic's items are done.
 - **Complexity (1–5).** How hard or risky it is to build, including how much
   rests on open assumptions or on another epic.
+- **Aim for moonshots, inside clear boundaries.** Ranking only what we know
+  we can build, and cheaply, keeps the roadmap short-term. An epic that
+  moves the vision, but that we don't know we can build or how hard it is,
+  keeps Confidence at 50%, and may score its Complexity on its first slice
+  when that slice is a probe with a clear stopping point: if the probe
+  shows it can't be done, we stop there, and nothing the product already
+  does has to be undone. *Why this complexity* names the probe and where
+  it stops.
 - **Score.** (Value × Confidence) ÷ Complexity, to two decimal places.
 - Sort by score, highest first. Ties go to the higher value, then the lower
   complexity.
