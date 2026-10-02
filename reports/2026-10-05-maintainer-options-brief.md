@@ -1,6 +1,6 @@
 # Who maintains the product in the long run? — Options brief
 
-**Date:** 1 October 2026 · **Status:** DRAFT, for the product team to discuss first, then for S9LA's leadership · **From:** Rise8 product team · **Goes with:** the leadership report for 29 September – 5 October 2026
+**Date:** 1 October 2026 · **Status:** DRAFT, for S9LA's leadership · **From:** Rise8 product team · **Goes with:** the leadership report for 29 September – 5 October 2026
 
 ## In short
 
@@ -8,7 +8,7 @@
 - There are three options, and the first splits in two: Rise8 stays the maintainer, either as a full team that keeps building or on a small retainer while it works on other projects; another team takes over; or the commands keep their own units' entries themselves. Each gains and costs something different, and they are set out below.
 - The options point to a fourth: the product is two layers, the data about units and what they report, and the product itself. The first can go to whoever knows the units. The second needs an engineer sometimes, whoever that is.
 - The vision holds with or without Rise8, provided "self-sustaining" means that no change to the data needs an engineer. What we would question is Rise8 staying as the gate on a list that changes a few times a year.
-- We have not re-ranked our work against any option. We want to discuss them together first, then with you.
+- We have not re-ranked our work against any option. We want to talk them through with you first.
 
 ## The question
 
@@ -86,7 +86,7 @@ The three options treat the product as one thing. It is two. The data layer can 
 
 We think so, with one correction. "Publish once, read anywhere" doesn't need Rise8 in the middle, and the reading side already proves it: readers build on the data without us. What the vision assumed, without saying so, is that Rise8 leaves. If Rise8 stays, the vision is still sound as long as "self-sustaining" means that no change to the data needs an engineer and nothing waits on one team, not that Rise8 is gone. The part we would question is Rise8 staying as the gate. A few times a year someone adds what a unit reports, and that someone shouldn't be an engineer, whoever employs them.
 
-## Our draft view, to test together before it becomes a recommendation
+## Our draft view, not yet a recommendation
 
 - Build the form that keeps units and what they report as data, whichever option is chosen. Every option needs it, Rise8 included, because it takes engineers out of the gate.
 - Try Option 3 small before deciding on it. Give one named person at one command the form for one unit joining now, and watch whether they use it. That answers whether commands will maintain their own entries, at the cost of a few days.
@@ -95,7 +95,7 @@ We think so, with one correction. "Publish once, read anywhere" doesn't need Ris
 
 ## What each option would change in our plans
 
-We have not re-ranked our work. Once we have discussed this together, we would:
+We have not re-ranked our work. Once you have given us a steer, we would:
 
 - **Under Option 1a,** move handoff preparation down, since nobody is being handed to, and move up the work that needs engineers, such as starting reports from systems' own status and reaching the joint platform. The vision's self-sustaining part would be rewritten.
 - **Under Option 1b,** build the form first, so the retainer is as small as it can be, keep only the handoff documents that help us fix things quickly, and take the rest of the roadmap to leadership to decide whether anyone builds it.
