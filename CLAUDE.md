@@ -50,9 +50,10 @@ file:
 5. **Impact.** The mission or business result that follows from the user
    outcome. How does it help CFC, CSpOC, NSDC or Rise8 succeed?
 6. **Validation signal.** How we will measure that we are on the right track,
-   as a table of validation cases with the columns
-   `ID | Signal | Given | When | Then | If not` and IDs such as `7.V1`,
-   followed by one line naming the discovery items that test it.
+   as a list of validation cases with IDs such as `7.V1`, followed by one
+   line naming the discovery items that test it. Each case is a bold line
+   with its ID and signal (`**7.V1 · Outcome reached**`), then a bullet each
+   for **Given**, **When**, **Then** and **If not**.
    An epic we cannot measure is an epic we cannot validate, so we never ship
    one without these.
    - Between its validation cases and its items, an epic covers *Problem is
@@ -92,8 +93,9 @@ file:
      epic should stay.
    - Don't invent targets. A case compares with its baseline, or names the
      target ("the target the product owner sets", "the sample period").
-7. **Test cases.** A table with the columns `ID | State | Given | When | Then`.
-   Cover at least one **Success**, **Failure**, **Empty** and **In progress**
+7. **Test cases.** A list of cases, each a bold line with its ID and state
+   (`**7.3 · Failure**`), then a bullet each for **Given**, **When** and
+   **Then**. Cover at least one **Success**, **Failure**, **Empty** and **In progress**
    case. When the epic has a state the user can undo, such as a draft that is
    dismissed, a subscription that is removed or a status that returns to FMC,
    also cover a **Reverted** case: *Then* shows what is left once it is undone.
@@ -102,9 +104,9 @@ file:
 **Group delivered epics by theme.** spec.md groups its epics under
 `# <theme>` headings, each with a one-line intro. Within a theme, epics follow
 the order the user meets them, so their numbers are not in sequence.
-roadmap-detail.md and backlog.md have no groups: after its priority table,
-each holds its epics or items in one list, in the table's order, separated by
-`---` rules. Reorder them whenever the table is re-sorted.
+roadmap-detail.md and backlog.md have no groups: after its priority ranking,
+each holds its epics or items in one list, in the ranking's order, separated by
+`---` rules. Reorder them whenever the ranking is re-sorted.
 
 **One epic, one outcome.** An epic has one user, one problem and one user
 outcome. If its output solves a second problem, or its user outcome has a
@@ -122,11 +124,11 @@ question's gate says whether it must (see *Deliver to learn*), and often
 delivery is the discovery. Item numbers are never reused,
 across both kinds.
 
-**One list, in priority order.** After its priority table, backlog.md holds
-every open item, discovery and delivery together, in the table's order, each
+**One list, in priority order.** After its priority list, backlog.md holds
+every open item, discovery and delivery together, in the list's order, each
 under its own `## Item N` heading and separated by `---` rules, so the backlog
 reads from top to bottom. There are no epic headings: each item names its epic
-in its first line. Reorder the items whenever the table is re-sorted.
+in its first line. Reorder the items whenever the priority list is re-sorted.
 
 **Discovery items stay short, delivery items are built out.** A discovery item
 is a question, and its five parts are enough. A delivery item is the story an
@@ -186,8 +188,8 @@ change to a delivered epic in spec.md. Each has these parts, in this order, unde
    assumption, not a bullet.
 5. **Out of scope.** What a reader might expect here but a later item, or
    nothing, builds, each with the item that does.
-6. **Test cases.** The covered rows, copied from the epic with the same
-   columns. The epic owns them: change a case there first, then copy it.
+6. **Test cases.** The covered cases, copied from the epic in the same
+   form. The epic owns them: change a case there first, then copy it.
 7. **Done when.** The automated tests that cite each case, what to check in
    the running product, and any glossary or epic sentence the slice makes
    false.
@@ -206,7 +208,7 @@ Kinds:
   the spec, but it is tracked here so the work is ranked with the rest. Its
   **Epic** names the delivered epics whose parts it changes, and **Covers**
   says it adds no case and that their test cases still pass, unchanged. Its
-  *Test cases* has no rows of its own, and its *We ship* never adds or
+  *Test cases* has no cases of its own, and its *We ship* never adds or
   removes a behaviour: one it finds it needs goes into its epic first, with
   a delivery item.
 
@@ -281,7 +283,7 @@ assumption, rescore its epic, and keep a baseline where its validation case
 names. When a delivery item or probe is done, its covered test cases pass and
 it has been verified in the running product. A probe then records its result
 as a discovery item does. Remove a done item from the *Blocked by* of every
-item that lists it. Then delete its section and priority row from
+item that lists it. Then delete its section and priority entry from
 backlog.md, and add a row at the top of the `## Done` table in
 archive/done-items.md, with the columns `Item | Date done | Result`, most
 recent first. An item withdrawn because it can no longer be done, or its epic
@@ -304,11 +306,17 @@ survives the copy:
   breaks in the markdown preview. To list several points in one cell, start
   each with `•` and put `<br>` before every point but the first, so each
   shows on its own line in the preview.
-- roadmap.md has no tables and no links, because the user copies it into
-  Palantir Foundry for the product owner, and neither survives that copy.
-  Point at another epic there by its number and title in italics. Only
-  roadmap.md is copied there, so spec.md, roadmap-detail.md, backlog.md and
-  assumptions.md keep their tables.
+- roadmap.md, spec.md and backlog.md have no tables and no links, because
+  the user copies them into Palantir Foundry, and neither survives that
+  copy. Point at another epic, item or assumption there by its ID and name
+  in italics. A list of fields takes the place of a table row: a bold line
+  that names the row, then a bullet per field, or one bullet per row with
+  its fields separated by `·` when they are short. A cell's several points
+  become one sentence, separated by semicolons, because nested lists don't
+  survive the copy either. Only those three are copied there, so
+  roadmap-detail.md's priority table and assumptions.md keep their tables
+  and links. roadmap-detail.md's epics use lists, as spec.md's do, so an
+  epic moves to spec.md unchanged.
 - Each epic or item must read on its own, starting from its `##` heading. It
   may point at another one ("see Epic 7, *Hold a status change until it's
   confirmed*") but never depends on text outside it.
@@ -336,7 +344,7 @@ can be read against it, then has three parts:
 - **Progress.** What we finished during the period, including a
   recommendation not to build something, and why.
 - **Plans.** What we will do next period, and which part of the vision
-  each moves. Take it from the top of the priority tables, and leave out
+  each moves. Take it from the top of the priority rankings, and leave out
   work whose answer we already know. Keep work in progress low: commit to
   a few things, and add a new one only when a plan or help already
   listed is done. A plan that carries over is normal, but one that keeps
@@ -417,14 +425,14 @@ listed but only the few that matter most ask for their time now.
   first time an epic or item mentions an epic, item or assumption, follow the
   ID with its name in italics: the epic's title, the item's question, or the
   assumption's name ("A19, *publishing counts as reporting to the command*").
-  Later mentions in the same epic or item may use the bare ID. A row of a table
-  that stands outside any epic or item, such as a priority table or
+  Later mentions in the same epic or item may use the bare ID. An entry that
+  stands outside any epic or item, such as a priority entry or a row of
   assumptions.md, counts as its own epic or item. A case in another epic gets a few words saying what it checks ("Epic 6's
   case 6.5, *refused while the identity service is unreachable*"). A case in
-  its own epic, and a priority table's *Item* column, which already holds the
+  its own epic, and a priority entry's item, which already holds the
   question, need no name.
-- **Link every ID to where it lives.** In spec.md, roadmap-detail.md,
-  backlog.md and assumptions.md, the first mention of an epic, item or
+- **Link every ID to where it lives.** In roadmap-detail.md and
+  assumptions.md, the first mention of an epic, item or
   assumption in an epic, item or table row is a link on the
   ID, with the name in italics after it: an epic to its heading in spec.md
   or roadmap-detail.md, an item to its heading in backlog.md, or to
@@ -436,9 +444,9 @@ listed but only the few that matter most ask for their time now.
   mentions of itself. An anchor is the heading as the markdown preview slugs
   it: lower case, spaces as hyphens, punctuation removed
   (`#epic-7--hold-a-status-change-until-its-confirmed`). When a heading, a
-  theme or a file changes, every link to it changes too. CLAUDE.md,
-  roadmap.md, the archive and the reports carry no such links, and
-  roadmap.md carries no links at all (see *Preview formatting*).
+  theme or a file changes, every link to it changes too. CLAUDE.md, the
+  archive and the reports carry no such links, and roadmap.md, spec.md and
+  backlog.md carry no links at all (see *Preview formatting*).
 
 ## Assumptions format
 
@@ -554,12 +562,13 @@ reads on its own.
 
 ## Backlog priority format
 
-backlog.md opens with one `## Priority` table. It is the only place the order
+backlog.md opens with one `## Priority` list. It is the only place the order
 is decided, and the items below it follow it. It ranks every open item,
-discovery, delivery and probe together, with the columns
-`Item | Epic | Kind | Gate | Blocked by | Stake | Why this stake | Odds | Why
-these odds | Effort | Why this effort | Score`. *Gate* is `—` for a delivery
-item or probe. Each *Why* column justifies the number to its left. The point
+discovery, delivery and probe together. Each entry is a bold line with the
+item's heading and its score (`**Item 58 — <title>** · Score 9.00`), then a
+bullet with **Epic**, **Kind**, **Gate** and **Blocked by**, separated by
+`·`, and a bullet each for **Stake N.**, **Odds N.** and **Effort N.**, each
+followed by why. *Gate* is `—` for a delivery item or probe. The point
 is to put slices in users' hands soonest and learn from what they do, to
 unblock other work, and to ask first only what a slice can't answer.
 
@@ -572,7 +581,7 @@ unblock other work, and to ask first only what a slice can't answer.
   undone safely, because a cheap epic is cheaper to deliver and find out. For
   a delivered epic, it is the size of the change the answer would cause. A
   probe takes the larger of the value it ships and the build it could save. A
-  spec.md epic has no Value or Complexity row, so judge it the same way.
+  spec.md epic has no Value or Complexity score, so judge it the same way.
 - **Odds (1–3).** How likely the item is to change what we or users do. For a
   discovery item or probe, how likely its answer is to change what we build:
   for an assumption, the assumption's Uncertainty, and low when the epic is
@@ -611,16 +620,16 @@ unblock other work, and to ask first only what a slice can't answer.
 - Re-sort the backlog whenever roadmap-detail.md's priority table is
   re-sorted.
 - An item is ready when everything in its *Blocked by* is done. The team works
-  the table from the top, taking up as many ready items, discovery and
+  the list from the top, taking up as many ready items, discovery and
   delivery side by side, as it can work at once.
-- Keep each row's *Blocked by* the same as its item's.
+- Keep each entry's *Blocked by* the same as its item's.
 - Rescore an item when an item it depends on is done or its epic is rescored.
 
 ## Workflow
 
 1. **backlog.md → spec.md → failing test → code.** If a request conflicts with
    the spec, change the spec first, with a delivery item for the change in
-   the same commit. Build only what a delivery item names. Work backlog.md's priority table from the top, taking
+   the same commit. Build only what a delivery item names. Work backlog.md's priority list from the top, taking
    up as many ready items, discovery and delivery side by side, as the team
    can work at once, unless the product owner says otherwise. Each done item rescores its epic in
    roadmap-detail.md, and roadmap.md with it. Start delivering the roadmap
@@ -656,7 +665,8 @@ unblock other work, and to ask first only what a slice can't answer.
    link in them, but never rewrite their result.
    - Grep all of them for the terms the change touched, and fix every sentence
      it made false.
-   - Check that every link to an epic, item or assumption still resolves,
+   - Check that every link to an epic, item or assumption still resolves, that
+     spec.md, roadmap.md and backlog.md have no tables or links,
      and that roadmap.md still tells the top ten roadmap-detail.md epics,
      in their order, with their numbers.
    - Merge repeats, and cut history except the case that motivated a rule.
@@ -665,7 +675,7 @@ unblock other work, and to ask first only what a slice can't answer.
      Withdraw any row whose item and epic were deleted, unless something else
      now tests it.
      Rescore open rows the change affected, and re-sort. Do the same for
-     roadmap-detail.md's and backlog.md's priority tables, then
+     roadmap-detail.md's priority table and backlog.md's priority list, then
      reorder roadmap-detail.md's epics and backlog.md's items to match, and
      rewrite roadmap.md's order and entries to match (see *Stakeholder
      roadmap format*).
@@ -676,8 +686,8 @@ unblock other work, and to ask first only what a slice can't answer.
      that every measure they need is recorded by the product or supplied by
      someone the case or item names.
    - Check every open discovery item has all five parts, a gate and a
-     priority row, and every open delivery item and probe has all seven parts,
-     test cases that still match its epic's, and a priority row. Check that every test case of a roadmap epic
+     priority entry, and every open delivery item and probe has all seven parts,
+     test cases that still match its epic's, and a priority entry. Check that every test case of a roadmap epic
      in delivery is covered by exactly one delivery item or probe, and that
      every change to a delivered epic has one. Check that no roadmap epic
      whose delivery hasn't started has more than one discovery item, and
