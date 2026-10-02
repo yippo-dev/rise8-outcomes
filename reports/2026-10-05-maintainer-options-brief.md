@@ -2,8 +2,6 @@
 
 **Date:** 1 October 2026 · **Status:** DRAFT, for the product team to discuss first, then for S9LA's leadership · **From:** Rise8 product team · **Goes with:** the leadership report for 29 September – 5 October 2026
 
-In this brief, "we" and "Rise8" mean the Rise8 engineers and product people who build and run the product today. "S9LA's leadership" means the people who fund it and decide its future.
-
 ## In short
 
 - Someone has to keep the product matching the units and keep it working. Today that is Rise8, for everything. S9LA's leadership is exploring handing the product to another team. Nothing is decided and no date is set, but it is likely enough that much of the top of our roadmap is preparation for it.
