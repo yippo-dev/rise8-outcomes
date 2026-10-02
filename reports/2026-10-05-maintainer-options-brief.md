@@ -44,7 +44,7 @@ Rise8 keeps both layers for as long as the product runs: it adds and removes uni
 
 ### Option 1b — Rise8 stays on a small retainer and works on other projects
 
-Rise8 keeps the product working and makes the rare data changes, on a few days a quarter, while most of the team moves to other projects. The form, the map and the guide are still worth building, because they make the retainer smaller.
+Rise8 keeps the product working and makes the rare data changes, on a few days a quarter, while most of the team moves to other projects. Three things we would build for a handover are still worth building here, because they shrink those days: a form that adds and changes units and what they report as data, so a change takes an hour rather than days in code; a map from everything on a unit page to the part of the platform behind it; and a guide to the likely cause and fix of each kind of problem reporters send, so a fix starts from a known place rather than from memory.
 
 **Why we would.** It fits the numbers. A few days a quarter doesn't justify a team, and it doesn't need a handover either: nothing has to be documented for someone else, nobody new has to be cleared, and the engineers who know the product are still the ones who fix it. We get to move to work where we believe we can do more good, without the product losing its maintainer. It is also the fallback under every other option, because the parts built with code need an engineer under all of them.
 
