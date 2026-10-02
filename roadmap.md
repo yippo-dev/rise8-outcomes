@@ -18,22 +18,23 @@ Several epics have a question in front of them that could take them off this lis
 ## The order
 
 1. Epic 33 — See the status of units released to allies · Value 3 · Confidence 100% · Complexity 1 · Score 3.00
-2. Epic 26 — Get the problems I report fixed after handoff · Value 5 · Confidence 80% · Complexity 3 · Score 1.33
-3. Epic 14 — Get my report published even when publishing fails · Value 5 · Confidence 80% · Complexity 4 · Score 1.00
-4. Epic 23 — Report a new reportable without waiting for a release · Value 4 · Confidence 50% · Complexity 2 · Score 1.00
-5. Epic 36 — Read why a unit is down, from the source · Value 4 · Confidence 50% · Complexity 2 · Score 1.00
-6. Epic 24 — Tell the team that runs the product when something is wrong · Value 2 · Confidence 50% · Complexity 1 · Score 1.00
-7. Epic 27 — See the drafts I left waiting · Value 2 · Confidence 50% · Complexity 1 · Score 1.00
-8. Epic 29 — Warn me before I classify a report lower than its reportable · Value 2 · Confidence 50% · Complexity 1 · Score 1.00
-9. Epic 21 — Say why I invalidated a report · Value 2 · Confidence 50% · Complexity 1 · Score 1.00
-10. Epic 32 — Get status from every unit my command needs · Value 5 · Confidence 50% · Complexity 3 · Score 0.83
+2. Epic 23 — Report a new reportable without waiting for a release · Value 4 · Confidence 50% · Complexity 1 · Score 2.00
+3. Epic 26 — Get the problems I report fixed after handoff · Value 5 · Confidence 80% · Complexity 3 · Score 1.33
+4. Epic 32 — Get status from every unit my command needs · Value 5 · Confidence 50% · Complexity 2 · Score 1.25
+5. Epic 14 — Get my report published even when publishing fails · Value 5 · Confidence 80% · Complexity 4 · Score 1.00
+6. Epic 36 — Read why a unit is down, from the source · Value 4 · Confidence 50% · Complexity 2 · Score 1.00
+7. Epic 24 — Tell the team that runs the product when something is wrong · Value 2 · Confidence 50% · Complexity 1 · Score 1.00
+8. Epic 27 — See the drafts I left waiting · Value 2 · Confidence 50% · Complexity 1 · Score 1.00
+9. Epic 29 — Warn me before I classify a report lower than its reportable · Value 2 · Confidence 50% · Complexity 1 · Score 1.00
+10. Epic 21 — Say why I invalidated a report · Value 2 · Confidence 50% · Complexity 1 · Score 1.00
 11. Epic 35 — Keep reporting when a behind-the-scenes change goes wrong · Value 2 · Confidence 80% · Complexity 3 · Score 0.53
 12. Epic 18 — Show me how to fix a wrong status change on a draft · Value 1 · Confidence 50% · Complexity 1 · Score 0.50
 13. Epic 20 — Get a draft from a system's own status · Value 4 · Confidence 50% · Complexity 5 · Score 0.40
-14. Epic 13 — Know my report was published · Value 2 · Confidence 50% · Complexity 3 · Score 0.33
-15. Epic 19 — Link a status change to the change that caused it · Value 2 · Confidence 50% · Complexity 3 · Score 0.33
-16. Epic 37 — See which part of a system is broken · Value 2 · Confidence 50% · Complexity 3 · Score 0.33
-17. Epic 17 — See how long a draft has been waiting · Value 1 · Confidence 50% · Complexity 2 · Score 0.25
+14. Epic 38 — Add my unit's reportables without the product team · Value 3 · Confidence 50% · Complexity 4 · Score 0.38
+15. Epic 13 — Know my report was published · Value 2 · Confidence 50% · Complexity 3 · Score 0.33
+16. Epic 19 — Link a status change to the change that caused it · Value 2 · Confidence 50% · Complexity 3 · Score 0.33
+17. Epic 37 — See which part of a system is broken · Value 2 · Confidence 50% · Complexity 3 · Score 0.33
+18. Epic 17 — See how long a draft has been waiting · Value 1 · Confidence 50% · Complexity 2 · Score 0.25
 
 ---
 
@@ -49,12 +50,31 @@ Value 3 · Confidence 100% · Complexity 1 · Score 3.00
 
 **How sure we are (Confidence 100%).** The order names the unit, and the product owner has confirmed it covers every status change the unit has recorded. We have released other units to allies the same way before, and we know the platform's markings hide and show data as they should.
 
-**How hard it is (Complexity 1 of 5).** A change to the classification settings of one unit and the test squad, which we can make now. No new feature. After handoff, an order like this would be carried out through the form described under Epic 23, *Report a new reportable without waiting for a release*.
+**How hard it is (Complexity 1 of 5).** A change to the classification settings of one unit and the test squad, which we can make now. No new feature. Once the lists of what each unit reports are data, under Epic 23, *Report a new reportable without waiting for a release*, an order like this is a data change, made by whoever maintains the product with the platform's own tools, or through the form described under Epic 38, *Add my unit's reportables without the product team*, by someone the product owner names.
 
 **What we are assuming.** That reporters at the released unit will now mark their reports REL TO FVEY as well. If they keep marking them NOFORN, allies will see each status change but not the reason behind it, so we will count how many reports still carry NOFORN after the change. We are also assuming allies will recognise the test squad as not a real unit, which we will ask them.
 
 **Next step.** Make the change. It is at the top of our backlog.
 
+---
+
+## Epic 23 — Report a new reportable without waiting for a release
+
+Value 4 · Confidence 50% · Complexity 1 · Score 2.00
+
+**The problem.** What a unit reports changes over time. It takes on a new system, retires one, or moves under a new command, and each command has its own set of status levels. The product owner gets such a request less than once a quarter, usually as a batch, and each has taken the product team a few days, because the list of what each unit reports lives partly in the product's code, so every change needs an engineer and a release. Until it is made, the reporter reports the new system the old way and it is missing from the data commands read. Whoever maintains the product, a change that needs code waits longest, and if the product were handed to a team that doesn't write code, it could wait until an engineer is found.
+
+**What we would do.** Keep each unit, what it reports, the status levels each item allows and its classification as data in Warp Core, not in code, so the product team changes them with the platform's own data tools. No code change, no release. A retired item is no longer offered to reporters, but its history stays. The real status levels are classified and are entered only in the live Secret system. A form that lets people outside the product team make the same changes is a separate piece of work, Epic 38, *Add my unit's reportables without the product team*.
+
+**Why it matters (Value 4 of 5).** Changes are rare, so the reach is small, but every gap keeps something out of the data, and today every change needs a release. Whole units are joining too: the electronic warfare units CFC is presenting to component commands are being added now, each with its own list. Keeping the lists as data is needed whoever maintains the product, Rise8 included, and it is how we would add a new unit under Epic 32, *Get status from every unit my command needs*.
+
+**How sure we are (Confidence 50%).** The product owner has confirmed how often these changes come. We have not confirmed which of them must reach the product quickly, or what a missing item costs the unit and its commands in the meantime, and nobody has yet made every kind of change with the platform's data tools alone.
+
+**How hard it is (Complexity 1 of 5).** Moving the lists out of code into data that the rest of the product reads, with no new screen. Adding a restricted item needs someone cleared for it.
+
+**What we are assuming.** That every change to the lists, including re-marking an item's classification, can be made with the platform's own data tools and no code. We will check by making one change of each kind on our test squad, and if one still needs code, we move that into data too. And that a team taking over, if there is one, can use those tools, which we will check with them before any handoff.
+
+**Next step.** Ask the product owner, and the reporters and watch officers of the units whose lists changed most recently, what a missing item cost them, which gives us the measure to compare against once the lists are data. Whatever the answer, moving the lists out of code is worth doing, so the question no longer holds the work up.
 ---
 
 ## Epic 26 — Get the problems I report fixed after handoff
@@ -67,7 +87,7 @@ Value 5 · Confidence 80% · Complexity 3 · Score 1.33
 
 **Why it matters (Value 5 of 5).** This is what makes the product self-sustaining. It covers every reporter, every problem, for as long as the product runs after handoff. Without it, the way reporters report problems from inside the product, Epic 24, *Tell the team that runs the product when something is wrong*, leads nowhere.
 
-**How sure we are (Confidence 80%).** Leadership is exploring the handoff, and the problem has already happened once. In summer 2026 an update to the sign-in and permissions service stopped several units reporting for a day or two, until Rise8 recreated the groups and permissions the new version expected. A team without engineers could not have done that. What we are less sure of is whether the new team can learn to fix everything else without Rise8, which only the handover period will show.
+**How sure we are (Confidence 80%).** Leadership is exploring the handoff, and the problem has already happened once. In summer 2026 an update to the sign-in and permissions service stopped several units reporting for a day or two, until Rise8 recreated the groups and permissions the new version expected. A team without engineers could not have done that. What we are less sure of is whether the new team can learn to fix everything else without Rise8, which only the handover period will show. The map and the guide pay off whoever maintains the product, Rise8 included after months away, so our confidence holds though the handoff isn't decided.
 
 **How hard it is (Complexity 3 of 5).** No new feature code. But the triage guide can only be written from real problems as reporters send them, access and escalation need agreement from several owners outside the team, and we don't know how long the handover period needs to be.
 
@@ -75,6 +95,23 @@ Value 5 · Confidence 80% · Complexity 3 · Score 1.33
 
 **Next step.** Rise8 writes the map first, then the triage guide from the problems reported so far, then starts the handover period. Alongside, we need the product owner's decision on who owns the parts built with code, and the name of the team taking over.
 
+---
+
+## Epic 32 — Get status from every unit my command needs
+
+Value 5 · Confidence 50% · Complexity 2 · Score 1.25
+
+**The problem.** Only the units that use the product publish their status. For every other unit a command depends on, its watch officers still get status by phone, chat or email, and each of those units is asked by every command that needs it. Today the product team adds each new unit by hand, which doesn't grow with the number of units and won't outlast Rise8.
+
+**What we would do.** Let the product team add a unit with what it reports and the command that has tactical control of it, as data, with the platform's own tools and no release, or someone the product owner names add it through the form described under Epic 38, *Add my unit's reportables without the product team*. The unit's reporters get permission through the sign-in and permissions service, as every reporter does. A unit that stops reporting is retired and keeps its history.
+
+**Why it matters (Value 5 of 5).** Every command, for every unit it needs that doesn't publish yet, and each of those units, which then reports once instead of to everyone who asks. This is how the data grows into the enterprise's source of unit status, and keeps growing without Rise8.
+
+**How sure we are (Confidence 50%).** It is our belief that commands need status from units that don't publish yet. Most commands are still to meet.
+
+**How hard it is (Complexity 2 of 5).** Once the lists are data under Epic 23, *Report a new reportable without waiting for a release*, adding a unit is a data change, plus recording its command and setting up its reporters' permissions. We don't know whether someone outside Rise8 can onboard a unit without help, and if the product owner names someone outside the product team, it needs the form from Epic 38.
+
+**Next step.** Ask the commands beyond CSpOC and NSDC which units they need status from that don't publish yet, as we meet them. If none, we drop the epic.
 ---
 
 ## Epic 14 — Get my report published even when publishing fails
@@ -92,24 +129,6 @@ Value 5 · Confidence 80% · Complexity 4 · Score 1.00
 **How hard it is (Complexity 4 of 5).** The team expects catching and retrying to be straightforward, which keeps this from a 5. Even so, it needs notifications a non-engineer can act on, one message per fault, and each report published exactly once and in order, on a platform whose failures we haven't watched yet.
 
 **Next step.** We are building the retry now, as a probe: catch the failure where the report is pushed, retry there, and record every attempt. We build it on the NIPR copy of the product first. Doing this shows us how publishing fails more cheaply than asking the platform's owners, and it can be taken out again if the platform gives us no way to catch a failure. The ordering, the grouped notifications and the reporter's view follow once it works.
-
----
-
-## Epic 23 — Report a new reportable without waiting for a release
-
-Value 4 · Confidence 50% · Complexity 2 · Score 1.00
-
-**The problem.** What a unit reports changes over time. It takes on a new system, retires one, or moves under a new command, and each command has its own set of status levels. The product owner gets such a request less than once a quarter, usually as a batch, and each has taken the product team a few days. Until it is made, the reporter reports the new system the old way and it is missing from the data commands read. If the list of what each unit reports lives in the product's code, only an engineer can change it, and after handoff that wait could last until an engineer is found.
-
-**What we would do.** Keep each unit, what it reports, the status levels each item allows and its classification as data in Warp Core, not in code, with a form that the product team, or someone the product owner names, uses to add, change and retire them. No code change, no release. A retired item is no longer offered to reporters, but its history stays. The real status levels are classified and are entered only in the live Secret system.
-
-**Why it matters (Value 4 of 5).** Changes are rare, so the reach is small, but every gap keeps something out of the data, and after handoff it could stay out. Whole units are joining too: the electronic warfare units CFC is presenting to component commands are being added now, each with its own list. The same form is how we would add a new unit under Epic 32, *Get status from every unit my command needs*.
-
-**How sure we are (Confidence 50%).** The product owner has confirmed how often these changes come. We have not confirmed which of them must reach the product quickly, what a missing item costs the unit and its commands in the meantime, or whether the team taking over can use the form.
-
-**How hard it is (Complexity 2 of 5).** Data and a form, which the rest of the product then reads. Adding a restricted item needs someone cleared for it.
-
-**Next step.** Ask the product owner, and the reporters and watch officers of the units whose lists changed most recently, what a missing item cost them. Moving these lists out of code can't easily be undone, so we ask before we build. If nothing must reach the product faster than an engineer could manage, we score this down or drop it.
 
 ---
 
@@ -207,24 +226,6 @@ Value 2 · Confidence 50% · Complexity 1 · Score 1.00
 
 ---
 
-## Epic 32 — Get status from every unit my command needs
-
-Value 5 · Confidence 50% · Complexity 3 · Score 0.83
-
-**The problem.** Only the units that use the product publish their status. For every other unit a command depends on, its watch officers still get status by phone, chat or email, and each of those units is asked by every command that needs it. Today the product team adds each new unit by hand, which doesn't grow with the number of units and won't outlast Rise8.
-
-**What we would do.** Let the product team, or someone the product owner names, add a unit with what it reports and the command that has tactical control of it, through the form described under Epic 23, *Report a new reportable without waiting for a release*, with no release. The unit's reporters get permission through the sign-in and permissions service, as every reporter does. A unit that stops reporting is retired and keeps its history.
-
-**Why it matters (Value 5 of 5).** Every command, for every unit it needs that doesn't publish yet, and each of those units, which then reports once instead of to everyone who asks. This is how the data grows into the enterprise's source of unit status, and keeps growing without Rise8.
-
-**How sure we are (Confidence 50%).** It is our belief that commands need status from units that don't publish yet. Most commands are still to meet.
-
-**How hard it is (Complexity 3 of 5).** It needs the form from Epic 23 first, and we don't know whether someone outside Rise8 can onboard a unit without help.
-
-**Next step.** Ask the commands beyond CSpOC and NSDC which units they need status from that don't publish yet, as we meet them. If none, we drop the epic.
-
----
-
 ## Epic 35 — Keep reporting when a behind-the-scenes change goes wrong
 
 Value 2 · Confidence 80% · Complexity 3 · Score 0.53
@@ -279,6 +280,25 @@ Value 4 · Confidence 50% · Complexity 5 · Score 0.40
 
 **Next step.** Find out why reports are late before building anything. We will pull the recording delay of every report from the product's data and ask reporters at the slowest units what happens between the incident and recording it. If the cause is something this epic doesn't fix, we rescore or rewrite it. Then find which systems report their own status.
 
+---
+
+## Epic 38 — Add my unit's reportables without the product team
+
+Value 3 · Confidence 50% · Complexity 4 · Score 0.38
+
+**The problem.** Once the lists of what each unit reports are data, under Epic 23, *Report a new reportable without waiting for a release*, the product team can change them with the platform's own data tools. People outside the product team can't be given those tools: they assume someone who knows the product's data, they would let a mistake through, such as an item with the wrong classification, which could show it to someone not cleared for it, and they would open all of the product's data to anyone who makes one change. So every change still waits on the product team, and the data grows only as fast as it does.
+
+**What we would do.** A form in the product through which a person the product owner names, at a command or a unit, adds an item to a unit's list with its kind, status levels and classification, changes the levels an item allows, or retires one, with no code change or release. The form refuses an item with anything missing, offers only the classifications the person is cleared for, lets each named person change only their own units, and records who made each change and when.
+
+**Why it matters (Value 3 of 5).** It takes the product team out of the gate on what units report, so the data can grow without it, which is the part of the vision that says the product sustains itself. But the changes are rare, and it helps only if someone outside the product team is named to make them, which is leadership's choice between the options for who maintains the product.
+
+**How sure we are (Confidence 50%).** It is only our belief that anyone outside the product team would keep the lists up to date. The people we meet at commands build views, they don't maintain inputs. And our engineers judge that a form safe enough for them could be very hard to build.
+
+**How hard it is (Complexity 4 of 5).** A form with guards on every field, limited to named people and their units, that must apply the platform's classification markings correctly. Our engineers expect that to be very hard with the platform's low-code tools, and it rests on a decision leadership hasn't made yet. It also waits for Epic 23's data.
+
+**What we are assuming.** That a form safe enough for people outside the product team can be built with the platform's low-code tools. If it can't, it would need code, and then an owner for that code after any handoff, and we would rescore this. We will know once we start building it.
+
+**Next step.** Ask the product owner, as part of deciding who maintains the product, whether anyone outside the product team will keep the lists up to date. If nobody will, we drop this epic.
 ---
 
 ## Epic 13 — Know my report was published
@@ -350,3 +370,4 @@ Value 1 · Confidence 50% · Complexity 2 · Score 0.25
 **How hard it is (Complexity 2 of 5).** One elapsed time per draft, but keeping it ticking without a page reload may need a custom component beyond the low-code tools.
 
 **Next step.** The same question we are asking reporters for Epic 20, *Get a draft from a system's own status*, why reports are late, settles this one. If the call comes before the draft, we drop it.
+

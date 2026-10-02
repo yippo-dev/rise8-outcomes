@@ -11,52 +11,52 @@ Leadership is exploring handing the product to another team, which would change 
 **1. Epic 33 — See the status of units released to allies** · Score 3.00
 - **Value 3.** The vision's *publish once, reach everyone* and *mission relevant*. Allied stakeholders read the published dataset, but of the two units whose reportables carry the NOFORN caveat they see only the text of the reports each reporter released, without the reportable, its status level or the time of incident. An order now releases one of them to allies, every status change included, so allies see each reportable's current status at once. It reaches only that one unit, because the other stays with the NOFORN caveat, and its reports keep the classification each reporter gave them. Addresses [A44](assumptions.md#who-may-change-and-see-a-units-data), *reporters drop the NOFORN caveat on the released units' reports*, and [A49](assumptions.md#who-may-change-and-see-a-units-data), *allied stakeholders tell the test squad from a real unit*.
 - **Confidence 100%.** Allied stakeholders could not see the two units' reportables or status changes, the order names only one of them, the product owner says it covers every status change the unit has recorded, Warp Core markings are known to hide and show them, and the product team has already released other units the same way, with the REL TO FVEY caveat, because they cannot be released with no caveat.
-- **Complexity 1.** A change to the classification of one unit's and the test squad's reportables, which Rise8 can make now, with no new feature. After handoff, a later order needs the form from [Epic 23](#epic-23--report-a-new-reportable-without-waiting-for-a-release), *Report a new reportable without waiting for a release*.
+- **Complexity 1.** A change to the classification of one unit's and the test squad's reportables, which Rise8 can make now, with no new feature. Once [Epic 23](#epic-23--report-a-new-reportable-without-waiting-for-a-release), *Report a new reportable without waiting for a release*, is delivered, a later order is a data change, made with Warp Core's own tools by the product team, or through the form from [Epic 38](#epic-38--add-my-units-reportables-without-the-product-team), *Add my unit's reportables without the product team*, by someone the product owner names.
 
-**2. Epic 26 — Get the problems I report fixed after handoff** · Score 1.33
+**2. Epic 23 — Report a new reportable without waiting for a release** · Score 2.00
+- **Value 4.** The vision's *self-sustaining* and *mission relevant*. A unit's reportables change less than once a quarter, usually as a batch when it moves to a new command's tactical control, so its reach is small, but each change the product lacks keeps a reportable out of the published dataset, and today each needs an engineer and a release, because what a unit reports is partly in code. Whole units join too: electronic warfare units that CFC is presenting to component commands are joining the product now, each needing its reportables added. Keeping them as data is needed whoever maintains the product, Rise8 included (see [the options brief](reports/2026-10-05-maintainer-options-brief.md)), and it is how [Epic 32](#epic-32--get-status-from-every-unit-my-command-needs), *Get status from every unit my command needs*, adds a unit. Addresses [A29](assumptions.md#keeping-the-product-working), *the team taking over uses only low-code tools*, and [A63](assumptions.md#keeping-the-product-working), *every data change can be made with the platform's own tools*.
+- **Confidence 50%.** The product owner has confirmed how often reportables change, but not which changes must reach the product or what a missing one costs (see [Item 62](backlog.md#item-62--what-does-a-reportable-missing-from-the-product-cost), *What does a reportable missing from the product cost?*), and nobody has yet made every kind of change with Warp Core's data tools alone (see A63).
+- **Complexity 1.** Units and reportables moved from code into data that Epics 9 and 10, *Show each reportable only to people cleared for it* and *Record a status change*, then read, edited with Warp Core's own data tools, with no new screen. The form for people outside the product team, which could be very hard, is [Epic 38](#epic-38--add-my-units-reportables-without-the-product-team), *Add my unit's reportables without the product team*. Restricted reportables need someone cleared for them (see [A30](assumptions.md#keeping-the-product-working), *the team taking over is cleared for every reportable*).
+
+**3. Epic 26 — Get the problems I report fixed after handoff** · Score 1.33
 - **Value 5.** The vision's *self-sustaining*. Every reporter, on every problem, for as long as the product runs after handoff. Without it, [Epic 24](#epic-24--tell-the-team-that-runs-the-product-when-something-is-wrong), *Tell the team that runs the product when something is wrong*, reports problems nobody can fix. Addresses [A35](assumptions.md#keeping-the-product-working), *the product team can learn to fix problems without Rise8*, [A36](assumptions.md#keeping-the-product-working), *every part built with code has an owner after handoff*, [A29](assumptions.md#keeping-the-product-working), *the team taking over uses only low-code tools*, and [A33](assumptions.md#reporting-a-status-change), *a failed publish can be fixed without code*.
-- **Confidence 80%.** Leadership is exploring the handoff, and a problem of this kind has already happened: in summer 2026 an update to the shared identity service stopped several units reporting for a day or two, until Rise8 created the groups and permissions it expected, which a team that doesn't write code could not have done (see A36). Whether the product team can learn to fix the rest without Rise8 is still only our belief (see A35).
+- **Confidence 80%.** Leadership is exploring the handoff, and a problem of this kind has already happened: in summer 2026 an update to the shared identity service stopped several units reporting for a day or two, until Rise8 created the groups and permissions it expected, which a team that doesn't write code could not have done (see A36). Whether the product team can learn to fix the rest without Rise8 is still only our belief (see A35). The map and the triage guide pay off whoever maintains the product, Rise8 after months away included (see [the options brief](reports/2026-10-05-maintainer-options-brief.md)), so the number holds though the handoff isn't decided.
 - **Complexity 3.** No feature code, but the triage guide needs real problems from Epic 24, access and escalation need agreement from several owners, and the handover period's length rests on A35.
 
-**3. Epic 14 — Get my report published even when publishing fails** · Score 1.00
+**4. Epic 32 — Get status from every unit my command needs** · Score 1.25
+- **Value 5.** The vision's *mission relevant* and *self-sustaining*. Every command, for every unit it needs that doesn't publish yet, and each of those units, which then reports once instead of to every command that asks. Addresses [A42](assumptions.md#keeping-the-product-working), *units can be onboarded without Rise8*.
+- **Confidence 50%.** Only our belief until [Item 56](backlog.md#item-56--do-commands-need-status-from-units-that-dont-publish-yet), *Do commands need status from units that don't publish yet?*, meets the commands.
+- **Complexity 2.** Adding a unit is a data change once [Epic 23](#epic-23--report-a-new-reportable-without-waiting-for-a-release), *Report a new reportable without waiting for a release*, is delivered, plus the command with tactical control and its reporters' permissions, so it waits on that epic. Whether someone outside Rise8 can do it rests on A42, and on the form from [Epic 38](#epic-38--add-my-units-reportables-without-the-product-team), *Add my unit's reportables without the product team*, if the product owner names someone outside the product team.
+
+**5. Epic 14 — Get my report published even when publishing fails** · Score 1.00
 - **Value 5.** The vision's *publish once, reach everyone* and *up to date*. Every report to every subscriber: a failed report means no subscriber sees the change. Every report is pushed from the private dataset to the published one on SECRET, so it matters even though no command relies on the published reports on TOP SECRET today. The activity dashboard now shows a stop in publishing to a whole network (see [Epic 31](spec.md#epic-31--keep-reports-reaching-my-commands-network), *Keep reports reaching my command's network*, in spec.md), but not one failed report, and nothing retries it. Addresses [A14](assumptions.md#reporting-a-status-change), *a failed publish can be detected and retried*, and [A33](assumptions.md#reporting-a-status-change), *a failed publish can be fixed without code*.
 - **Confidence 80%.** Publishing has failed, since data stopped reaching Warp Core Top Secret, and the product team judges it can catch a failed publish in the product and retry it, but nobody has seen how publishing fails in Warp Core Secret (see A14, which [Item 78](backlog.md#item-78--get-my-report-published-after-publishing-fails), *Get my report published after publishing fails*, a probe, answers by recording every attempt), or whether the product team can fix a fault without code (see A33).
 - **Complexity 4.** The product team expects catching and retrying a failed publish to be simple, which lowers it from 5, but it still needs notifications with steps a non-engineer can follow, one notification per fault, and exactly-once publishing in submission order, on a platform whose failure behaviour we haven't seen.
 
-**4. Epic 23 — Report a new reportable without waiting for a release** · Score 1.00
-- **Value 4.** The vision's *self-sustaining* and *mission relevant*. A unit's reportables change less than once a quarter, usually as a batch when it moves to a new command's tactical control, so its reach is small, but each change the product lacks keeps a reportable out of the published dataset, and after handoff it could stay out until an engineer is found. Whole units join too: electronic warfare units that CFC is presenting to component commands are joining the product now, each needing its reportables added. Its form is also how [Epic 32](#epic-32--get-status-from-every-unit-my-command-needs), *Get status from every unit my command needs*, adds a unit. Addresses [A29](assumptions.md#keeping-the-product-working), *the team taking over uses only low-code tools*, and [A30](assumptions.md#keeping-the-product-working), *the team taking over is cleared for every reportable*.
-- **Confidence 50%.** The product owner has confirmed how often reportables change, but not which changes must reach the product or what a missing one costs (see [Item 62](backlog.md#item-62--what-does-a-reportable-missing-from-the-product-cost), *What does a reportable missing from the product cost?*), or whether the product team taking over can edit them (see A29).
-- **Complexity 2.** Units and reportables kept as data with a form to edit them, which Epics 9 and 10, *Show each reportable only to people cleared for it* and *Record a status change*, then read. Restricted reportables need someone cleared for them (see A30).
-
-**5. Epic 36 — Read why a unit is down, from the source** · Score 1.00
+**6. Epic 36 — Read why a unit is down, from the source** · Score 1.00
 - **Value 4.** The vision's *publish once, reach everyone* and *mission relevant*. Every subscriber that builds on Maven, where the published dataset already reaches and where CSpOC and the combatant commands build their products, including each component command as CFC presents units to it. A component command told us on 30 September 2026 that its products show only that a unit's system is down, and that it learns why second-hand. In a follow-up, its staff said they pull status from many places, including chat, three times a week to brief their commander, and a new operations cell with a small staff said it updates its status page on Maven by hand from each status email, which it can't keep up as its units grow. The published reports already hold why, the mission impact, the actions taken and the ETRO, so if they reach Maven, only the component command's own view is missing. Addresses [A58](assumptions.md#reading-a-units-status), *presented units report once their component command can read them*, [A59](assumptions.md#reading-a-units-status), *a component command builds its own view of the reports*, and [A60](assumptions.md#reading-a-units-status), *readers know what each status level means*.
 - **Confidence 50%.** Two staffs at one component command confirmed the problem, but whether the published reports reach Maven, or only each reportable's current status, is unknown until [Item 83](backlog.md#item-83--do-the-published-reports-reach-maven), *Do the published reports reach Maven?*, which deletes the epic if they already do.
 - **Complexity 2.** S9LA says the way the product publishes makes sending its data to another instance of Palantir's platform simple, and it adds no field, but each report must keep its classification on Maven (see [Epic 9](spec.md#epic-9--show-each-reportable-only-to-people-cleared-for-it), *Show each reportable only to people cleared for it*, in spec.md), which the product team hasn't checked there.
 
-**6. Epic 24 — Tell the team that runs the product when something is wrong** · Score 1.00
+**7. Epic 24 — Tell the team that runs the product when something is wrong** · Score 1.00
 - **Value 2.** The vision's *self-sustaining*, a little. The feedback tool already lets reporters reach the product team, and they used it when submitting broke. What is left, recording the unit and page and showing the reporter what became of each problem, saves the product team a question and the reporter a follow-up. It is also how faults in recording a status change reach the product team, since recording is not monitored (see [Epic 30](spec.md#epic-30--get-a-failed-submission-fixed-without-reporting-it), *Get a failed submission fixed without reporting it*, in spec.md). Addresses [A32](assumptions.md#keeping-the-product-working), *reporters know how to reach the product team*, [A39](assumptions.md#keeping-the-product-working), *the product team sees in-app notifications in time*, [A40](assumptions.md#keeping-the-product-working), *the product team needs the unit and page of each problem*, [A41](assumptions.md#keeping-the-product-working), *reporters need to see what became of a problem*, and [A54](assumptions.md#keeping-the-product-working), *every reporter can send a problem*.
 - **Confidence 50%.** Whether the parts left are needed is only our belief (see A40 and A41), What's new already lists what was fixed, and the problem after handoff is unconfirmed. Each part left ships as a probe that learns as it goes: [Item 72](backlog.md#item-72--send-a-problem-whatever-groups-i-hold), *Send a problem whatever groups I hold*, fixes the feedback tool's refusal of at least one signed-in user, [Item 51](backlog.md#item-51--report-a-problem-with-the-unit-and-page-its-about), *Report a problem with the unit and page it's about*, records them and counts how often the product team uses them, and [Item 52](backlog.md#item-52--see-what-became-of-each-problem-i-reported), *See what became of each problem I reported*, ships the reporter's list and counts how often reporters open it.
 - **Complexity 1.** The form is built, and what is left is within Warp Core's low-code tools, unless the refusal Item 72 fixes needs more.
 
-**7. Epic 27 — See the drafts I left waiting** · Score 1.00
+**8. Epic 27 — See the drafts I left waiting** · Score 1.00
 - **Value 2.** The vision's *up to date*, for the drafts that wait only. In the product's data from March to July 2026, the typical draft was submitted within about 2 minutes of its status change, and nearly all the wait came before the change was recorded, which this epic doesn't touch (see [A50](assumptions.md#reporting-a-status-change), *the call comes first*, tested for [Epic 20](#epic-20--get-a-draft-from-a-systems-own-status), *Get a draft from a system's own status*). The drafts that wait hours or days may still be reports a command needed sooner (see [A53](assumptions.md#reporting-a-status-change), *the late reports are the ones commands need*), and each leaves stakeholders an old status and a reason to ask the unit for their own copy (see [A37](assumptions.md#reporting-a-status-change), *stakeholders stop asking for their own copy*). Addresses A53.
 - **Confidence 50%.** The product owner confirms old drafts sink under newer ones in a list that can be collapsed, and the product's data shows most drafts don't wait. How many do, and whether they wait because they are buried, is only our belief until [Item 63](backlog.md#item-63--see-my-stale-drafts-above-the-list), *See my stale drafts above the list*, a probe, shows them to reporters and counts what happens. Whether commands needed them sooner is 27.V3, once the probe has its list of late reports.
 - **Complexity 1.** An oldest-first view of stale drafts and a count on the unit page, with no notifications, which Warp Core's low-code tools give without code and which can be taken down again. That makes it a cheap test of the problem.
 
-**8. Epic 29 — Warn me before I classify a report lower than its reportable** · Score 1.00
+**9. Epic 29 — Warn me before I classify a report lower than its reportable** · Score 1.00
 - **Value 2.** The vision's *publish once, reach everyone*, a little. A subscriber allowed to see only a report's classification gets its text but not its status change. Only reports classified lower than their reportable, which we believe are rare mistakes.
 - **Confidence 50%.** Nobody knows why a report would be classified lower on purpose. [Item 64](backlog.md#item-64--be-warned-before-i-classify-a-report-lower-than-its-reportable), *Be warned before I classify a report lower than its reportable*, a probe, ships the warning and counts those reports before and after it.
 - **Complexity 1.** One comparison of two classifications on the draft, and a warning, within Warp Core's low-code tools, which can be taken down again.
 
-**9. Epic 21 — Say why I invalidated a report** · Score 1.00
+**10. Epic 21 — Say why I invalidated a report** · Score 1.00
 - **Value 2.** The vision's *publish once, reach everyone*, a little. Only reporters who invalidate a report, which should be rare, and the calls from subscribers it saves them. Addresses [A25](assumptions.md#reporting-a-status-change), *invalidating needs no reason*, and [A55](assumptions.md#reporting-a-status-change), *a field added on SECRET reaches TOP SECRET*.
 - **Confidence 50%.** Problem unconfirmed. [Epic 11](spec.md#epic-11--invalidate-a-report-whose-status-change-was-wrong) is live, so [Item 26](backlog.md#item-26--do-subscribers-call-about-invalidated-reports), *Do subscribers call about invalidated reports?*, can count now. Whether watch officers can already tell why (see A25) waits until its delivery starts. It can't start with a probe, because the reason is a new field in the published dataset, which subscribers may build on.
 - **Complexity 1.** One required field on the invalid version that Epic 11, *Invalidate a report whose status change was wrong*, already saves and publishes.
-
-**10. Epic 32 — Get status from every unit my command needs** · Score 0.83
-- **Value 5.** The vision's *mission relevant* and *self-sustaining*. Every command, for every unit it needs that doesn't publish yet, and each of those units, which then reports once instead of to every command that asks. Addresses [A42](assumptions.md#keeping-the-product-working), *units can be onboarded without Rise8*.
-- **Confidence 50%.** Only our belief until [Item 56](backlog.md#item-56--do-commands-need-status-from-units-that-dont-publish-yet), *Do commands need status from units that don't publish yet?*, meets the commands.
-- **Complexity 3.** Adding a unit uses the form from [Epic 23](#epic-23--report-a-new-reportable-without-waiting-for-a-release), *Report a new reportable without waiting for a release*, so it waits on that epic, and whether someone outside Rise8 can do it rests on A42.
 
 **11. Epic 35 — Keep reporting when a behind-the-scenes change goes wrong** · Score 0.53
 - **Value 2.** The vision's *self-sustaining*, a little. In 2026 one release of the product broke reporting: notifications to watch officers stopped the reporters in the group they were released to for 7 days, mostly because nobody knew, which the failure notifications and end-to-end tests now catch (see [Epic 30](spec.md#epic-30--get-a-failed-submission-fixed-without-reporting-it), *Get a failed submission fixed without reporting it*, and [Epic 34](spec.md#epic-34--get-changes-to-the-product-without-waiting-on-manual-testing), *Get changes to the product without waiting on manual testing*, in spec.md). A flag would have saved only the time from finding the fault to undoing it. Most planned changes are ones reporters see, which the product team can already switch, or new fields and shared data, which a flag can't hold back, and the two behind the scenes, retrying a failed publish (see [Epic 14](#epic-14--get-my-report-published-even-when-publishing-fails), *Get my report published even when publishing fails*) and drafts from a system's own status (see [Epic 20](#epic-20--get-a-draft-from-a-systems-own-status), *Get a draft from a system's own status*), run with no user to check (see [Item 76](archive/done-items.md#done), *How often would a feature flag have kept a bad change from every reporter?*). Addresses [A56](assumptions.md#keeping-the-product-working), *a feature flag contains a bad change to its group*, and [A57](assumptions.md#keeping-the-product-working), *feature flags cost little to keep*.
@@ -73,22 +73,27 @@ Leadership is exploring handing the product to another team, which would change 
 - **Confidence 50%.** We don't know whether any system reports its own status (see A12), where that data is kept or who owns it, what it holds (see A47), or whether it can be connected without code (see A34), so we don't yet know where to start.
 - **Complexity 5.** An integration for each system, on data and interfaces we haven't seen and whose owners we don't know, that the product team must keep working after handoff. We can't size it until we know where to start.
 
-**14. Epic 13 — Know my report was published** · Score 0.33
+**14. Epic 38 — Add my unit's reportables without the product team** · Score 0.38
+- **Value 3.** The vision's *self-sustaining*. It takes the product team out of the gate on what units report, so the published dataset can grow without it, but the changes are rare, and it helps only if the product owner names people outside the product team to make them, which is leadership's choice between the options in [the options brief](reports/2026-10-05-maintainer-options-brief.md). Addresses [A62](assumptions.md#keeping-the-product-working), *a safe form can be built with low-code tools*.
+- **Confidence 50%.** Only our belief that anyone outside the product team would keep the data (see [Item 86](backlog.md#item-86--who-should-keep-units-and-their-reportables-up-to-date), *Who should keep units and their reportables up to date?*), and the product team's judgement that a form safe enough for them could be very hard (see A62).
+- **Complexity 4.** A form with guards on kind, status levels and classification, limited to named people and their units, that must apply Warp Core markings correctly, which the product team expects to be very hard with low-code tools, and whose need rests on a decision leadership hasn't made. It waits on [Epic 23](#epic-23--report-a-new-reportable-without-waiting-for-a-release), *Report a new reportable without waiting for a release*, for the data it writes.
+
+**15. Epic 13 — Know my report was published** · Score 0.33
 - **Value 2.** The vision's *publish once, reach everyone*, a little. Every reporter after every submission, but before it went live few reporters called to check a report or submitted one twice, so it saves few calls or duplicate reports, and what it gives reporters is being sure, from the product, that subscribers see their report. It addresses no open assumption.
 - **Confidence 50%.** Only our belief that reporters take publishing on trust and want to be sure, so [Item 74](backlog.md#item-74--see-that-my-report-was-published), *See that my report was published*, a probe, ships the publishing state and asks reporters how sure they are before and after it.
 - **Complexity 3.** Reading each report's publishing state back from the published dataset is simple, adds no field to it, and can be taken down again, but the product team judges reading back the time it was published much harder, so that is [Item 82](backlog.md#item-82--see-the-time-my-report-was-published), *See the time my report was published*, built only once the probe confirms the problem. Showing a failed report being retried is left to [Epic 14](#epic-14--get-my-report-published-even-when-publishing-fails), *Get my report published even when publishing fails*, so this epic doesn't wait on [A14](assumptions.md#reporting-a-status-change), *a failed publish can be detected and retried*.
 
-**15. Epic 19 — Link a status change to the change that caused it** · Score 0.33
+**16. Epic 19 — Link a status change to the change that caused it** · Score 0.33
 - **Value 2.** The vision's *mission relevant*, a little. Only a subscriber who needs to see which reports share an incident, perhaps for later analyses. Subscribers haven't asked for it, and watch officers need each reportable's latest status, not the incident. Addresses [A24](assumptions.md#reporting-a-status-change), *a unit may have any number of reportables*, and [A55](assumptions.md#reporting-a-status-change), *a field added on SECRET reaches TOP SECRET*.
 - **Confidence 50%.** We don't know who would use the link, or why (see [Item 17](backlog.md#item-17--does-any-subscriber-need-to-see-which-reports-share-an-incident), *Does any subscriber need to see which reports share an incident?*), or whether SYSCAP reportables belong to OPSCAP ones (see A24).
 - **Complexity 3.** A link between status changes, published with each report, on a model of reportables that changes if A24 is false.
 
-**16. Epic 37 — See which part of a system is broken** · Score 0.33
+**17. Epic 37 — See which part of a system is broken** · Score 0.33
 - **Value 2.** The vision's *mission relevant*, a little. Only reports of SYSCAP reportables, and one component command has asked for it. The status reason may already name the part. Addresses [A55](assumptions.md#reporting-a-status-change), *a field added on SECRET reaches TOP SECRET*.
 - **Confidence 50%.** One reader's request, and we don't know whether status reasons already name the part, or whether other readers need it as its own value (see [Item 84](backlog.md#item-84--do-the-published-reports-say-what-is-broken-and-when-it-will-be-back), *Do the published reports say what is broken and when it will be back?*).
 - **Complexity 3.** A list of parts for each SYSCAP reportable, kept only in Secret production because it may be sensitive, an optional report field chosen from it, and a new field in the published dataset, which subscribers may build on and which must reach TOP SECRET (see A55).
 
-**17. Epic 17 — See how long a draft has been waiting** · Score 0.25
+**18. Epic 17 — See how long a draft has been waiting** · Score 0.25
 - **Value 1.** None of the vision directly. It helps the reporter time the call to the command with tactical control, which goes by phone, not through the published dataset, so the dataset gets neither more up to date nor further-reaching. And if reporters record a status change only after that call, as we believe (see [A50](assumptions.md#reporting-a-status-change), *the call comes first*), no draft exists while they time it, so it helps nobody. Addresses A50.
 - **Confidence 50%.** Problem unconfirmed. The reporting instruction sets a waiting period for some reportables, but reports are submitted long after it ends, so showing the time left in it would help nobody.
 - **Complexity 2.** One elapsed time per draft from the product's clock, but keeping it up to date without a reload may need a custom widget beyond the low-code tools.
@@ -177,6 +182,85 @@ Tested by discovery items: none. [Item 57](archive/done-items.md#done), *Does th
 
 ---
 
+## Epic 23 — Report a new reportable without waiting for a release
+
+**As a** unit reporter, **I want** a reportable my unit gains, or a change to the status levels a reportable allows, to be in the product as soon as it is real, **so that** I report it through the product instead of by phone or email.
+
+**Problem**
+A unit's reportables change over time: it takes on a new system, retires one, or the command with tactical control of the unit changes the status levels a reportable allows. The product owner receives such a request less than once a quarter, usually as a batch when a unit moves to a new command's tactical control, because each command has its own levels. Each change has taken the product team a few days to reach the product, because what a unit reports is set partly in the product's code, so every change needs an engineer and a release. Until it is made, the reporter cannot report the new reportable through the product and reports it the old way, and subscribers reading the published dataset don't find it there. Whoever maintains the product, a change that needs code waits longest, and if the product is handed to a team that doesn't write code (see [A29](assumptions.md#keeping-the-product-working), *the team taking over uses only low-code tools*), it could wait until an engineer is found. A restricted reportable also needs someone cleared for its classification to add it (see [A30](assumptions.md#keeping-the-product-working), *the team taking over is cleared for every reportable*). The changes are rare, but we haven't confirmed with the product owner or users which of them must reach the product, or what a missing reportable costs in the meantime.
+
+**Output**
+- Units, their reportables, and each reportable's kind (OPSCAP or SYSCAP), status levels and classification are kept as data in Warp Core Secret, not in code. The real status levels are classified and are entered only in Secret production.
+- The product team adds, changes and retires them with Warp Core's own data tools, with no code change or release. Only the product team holds edit rights on the data. A form through which people the product owner names outside the product team make the same changes is [Epic 38](#epic-38--add-my-units-reportables-without-the-product-team), *Add my unit's reportables without the product team*.
+- The data refuses a reportable without a kind, status levels or classification.
+- A retired reportable is no longer offered for new status changes. Its reports stay in the history and the published dataset.
+
+**User outcome**
+The reporter reports a new reportable through the product from the day it is added, instead of reporting it the old way until the product catches up.
+
+**Impact**
+The product keeps matching the units it serves, whoever maintains it, so the published dataset stays the one place subscribers find unit status.
+
+**Validation signal**
+
+**23.V1 · Outcome reached**
+- **Given:** The baseline from [Item 62](backlog.md#item-62--what-does-a-reportable-missing-from-the-product-cost), *What does a reportable missing from the product cost?*, and the reportables added as data
+- **When:** After launch, over the sample period, we ask reporters whether they reported any reportable outside the product because the product did not have it yet
+- **Then:** Fewer were than in the baseline, and none of the changes the product owner says must reach the product
+- **If not:** Ask the product team what slowed the change, and change the epic
+
+**23.V2 · A29, *the team taking over uses only low-code tools***
+- **Given:** The team taking over, once the product owner names it, before handoff
+- **When:** They add a reportable to the test squad with Warp Core's own data tools and their own permissions
+- **Then:** They add it without code or help. Close A29 as confirmed
+- **If not:** Close A29 as disproved, and give them the permissions or tools they lack before handoff (see [Epic 26](#epic-26--get-the-problems-i-report-fixed-after-handoff), *Get the problems I report fixed after handoff*), or the form from Epic 38
+
+**23.V3 · [A63](assumptions.md#keeping-the-product-working), *every data change can be made with the platform's own tools***
+- **Given:** The product team and the test squad, once units and reportables are data
+- **When:** They make one change of each kind on the test squad with Warp Core's own data tools: add a reportable, remove a status level, change a classification, and retire a reportable
+- **Then:** Every change is made without code or a release. Close A63 as confirmed
+- **If not:** Close A63 as disproved, and move whatever still needs code into data under this epic's Output
+
+Tested by a discovery item in [backlog.md](backlog.md): Item 62 (Problem is real). A30, *the team taking over is cleared for every reportable*, is answered for Epic 26, *Get the problems I report fixed after handoff*, by [Item 41](backlog.md#item-41--is-the-team-taking-over-cleared-for-every-reportable), *Is the team taking over cleared for every reportable?*
+
+**Test cases**
+
+**23.1 · Success**
+- **Given:** Unit A gains System 4, which allows FMC and NMC
+- **When:** The product team adds System 4 to Unit A as SYSCAP, with its status levels and classification, in the data, and the reporter then records a status change
+- **Then:** System 4 is offered, with only FMC and NMC, with no release in between
+
+**23.2 · Success**
+- **Given:** System 1 no longer allows PMC
+- **When:** The product team removes PMC from System 1 in the data
+- **Then:** PMC is no longer offered for System 1. Its earlier PMC reports are unchanged
+
+**23.3 · Failure**
+- **Given:** A reportable for Unit A without a kind, status levels or classification (one case each)
+- **When:** The product team saves it in the data
+- **Then:** Saving is refused and the missing value is named. Nothing new is offered to the reporter
+
+**23.4 · Failure**
+- **Given:** A user who is not on the product team
+- **When:** They try to change Unit A's reportables in the data
+- **Then:** The change is refused, and Unit A's page is unchanged
+
+**23.5 · In progress**
+- **Given:** The reporter has a draft for System 1 waiting
+- **When:** The product team adds System 4 to Unit A
+- **Then:** The draft is unchanged, and System 4 is offered for the next status change
+
+**23.6 · Reverted**
+- **Given:** System 4 has published reports
+- **When:** The product team retires it
+- **Then:** System 4 is no longer offered for new status changes. Its reports stay in Unit A's history and in the published dataset
+
+**23.7 · Empty**
+- **Given:** Unit B has no reportables
+- **When:** The product team opens Unit B in the data
+- **Then:** Unit B holds no reportables, and its page lists none
+---
+
 ## Epic 26 — Get the problems I report fixed after handoff
 
 **As a** unit reporter, **I want** the problems I report to be fixed by the team that runs the product after handoff, **so that** I keep reporting status through the product instead of going back to phone and email.
@@ -236,7 +320,7 @@ Tested by discovery items in [backlog.md](backlog.md): [Item 43](backlog.md#item
 **26.1 · Success**
 - **Given:** After handoff, a reporter reports "System 4 is missing"
 - **When:** The product team follows the triage guide from the notification
-- **Then:** They add System 4 in the form from [Epic 23](#epic-23--report-a-new-reportable-without-waiting-for-a-release), *Report a new reportable without waiting for a release*, and mark the problem fixed, without Rise8. The reporter sees it fixed
+- **Then:** They add System 4 as data, with Warp Core's own data tools (see [Epic 23](#epic-23--report-a-new-reportable-without-waiting-for-a-release), *Report a new reportable without waiting for a release*), and mark the problem fixed, without Rise8. The reporter sees it fixed
 
 **26.2 · Failure**
 - **Given:** A reported problem is a permission the shared identity service refuses
@@ -272,6 +356,70 @@ Tested by discovery items in [backlog.md](backlog.md): [Item 43](backlog.md#item
 - **Given:** The product owner has named Team B to take over the product, and Team B is cleared for every classification of Unit A's reportables
 - **When:** Before handoff, each member of Team B opens Unit A's page, and a reporter sends a problem and a submission fails
 - **Then:** Each member can edit the product, sees every reportable of Unit A, and receives the problem notification and the failed-submission notification
+
+---
+
+## Epic 32 — Get status from every unit my command needs
+
+**As a** watch officer, **I want** every unit my command needs status from to publish it to the published dataset, **so that** I read their status in my command's products instead of calling each unit.
+
+**Problem**
+Only the units that use the product publish their status. For every other unit a command depends on, the watch officer still gets status by phone, chat or email, so their command's products show only part of the picture, and each of those units is asked for its status by every command that needs it. Today the product team adds each unit, which doesn't grow with the number of units and doesn't outlast Rise8's part in the product (see [A42](assumptions.md#keeping-the-product-working), *units can be onboarded without Rise8*). We believe commands need status from units that don't publish yet, but haven't confirmed it with them.
+
+**Output**
+- A new unit is added to the product with its reportables as data (see [Epic 23](#epic-23--report-a-new-reportable-without-waiting-for-a-release), *Report a new reportable without waiting for a release*), with no code change or release: by the product team with Warp Core's own data tools, or by someone the product owner names through the form from [Epic 38](#epic-38--add-my-units-reportables-without-the-product-team), *Add my unit's reportables without the product team*, so that adding a unit never waits on an engineer, whoever maintains the product.
+- The same data records the command with tactical control of the new unit, which the activity dashboard needs to roll its activity up to the command (see [Epic 31](spec.md#epic-31--keep-reports-reaching-my-commands-network), *Keep reports reaching my command's network*, in spec.md). It is classified, and is entered only in production.
+- The new unit's reporters get unit permission from the shared identity service, as every reporter does (see [Epic 6](spec.md#epic-6--change-only-the-units-i-have-permission-for), *Change only the units I have permission for*, in spec.md).
+- A unit that stops reporting through the product is retired. It is no longer offered for new status changes, and its reports stay in its history and in the published dataset.
+
+**User outcome**
+The watch officer reads the status of every unit their command needs in their command's products, instead of calling the units that don't publish.
+
+**Impact**
+The published dataset grows with the units commands need, without Rise8, into the enterprise's source of unit status.
+
+**Validation signal**
+
+**32.V1 · Outcome reached**
+- **Given:** The baseline from [Item 56](backlog.md#item-56--do-commands-need-status-from-units-that-dont-publish-yet), *Do commands need status from units that don't publish yet?*
+- **When:** After launch, over the sample period, we check in the published dataset which of the units the commands named publish, and ask the same watch officers how they get those units' status
+- **Then:** Every named unit publishes, and the watch officers get its status from their products instead of calling it
+- **If not:** Ask the watch officers and the units what still stops them, and change the epic
+
+**32.V2 · A42**
+- **Given:** The units added after launch, and the people the product owner named to add them
+- **When:** After each unit is added, we ask whoever added it whether they needed Rise8, and the unit's reporters whether they needed Rise8 to submit their first report
+- **Then:** Neither did. Close A42 as confirmed
+- **If not:** Close A42 as disproved, and add to the epic what they needed from Rise8, such as a guide for a new unit's reporters
+
+Tested by a discovery item in [backlog.md](backlog.md): Item 56 (Problem is real).
+
+**Test cases**
+
+**32.1 · Success**
+- **Given:** Unit C is not in the product. Command 1 has tactical control of it, and it has System 5, which allows FMC and NMC
+- **When:** The product team, or someone the product owner named, adds Unit C with System 5 and Command 1, and a reporter with unit permission for Unit C records and submits a status change of System 5
+- **Then:** The report appears in the published dataset, and each network's activity dashboard shows Unit C's activity under Command 1
+
+**32.2 · Failure**
+- **Given:** A user who is neither on the product team nor named by the product owner
+- **When:** They try to add a unit, in the data or through the form
+- **Then:** No change is offered, and a unit added anyway is refused
+
+**32.3 · In progress**
+- **Given:** Unit C has been added, and a user has no unit permission for it yet
+- **When:** They open Unit C's page
+- **Then:** The page is read-only, and says they have no unit permission and how to request it from the identity service
+
+**32.4 · Empty**
+- **Given:** Unit C has been added with no reportables
+- **When:** A reporter with unit permission for Unit C opens its page
+- **Then:** No reportables are listed, and no status change can be recorded
+
+**32.5 · Reverted**
+- **Given:** Unit C has published reports, and it stops reporting through the product
+- **When:** The product team, or someone the product owner named, retires Unit C
+- **Then:** Unit C is no longer offered for new status changes. Its reports stay in its history and in the published dataset
 
 ---
 
@@ -370,79 +518,6 @@ Tested in [backlog.md](backlog.md) by [Item 78](backlog.md#item-78--get-my-repor
 - **Given:** Publishing Unit A's report kept failing, and the product team has been notified
 - **When:** The fault clears without anyone fixing it
 - **Then:** The product's next retry publishes the report exactly once
-
----
-
-## Epic 23 — Report a new reportable without waiting for a release
-
-**As a** unit reporter, **I want** a reportable my unit gains, or a change to the status levels a reportable allows, to be in the product as soon as it is real, **so that** I report it through the product instead of by phone or email.
-
-**Problem**
-A unit's reportables change over time: it takes on a new system, retires one, or the command with tactical control of the unit changes the status levels a reportable allows. The product owner receives such a request less than once a quarter, usually as a batch when a unit moves to a new command's tactical control, because each command has its own levels, and each change has taken the product team a few days to reach the product. Until someone changes it, the reporter cannot report the new reportable through the product and reports it the old way, and subscribers reading the published dataset don't find it there. If reportables are set in the product's code, only an engineer can change them, and after handoff the product team changes the product without writing code (see [A29](assumptions.md#keeping-the-product-working), *the team taking over uses only low-code tools*), so the wait could last until an engineer is found. A restricted reportable also needs someone cleared for its classification to add it (see [A30](assumptions.md#keeping-the-product-working), *the team taking over is cleared for every reportable*). The changes are rare, but we haven't confirmed with the product owner or users which of them must reach the product, or what a missing reportable costs in the meantime.
-
-**Output**
-- Units, their reportables, and each reportable's kind (OPSCAP or SYSCAP), status levels and classification are kept as data in Warp Core Secret, not in code. The real status levels are classified and are entered only in Secret production.
-- The product team adds, changes and retires them through a form in the product, with no code change or release. Only the product team, or someone else the product owner names, may use the form.
-- A retired reportable is no longer offered for new status changes. Its reports stay in the history and the published dataset.
-
-**User outcome**
-The reporter reports a new reportable through the product from the day it is added, instead of reporting it the old way until the product catches up.
-
-**Impact**
-The product keeps matching the units it serves after handoff, so the published dataset stays the one place subscribers find unit status.
-
-**Validation signal**
-
-**23.V1 · Outcome reached**
-- **Given:** The baseline from [Item 62](backlog.md#item-62--what-does-a-reportable-missing-from-the-product-cost), and the reportables added through the form
-- **When:** After launch, over the sample period, we ask reporters whether they reported any reportable outside the product because the product did not have it yet
-- **Then:** Fewer were than in the baseline, and none of the changes the product owner says must reach the product
-- **If not:** Ask the product team what slowed the change, and change the epic
-
-**23.V2 · A29, *the team taking over uses only low-code tools***
-- **Given:** The team taking over, once the product owner names it, before handoff
-- **When:** They add a reportable to the test squad through the form, with only Warp Core's low-code tools and their own permissions
-- **Then:** They add it without code or help. Close A29 as confirmed
-- **If not:** Close A29 as disproved, and give them the permissions or tools they lack before handoff (see [Epic 26](#epic-26--get-the-problems-i-report-fixed-after-handoff), *Get the problems I report fixed after handoff*)
-
-Tested by a discovery item in [backlog.md](backlog.md): Item 62, *What does a reportable missing from the product cost?* (Problem is real). A30, *the team taking over is cleared for every reportable*, is answered for Epic 26, *Get the problems I report fixed after handoff*, by [Item 41](backlog.md#item-41--is-the-team-taking-over-cleared-for-every-reportable), *Is the team taking over cleared for every reportable?*
-
-**Test cases**
-
-**23.1 · Success**
-- **Given:** Unit A gains System 4, which allows FMC and NMC
-- **When:** The product team adds System 4 to Unit A as SYSCAP, with its status levels and classification, and the reporter then records a status change
-- **Then:** System 4 is offered, with only FMC and NMC
-
-**23.2 · Success**
-- **Given:** System 1 no longer allows PMC
-- **When:** The product team removes PMC from System 1
-- **Then:** PMC is no longer offered for System 1. Its earlier PMC reports are unchanged
-
-**23.3 · Failure**
-- **Given:** The product team adds a reportable without a kind, status levels or classification (one case each)
-- **When:** They save it
-- **Then:** Saving is refused and the missing value is named. Nothing new is offered to the reporter
-
-**23.4 · Failure**
-- **Given:** A user who is neither on the product team nor named by the product owner
-- **When:** They open the form
-- **Then:** No change is offered, and a change sent anyway is refused
-
-**23.5 · In progress**
-- **Given:** The reporter has a draft for System 1 waiting
-- **When:** The product team adds System 4 to Unit A
-- **Then:** The draft is unchanged, and System 4 is offered for the next status change
-
-**23.6 · Reverted**
-- **Given:** System 4 has published reports
-- **When:** The product team retires it
-- **Then:** System 4 is no longer offered for new status changes. Its reports stay in Unit A's history and in the published dataset
-
-**23.7 · Empty**
-- **Given:** Unit B has no reportables
-- **When:** The product team opens Unit B in the form
-- **Then:** The form says Unit B has no reportables, and offers to add one
 
 ---
 
@@ -802,70 +877,6 @@ Tested by a discovery item in [backlog.md](backlog.md): Item 26 (Problem is real
 
 ---
 
-## Epic 32 — Get status from every unit my command needs
-
-**As a** watch officer, **I want** every unit my command needs status from to publish it to the published dataset, **so that** I read their status in my command's products instead of calling each unit.
-
-**Problem**
-Only the units that use the product publish their status. For every other unit a command depends on, the watch officer still gets status by phone, chat or email, so their command's products show only part of the picture, and each of those units is asked for its status by every command that needs it. Today the product team adds each unit, which doesn't grow with the number of units and doesn't outlast Rise8's part in the product (see [A42](assumptions.md#keeping-the-product-working), *units can be onboarded without Rise8*). We believe commands need status from units that don't publish yet, but haven't confirmed it with them.
-
-**Output**
-- A new unit is added to the product with its reportables, through the form from [Epic 23](#epic-23--report-a-new-reportable-without-waiting-for-a-release), *Report a new reportable without waiting for a release*, with no code change or release, by the product team or someone else the product owner names, so that nobody needs Rise8 to add a unit once the product is handed over.
-- The same form records the command with tactical control of the new unit, which the activity dashboard needs to roll its activity up to the command (see [Epic 31](spec.md#epic-31--keep-reports-reaching-my-commands-network), *Keep reports reaching my command's network*, in spec.md). It is classified, and is entered only in production.
-- The new unit's reporters get unit permission from the shared identity service, as every reporter does (see [Epic 6](spec.md#epic-6--change-only-the-units-i-have-permission-for), *Change only the units I have permission for*, in spec.md).
-- A unit that stops reporting through the product is retired. It is no longer offered for new status changes, and its reports stay in its history and in the published dataset.
-
-**User outcome**
-The watch officer reads the status of every unit their command needs in their command's products, instead of calling the units that don't publish.
-
-**Impact**
-The published dataset grows with the units commands need, without Rise8, into the enterprise's source of unit status.
-
-**Validation signal**
-
-**32.V1 · Outcome reached**
-- **Given:** The baseline from [Item 56](backlog.md#item-56--do-commands-need-status-from-units-that-dont-publish-yet), *Do commands need status from units that don't publish yet?*
-- **When:** After launch, over the sample period, we check in the published dataset which of the units the commands named publish, and ask the same watch officers how they get those units' status
-- **Then:** Every named unit publishes, and the watch officers get its status from their products instead of calling it
-- **If not:** Ask the watch officers and the units what still stops them, and change the epic
-
-**32.V2 · A42**
-- **Given:** The units added after launch, and the people the product owner named to add them
-- **When:** After each unit is added, we ask whoever added it whether they needed Rise8, and the unit's reporters whether they needed Rise8 to submit their first report
-- **Then:** Neither did. Close A42 as confirmed
-- **If not:** Close A42 as disproved, and add to the epic what they needed from Rise8, such as a guide for a new unit's reporters
-
-Tested by a discovery item in [backlog.md](backlog.md): Item 56 (Problem is real).
-
-**Test cases**
-
-**32.1 · Success**
-- **Given:** Unit C is not in the product. Command 1 has tactical control of it, and it has System 5, which allows FMC and NMC
-- **When:** Someone the product owner named adds Unit C with System 5 and Command 1, and a reporter with unit permission for Unit C records and submits a status change of System 5
-- **Then:** The report appears in the published dataset, and each network's activity dashboard shows Unit C's activity under Command 1
-
-**32.2 · Failure**
-- **Given:** A user who is neither on the product team nor named by the product owner
-- **When:** They open the form to add a unit
-- **Then:** No change is offered, and a unit added anyway is refused
-
-**32.3 · In progress**
-- **Given:** Unit C has been added, and a user has no unit permission for it yet
-- **When:** They open Unit C's page
-- **Then:** The page is read-only, and says they have no unit permission and how to request it from the identity service
-
-**32.4 · Empty**
-- **Given:** Unit C has been added with no reportables
-- **When:** A reporter with unit permission for Unit C opens its page
-- **Then:** No reportables are listed, and no status change can be recorded
-
-**32.5 · Reverted**
-- **Given:** Unit C has published reports, and it stops reporting through the product
-- **When:** Someone the product owner named retires Unit C
-- **Then:** Unit C is no longer offered for new status changes. Its reports stay in its history and in the published dataset
-
----
-
 ## Epic 35 — Keep reporting when a behind-the-scenes change goes wrong
 
 **As a** unit reporter, **I want** a change to how the product works behind the scenes to reach a few chosen users first, and to be switched off at once if it goes wrong, **so that** a bad change never stops me reporting through the product.
@@ -1047,6 +1058,84 @@ Tested by a discovery item in [backlog.md](backlog.md): [Item 44](backlog.md#ite
 - **When:** Its status changes
 - **Then:** No draft is made. The reporter records the change by hand (see [Epic 10](spec.md#epic-10--record-a-status-change), *Record a status change*)
 
+---
+
+## Epic 38 — Add my unit's reportables without the product team
+
+**As a** unit reporter, **I want** someone the product owner names at my command or unit to add a reportable my unit gains, or change the status levels it allows, through a form in the product, **so that** it is in the product as soon as it is real without waiting on the product team.
+
+**Problem**
+Once units and reportables are kept as data (see [Epic 23](#epic-23--report-a-new-reportable-without-waiting-for-a-release), *Report a new reportable without waiting for a release*), the product team changes them with Warp Core's own data tools. People outside the product team can't be given those tools: they assume someone who knows the product's data, they let a mistake through, such as a reportable with no classification or the wrong one, which could show it to someone not cleared for it (see [Epic 9](spec.md#epic-9--show-each-reportable-only-to-people-cleared-for-it), *Show each reportable only to people cleared for it*, in spec.md), and they give edit rights on all the product's data to anyone who makes one change. So every change still waits on the product team, and the published dataset grows only as fast as it does. We believe the product owner will name people outside the product team, at the commands or the units, to keep units and reportables up to date, but haven't confirmed it (see [Item 86](backlog.md#item-86--who-should-keep-units-and-their-reportables-up-to-date), *Who should keep units and their reportables up to date?*), and a form safe enough for them may be very hard to build with low-code tools (see [A62](assumptions.md#keeping-the-product-working), *a safe form can be built with low-code tools*).
+
+**Output**
+- A form in the product through which a person the product owner names adds a reportable to a unit with its kind, status levels and classification, changes the status levels a reportable allows, and retires a reportable, with no code change or release. It writes the data from Epic 23, and the rest of the product reads it as before.
+- The form refuses a reportable without a kind, status levels or classification and names the missing value. It offers only the classifications the person holds the markings for, and refuses any other.
+- Only the product team and the people the product owner names may use the form, and a named person may change only the units they are named for. Anyone else is refused, and so is a change to any other unit.
+- The form records who made each change and when, so the product team can see which changes were made without it.
+- Built with Warp Core's low-code tools.
+
+**User outcome**
+The reporter reports a new reportable through the product from the day their command or unit adds it, instead of waiting for the product team to add it.
+
+**Impact**
+The published dataset keeps matching the units it serves without the product team as the gate, so it can grow to as many units as commands need, whoever maintains the product.
+
+**Validation signal**
+
+**38.V1 · Outcome reached**
+- **Given:** The people the product owner named, and the form's record of who made each change and when
+- **When:** After launch, over the sample period, we count the changes made through the form by people outside the product team and those the product team still made for their units, and ask the named people what stopped them making any they didn't
+- **Then:** The named people made the changes to their units, and the product team made none for those units
+- **If not:** Ask the product owner whether anyone outside the product team should keep the data, and if not, delete the epic
+
+Tested by a discovery item in [backlog.md](backlog.md): Item 86 (Problem is real). A62, *a safe form can be built with low-code tools*, is tested when the epic's delivery starts.
+
+**Test cases**
+
+**38.1 · Success**
+- **Given:** The product owner has named Person 1 for Unit A, and Unit A gains System 4, which allows FMC and NMC
+- **When:** Person 1 adds System 4 to Unit A as SYSCAP, with its status levels and classification, through the form, and the reporter then records a status change
+- **Then:** System 4 is offered, with only FMC and NMC, and the form records that Person 1 added it and when
+
+**38.2 · Success**
+- **Given:** Person 1 is named for Unit A, and System 1 no longer allows PMC
+- **When:** Person 1 removes PMC from System 1 through the form
+- **Then:** PMC is no longer offered for System 1. Its earlier PMC reports are unchanged
+
+**38.3 · Failure**
+- **Given:** Person 1 enters a reportable without a kind, status levels or classification (one case each)
+- **When:** They save it
+- **Then:** Saving is refused and the missing value is named. Nothing new is offered to the reporter
+
+**38.4 · Failure**
+- **Given:** A user who is neither on the product team nor named by the product owner
+- **When:** They open the form
+- **Then:** No change is offered, and a change sent anyway is refused
+
+**38.5 · Failure**
+- **Given:** Person 1 is named for Unit A only
+- **When:** They try to change Unit B's reportables through the form
+- **Then:** Unit B is not offered, and a change sent anyway is refused
+
+**38.6 · Failure**
+- **Given:** Person 1 does not hold the marking for a classification
+- **When:** They add a reportable
+- **Then:** That classification is not offered, and a change sent with it anyway is refused
+
+**38.7 · In progress**
+- **Given:** The reporter has a draft for System 1 waiting
+- **When:** Person 1 adds System 4 to Unit A through the form
+- **Then:** The draft is unchanged, and System 4 is offered for the next status change
+
+**38.8 · Reverted**
+- **Given:** System 4 has published reports
+- **When:** Person 1 retires it through the form
+- **Then:** System 4 is no longer offered for new status changes. Its reports stay in Unit A's history and in the published dataset
+
+**38.9 · Empty**
+- **Given:** Unit B has no reportables, and Person 2 is named for Unit B
+- **When:** Person 2 opens Unit B in the form
+- **Then:** The form says Unit B has no reportables, and offers to add one
 ---
 
 ## Epic 13 — Know my report was published
@@ -1276,3 +1365,4 @@ Tested by a discovery item in [backlog.md](backlog.md): [Item 44](backlog.md#ite
 - **Given:** Unit A has no drafts
 - **When:** The reporter opens Unit A's page
 - **Then:** No elapsed time is shown
+
