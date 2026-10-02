@@ -1,6 +1,6 @@
 # Roadmap
 
-The ten pieces of work we plan to build next for OPSCAP and SYSCAP status reporting, in the order we plan to build them, and why. This version is written for S9LA and the other government stakeholders who follow the work. The product team's working version, with every test case and the work behind each epic, is roadmap-detail.md, which holds an entry for every epic below under the same heading, and ranks the rest of the work after them.
+The ten pieces of work we plan to build next for OPSCAP and SYSCAP status reporting, in the order we plan to build them, and why. This version is written for S9LA and the other government stakeholders who follow the work. The product team's working version, with every test case and the work behind each epic, is backlog.md, which holds an entry for every epic below under the same heading, ranks the rest of the epics after them, and holds the work behind each.
 
 Everything here is work we have not delivered yet. What the product already does is in spec.md, whose glossary defines the terms we use. Each piece of work is an epic: one problem for one kind of user, and the change we would make to solve it. An epic keeps its number for life, so the number is the quickest way to find it in any of our documents, which is why the numbers below are not in sequence.
 

@@ -1,6 +1,6 @@
 # Closed assumptions
 
-Assumptions that were confirmed, disproved or withdrawn, most recently closed first, moved here from [assumptions.md](../assumptions.md) so it holds only open ones. The columns are defined in assumptions.md, and each disposition says who settled the assumption and where the answer now lives. Terms are defined in the [spec.md](../spec.md) glossary.
+Assumptions that were confirmed, disproved or withdrawn, most recently closed first, moved here from the open assumptions in [backlog.md](../backlog.md) so it holds only open ones. The fields are defined there. Date closed is when it closed, and each disposition says who settled the assumption and where the answer now lives. Terms are defined in the [spec.md](../spec.md) glossary.
 
 ## Closed
 
