@@ -21,12 +21,12 @@ Several epics have a question in front of them that could take them off this lis
 1. Epic 33 — See 2 NWS's status now it is released to allies · Value 3 · Confidence 100% · Complexity 1 · Score 3.00
 2. Epic 26 — Get the problems I report fixed after handoff · Value 5 · Confidence 80% · Complexity 3 · Score 1.33
 3. Epic 23 — Keep each unit's list of systems as data, not code · Value 5 · Confidence 50% · Complexity 2 · Score 1.25
-4. Epic 14 — Get my report published even when publishing fails · Value 5 · Confidence 80% · Complexity 4 · Score 1.00
-5. Epic 24 — Tell the team that runs the product when something is wrong · Value 2 · Confidence 50% · Complexity 1 · Score 1.00
-6. Epic 27 — See the drafts I left waiting · Value 2 · Confidence 50% · Complexity 1 · Score 1.00
-7. Epic 29 — Warn me before I classify a report lower than its reportable · Value 2 · Confidence 50% · Complexity 1 · Score 1.00
-8. Epic 21 — Say why I invalidated a report · Value 2 · Confidence 50% · Complexity 1 · Score 1.00
-9. Epic 32 — Get the status of MD3's units presented to my command · Value 5 · Confidence 50% · Complexity 3 · Score 0.83
+4. Epic 32 — Get the status of MD3's units presented to my command · Value 5 · Confidence 50% · Complexity 2 · Score 1.25
+5. Epic 14 — Get my report published even when publishing fails · Value 5 · Confidence 80% · Complexity 4 · Score 1.00
+6. Epic 24 — Tell the team that runs the product when something is wrong · Value 2 · Confidence 50% · Complexity 1 · Score 1.00
+7. Epic 27 — See the drafts I left waiting · Value 2 · Confidence 50% · Complexity 1 · Score 1.00
+8. Epic 29 — Warn me before I classify a report lower than its reportable · Value 2 · Confidence 50% · Complexity 1 · Score 1.00
+9. Epic 21 — Say why I invalidated a report · Value 2 · Confidence 50% · Complexity 1 · Score 1.00
 10. Epic 35 — Keep reporting when a behind-the-scenes change goes wrong · Value 2 · Confidence 80% · Complexity 3 · Score 0.53
 
 ---
@@ -88,6 +88,28 @@ Value 5 · Confidence 50% · Complexity 2 · Score 1.25
 **What we are assuming.** That every change to the lists, including re-marking an item's classification, can be made with the platform's own data tools and no code. We will check by making one change of each kind on our test squad, and if one still needs code, we move that into data too. That the platform's low-code tools can generate a unit's page from its data. If they can't, each new unit needs a page built for it, so adding a unit waits on our team. We will find out by building it for a test unit. And that a team taking over, if there is one, can use those tools, which we will check with them before any handoff.
 
 **Next step.** Build it: move the lists out of code and into data, then try generating a new unit's page from its data. While we build, we want to know what a missing item costs today, so we will ask the reporters and watch officers of the units whose lists changed most recently what it cost them, and ask the product owner which changes must reach the product quickly. That gives us something to compare against once the lists are data.
+
+---
+
+## Epic 32 — Get the status of MD3's units presented to my command
+
+Value 5 · Confidence 50% · Complexity 2 · Score 1.25
+
+**The problem.** Mission Delta 3's (MD3's) units, CFC's electronic warfare units, are being presented to component commands and are joining the product now. Until they publish, the component commands they are presented to get their status second-hand, from other commands' reporting, other people and other commands' pages, and each unit is asked for its status by every command that needs it. Today the product team adds each new unit by hand, which won't keep pace with MD3's units joining and won't outlast Rise8.
+
+Those component commands build their dashboards on Maven, the joint force's instance of Palantir's platform, where the combatant commands build theirs too. Their dashboards show that a unit's system is down, but not why, so their staff learn the reason second-hand. SPACEFOR-NORTH, one of them, told us this on 30 September 2026. Its staff pull status from many places, including chat, three times a week to brief their commander, and a new operations cell with a small staff updates its status page on Maven by hand from each status email, which it says it can't keep up as its units grow. Every report a unit publishes already says why the status changed, what it means for the mission, what the unit is doing about it and when it expects to be back, with every earlier version. Our data already reaches Maven, and Palantir tells us the way the product publishes makes sending the full reports there simple, but nobody has checked that they arrive.
+
+**What we would do.** Let the product team add each of MD3's units with what it reports and the command that has tactical control of it, as data, with the platform's own tools and no change to the code, though it still goes out in a release. The unit's reporters report from the unit's own page. We want the product to generate it from the unit's data, under Epic 23, and if it can't, we build the page by hand, as we do for every unit today. Reporters get permission through the sign-in and permissions service, as every reporter does. A unit that stops reporting is retired and keeps its history. And make sure the full published reports reach Maven, every version with its fields and the latest marked, beside the current status that already arrives, with no field added or changed. Because of what Palantir tells us, this should be a check rather than new work. Each report keeps its classification on Maven, so a user sees only what they are cleared for. Building the click-through from a status to its report, in the command's own dashboard, is the command's to do, as it is for every other reader.
+
+**Why it matters (Value 5 of 5).** MD3's units and the component commands they are presented to, on every status change. Each unit reports once instead of to everyone who asks, and the component commands read each unit's status, and why, from the unit's own account. They are the first units to be added as data, once Epic 23 is ready for them, and the first commands reading our reports on Maven, so they show how the data can grow into the enterprise's source of unit status, reach the combatant commands, and keep growing without Rise8.
+
+**How sure we are (Confidence 50%).** Our talks with the component commands that MD3's units are presented to are promising: they need those units' status, and get it second-hand today. Two groups of staff at SPACEFOR-NORTH confirmed they learn why a unit is down second-hand. What we don't know yet is exactly which of MD3's units, and which of their statuses, each component command needs.
+
+**How hard it is (Complexity 2 of 5).** Once the lists are data under Epic 23, *Keep each unit's list of systems as data, not code*, adding each of MD3's units is a data change, plus recording its command, setting up its reporters' permissions, and the unit's own page. We want Epic 23 to generate that page from the unit's data, and we will wait for its first try to tell us whether it can. If it can't, we build each unit's page by hand, as we do today, so this epic goes ahead whether or not that works. We don't know whether a product team without Rise8 can onboard a unit without help. Palantir tells us the way the product publishes makes sending its data to another instance of its platform simple, and this adds no field. Maven and Warp Core are both Palantir Foundry, so each report's classification controls who sees it on Maven as it does on Warp Core.
+
+**What we are assuming.** That MD3's units will start reporting through the product once their component command can read what it needs; they have told us they won't switch before then. That the command has a team with the time to build its own view of the reports, which its small new operations cell makes us less sure of. And that readers there know what each status level means. Its staff asked us what a white status on their pages means, so we will ask its watch officers what they take each colour to mean.
+
+**Next step.** Make sure the full reports reach Maven, which should be a check rather than new work, and add MD3's units once Epic 23, *Keep each unit's list of systems as data, not code*, has moved units' lists into data and tried generating a unit's page, building the page by hand if that fails. Meanwhile, keep asking each component command MD3's units are presented to which of those units, and which of their statuses, it needs. We are keeping this epic. Their answers decide which units we add first, and tell us how the commands get those units' status today, so we can show the difference once the units publish. Alongside, review SPACEFOR-NORTH's pages from the links its staff send us, to see where they learn why a unit is down today, and ask its staff who would build their view of the reports and what each colour on their pages means.
 
 ---
 
@@ -180,28 +202,6 @@ Value 2 · Confidence 50% · Complexity 1 · Score 1.00
 **What we are assuming.** That a field added on the SECRET network crosses safely to the TOP SECRET network before that network has the change. The one time reports stopped crossing, the only command reading there kept each unit's current status, which is all it uses. Even so, we will ask Palantir how to add a field safely before we add one.
 
 **Next step.** Count the calls and messages readers get about invalidated reports.
-
----
-
-## Epic 32 — Get the status of MD3's units presented to my command
-
-Value 5 · Confidence 50% · Complexity 3 · Score 0.83
-
-**The problem.** Mission Delta 3's (MD3's) units, CFC's electronic warfare units, are being presented to component commands and are joining the product now. Until they publish, the component commands they are presented to get their status second-hand, from other commands' reporting, other people and other commands' pages, and each unit is asked for its status by every command that needs it. Today the product team adds each new unit by hand, which won't keep pace with MD3's units joining and won't outlast Rise8.
-
-Those component commands build their dashboards on Maven, the joint force's instance of Palantir's platform, where the combatant commands build theirs too. Their dashboards show that a unit's system is down, but not why, so their staff learn the reason second-hand. SPACEFOR-NORTH, one of them, told us this on 30 September 2026. Its staff pull status from many places, including chat, three times a week to brief their commander, and a new operations cell with a small staff updates its status page on Maven by hand from each status email, which it says it can't keep up as its units grow. Every report a unit publishes already says why the status changed, what it means for the mission, what the unit is doing about it and when it expects to be back, with every earlier version. Our data already reaches Maven, and Palantir tells us the way the product publishes makes sending the full reports there simple, but nobody has checked that they arrive.
-
-**What we would do.** Let the product team add each of MD3's units with what it reports and the command that has tactical control of it, as data, with the platform's own tools and no change to the code, though it still goes out in a release. The unit's reporters report from a page the product generates from the unit's data, under Epic 23, and get permission through the sign-in and permissions service, as every reporter does. A unit that stops reporting is retired and keeps its history. And make sure the full published reports reach Maven, every version with its fields and the latest marked, beside the current status that already arrives, with no field added or changed. Because of what Palantir tells us, this should be a check rather than new work. Each report keeps its classification on Maven, so a user sees only what they are cleared for. Building the click-through from a status to its report, in the command's own dashboard, is the command's to do, as it is for every other reader.
-
-**Why it matters (Value 5 of 5).** MD3's units and the component commands they are presented to, on every status change. Each unit reports once instead of to everyone who asks, and the component commands read each unit's status, and why, from the unit's own account. They are the first units added as data and the first commands reading our reports on Maven, so they show how the data can grow into the enterprise's source of unit status, reach the combatant commands, and keep growing without Rise8.
-
-**How sure we are (Confidence 50%).** Our talks with the component commands that MD3's units are presented to are promising: they need those units' status, and get it second-hand today. Two groups of staff at SPACEFOR-NORTH confirmed they learn why a unit is down second-hand. What we don't know yet is exactly which of MD3's units, and which of their statuses, each component command needs. And how hard it is to add a unit rests on Epic 23 generating the unit's page, which we won't know until we try it.
-
-**How hard it is (Complexity 3 of 5).** It rests on Epic 23 working, page and all, which raises it from 2. Once the lists are data under Epic 23, *Keep each unit's list of systems as data, not code*, adding each of MD3's units is a data change, plus recording its command, setting up its reporters' permissions, and the unit's own page, which we want Epic 23 to generate from the unit's data. We don't know whether a product team without Rise8 can onboard a unit without help. Palantir tells us the way the product publishes makes sending its data to another instance of its platform simple, and this adds no field. Maven and Warp Core are both Palantir Foundry, so each report's classification controls who sees it on Maven as it does on Warp Core.
-
-**What we are assuming.** That MD3's units will start reporting through the product once their component command can read what it needs; they have told us they won't switch before then. That the command has a team with the time to build its own view of the reports, which its small new operations cell makes us less sure of. And that readers there know what each status level means. Its staff asked us what a white status on their pages means, so we will ask its watch officers what they take each colour to mean.
-
-**Next step.** Make sure the full reports reach Maven, which should be a check rather than new work, and add MD3's units once Epic 23, *Keep each unit's list of systems as data, not code*, has moved units' lists into data. Meanwhile, keep asking each component command MD3's units are presented to which of those units, and which of their statuses, it needs. We are keeping this epic. Their answers decide which units we add first, and tell us how the commands get those units' status today, so we can show the difference once the units publish. Alongside, review SPACEFOR-NORTH's pages from the links its staff send us, to see where they learn why a unit is down today, and ask its staff who would build their view of the reports and what each colour on their pages means.
 
 ---
 
