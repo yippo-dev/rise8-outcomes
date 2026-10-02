@@ -41,13 +41,13 @@ Value 3 · Confidence 100% · Complexity 1 · Score 3.00
 
 **Why it matters (Value 3 of 5).** Allies already read our data. After the change, 2 NWS's reports mean something to them: they see which reportable changed, to what status and when, from the same data as every other reader, which is what publishing once is for. It is one squadron's reports that become useful to them, so the value is middling rather than high.
 
-**How sure we are (Confidence 100%).** The order names 2 NWS, and the product owner has confirmed it covers every status change 2 NWS has recorded. We have released other units to allies the same way before, and we know the platform's markings hide and show data as they should.
+**How sure we are (Confidence 100%).** The order names 2 NWS, and the product owner has confirmed it covers every status change 2 NWS has recorded. We have released other units to allies the same way before, and we know the platform's markings hide and show data as they should. 2 NWS has confirmed it is safe to release.
 
-**How hard it is (Complexity 1 of 5).** A change to the classification settings of 2 NWS and the test squad, which we can make now. No new feature. Once the lists of what each unit reports are data, under Epic 23, *Keep each unit's list of systems as data, not code*, an order like this is a data change, made by whoever maintains the product with the platform's own tools, or through the form described under Epic 38, *Add my unit's reportables without the product team*, by someone the product owner names.
+**How hard it is (Complexity 1 of 5).** A change to the data alone, not to the product's code or screens, so nothing in how units report changes. No new feature. We make it with a tool built for this one change on the platform, and we have already run it on the copy of the product we test on, on the SECRET network. If it goes wrong, we can put the markings back in about five minutes. Once the lists of what each unit reports are data, under Epic 23, *Keep each unit's list of systems as data, not code*, an order like this needs no special tool, and can be made by whoever maintains the product with the platform's own tools, or through the form described under Epic 38, *Add my unit's reportables without the product team*, by someone the product owner names.
 
 **What we are assuming.** That reporters at 2 NWS will now mark their reports REL TO FVEY as well. If they keep marking them NOFORN, allies will see each status change but not the reason behind it, so we will count how many reports still carry NOFORN after the change.
 
-**Next step.** Make the change. It is at the top of our backlog.
+**Next step.** Release the change on 6 October 2026 at 10:00 Mountain Time, and watch the product for four hours afterwards. Then ask allied watch officers whether they now read 2 NWS's status in their own products.
 
 ---
 
