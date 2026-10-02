@@ -1,12 +1,12 @@
 # Roadmap
 
-What we plan to build next for OPSCAP and SYSCAP status reporting, in the order we plan to build it, and why. This version is written for S9LA and the other government stakeholders who follow the work. The product team's working version, with every test case and the work behind each epic, is roadmap-detail.md, which holds an entry for every epic below under the same heading.
+The ten pieces of work we plan to build next for OPSCAP and SYSCAP status reporting, in the order we plan to build them, and why. This version is written for S9LA and the other government stakeholders who follow the work. The product team's working version, with every test case and the work behind each epic, is roadmap-detail.md, which holds an entry for every epic below under the same heading, and ranks the rest of the work after them.
 
 Everything here is work we have not delivered yet. What the product already does is in spec.md, whose glossary defines the terms we use. Each piece of work is an epic: one problem for one kind of user, and the change we would make to solve it. An epic keeps its number for life, so the number is the quickest way to find it in any of our documents, which is why the numbers below are not in sequence.
 
 ## How we rank the work
 
-We give every epic three numbers and work out a score from them. The score sets the order. The numbers are our judgement, not measurements, and we change them as we learn, so the order changes too.
+We give every epic three numbers and work out a score from them. The score sets the order, and the ten highest are below. The numbers are our judgement, not measurements, and we change them as we learn, so the order changes too.
 
 - **Value, from 1 to 5.** How much good the epic does, judged against the vision: a unit publishes its status once and it reaches everyone who needs it. We ask how many users it helps, how often, and how far it moves the product on each of the vision's four parts. *Publish once, reach everyone*: every reader gets the same report from the same data. *Up to date*: the data is only worth what it is current. *Self-sustaining*: the product grows and keeps working without Rise8 or S9LA having to step in. *Mission relevant*: commands and units find in it what they need. An epic that moves none of those directly scores low, however useful it is to someone.
 - **Confidence: 50%, 80% or 100%.** How sure we are that the value and the complexity are right. 100% when users or the product owner have confirmed the problem and the platform owners have confirmed the approach. 80% when we have indirect evidence, such as the product's own data. 50% when it is only our belief so far.
@@ -18,7 +18,7 @@ Several epics have a question in front of them that could take them off this lis
 
 ## The order
 
-1. Epic 33 — See the status of units released to allies · Value 3 · Confidence 100% · Complexity 1 · Score 3.00
+1. Epic 33 — See 2 NWS's status now it is released to allies · Value 3 · Confidence 100% · Complexity 1 · Score 3.00
 2. Epic 26 — Get the problems I report fixed after handoff · Value 5 · Confidence 80% · Complexity 3 · Score 1.33
 3. Epic 23 — Keep each unit's list of systems as data, not code · Value 5 · Confidence 50% · Complexity 2 · Score 1.25
 4. Epic 14 — Get my report published even when publishing fails · Value 5 · Confidence 80% · Complexity 4 · Score 1.00
@@ -26,33 +26,26 @@ Several epics have a question in front of them that could take them off this lis
 6. Epic 27 — See the drafts I left waiting · Value 2 · Confidence 50% · Complexity 1 · Score 1.00
 7. Epic 29 — Warn me before I classify a report lower than its reportable · Value 2 · Confidence 50% · Complexity 1 · Score 1.00
 8. Epic 21 — Say why I invalidated a report · Value 2 · Confidence 50% · Complexity 1 · Score 1.00
-9. Epic 32 — Get status from every unit my command needs · Value 5 · Confidence 50% · Complexity 3 · Score 0.83
+9. Epic 32 — Get the status of MD3's units presented to my command · Value 5 · Confidence 50% · Complexity 3 · Score 0.83
 10. Epic 35 — Keep reporting when a behind-the-scenes change goes wrong · Value 2 · Confidence 80% · Complexity 3 · Score 0.53
-11. Epic 18 — Show me how to fix a wrong status change on a draft · Value 1 · Confidence 50% · Complexity 1 · Score 0.50
-12. Epic 20 — Get a draft from a system's own status · Value 4 · Confidence 50% · Complexity 5 · Score 0.40
-13. Epic 38 — Add my unit's reportables without the product team · Value 3 · Confidence 50% · Complexity 4 · Score 0.38
-14. Epic 13 — Know my report was published · Value 2 · Confidence 50% · Complexity 3 · Score 0.33
-15. Epic 19 — Link a status change to the change that caused it · Value 2 · Confidence 50% · Complexity 3 · Score 0.33
-16. Epic 37 — See which part of a system is broken · Value 2 · Confidence 50% · Complexity 3 · Score 0.33
-17. Epic 17 — See how long a draft has been waiting · Value 1 · Confidence 50% · Complexity 2 · Score 0.25
 
 ---
 
-## Epic 33 — See the status of units released to allies
+## Epic 33 — See 2 NWS's status now it is released to allies
 
 Value 3 · Confidence 100% · Complexity 1 · Score 3.00
 
-**The problem.** Every system two units report on, and every status change of those systems, was marked SECRET with the NOFORN caveat. The written reports behind those changes carry whatever marking their reporter gave them, so an allied watch officer who read our data could read a report's text but not what it was about: not which OPSCAP or SYSCAP reportable had changed, not its new status level, and not the time of the incident. An order has now released one of the two units to allies. Reporters can't change a unit's classification markings themselves, so the product team has to.
+**The problem.** Every system 10 SOPS and 2 NWS report on, and every status change of those systems, was marked SECRET with the NOFORN caveat. The written reports behind those changes carry whatever marking their reporter gave them, so an allied watch officer who read our data could read a report's text but not what it was about: not which OPSCAP or SYSCAP reportable had changed, not its new status level, and not the time of the incident. An order has now released 2 NWS to allies. Reporters can't change a unit's classification markings themselves, so the product team has to.
 
-**What we would do.** Re-mark everything that unit reports on from NOFORN to REL TO FVEY, the caveat that releases data to the Five Eyes allies, since data can't be released with no caveat at all. Every status change the unit has ever recorded takes the new marking with it, so allies see the unit's current status straight away. The written reports behind those changes keep whatever marking their reporter gave them, so allies read a report's text only where the reporter marked it releasable. We would re-mark our test squad the same way. It is a pretend unit only the product team can see, and matching it to the released unit lets us reproduce any problem an ally runs into. The unit the order left out keeps NOFORN.
+**What we would do.** Re-mark everything 2 NWS reports on from NOFORN to REL TO FVEY, the caveat that releases data to the Five Eyes allies, since data can't be released with no caveat at all. Every status change 2 NWS has ever recorded takes the new marking with it, so allies see its current status straight away. The written reports behind those changes keep whatever marking their reporter gave them, so allies read a report's text only where the reporter marked it releasable. We would re-mark our test squad the same way. It is a pretend unit only the product team can see, and matching it to 2 NWS lets us reproduce any problem an ally runs into. 10 SOPS, which the order leaves out, keeps NOFORN.
 
-**Why it matters (Value 3 of 5).** Allies already read our data. After the change, this unit's reports mean something to them: they see which reportable changed, to what status and when, from the same data as every other reader, which is what publishing once is for. It is one unit's reports that become useful to them, so the value is middling rather than high.
+**Why it matters (Value 3 of 5).** Allies already read our data. After the change, 2 NWS's reports mean something to them: they see which reportable changed, to what status and when, from the same data as every other reader, which is what publishing once is for. It is one squadron's reports that become useful to them, so the value is middling rather than high.
 
-**How sure we are (Confidence 100%).** The order names the unit, and the product owner has confirmed it covers every status change the unit has recorded. We have released other units to allies the same way before, and we know the platform's markings hide and show data as they should.
+**How sure we are (Confidence 100%).** The order names 2 NWS, and the product owner has confirmed it covers every status change 2 NWS has recorded. We have released other units to allies the same way before, and we know the platform's markings hide and show data as they should.
 
-**How hard it is (Complexity 1 of 5).** A change to the classification settings of one unit and the test squad, which we can make now. No new feature. Once the lists of what each unit reports are data, under Epic 23, *Keep each unit's list of systems as data, not code*, an order like this is a data change, made by whoever maintains the product with the platform's own tools, or through the form described under Epic 38, *Add my unit's reportables without the product team*, by someone the product owner names.
+**How hard it is (Complexity 1 of 5).** A change to the classification settings of 2 NWS and the test squad, which we can make now. No new feature. Once the lists of what each unit reports are data, under Epic 23, *Keep each unit's list of systems as data, not code*, an order like this is a data change, made by whoever maintains the product with the platform's own tools, or through the form described under Epic 38, *Add my unit's reportables without the product team*, by someone the product owner names.
 
-**What we are assuming.** That reporters at the released unit will now mark their reports REL TO FVEY as well. If they keep marking them NOFORN, allies will see each status change but not the reason behind it, so we will count how many reports still carry NOFORN after the change.
+**What we are assuming.** That reporters at 2 NWS will now mark their reports REL TO FVEY as well. If they keep marking them NOFORN, allies will see each status change but not the reason behind it, so we will count how many reports still carry NOFORN after the change.
 
 **Next step.** Make the change. It is at the top of our backlog.
 
@@ -86,9 +79,9 @@ Value 5 · Confidence 50% · Complexity 2 · Score 1.25
 
 **What we would do.** Move the list of each unit, what it reports, the status levels each item allows and its classification out of the product's code and into data in Warp Core, which the product reads. Most of that is configuration, and nothing changes for the reporter. But a unit reports from its own page, so a unit added only as data would have nowhere to report from. So we want the product to generate a new unit's page from its data too. We don't know yet whether the platform's low-code tools can do that, but we want to try. Afterwards the product team changes a unit's list with the platform's own data tools, with no engineer, though each change still goes out in a release. A retired item is no longer offered to reporters, but its history stays. The real status levels are classified and are entered only in the live Secret system.
 
-**Why it matters (Value 5 of 5).** On its own, little: these changes come less than once a quarter. Its value is in what it makes possible, toward a product that is *self-sustaining* and *mission relevant*. Every unit we add under Epic 32, *Get status from every unit my command needs*, reports through it, starting with the electronic warfare units CFC is presenting to component commands, which are joining now. Those units are its first real test. A team that doesn't write code could keep the lists up to date, if the product is handed over. An order to re-mark a unit's classification, like Epic 33, *See the status of units released to allies*, becomes a data edit. And a form for people outside the product team, Epic 38, *Add my unit's reportables without the product team*, needs the lists to be data first. Meanwhile, every reportable the product is missing, and every requirement it misses, leaves a gap in the data commands read.
+**Why it matters (Value 5 of 5).** On its own, little: these changes come less than once a quarter. Its value is in what it makes possible, toward a product that is *self-sustaining* and *mission relevant*. Every unit we add under Epic 32, *Get the status of MD3's units presented to my command*, reports through it, starting with Mission Delta 3's (MD3's) units, the electronic warfare units CFC is presenting to component commands, which are joining now. Those units are its first real test. A team that doesn't write code could keep the lists up to date, if the product is handed over. An order to re-mark a unit's classification, like Epic 33, *See 2 NWS's status now it is released to allies*, becomes a data edit. And a form for people outside the product team, Epic 38, *Add my unit's reportables without the product team*, needs the lists to be data first. Meanwhile, every reportable the product is missing, and every requirement it misses, leaves a gap in the data commands read.
 
-**How sure we are (Confidence 50%).** The component commands confirm that whole units must be added, starting with the electronic warfare units joining now, each with what it reports and a page to report from. The product team knows how often these changes come, because it has made every one so far. We have not confirmed which of them must reach the product quickly, or what a missing item costs the unit and its commands in the meantime, and nobody has yet made every kind of change with the platform's data tools alone. And we don't know whether the platform can generate a unit's page from its data, or how hard that is, until we try it.
+**How sure we are (Confidence 50%).** The component commands confirm that whole units must be added, starting with MD3's units, each with what it reports and a page to report from. The product team knows how often these changes come, because it has made every one so far. We have not confirmed which of them must reach the product quickly, or what a missing item costs the unit and its commands in the meantime, and nobody has yet made every kind of change with the platform's data tools alone. And we don't know whether the platform can generate a unit's page from its data, or how hard that is, until we try it.
 
 **How hard it is (Complexity 2 of 5).** Moving the lists out of code into data that the rest of the product reads is simple. Generating a new unit's page from its data is what makes it more than configuration, and nobody has tried it on the platform yet. Adding a restricted item needs someone cleared for it. We keep it at 2 because we try the page first, on a test unit, and that is a clear place to stop: if it can't be done, we stop there, and every unit already in the product keeps its page.
 
@@ -190,25 +183,25 @@ Value 2 · Confidence 50% · Complexity 1 · Score 1.00
 
 ---
 
-## Epic 32 — Get status from every unit my command needs
+## Epic 32 — Get the status of MD3's units presented to my command
 
 Value 5 · Confidence 50% · Complexity 3 · Score 0.83
 
-**The problem.** Only the units that use the product publish their status. For every other unit a command depends on, its watch officers still get status by phone, chat or email, and each of those units is asked by every command that needs it. The component commands that the electronic warfare units now joining the product are presented to get those units' status second-hand today, from other commands' reporting, other people and operations pages. Today the product team adds each new unit by hand, which doesn't grow with the number of units and won't outlast Rise8.
+**The problem.** Mission Delta 3's (MD3's) units, CFC's electronic warfare units, are being presented to component commands and are joining the product now. Until they publish, the component commands they are presented to get their status second-hand, from other commands' reporting, other people and other commands' pages, and each unit is asked for its status by every command that needs it. Today the product team adds each new unit by hand, which won't keep pace with MD3's units joining and won't outlast Rise8.
 
-Those component commands build their dashboards on Maven, the joint force's instance of Palantir's platform, where the combatant commands build theirs too. Their dashboards show that a unit's system is down, but not why, so their staff learn the reason second-hand. One component command told us this on 30 September 2026. Its staff pull status from many places, including chat, three times a week to brief their commander, and a new operations cell with a small staff updates its status page on Maven by hand from each status email, which it says it can't keep up as its units grow. Every report a unit publishes already says why the status changed, what it means for the mission, what the unit is doing about it and when it expects to be back, with every earlier version. Our data already reaches Maven, and Palantir tells us the way the product publishes makes sending the full reports there simple, but nobody has checked that they arrive.
+Those component commands build their dashboards on Maven, the joint force's instance of Palantir's platform, where the combatant commands build theirs too. Their dashboards show that a unit's system is down, but not why, so their staff learn the reason second-hand. SPACEFOR-NORTH, one of them, told us this on 30 September 2026. Its staff pull status from many places, including chat, three times a week to brief their commander, and a new operations cell with a small staff updates its status page on Maven by hand from each status email, which it says it can't keep up as its units grow. Every report a unit publishes already says why the status changed, what it means for the mission, what the unit is doing about it and when it expects to be back, with every earlier version. Our data already reaches Maven, and Palantir tells us the way the product publishes makes sending the full reports there simple, but nobody has checked that they arrive.
 
-**What we would do.** Let the product team add a unit with what it reports and the command that has tactical control of it, as data, with the platform's own tools and no change to the code, though it still goes out in a release. The unit's reporters report from a page the product generates from the unit's data, under Epic 23, and get permission through the sign-in and permissions service, as every reporter does. A unit that stops reporting is retired and keeps its history. And make sure the full published reports reach Maven, every version with its fields and the latest marked, beside the current status that already arrives, with no field added or changed. Because of what Palantir tells us, this should be a check rather than new work. Each report keeps its classification on Maven, so a user sees only what they are cleared for. Building the click-through from a status to its report, in the command's own dashboard, is the command's to do, as it is for every other reader.
+**What we would do.** Let the product team add each of MD3's units with what it reports and the command that has tactical control of it, as data, with the platform's own tools and no change to the code, though it still goes out in a release. The unit's reporters report from a page the product generates from the unit's data, under Epic 23, and get permission through the sign-in and permissions service, as every reporter does. A unit that stops reporting is retired and keeps its history. And make sure the full published reports reach Maven, every version with its fields and the latest marked, beside the current status that already arrives, with no field added or changed. Because of what Palantir tells us, this should be a check rather than new work. Each report keeps its classification on Maven, so a user sees only what they are cleared for. Building the click-through from a status to its report, in the command's own dashboard, is the command's to do, as it is for every other reader.
 
-**Why it matters (Value 5 of 5).** Every command, for every unit it needs that doesn't publish yet, and each of those units, which then reports once instead of to everyone who asks. Once the electronic warfare units report and their reports reach Maven, the component commands they are presented to read each unit's status, and why, from the unit's own account. This is how the data grows into the enterprise's source of unit status, reaches the combatant commands, and keeps growing without Rise8.
+**Why it matters (Value 5 of 5).** MD3's units and the component commands they are presented to, on every status change. Each unit reports once instead of to everyone who asks, and the component commands read each unit's status, and why, from the unit's own account. They are the first units added as data and the first commands reading our reports on Maven, so they show how the data can grow into the enterprise's source of unit status, reach the combatant commands, and keep growing without Rise8.
 
-**How sure we are (Confidence 50%).** Our talks with the component commands that the electronic warfare units are presented to are promising: they need those units' status, and get it second-hand today. Two groups of staff at one of them confirmed they learn why a unit is down second-hand. What we don't know yet is exactly which units, and which of their statuses, each command needs, and most other commands are still to meet. And how hard it is to add a unit rests on Epic 23 generating the unit's page, which we won't know until we try it.
+**How sure we are (Confidence 50%).** Our talks with the component commands that MD3's units are presented to are promising: they need those units' status, and get it second-hand today. Two groups of staff at SPACEFOR-NORTH confirmed they learn why a unit is down second-hand. What we don't know yet is exactly which of MD3's units, and which of their statuses, each component command needs. And how hard it is to add a unit rests on Epic 23 generating the unit's page, which we won't know until we try it.
 
-**How hard it is (Complexity 3 of 5).** It rests on Epic 23 working, page and all, which raises it from 2. Once the lists are data under Epic 23, *Keep each unit's list of systems as data, not code*, adding a unit is a data change, plus recording its command, setting up its reporters' permissions, and the unit's own page, which we want Epic 23 to generate from the unit's data. We don't know whether a product team without Rise8 can onboard a unit without help. Palantir tells us the way the product publishes makes sending its data to another instance of its platform simple, and this adds no field. Maven and Warp Core are both Palantir Foundry, so each report's classification controls who sees it on Maven as it does on Warp Core.
+**How hard it is (Complexity 3 of 5).** It rests on Epic 23 working, page and all, which raises it from 2. Once the lists are data under Epic 23, *Keep each unit's list of systems as data, not code*, adding each of MD3's units is a data change, plus recording its command, setting up its reporters' permissions, and the unit's own page, which we want Epic 23 to generate from the unit's data. We don't know whether a product team without Rise8 can onboard a unit without help. Palantir tells us the way the product publishes makes sending its data to another instance of its platform simple, and this adds no field. Maven and Warp Core are both Palantir Foundry, so each report's classification controls who sees it on Maven as it does on Warp Core.
 
-**What we are assuming.** That the units CFC is presenting to the component command will start reporting through the product once their command can read what it needs; they have told us they won't switch before then. That the command has a team with the time to build its own view of the reports, which its small new operations cell makes us less sure of. And that readers there know what each status level means. Its staff asked us what a white status on their pages means, so we will ask its watch officers what they take each colour to mean.
+**What we are assuming.** That MD3's units will start reporting through the product once their component command can read what it needs; they have told us they won't switch before then. That the command has a team with the time to build its own view of the reports, which its small new operations cell makes us less sure of. And that readers there know what each status level means. Its staff asked us what a white status on their pages means, so we will ask its watch officers what they take each colour to mean.
 
-**Next step.** Make sure the full reports reach Maven, which should be a check rather than new work, and add the first electronic warfare units once Epic 23, *Keep each unit's list of systems as data, not code*, has moved units' lists into data. Meanwhile, keep gathering which units, and which of their statuses, the component commands need, starting with those the electronic warfare units are presented to, and ask other commands beyond CSpOC and NSDC as we meet them. We are keeping this epic. Their answers decide which units we add first, and tell us how commands get those units' status today, so we can show the difference once the units publish. Alongside, review the command's pages from the links its staff send us, to see where they learn why a unit is down today, and ask its staff who would build their view of the reports and what each colour on their pages means.
+**Next step.** Make sure the full reports reach Maven, which should be a check rather than new work, and add MD3's units once Epic 23, *Keep each unit's list of systems as data, not code*, has moved units' lists into data. Meanwhile, keep asking each component command MD3's units are presented to which of those units, and which of their statuses, it needs. We are keeping this epic. Their answers decide which units we add first, and tell us how the commands get those units' status today, so we can show the difference once the units publish. Alongside, review SPACEFOR-NORTH's pages from the links its staff send us, to see where they learn why a unit is down today, and ask its staff who would build their view of the reports and what each colour on their pages means.
 
 ---
 
@@ -227,133 +220,3 @@ Value 2 · Confidence 80% · Complexity 3 · Score 0.53
 **How hard it is (Complexity 3 of 5).** A shared check, a call in each flagged change, and tests for users in and out of the group, failed look-ups, shared systems and switching off. Each flag adds clean-up work, and a check built with code needs an owner after handoff.
 
 **Next step.** Nothing, until S9LA's leadership decides whether to fund a limited pilot. We recommend against one for now. If leadership chooses a pilot, it would first test whether a change tried on one user can still overload something shared, and record the hours flags really take.
-
----
-
-## Epic 18 — Show me how to fix a wrong status change on a draft
-
-Value 1 · Confidence 50% · Complexity 1 · Score 0.50
-
-**The problem.** Once a status change is recorded, its system, status and time are locked on the draft. A reporter who gets one wrong finds the field locked and may not know that the fix is to dismiss the draft and record the change again.
-
-**What we would do.** When a reporter tries to change a locked field, tell them to dismiss the draft and record a new change, offer both, and warn that what they have typed won't carry over.
-
-**Why it matters (Value 1 of 5).** None of the vision directly. It helps only reporters who get a change wrong before submitting, and those mistakes get fixed today, just more slowly.
-
-**How sure we are (Confidence 50%).** We haven't confirmed that reporters get stuck.
-
-**How hard it is (Complexity 1 of 5).** Guidance and a warning on top of actions the product already has.
-
-**Next step.** Ship the guidance as a probe and count requests for help with a locked field before and after.
-
----
-
-## Epic 20 — Get a draft from a system's own status
-
-Value 4 · Confidence 50% · Complexity 5 · Score 0.40
-
-**The problem.** A status change reaches the product only when a reporter notices it and types it in, with every field, while working the incident. Some systems may already record their own status, but we don't know which, where that data is kept, who owns it, or whether the product can reach it. If they do, reporters are typing changes the product could have received, and the change waits on them.
-
-**What we would do.** For a system that reports its own status, receive each change and start the draft from it, with whatever fields its data can fill in. The reporter checks it, fills in the rest and submits or dismisses it as usual. Nothing is published until the reporter submits.
-
-**Why it matters (Value 4 of 5).** This is the biggest lever we know of on keeping the data up to date. In the product's data from March to July 2026, nearly all of the delay between an incident and its report came before the reporter recorded the change. Readers want it too. On 30 September 2026 a component command receiving its first units asked for their reporting to be automated from the start, a former commander called assembling these reports a waste of time, and the command's operations cell said a system believed to be working when it isn't puts the mission at risk, and that a report days after the change is not acceptable. It only helps for systems that report their own status, and it is worth most if their late changes are ones commands needed sooner.
-
-**How sure we are (Confidence 50%).** We don't know whether any system reports its own status, where that data is or who owns it, what it holds, or whether it can be connected without code. So we don't yet know where to start.
-
-**How hard it is (Complexity 5 of 5).** A connection for each system, on data and interfaces we haven't seen, that the team must keep working after handoff. We can't size it until we know where to start.
-
-**What we are assuming.** That reporters record a change only after phoning the command, so the delay is the call. That the time of incident reporters enter is when the status really changed, not when they typed it; if it isn't, our data understates how late reports are. That a few units cause most of the long delays. And that the late reports include ones commands needed sooner.
-
-**Next step.** Find out why reports are late before building anything. We will pull the recording delay of every report from the product's data and ask reporters at the slowest units what happens between the incident and recording it. If the cause is something this epic doesn't fix, we rescore or rewrite it. Then find which systems report their own status.
-
----
-
-## Epic 38 — Add my unit's reportables without the product team
-
-Value 3 · Confidence 50% · Complexity 4 · Score 0.38
-
-**The problem.** Once the lists of what each unit reports are data, under Epic 23, *Keep each unit's list of systems as data, not code*, the product team can change them with the platform's own data tools. People outside the product team can't be given those tools: they assume someone who knows the product's data, they would let a mistake through, such as an item with the wrong classification, which could show it to someone not cleared for it, and they would open all of the product's data to anyone who makes one change. So every change still waits on the product team, and the data grows only as fast as it does.
-
-**What we would do.** A form in the product through which a person the product owner names, at a command or a unit, adds an item to a unit's list with its kind, status levels and classification, changes the levels an item allows, or retires one, with no code change, though each change still goes out in a release. The form refuses an item with anything missing, offers only the classifications the person is cleared for, lets each named person change only their own units, and records who made each change and when.
-
-**Why it matters (Value 3 of 5).** It takes the product team out of the gate on what units report, so the data can grow without it, which is the part of the vision that says the product sustains itself. But the changes are rare, and it helps only if someone outside the product team is named to make them, which is leadership's choice between the options for who maintains the product.
-
-**How sure we are (Confidence 50%).** It is only our belief that anyone outside the product team would keep the lists up to date. The people we meet at commands build views, they don't maintain inputs. And our engineers judge that a form safe enough for them could be very hard to build.
-
-**How hard it is (Complexity 4 of 5).** A form with guards on every field, limited to named people and their units, that must apply the platform's classification markings correctly. Our engineers expect that to be very hard with the platform's low-code tools, and it rests on a decision leadership hasn't made yet. It also waits for Epic 23's data.
-
-**What we are assuming.** That a form safe enough for people outside the product team can be built with the platform's low-code tools. If it can't, it would need code, and then an owner for that code after any handoff, and we would rescore this. We will know once we start building it.
-
-**Next step.** Ask the product owner, as part of deciding who maintains the product, whether anyone outside the product team will keep the lists up to date. If nobody will, we drop this epic.
-
----
-
-## Epic 13 — Know my report was published
-
-Value 2 · Confidence 50% · Complexity 3 · Score 0.33
-
-**The problem.** After submitting, a reporter can't tell whether the report reached the data commands read. Few reporters phone a command to check, and few submit the same report twice. We think they take it on trust.
-
-**What we would do.** Show each submitted report as "Publishing" until it appears in the published data, then "Published" with the time. This covers the SECRET network only: nothing comes back down from the TOP SECRET network, so the product can't show that a report arrived there.
-
-**Why it matters (Value 2 of 5).** A little. It saves few calls or duplicate reports. What it gives reporters is certainty, from the product rather than on trust, that commands can see their report.
-
-**How sure we are (Confidence 50%).** Only our belief that reporters want to be sure.
-
-**How hard it is (Complexity 3 of 5).** Reading back whether a report has been published is simple, adds nothing to the data, and can be taken down. Reading back the time it was published is much harder, so we would build that only once the problem is confirmed. Showing a failed report being retried belongs to Epic 14, *Get my report published even when publishing fails*.
-
-**Next step.** Ship "Publishing" and "Published" as a probe, and ask reporters how sure they are that their reports reach commands, before and after. If they are already sure and can say how they know, we take it down.
-
----
-
-## Epic 19 — Link a status change to the change that caused it
-
-Value 2 · Confidence 50% · Complexity 3 · Score 0.33
-
-**The problem.** One incident can change several things a unit reports, for instance when a unit's overall capability drops because one system failed. Reporters already record and submit those changes together, but each reaches readers as its own report, and the reporter explains the connection in each report's reason or by phone. No reader has asked for the reports to be grouped.
-
-**What we would do.** Let the reporter choose, when recording a change, another of the unit's submitted changes as its cause, and publish the link with the report.
-
-**Why it matters (Value 2 of 5).** A little. It would serve a reader who wants to see which reports share an incident, perhaps for later analysis. Watch officers need each system's latest status, not the incident.
-
-**How sure we are (Confidence 50%).** We don't know who would use the link or why. We also haven't confirmed that a unit's OPSCAP and SYSCAP items are independent of each other, which this design assumes.
-
-**How hard it is (Complexity 3 of 5).** A new field in the data commands build on, and a design that changes if the items turn out to be nested.
-
-**Next step.** Ask watch officers and other readers whether they need to see which reports share an incident, and count how many published reasons already refer to another system's change. If nobody does, we drop the epic.
-
----
-
-## Epic 37 — See which part of a system is broken
-
-Value 2 · Confidence 50% · Complexity 3 · Score 0.33
-
-**The problem.** A system's status says the whole system is degraded. Which part is broken appears only if the reporter types it in the reason, in their own words, so a command's dashboard can't show it beside the status or count how often the same part fails, and the watch officer asks the unit or CSpOC. A component command asked for this on 30 September 2026.
-
-**What we would do.** Give each system an agreed list of its parts, kept in the live Secret system because the list itself may be sensitive, and let the reporter pick the broken parts from it as an optional field on the report. The field is published with each version, and only to users cleared for the system.
-
-**Why it matters (Value 2 of 5).** A little, toward mission relevance. It applies to system reports only, one reader has asked, and the reason may already name the part.
-
-**How sure we are (Confidence 50%).** One reader's request. We don't know whether reasons already name the part, or whether other readers need it as a value their dashboards can count.
-
-**How hard it is (Complexity 3 of 5).** A list of parts for each system, the field, and a new field in the data commands build on, which can't be taken back and must also cross to the TOP SECRET network.
-
-**Next step.** Count how many published reasons already name a part, wait for the command's written requirements, and ask watch officers at two commands. Because a published field can't be taken back, we ask before we build.
-
----
-
-## Epic 17 — See how long a draft has been waiting
-
-Value 1 · Confidence 50% · Complexity 2 · Score 0.25
-
-**The problem.** While a draft waits, the reporter has to work out for themselves how long it has been since the incident. In a busy incident they can lose track and phone the command too early or too late for the timing rules, which at their strictest allow about five minutes.
-
-**What we would do.** Show on each draft how long it has been since the time of incident, ticking up while the page is open.
-
-**Why it matters (Value 1 of 5).** None of the vision directly. It helps the reporter time a phone call, which doesn't make the data any more up to date or far-reaching. And if reporters record a change only after that call, as we believe, there is no draft to show the time on, so it helps nobody.
-
-**How sure we are (Confidence 50%).** Unconfirmed, and reports are submitted long after the required waiting period ends, so showing the time left in it would help nobody.
-
-**How hard it is (Complexity 2 of 5).** One elapsed time per draft, but keeping it ticking without a page reload may need a custom component beyond the low-code tools.
-
-**Next step.** The same question we are asking reporters for Epic 20, *Get a draft from a system's own status*, why reports are late, settles this one. If the call comes before the draft, we drop it.

@@ -11,7 +11,7 @@ products. The epics in spec.md come first. Code follows them.
 | file | holds |
 |---|---|
 | [spec.md](spec.md) | the vision, users, glossary, and the delivered epics with their test cases: the product as it is, plus any change a delivery item is building. Read it first |
-| [roadmap.md](roadmap.md) | the roadmap as S9LA and other government stakeholders read it: every epic in roadmap-detail.md, in the same order, with its problem, what we would build, its value, confidence, complexity and next step in plain words. It names no item, assumption or case ID and carries no links (see *Stakeholder roadmap format*) |
+| [roadmap.md](roadmap.md) | the roadmap as S9LA and other government stakeholders read it: the top ten epics of roadmap-detail.md, in the same order, with each one's problem, what we would build, its value, confidence, complexity and next step in plain words. It names no item, assumption or case ID and carries no links (see *Stakeholder roadmap format*) |
 | [roadmap-detail.md](roadmap-detail.md) | the product team's roadmap: epics not yet delivered, including those being delivered, in the same format as spec.md's, ranked by score with the reasons for each number. Untested until their delivery starts |
 | [backlog.md](backlog.md) | open items in one list, in priority order: the discovery that settles whether an epic's problem is real, whether it can be built and what it must do, the delivery stories that build roadmap epics or change delivered ones, and upkeep that changes how the product is built but not what it does |
 | [assumptions.md](assumptions.md) | the open assumptions and risks that items or epics' validation cases test, scored by priority |
@@ -21,8 +21,8 @@ products. The epics in spec.md come first. Code follows them.
 | CLAUDE.md | how we write epics, items, code and tests (this file) |
 
 An epic lives in exactly one of spec.md or roadmap-detail.md. It moves from
-roadmap-detail.md to spec.md when it is delivered. roadmap.md tells every
-roadmap-detail.md epic, and nothing else, in plain words. An unconfirmed belief
+roadmap-detail.md to spec.md when it is delivered. roadmap.md tells the top
+ten roadmap-detail.md epics, and nothing else, in plain words. An unconfirmed belief
 goes in assumptions.md only when an item or a validation case tests it, never
 in an epic.
 
@@ -370,10 +370,12 @@ listed but only the few that matter most ask for their time now.
   numbers mean and why its epics are not in number order. Everything else
   about how it is written, such as what each part must hold, when it
   changes and in which commit, lives in this file and nowhere else.
-- **Keep it unclassified.** In epics, items, code, fixtures and commits, use
-  generic unit and system names ("Unit A", "System 1"). Never write real unit
-  designators, system names, locations, frequencies, vulnerabilities or real
-  status data.
+- **Keep it unclassified.** Name real units where an epic, item, roadmap or
+  report is about them ("2 NWS", "10 SOPS", "MD3's units"), because a generic
+  name makes it read oddly. Test cases, code and fixtures use generic unit
+  and system names ("Unit A", "System 1"), because they describe what holds
+  for any unit. Never write real system names, locations, frequencies,
+  vulnerabilities or real status data.
 - **Keep classified values out of the repo.** The real status levels, their
   criteria, and which command has tactical control of a unit are classified.
   The real levels, and which command has tactical control of each unit, are
@@ -510,17 +512,18 @@ ranking is decided.
 ## Stakeholder roadmap format
 
 roadmap.md is the roadmap as S9LA and other government stakeholders read
-it, and the one copied for them into Palantir Foundry. It holds the same
-epics as roadmap-detail.md, in the same order, with the same numbers, and
-nothing else. Change it in the same commit as any change to
-roadmap-detail.md's priority table or epics, and never write a number, date
-or fact in it that roadmap-detail.md doesn't hold.
+it, and the one copied for them into Palantir Foundry. It holds the top ten
+epics of roadmap-detail.md's priority table, in the same order, with the same
+numbers, and nothing else, so stakeholders read only what comes next. Change
+it in the same commit as any change to roadmap-detail.md's priority table or
+to one of those ten epics, and never write a number, date or fact in it
+that roadmap-detail.md doesn't hold.
 
 It opens with what it is and who it is for, then `## How we rank the work`,
 which explains Value, Confidence, Complexity and Score in plain words,
 including why anything that needs code after handoff raises Complexity, and
-what a probe is. Then `## The order`, a numbered list with each epic's
-title and its four numbers. Then one
+what a probe is. Then `## The order`, a numbered list with each of the
+ten epics' title and its four numbers. Then one
 `## Epic N — <title>` entry per epic, in rank order, separated by `---`
 rules, each with these parts:
 
@@ -626,8 +629,8 @@ unblock other work, and to ask first only what a slice can't answer.
    (see *Deliver to learn*): gate its open discovery items
    and add its delivery items. Once every one of them is done and verified in
    the running product, move the epic to the end of the theme it fits in spec.md, keep
-   its number and case IDs, and delete its priority row and its roadmap.md
-   entry.
+   its number and case IDs, delete its priority row and its roadmap.md
+   entry, and add the next epic to roadmap.md.
 2. **Watch each new test fail on its own assertion**, against a stub that
    returns a wrong answer. An import error or a missing file doesn't count. A
    test that passes against the stub asserts nothing.
@@ -654,8 +657,8 @@ unblock other work, and to ask first only what a slice can't answer.
    - Grep all of them for the terms the change touched, and fix every sentence
      it made false.
    - Check that every link to an epic, item or assumption still resolves,
-     and that roadmap.md still tells every roadmap-detail.md epic, in its
-     order, with its numbers.
+     and that roadmap.md still tells the top ten roadmap-detail.md epics,
+     in their order, with their numbers.
    - Merge repeats, and cut history except the case that motivated a rule.
    - Reread assumptions.md. Close any row that has been confirmed, disproved or
      withdrawn, and move the answer into the glossary or the epic it affects.
