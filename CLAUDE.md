@@ -16,7 +16,7 @@ products. The epics in spec.md come first. Code follows them.
 | [backlog.md](backlog.md) | open items in one list, in priority order: the discovery that settles whether an epic's problem is real, whether it can be built and what it must do, the delivery stories that build roadmap epics or change delivered ones, and upkeep that changes how the product is built but not what it does |
 | [assumptions.md](assumptions.md) | the open assumptions and risks that items or epics' validation cases test, scored by priority |
 | archive/ | what is finished, so the working files don't keep growing: [done-items.md](archive/done-items.md) for done and withdrawn items, [closed-assumptions.md](archive/closed-assumptions.md) for closed assumptions, archive/reports/ for leadership reports once sent |
-| reports/ | leadership reports not yet sent, one file per reporting period (see *Leadership reports*) |
+| reports/ | leadership reports not yet sent, one file per reporting period, and any brief sent with one (see *Leadership reports*) |
 | README.md | how a person sets up and runs the repo, once there is code |
 | CLAUDE.md | how we write epics, items, code and tests (this file) |
 
@@ -321,7 +321,10 @@ survives the copy:
 Each reporting period gets one file in reports/, named for its last day
 (`reports/2026-10-05-leadership-report.md`), headed with the period's first
 and last dates. Once it is sent, mark its status as sent and move it to
-archive/reports/. Leadership never sees this repo, so a report names no epic,
+archive/reports/. A brief that goes with a report, such as one setting out
+the options for a decision leadership must make, is its own file in
+reports/, named for the same day, written by the report's rules, and moves
+to archive/reports/ with it. Leadership never sees this repo, so a report names no epic,
 item, assumption or case ID, and never mentions spec.md, the roadmap, the
 backlog or any other document. It says what happened in plain words. Its
 "we" is S9LA, whose team includes the people writing the report, so it
