@@ -1,12 +1,10 @@
 # Roadmap — detail
 
-The product team's working roadmap: every epic not yet delivered, in rank order, in the same format as the epics in [spec.md](spec.md), with the reasons behind each score, its validation cases and its test cases. The plain-English version for S9LA and other government stakeholders is [roadmap.md](roadmap.md). It holds the same epics in the same order, and changes whenever this file does. Terms are defined in the spec.md glossary.
-
-After the priority list, the epics follow in its order, highest score first, with no theme headings, and each keeps its number wherever it sits. The work that decides whether to build each one, and how, is in [backlog.md](backlog.md). Delivery of an epic starts when its delivery items are added to the backlog, and the epic moves into spec.md, under the theme it fits, once they are all done.
+The product team's working roadmap: every epic not yet delivered, in rank order, with the reasons behind each score, its validation cases and its test cases. The plain-English version for S9LA and other government stakeholders is [roadmap.md](roadmap.md), which holds the same epics in the same order. What the product already does is in [spec.md](spec.md), whose glossary defines the terms used here, and the work that decides whether to build each epic, and how, is in [backlog.md](backlog.md). An epic keeps its number for life, so the numbers below are not in sequence, and it moves to spec.md once it is delivered.
 
 ## Priority
 
-Score = (Value × Confidence) ÷ Complexity, highest first. Value (1–5) is reach and impact together, judged against the vision in [spec.md](spec.md): each *Why this value* names the parts of the vision the epic moves, and an epic that moves none of them directly scores low, however useful it is to someone. Confidence (50%, 80% or 100%) is how sure we are of the other two numbers. A problem we haven't confirmed with users stays at 50% until the epic's items in [backlog.md](backlog.md) are done, and each done item rescores its epic. Complexity (1–5) is how hard or risky the epic is to build. An epic whose *Problem is real* item fails is deleted.
+Score = (Value × Confidence) ÷ Complexity, highest first. Value (1–5) is how far the epic moves the vision in [spec.md](spec.md), and for how many users: an epic that moves none of its parts directly scores low, however useful it is to someone. Confidence (50%, 80% or 100%) is how sure we are of the other two numbers, and stays at 50% while the problem is only our belief. Complexity (1–5) is how hard or risky the epic is to build.
 
 Leadership is handing the product to another product team, which changes it only with Warp Core's low-code tools (see [A29](assumptions.md#keeping-the-product-working), *the team taking over uses only low-code tools*). Complexity therefore also counts anything an epic needs beyond those tools, because after handoff nobody can maintain it.
 

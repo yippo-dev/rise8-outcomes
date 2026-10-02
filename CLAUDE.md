@@ -11,7 +11,7 @@ products. The epics in spec.md come first. Code follows them.
 | file | holds |
 |---|---|
 | [spec.md](spec.md) | the vision, users, glossary, and the delivered epics with their test cases: the product as it is, plus any change a delivery item is building. Read it first |
-| [roadmap.md](roadmap.md) | the roadmap as S9LA and other government stakeholders read it: every epic in roadmap-detail.md, in the same order, with its problem, what we would build, its value, confidence, complexity and next step in plain words, and a link to its detail. It names no item, assumption or case ID (see *Stakeholder roadmap format*) |
+| [roadmap.md](roadmap.md) | the roadmap as S9LA and other government stakeholders read it: every epic in roadmap-detail.md, in the same order, with its problem, what we would build, its value, confidence, complexity and next step in plain words. It names no item, assumption or case ID and carries no links (see *Stakeholder roadmap format*) |
 | [roadmap-detail.md](roadmap-detail.md) | the product team's roadmap: epics not yet delivered, including those being delivered, in the same format as spec.md's, ranked by score with the reasons for each number. Untested until their delivery starts |
 | [backlog.md](backlog.md) | open items in one list, in priority order: the discovery that settles whether an epic's problem is real, whether it can be built and what it must do, the delivery stories that build roadmap epics or change delivered ones, and upkeep that changes how the product is built but not what it does |
 | [assumptions.md](assumptions.md) | the open assumptions and risks that items or epics' validation cases test, scored by priority |
@@ -304,7 +304,8 @@ survives the copy:
   shows on its own line in the preview.
 - roadmap.md and roadmap-detail.md have no tables, because the user copies
   them into Palantir Foundry for the product owner, and tables don't survive
-  that copy. In roadmap-detail.md, write each validation and test case as a
+  that copy. roadmap.md has no links either, for the same reason: point at
+  another epic by its number and title in italics. In roadmap-detail.md, write each validation and test case as a
   bold line with its ID and its Signal or State (`**7.V1 · Outcome
   reached**`, `**7.1 · Success**`), followed by one bullet per remaining
   field (`- **Given:** …`), with a blank line between cases. Its priority
@@ -364,6 +365,11 @@ listed but only the few that matter most ask for their time now.
 
 ## Writing rules
 
+- **Keep the house rules here.** A document's opening says what it is, who
+  it is for, where the rest lives and how to read it, such as what its
+  numbers mean and why its epics are not in number order. Everything else
+  about how it is written, such as what each part must hold, when it
+  changes and in which commit, lives in this file and nowhere else.
 - **Keep it unclassified.** In epics, items, code, fixtures and commits, use
   generic unit and system names ("Unit A", "System 1"). Never write real unit
   designators, system names, locations, frequencies, vulnerabilities or real
@@ -429,8 +435,8 @@ listed but only the few that matter most ask for their time now.
   it: lower case, spaces as hyphens, punctuation removed
   (`#epic-7--hold-a-status-change-until-its-confirmed`). When a heading, a
   theme or a file changes, every link to it changes too. CLAUDE.md,
-  roadmap.md, the archive and the reports carry no such links; roadmap.md
-  links only to epic entries, in itself and in roadmap-detail.md.
+  roadmap.md, the archive and the reports carry no such links, and
+  roadmap.md carries no links at all (see *Preview formatting*).
 
 ## Assumptions format
 
@@ -516,12 +522,11 @@ It opens with what it is and who it is for, then `## How we rank the work`,
 which explains Value, Confidence, Complexity and Score in plain words,
 including why anything that needs code after handoff raises Complexity, and
 what a probe is. Then `## The order`, a numbered list with each epic's
-title, linked to its entry, and its four numbers. Then one
+title and its four numbers. Then one
 `## Epic N — <title>` entry per epic, in rank order, separated by `---`
 rules, each with these parts:
 
-1. A line with the four numbers and a link, *Full detail*, to the epic's
-   heading in roadmap-detail.md.
+1. A line with the four numbers.
 2. **The problem.** What stops the user today and the evidence we have for
    it: who told us, when, and what the product's data shows.
 3. **What we would do.** The output, in words a reader who has never seen
@@ -540,9 +545,11 @@ rules, each with these parts:
    it or rescore it. A decision that is leadership's says so.
 
 It names no item, assumption or case ID. Epic numbers appear only in
-headings, in *The order*, and when an entry points at another epic, as a
-link to that entry. It has no tables (see *Preview formatting*), and every
-entry reads on its own.
+headings, in *The order*, and when an entry points at another epic, by
+number and title ("Epic 23, *Report a new reportable without waiting for a
+release*"). It has no tables and no links, because neither survives the
+copy into Palantir Foundry (see *Preview formatting*), and every entry
+reads on its own.
 
 ## Backlog priority format
 

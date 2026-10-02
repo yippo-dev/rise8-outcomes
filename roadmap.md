@@ -1,8 +1,8 @@
 # Roadmap
 
-What we plan to build next for OPSCAP and SYSCAP status reporting, in the order we plan to build it, and why. This version is written for S9LA and the other government stakeholders who follow the work. The product team's working version, with every test case and every reference into the backlog, is [roadmap-detail.md](roadmap-detail.md), and each entry below links to its full detail there.
+What we plan to build next for OPSCAP and SYSCAP status reporting, in the order we plan to build it, and why. This version is written for S9LA and the other government stakeholders who follow the work. The product team's working version, with every test case and the work behind each epic, is roadmap-detail.md, which holds an entry for every epic below under the same heading.
 
-Everything here is work we have not delivered yet. What the product already does is in [spec.md](spec.md), whose glossary defines the terms we use. Each piece of work is an epic: one problem for one kind of user, and the change we would make to solve it. An epic keeps its number for life, so the number is the quickest way to find it in any of our documents, which is why the numbers below are not in sequence.
+Everything here is work we have not delivered yet. What the product already does is in spec.md, whose glossary defines the terms we use. Each piece of work is an epic: one problem for one kind of user, and the change we would make to solve it. An epic keeps its number for life, so the number is the quickest way to find it in any of our documents, which is why the numbers below are not in sequence.
 
 ## How we rank the work
 
@@ -11,35 +11,35 @@ We give every epic three numbers and work out a score from them. The score sets 
 - **Value, from 1 to 5.** How much good the epic does, judged against the vision: a unit publishes its status once and it reaches everyone who needs it. We ask how many users it helps, how often, and how far it moves the product on each of the vision's four parts. *Publish once, reach everyone*: every reader gets the same report from the same data. *Up to date*: the data is only worth what it is current. *Self-sustaining*: the product grows and keeps working without Rise8 or S9LA having to step in. *Mission relevant*: commands and units find in it what they need. An epic that moves none of those directly scores low, however useful it is to someone.
 - **Confidence: 50%, 80% or 100%.** How sure we are that the value and the complexity are right. 100% when users or the product owner have confirmed the problem and the platform owners have confirmed the approach. 80% when we have indirect evidence, such as the product's own data. 50% when it is only our belief so far.
 - **Complexity, from 1 to 5.** How hard or risky it is to build and to keep working. Leadership is handing the product to a team that will change it only with Warp Core's low-code tools, not by writing code, so anything an epic needs beyond those tools counts against it here. After handoff, nobody could maintain it.
-- **Score.** Value × Confidence ÷ Complexity, to two decimal places. A high score means the epic is worth a lot, we are fairly sure of it, and it is cheap. A low score means we doubt the problem, or it is expensive, or both. When scores tie, the higher value goes first, then the lower complexity.
+- **Score.** Value × Confidence ÷ Complexity. A high score means the epic is worth a lot, we are fairly sure of it, and it is cheap. A low score means we doubt the problem, or it is expensive, or both. When scores tie, the higher value goes first, then the lower complexity.
 
 Several epics have a question in front of them that could take them off this list. Where we can, we answer it by shipping a small slice that can be taken out again and watching what reporters do, which is usually quicker and more reliable than asking. We call that a probe. Where a slice can't be undone, for example because it adds a field to the data that commands build their dashboards on, we ask first.
 
 ## The order
 
-1. [Epic 33 — See the status of units released to allies](#epic-33--see-the-status-of-units-released-to-allies) · Value 3 · Confidence 100% · Complexity 1 · Score 3.00
-2. [Epic 26 — Get the problems I report fixed after handoff](#epic-26--get-the-problems-i-report-fixed-after-handoff) · Value 5 · Confidence 80% · Complexity 3 · Score 1.33
-3. [Epic 14 — Get my report published even when publishing fails](#epic-14--get-my-report-published-even-when-publishing-fails) · Value 5 · Confidence 80% · Complexity 4 · Score 1.00
-4. [Epic 23 — Report a new reportable without waiting for a release](#epic-23--report-a-new-reportable-without-waiting-for-a-release) · Value 4 · Confidence 50% · Complexity 2 · Score 1.00
-5. [Epic 36 — Read why a unit is down, from the source](#epic-36--read-why-a-unit-is-down-from-the-source) · Value 4 · Confidence 50% · Complexity 2 · Score 1.00
-6. [Epic 24 — Tell the team that runs the product when something is wrong](#epic-24--tell-the-team-that-runs-the-product-when-something-is-wrong) · Value 2 · Confidence 50% · Complexity 1 · Score 1.00
-7. [Epic 27 — See the drafts I left waiting](#epic-27--see-the-drafts-i-left-waiting) · Value 2 · Confidence 50% · Complexity 1 · Score 1.00
-8. [Epic 29 — Warn me before I classify a report lower than its reportable](#epic-29--warn-me-before-i-classify-a-report-lower-than-its-reportable) · Value 2 · Confidence 50% · Complexity 1 · Score 1.00
-9. [Epic 21 — Say why I invalidated a report](#epic-21--say-why-i-invalidated-a-report) · Value 2 · Confidence 50% · Complexity 1 · Score 1.00
-10. [Epic 32 — Get status from every unit my command needs](#epic-32--get-status-from-every-unit-my-command-needs) · Value 5 · Confidence 50% · Complexity 3 · Score 0.83
-11. [Epic 35 — Keep reporting when a behind-the-scenes change goes wrong](#epic-35--keep-reporting-when-a-behind-the-scenes-change-goes-wrong) · Value 2 · Confidence 80% · Complexity 3 · Score 0.53
-12. [Epic 18 — Show me how to fix a wrong status change on a draft](#epic-18--show-me-how-to-fix-a-wrong-status-change-on-a-draft) · Value 1 · Confidence 50% · Complexity 1 · Score 0.50
-13. [Epic 20 — Get a draft from a system's own status](#epic-20--get-a-draft-from-a-systems-own-status) · Value 4 · Confidence 50% · Complexity 5 · Score 0.40
-14. [Epic 13 — Know my report was published](#epic-13--know-my-report-was-published) · Value 2 · Confidence 50% · Complexity 3 · Score 0.33
-15. [Epic 19 — Link a status change to the change that caused it](#epic-19--link-a-status-change-to-the-change-that-caused-it) · Value 2 · Confidence 50% · Complexity 3 · Score 0.33
-16. [Epic 37 — See which part of a system is broken](#epic-37--see-which-part-of-a-system-is-broken) · Value 2 · Confidence 50% · Complexity 3 · Score 0.33
-17. [Epic 17 — See how long a draft has been waiting](#epic-17--see-how-long-a-draft-has-been-waiting) · Value 1 · Confidence 50% · Complexity 2 · Score 0.25
+1. Epic 33 — See the status of units released to allies · Value 3 · Confidence 100% · Complexity 1 · Score 3.00
+2. Epic 26 — Get the problems I report fixed after handoff · Value 5 · Confidence 80% · Complexity 3 · Score 1.33
+3. Epic 14 — Get my report published even when publishing fails · Value 5 · Confidence 80% · Complexity 4 · Score 1.00
+4. Epic 23 — Report a new reportable without waiting for a release · Value 4 · Confidence 50% · Complexity 2 · Score 1.00
+5. Epic 36 — Read why a unit is down, from the source · Value 4 · Confidence 50% · Complexity 2 · Score 1.00
+6. Epic 24 — Tell the team that runs the product when something is wrong · Value 2 · Confidence 50% · Complexity 1 · Score 1.00
+7. Epic 27 — See the drafts I left waiting · Value 2 · Confidence 50% · Complexity 1 · Score 1.00
+8. Epic 29 — Warn me before I classify a report lower than its reportable · Value 2 · Confidence 50% · Complexity 1 · Score 1.00
+9. Epic 21 — Say why I invalidated a report · Value 2 · Confidence 50% · Complexity 1 · Score 1.00
+10. Epic 32 — Get status from every unit my command needs · Value 5 · Confidence 50% · Complexity 3 · Score 0.83
+11. Epic 35 — Keep reporting when a behind-the-scenes change goes wrong · Value 2 · Confidence 80% · Complexity 3 · Score 0.53
+12. Epic 18 — Show me how to fix a wrong status change on a draft · Value 1 · Confidence 50% · Complexity 1 · Score 0.50
+13. Epic 20 — Get a draft from a system's own status · Value 4 · Confidence 50% · Complexity 5 · Score 0.40
+14. Epic 13 — Know my report was published · Value 2 · Confidence 50% · Complexity 3 · Score 0.33
+15. Epic 19 — Link a status change to the change that caused it · Value 2 · Confidence 50% · Complexity 3 · Score 0.33
+16. Epic 37 — See which part of a system is broken · Value 2 · Confidence 50% · Complexity 3 · Score 0.33
+17. Epic 17 — See how long a draft has been waiting · Value 1 · Confidence 50% · Complexity 2 · Score 0.25
 
 ---
 
 ## Epic 33 — See the status of units released to allies
 
-Value 3 · Confidence 100% · Complexity 1 · Score 3.00 · [Full detail](roadmap-detail.md#epic-33--see-the-status-of-units-released-to-allies)
+Value 3 · Confidence 100% · Complexity 1 · Score 3.00
 
 **The problem.** Everything two units report was marked SECRET with the NOFORN caveat, so allied watch officers who read our data could see nothing of either unit. An order has now released one of the two to allies. Reporters can't change a unit's classification markings themselves, so the product team has to.
 
@@ -49,7 +49,7 @@ Value 3 · Confidence 100% · Complexity 1 · Score 3.00 · [Full detail](roadma
 
 **How sure we are (Confidence 100%).** The order names the unit, and the product owner has confirmed it covers every status change the unit has recorded. We have released other units to allies the same way before, and we know the platform's markings hide and show data as they should.
 
-**How hard it is (Complexity 1 of 5).** A change to the classification settings of one unit and the test squad, which we can make now. No new feature. After handoff, an order like this would be carried out through the form described under [Epic 23](#epic-23--report-a-new-reportable-without-waiting-for-a-release).
+**How hard it is (Complexity 1 of 5).** A change to the classification settings of one unit and the test squad, which we can make now. No new feature. After handoff, an order like this would be carried out through the form described under Epic 23, *Report a new reportable without waiting for a release*.
 
 **What we are assuming.** That reporters at the released unit will now mark their reports REL TO FVEY as well. If they keep marking them NOFORN, allies will see each status change but not the reason behind it, so we will count how many reports still carry NOFORN after the change. We are also assuming allies will recognise the test squad as not a real unit, which we will ask them.
 
@@ -59,13 +59,13 @@ Value 3 · Confidence 100% · Complexity 1 · Score 3.00 · [Full detail](roadma
 
 ## Epic 26 — Get the problems I report fixed after handoff
 
-Value 5 · Confidence 80% · Complexity 3 · Score 1.33 · [Full detail](roadmap-detail.md#epic-26--get-the-problems-i-report-fixed-after-handoff)
+Value 5 · Confidence 80% · Complexity 3 · Score 1.33
 
 **The problem.** Rise8 is handing the product to another team. That team did not build it and will not write code. When a reporter tells them something is wrong, they need to know what the product is made of, where to look for the cause, what they must never change, and who to pass a problem to when they can't fix it themselves. Without that, problems stay open and reporters go back to phone and email.
 
 **What we would do.** Four things, all kept in Warp Core beside the product. A map that says, for everything a reporter sees on a unit's page, which part of the platform is behind it and what it does. A triage guide, linked from every problem notification, with the likely cause, where to look and the fix for each kind of problem reporters have sent, and a short list of what must never be changed: a submitted report, a field in the data commands read, or a unit's classification without an order. An escalation list naming who fixes what the team can't: the platform owners, the owners of the sign-in and permissions service, and whoever owns each part of the product built with code. And the new team's access, set up and checked before handoff. Then a handover period in which Rise8 and the new team fix reported problems together, recording each fix and whether the team could have made it alone, until they can.
 
-**Why it matters (Value 5 of 5).** This is what makes the product self-sustaining. It covers every reporter, every problem, for as long as the product runs after handoff. Without it, the way reporters report problems from inside the product, [Epic 24](#epic-24--tell-the-team-that-runs-the-product-when-something-is-wrong), leads nowhere.
+**Why it matters (Value 5 of 5).** This is what makes the product self-sustaining. It covers every reporter, every problem, for as long as the product runs after handoff. Without it, the way reporters report problems from inside the product, Epic 24, *Tell the team that runs the product when something is wrong*, leads nowhere.
 
 **How sure we are (Confidence 80%).** Leadership has asked for the handoff, and the problem has already happened once. In summer 2026 an update to the sign-in and permissions service stopped several units reporting for a day or two, until Rise8 recreated the groups and permissions the new version expected. A team without engineers could not have done that. What we are less sure of is whether the new team can learn to fix everything else without Rise8, which only the handover period will show.
 
@@ -79,7 +79,7 @@ Value 5 · Confidence 80% · Complexity 3 · Score 1.33 · [Full detail](roadmap
 
 ## Epic 14 — Get my report published even when publishing fails
 
-Value 5 · Confidence 80% · Complexity 4 · Score 1.00 · [Full detail](roadmap-detail.md#epic-14--get-my-report-published-even-when-publishing-fails)
+Value 5 · Confidence 80% · Complexity 4 · Score 1.00
 
 **The problem.** When a reporter submits a report, the product saves it and then pushes it to the published data that commands read. If that push fails, nobody is told and nothing tries again, so a command may never see the change. It has happened: for a time, reports stopped reaching the TOP SECRET network. Our activity dashboard caught that, because it watches for a whole network going quiet, but it can't see one report that failed.
 
@@ -97,13 +97,13 @@ Value 5 · Confidence 80% · Complexity 4 · Score 1.00 · [Full detail](roadmap
 
 ## Epic 23 — Report a new reportable without waiting for a release
 
-Value 4 · Confidence 50% · Complexity 2 · Score 1.00 · [Full detail](roadmap-detail.md#epic-23--report-a-new-reportable-without-waiting-for-a-release)
+Value 4 · Confidence 50% · Complexity 2 · Score 1.00
 
 **The problem.** What a unit reports changes over time. It takes on a new system, retires one, or moves under a new command, and each command has its own set of status levels. The product owner gets such a request less than once a quarter, usually as a batch, and each has taken the product team a few days. Until it is made, the reporter reports the new system the old way and it is missing from the data commands read. If the list of what each unit reports lives in the product's code, only an engineer can change it, and after handoff that wait could last until an engineer is found.
 
 **What we would do.** Keep each unit, what it reports, the status levels each item allows and its classification as data in Warp Core, not in code, with a form that the product team, or someone the product owner names, uses to add, change and retire them. No code change, no release. A retired item is no longer offered to reporters, but its history stays. The real status levels are classified and are entered only in the live Secret system.
 
-**Why it matters (Value 4 of 5).** Changes are rare, so the reach is small, but every gap keeps something out of the data, and after handoff it could stay out. Whole units are joining too: the electronic warfare units CFC is presenting to component commands are being added now, each with its own list. The same form is how we would add a new unit under [Epic 32](#epic-32--get-status-from-every-unit-my-command-needs).
+**Why it matters (Value 4 of 5).** Changes are rare, so the reach is small, but every gap keeps something out of the data, and after handoff it could stay out. Whole units are joining too: the electronic warfare units CFC is presenting to component commands are being added now, each with its own list. The same form is how we would add a new unit under Epic 32, *Get status from every unit my command needs*.
 
 **How sure we are (Confidence 50%).** The product owner has confirmed how often these changes come. We have not confirmed which of them must reach the product quickly, what a missing item costs the unit and its commands in the meantime, or whether the team taking over can use the form.
 
@@ -115,7 +115,7 @@ Value 4 · Confidence 50% · Complexity 2 · Score 1.00 · [Full detail](roadmap
 
 ## Epic 36 — Read why a unit is down, from the source
 
-Value 4 · Confidence 50% · Complexity 2 · Score 1.00 · [Full detail](roadmap-detail.md#epic-36--read-why-a-unit-is-down-from-the-source)
+Value 4 · Confidence 50% · Complexity 2 · Score 1.00
 
 **The problem.** A component command's dashboards show that a unit's system is down, but not why. Its staff learn the reason second-hand: from CSpOC's reporting, from other people, or from status copied off other commands' pages. One component command told us this on 30 September 2026. Its staff pull status from many places, including chat, three times a week to brief their commander, and a new operations cell with a small staff updates its status page on Maven by hand from each status email, which it says it can't keep up as its units grow. Every report a unit publishes already says why the status changed, what it means for the mission, what the unit is doing about it and when it expects to be back, with every earlier version. Our data already reaches Maven, the joint force's instance of Palantir's platform, where combatant commands and their component commands build their dashboards. What we don't know is whether the full reports reach it, or only each system's current status.
 
@@ -135,7 +135,7 @@ Value 4 · Confidence 50% · Complexity 2 · Score 1.00 · [Full detail](roadmap
 
 ## Epic 24 — Tell the team that runs the product when something is wrong
 
-Value 2 · Confidence 50% · Complexity 1 · Score 1.00 · [Full detail](roadmap-detail.md#epic-24--tell-the-team-that-runs-the-product-when-something-is-wrong)
+Value 2 · Confidence 50% · Complexity 1 · Score 1.00
 
 **The problem.** Every unit page already has a feedback tool, and reporters have used it to report problems. But it doesn't record which unit or page the reporter was on, so the team has to ask. It notifies the team only inside the product, where a problem waits until someone looks: when submitting broke, reporters' problems waited several days, because one person checked, two days a week. It refuses at least one signed-in user with an error about a "Group" that doesn't say what to change, and we don't know whether it refuses reporters too. And the reporter can't see what became of their problem. After handoff, reporters may not know who the new team is or how to reach them.
 
@@ -153,7 +153,7 @@ Value 2 · Confidence 50% · Complexity 1 · Score 1.00 · [Full detail](roadmap
 
 ## Epic 27 — See the drafts I left waiting
 
-Value 2 · Confidence 50% · Complexity 1 · Score 1.00 · [Full detail](roadmap-detail.md#epic-27--see-the-drafts-i-left-waiting)
+Value 2 · Confidence 50% · Complexity 1 · Score 1.00
 
 **The problem.** Once a reporter has phoned the command with a status change, the timing rules are met and the draft report in the product has no deadline of its own. Drafts are listed newest first, in a list that can be collapsed, so each new draft pushes older ones down until they are out of sight. In the product's data from March to July 2026, the typical draft was submitted within about two minutes of its status change, but some waited hours or days. Meanwhile readers such as HQ see an old status and ask the unit for their own copy.
 
@@ -171,7 +171,7 @@ Value 2 · Confidence 50% · Complexity 1 · Score 1.00 · [Full detail](roadmap
 
 ## Epic 29 — Warn me before I classify a report lower than its reportable
 
-Value 2 · Confidence 50% · Complexity 1 · Score 1.00 · [Full detail](roadmap-detail.md#epic-29--warn-me-before-i-classify-a-report-lower-than-its-reportable)
+Value 2 · Confidence 50% · Complexity 1 · Score 1.00
 
 **The problem.** A reporter can mark a report at a lower classification than the system it is about. A reader cleared only for the report's level then sees the text of the report but not which system it concerns or its new status. Nobody has named a reason to do this on purpose, so we think it is a mistake.
 
@@ -189,7 +189,7 @@ Value 2 · Confidence 50% · Complexity 1 · Score 1.00 · [Full detail](roadmap
 
 ## Epic 21 — Say why I invalidated a report
 
-Value 2 · Confidence 50% · Complexity 1 · Score 1.00 · [Full detail](roadmap-detail.md#epic-21--say-why-i-invalidated-a-report)
+Value 2 · Confidence 50% · Complexity 1 · Score 1.00
 
 **The problem.** When a reporter invalidates a report because its system, status or time was wrong, readers see only that it is invalid. They can't tell why, or whether a corrected report is coming, so they may phone the unit in the middle of an incident.
 
@@ -209,11 +209,11 @@ Value 2 · Confidence 50% · Complexity 1 · Score 1.00 · [Full detail](roadmap
 
 ## Epic 32 — Get status from every unit my command needs
 
-Value 5 · Confidence 50% · Complexity 3 · Score 0.83 · [Full detail](roadmap-detail.md#epic-32--get-status-from-every-unit-my-command-needs)
+Value 5 · Confidence 50% · Complexity 3 · Score 0.83
 
 **The problem.** Only the units that use the product publish their status. For every other unit a command depends on, its watch officers still get status by phone, chat or email, and each of those units is asked by every command that needs it. Today the product team adds each new unit by hand, which doesn't grow with the number of units and won't outlast Rise8.
 
-**What we would do.** Let the product team, or someone the product owner names, add a unit with what it reports and the command that has tactical control of it, through the form described under [Epic 23](#epic-23--report-a-new-reportable-without-waiting-for-a-release), with no release. The unit's reporters get permission through the sign-in and permissions service, as every reporter does. A unit that stops reporting is retired and keeps its history.
+**What we would do.** Let the product team, or someone the product owner names, add a unit with what it reports and the command that has tactical control of it, through the form described under Epic 23, *Report a new reportable without waiting for a release*, with no release. The unit's reporters get permission through the sign-in and permissions service, as every reporter does. A unit that stops reporting is retired and keeps its history.
 
 **Why it matters (Value 5 of 5).** Every command, for every unit it needs that doesn't publish yet, and each of those units, which then reports once instead of to everyone who asks. This is how the data grows into the enterprise's source of unit status, and keeps growing without Rise8.
 
@@ -227,7 +227,7 @@ Value 5 · Confidence 50% · Complexity 3 · Score 0.83 · [Full detail](roadmap
 
 ## Epic 35 — Keep reporting when a behind-the-scenes change goes wrong
 
-Value 2 · Confidence 80% · Complexity 3 · Score 0.53 · [Full detail](roadmap-detail.md#epic-35--keep-reporting-when-a-behind-the-scenes-change-goes-wrong)
+Value 2 · Confidence 80% · Complexity 3 · Score 0.53
 
 **The problem.** A change reporters can see can already be switched on or off for chosen people. A change behind the scenes, such as a new version of the step that records a status change or a new notification, can only be undone by rebuilding and releasing the product. In 2026 one such release, notifications to watch officers, stopped every reporter in the group it went to from reporting for seven days, mostly because nobody knew. Since then, failure notifications and automated end-to-end tests catch that kind of fault much sooner.
 
@@ -245,7 +245,7 @@ Value 2 · Confidence 80% · Complexity 3 · Score 0.53 · [Full detail](roadmap
 
 ## Epic 18 — Show me how to fix a wrong status change on a draft
 
-Value 1 · Confidence 50% · Complexity 1 · Score 0.50 · [Full detail](roadmap-detail.md#epic-18--show-me-how-to-fix-a-wrong-status-change-on-a-draft)
+Value 1 · Confidence 50% · Complexity 1 · Score 0.50
 
 **The problem.** Once a status change is recorded, its system, status and time are locked on the draft. A reporter who gets one wrong finds the field locked and may not know that the fix is to dismiss the draft and record the change again.
 
@@ -263,7 +263,7 @@ Value 1 · Confidence 50% · Complexity 1 · Score 0.50 · [Full detail](roadmap
 
 ## Epic 20 — Get a draft from a system's own status
 
-Value 4 · Confidence 50% · Complexity 5 · Score 0.40 · [Full detail](roadmap-detail.md#epic-20--get-a-draft-from-a-systems-own-status)
+Value 4 · Confidence 50% · Complexity 5 · Score 0.40
 
 **The problem.** A status change reaches the product only when a reporter notices it and types it in, with every field, while working the incident. Some systems may already record their own status, but we don't know which, where that data is kept, who owns it, or whether the product can reach it. If they do, reporters are typing changes the product could have received, and the change waits on them.
 
@@ -283,7 +283,7 @@ Value 4 · Confidence 50% · Complexity 5 · Score 0.40 · [Full detail](roadmap
 
 ## Epic 13 — Know my report was published
 
-Value 2 · Confidence 50% · Complexity 3 · Score 0.33 · [Full detail](roadmap-detail.md#epic-13--know-my-report-was-published)
+Value 2 · Confidence 50% · Complexity 3 · Score 0.33
 
 **The problem.** After submitting, a reporter can't tell whether the report reached the data commands read. Few reporters phone a command to check, and few submit the same report twice. We think they take it on trust.
 
@@ -293,7 +293,7 @@ Value 2 · Confidence 50% · Complexity 3 · Score 0.33 · [Full detail](roadmap
 
 **How sure we are (Confidence 50%).** Only our belief that reporters want to be sure.
 
-**How hard it is (Complexity 3 of 5).** Reading back whether a report has been published is simple, adds nothing to the data, and can be taken down. Reading back the time it was published is much harder, so we would build that only once the problem is confirmed. Showing a failed report being retried belongs to [Epic 14](#epic-14--get-my-report-published-even-when-publishing-fails).
+**How hard it is (Complexity 3 of 5).** Reading back whether a report has been published is simple, adds nothing to the data, and can be taken down. Reading back the time it was published is much harder, so we would build that only once the problem is confirmed. Showing a failed report being retried belongs to Epic 14, *Get my report published even when publishing fails*.
 
 **Next step.** Ship "Publishing" and "Published" as a probe, and ask reporters how sure they are that their reports reach commands, before and after. If they are already sure and can say how they know, we take it down.
 
@@ -301,7 +301,7 @@ Value 2 · Confidence 50% · Complexity 3 · Score 0.33 · [Full detail](roadmap
 
 ## Epic 19 — Link a status change to the change that caused it
 
-Value 2 · Confidence 50% · Complexity 3 · Score 0.33 · [Full detail](roadmap-detail.md#epic-19--link-a-status-change-to-the-change-that-caused-it)
+Value 2 · Confidence 50% · Complexity 3 · Score 0.33
 
 **The problem.** One incident can change several things a unit reports, for instance when a unit's overall capability drops because one system failed. Reporters already record and submit those changes together, but each reaches readers as its own report, and the reporter explains the connection in each report's reason or by phone. No reader has asked for the reports to be grouped.
 
@@ -319,7 +319,7 @@ Value 2 · Confidence 50% · Complexity 3 · Score 0.33 · [Full detail](roadmap
 
 ## Epic 37 — See which part of a system is broken
 
-Value 2 · Confidence 50% · Complexity 3 · Score 0.33 · [Full detail](roadmap-detail.md#epic-37--see-which-part-of-a-system-is-broken)
+Value 2 · Confidence 50% · Complexity 3 · Score 0.33
 
 **The problem.** A system's status says the whole system is degraded. Which part is broken appears only if the reporter types it in the reason, in their own words, so a command's dashboard can't show it beside the status or count how often the same part fails, and the watch officer asks the unit or CSpOC. A component command asked for this on 30 September 2026.
 
@@ -337,7 +337,7 @@ Value 2 · Confidence 50% · Complexity 3 · Score 0.33 · [Full detail](roadmap
 
 ## Epic 17 — See how long a draft has been waiting
 
-Value 1 · Confidence 50% · Complexity 2 · Score 0.25 · [Full detail](roadmap-detail.md#epic-17--see-how-long-a-draft-has-been-waiting)
+Value 1 · Confidence 50% · Complexity 2 · Score 0.25
 
 **The problem.** While a draft waits, the reporter has to work out for themselves how long it has been since the incident. In a busy incident they can lose track and phone the command too early or too late for the timing rules, which at their strictest allow about five minutes.
 
@@ -349,4 +349,4 @@ Value 1 · Confidence 50% · Complexity 2 · Score 0.25 · [Full detail](roadmap
 
 **How hard it is (Complexity 2 of 5).** One elapsed time per draft, but keeping it ticking without a page reload may need a custom component beyond the low-code tools.
 
-**Next step.** The same question we are asking reporters for [Epic 20](#epic-20--get-a-draft-from-a-systems-own-status), why reports are late, settles this one. If the call comes before the draft, we drop it.
+**Next step.** The same question we are asking reporters for Epic 20, *Get a draft from a system's own status*, why reports are late, settles this one. If the call comes before the draft, we drop it.
