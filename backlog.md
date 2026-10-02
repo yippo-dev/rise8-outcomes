@@ -33,7 +33,7 @@ Highest score first. Ties go to a delivery item or probe, then an item that bloc
 | Item | Epic | Kind | Gate | Blocked by | Stake | Why this stake | Odds | Why these odds | Effort | Why this effort | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Item 58 — See the status of the unit released to allies | Epic 33 — See the status of units released to allies | Delivery | — | nothing | 3 | The whole of Epic 33, which carries out the order releasing one unit to allies. | 3 | Epic 33's confidence is 100%, because the order names the unit. | 1 | One change to the unit's and the test squad's reportables, in data where the classification is kept as data and in code where it is set there. | 9.00 |
-| Item 85 — See each field of my submitted reports under its own name | Epic 5 — Look back at what was reported | Delivery | — | nothing | 3 | The history shows the status reason under another field's name and that field under the status reason's, so an incoming reporter reads the wrong reason a reportable is down and may report or correct it again. Watch officers are unaffected, since they read the published dataset, which is right. | 3 | A confirmed fault: reporters see the two fields swapped in the history, and the product team confirmed watch officers see them correctly. | 1 | Fixing which field each label shows in the history, with low-code tools, and one automated test. | 9.00 |
+| Item 85 — See the status reason and who changed the status under their own names | Epic 5 — Look back at what was reported | Delivery | — | nothing | 3 | The history shows the status reason under *Status changed by* and the user under *Status reason*, so an incoming reporter reads the wrong reason a reportable is down and may report or correct it again. Watch officers are unaffected, since they read the published dataset, which is right. | 3 | A confirmed fault: reporters see the two fields swapped in the history, and the product team confirmed watch officers see them correctly. | 1 | Fixing which field each label shows in the history, with low-code tools, and one automated test. | 9.00 |
 | Item 78 — Get my report published after publishing fails | Epic 14 — Get my report published even when publishing fails | Probe | — | nothing | 4 | The retry, the notification and the record of every attempt are most of Epic 14, and if Warp Core Secret gives no way to catch a failed publish, Epic 14 is rewritten. The slice can be taken down again, so the build at risk is no more than Epic 14's complexity of 4. Tests A14, *a failed publish can be detected and retried*. | 3 | A14's uncertainty: nobody has seen how publishing fails in Warp Core Secret. | 2 | The product team catches the failure in the block that publishes a report and retries it there, with low-code tools, on the copy of the product on NIPR before promoting it, and judges that easier than asking. | 6.00 |
 | Item 44 — Why are reports submitted days to months after the incident? | • Epic 20 — Get a draft from a system's own status<br>• Epic 17 — See how long a draft has been waiting | Value | Before delivery | nothing | 4 | Epic 20, whose complexity is 5, is rescored or rewritten for the cause reporters name, Epic 17 is deleted if the call comes first, and a cause of recording delay that no epic fixes adds one. It is the one question each epic asks before its delivery starts. Tests A50, *the call comes first*, A51, *the time of incident is the real one*, and A52, *late recording is local*. | 3 | The product's data shows most of the wait comes before the status change is recorded, but not why, or how many reports wait longest. | 2 | A query of each report's recording delay in the product's data, and questions to reporters at several units. | 6.00 |
 | Item 83 — Do the published reports reach Maven? | Epic 36 — Read why a unit is down, from the source | Value | Before delivery | nothing | 4 | Epic 36 is deleted if the published reports already reach Maven, and sending them to another platform can't be taken back once a subscriber reads them there, so it can't be delivered to find out. Tests A59, *a component command builds its own view of the reports*, and A60, *readers know what each status level means*. | 3 | Nobody on the product team knows which parts of the published dataset reach Maven, and A60's uncertainty: a reader has already asked what one colour on their own pages means. | 2 | A look at what reaches Maven, a review of the component command's pages from the links its staff send, and questions at the session already planned with them on the SECRET network. | 6.00 |
@@ -111,35 +111,36 @@ Copied from Epic 33. The epic owns them, so a change is made there first.
 
 ---
 
-## Item 85 — See each field of my submitted reports under its own name
+## Item 85 — See the status reason and who changed the status under their own names
 
 **Epic** Epic 5 — Look back at what was reported · **Kind** Delivery · **For** unit reporter · **Covers** 5.7 · **Blocked by** nothing
 
-**As a** unit reporter, **I want** each field of a submitted report shown under its own name in my unit's history, **so that** at handover I read the reason a reportable is at its status, not another field's text.
+**As a** unit reporter, **I want** the status reason and who changed the status shown under their own names in my unit's history, **so that** at handover I read why a reportable is at its status and who recorded the change.
 
 **Context**
-A unit's history lists every submitted report with its report fields (see Epic 5). In it, the status reason shows under the name of the report's "status changed due to" field, and that field shows under the status reason's name. Drafts show both fields correctly, and so does the published dataset, so watch officers reading it in their own products see the right text. Only what the history shows is wrong: what was saved and published is unchanged. This slice fixes what the history shows, and adds case 5.7, so the suite catches a swap of any two report fields.
+A unit's history lists every submitted report with its report fields (see Epic 5). In the history, the status reason shows under a label named "status changed due to", and the user who changed the status shows under the status reason's label. Drafts show both correctly, and so does the published dataset, which names the user *status changed by*, so watch officers reading it in their own products see the right values. Only what the history shows is wrong: what was saved and published is unchanged. This slice fixes what the history shows, renames its label to match the published dataset, and adds case 5.7, so the suite catches the swap.
 
 **We ship**
-- In a unit's history, each report field of a submitted report shows its own text under its own name, the same as the published dataset holds for it. The status reason and the "status changed due to" field show under their own names.
-- Every report already submitted shows correctly once the fix ships, because the saved fields were never swapped. No report, version or published field changes.
+- In a unit's history, each submitted report shows its status reason under *Status reason*, and the user who recorded its status change under *Status changed by*, the same as the published dataset holds for it.
+- The history's "status changed due to" label is renamed *Status changed by*, the name the published dataset uses.
+- Every report already submitted shows correctly once the fix ships, because the saved values were never swapped. No report, version or published field changes.
 - Drafts, and what is published, are not changed.
 - Built with Warp Core's low-code tools.
 
 **Out of scope**
 - Selecting a report to see every version of it (see Epic 12, *See every version of a report*): nothing, unless the product team finds the same swap there while fixing the history, in which case it adds a delivery item for Epic 12.
-- Drafts and the published dataset: nothing, because they already show each field correctly.
+- Drafts and the published dataset: nothing, because they already show both correctly.
 
 **Test cases**
 Copied from Epic 5. The epic owns them, so a change is made there first.
 
 | ID | State | Given | When | Then |
 |---|---|---|---|---|
-| 5.7 | Success | Unit A has submitted a report whose status reason and another report field hold different text | The reporter opens Unit A's history | Each report field shows its own text under its own name, the same as in the published dataset |
+| 5.7 | Success | User 1 recorded a status change of System 1 of Unit A, and its report was submitted with a status reason | The reporter opens Unit A's history | The status reason shows under *Status reason*, and User 1 under *Status changed by*, the same as in the published dataset |
 
 **Done when**
-- An automated test citing case 5.7 checks every report field in the history against the published dataset, fails against today's history and passes once the fix ships. Cases 5.1 to 5.6 still pass.
-- In Secret production, a reporter opens their unit's history and sees the status reason and the "status changed due to" field each under its own name, matching what a watch officer reads for the same report.
+- An automated test citing case 5.7 checks the status reason and status changed by in the history against the published dataset, fails against today's history and passes once the fix ships. Cases 5.1 to 5.6 still pass.
+- In Secret production, a reporter opens their unit's history and sees the status reason under *Status reason* and the user who changed the status under *Status changed by*, matching what a watch officer reads for the same report, and no "status changed due to" label is left.
 
 ---
 

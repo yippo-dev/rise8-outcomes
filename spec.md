@@ -60,6 +60,7 @@ Each epic has these parts:
 ### Reporting a status change
 
 - **Status change.** A change in one reportable's status, recorded by the unit reporter. It holds the reportable, the new status level (one the reportable allows) and the time of incident. It has the same classification as its reportable.
+- **Status changed by.** The user who recorded a status change, as submitted by is the user who submitted a version. The published dataset shows it under this name.
 - **Time of incident.** When the status actually changed. It cannot be in the future.
 - **Recording delay.** How long after its time of incident a status change is recorded in the product.
 - **Status report.** One status change as the unit reports it. Its reportable, status and time of incident come from the status change and cannot be edited. The reporter adds the report fields, and every required one is needed to submit. The flow is status change, then draft, then submission: recording a status change drafts a report, and submitting the report publishes its first version. The one exception is recording several status changes and submitting their reports in one go, which never makes a draft (see Epic 28, *Report an incident's status changes together*). A report has one or more versions, and subscribers see its latest version.
@@ -474,7 +475,7 @@ Every published report, and every version of it, is kept, so what was reported a
 At shift handover, what the unit has reported lives in the outgoing reporter's inbox, chat and memory. The incoming reporter has to ask them or search for it, and may report a change again or not know a reportable's reported status. We believe this, but haven't confirmed it with users.
 
 **Output**
-- A history for each unit, listing every report newest submission first. Each report is shown as its latest version, with its reportable, status, time of incident, report fields, reporter and submission time. Each report field is shown under its own name, as it was submitted.
+- A history for each unit, listing every report newest submission first. Each report is shown as its latest version, with its reportable, status, time of incident, report fields, reporter and submission time. The status reason and status changed by are each shown under their own name, as in the published dataset.
 - An invalidated report stays in the list, marked invalid (see Epic 11, *Invalidate a report whose status change was wrong*).
 - Selecting a report shows every version of it (see Epic 12, *See every version of a report*).
 
@@ -502,7 +503,7 @@ Tested by discovery items: none. Epic 5 was in use before its problem was measur
 | 5.4 | Failure | Unit A's history cannot be loaded | The reporter opens it | They are told it could not be loaded. Nothing is shown as if it were the full history |
 | 5.5 | In progress | Unit A's history is still loading | The reporter is waiting | It is shown as loading, not as having no reports |
 | 5.6 | Success | A reporter has invalidated one of Unit A's reports | The reporter opens Unit A's history | The report is still listed, marked invalid |
-| 5.7 | Success | Unit A has submitted a report whose status reason and another report field hold different text | The reporter opens Unit A's history | Each report field shows its own text under its own name, the same as in the published dataset |
+| 5.7 | Success | User 1 recorded a status change of System 1 of Unit A, and its report was submitted with a status reason | The reporter opens Unit A's history | The status reason shows under *Status reason*, and User 1 under *Status changed by*, the same as in the published dataset |
 
 ---
 
