@@ -18,9 +18,9 @@ Several epics have a question in front of them that could take them off this lis
 ## The order
 
 1. Epic 33 — See the status of units released to allies · Value 3 · Confidence 100% · Complexity 1 · Score 3.00
-2. Epic 23 — Keep each unit's list of systems as data, not code · Value 4 · Confidence 50% · Complexity 1 · Score 2.00
-3. Epic 26 — Get the problems I report fixed after handoff · Value 5 · Confidence 80% · Complexity 3 · Score 1.33
-4. Epic 32 — Get status from every unit my command needs · Value 5 · Confidence 50% · Complexity 2 · Score 1.25
+2. Epic 32 — Get status from every unit my command needs · Value 5 · Confidence 80% · Complexity 2 · Score 2.00
+3. Epic 23 — Keep each unit's list of systems as data, not code · Value 4 · Confidence 50% · Complexity 1 · Score 2.00
+4. Epic 26 — Get the problems I report fixed after handoff · Value 5 · Confidence 80% · Complexity 3 · Score 1.33
 5. Epic 14 — Get my report published even when publishing fails · Value 5 · Confidence 80% · Complexity 4 · Score 1.00
 6. Epic 36 — Read why a unit is down, from the source · Value 4 · Confidence 50% · Complexity 2 · Score 1.00
 7. Epic 24 — Tell the team that runs the product when something is wrong · Value 2 · Confidence 50% · Complexity 1 · Score 1.00
@@ -55,6 +55,24 @@ Value 3 · Confidence 100% · Complexity 1 · Score 3.00
 **What we are assuming.** That reporters at the released unit will now mark their reports REL TO FVEY as well. If they keep marking them NOFORN, allies will see each status change but not the reason behind it, so we will count how many reports still carry NOFORN after the change.
 
 **Next step.** Make the change. It is at the top of our backlog.
+
+---
+
+## Epic 32 — Get status from every unit my command needs
+
+Value 5 · Confidence 80% · Complexity 2 · Score 2.00
+
+**The problem.** Only the units that use the product publish their status. For every other unit a command depends on, its watch officers still get status by phone, chat or email, and each of those units is asked by every command that needs it. The component commands that the electronic warfare units now joining the product are presented to get those units' status second-hand today, from other commands' reporting, other people and operations pages. Today the product team adds each new unit by hand, which doesn't grow with the number of units and won't outlast Rise8.
+
+**What we would do.** Let the product team add a unit with what it reports and the command that has tactical control of it, as data, with the platform's own tools and no release, or someone the product owner names add it through the form described under Epic 38, *Add my unit's reportables without the product team*. The unit's reporters get permission through the sign-in and permissions service, as every reporter does. A unit that stops reporting is retired and keeps its history.
+
+**Why it matters (Value 5 of 5).** Every command, for every unit it needs that doesn't publish yet, and each of those units, which then reports once instead of to everyone who asks. This is how the data grows into the enterprise's source of unit status, and keeps growing without Rise8.
+
+**How sure we are (Confidence 80%).** Our talks with the component commands that the electronic warfare units are presented to are promising: they need those units' status, and get it second-hand today. What we don't know yet is exactly which units, and which of their statuses, each command needs, and most other commands are still to meet.
+
+**How hard it is (Complexity 2 of 5).** Once the lists are data under Epic 23, *Keep each unit's list of systems as data, not code*, adding a unit is a data change, plus recording its command and setting up its reporters' permissions. We don't know whether someone outside Rise8 can onboard a unit without help, and if the product owner names someone outside the product team, it needs the form from Epic 38.
+
+**Next step.** Keep gathering which units, and which of their statuses, the component commands need, starting with those the electronic warfare units are presented to, and ask other commands beyond CSpOC and NSDC as we meet them. We are keeping this epic. Their answers decide which units we add first, and tell us how commands get those units' status today, so we can show the difference once the units publish.
 
 ---
 
@@ -95,24 +113,6 @@ Value 5 · Confidence 80% · Complexity 3 · Score 1.33
 **What we are assuming.** That every part of the product built with code will have an owner after handoff. Rise8 recommends keeping the shared services and the parts built with code, leaving the new team what is built with low-code tools, but the product owner has not yet agreed, and that is a decision we need. We are also assuming the new team will be cleared for everything every unit reports, and that, at minimum, it knows Palantir Foundry, because the triage guide is written for someone who does. If it doesn't, it can't follow the guide, and the handover period would have to teach the platform. Nobody can check either until the product owner names the team.
 
 **Next step.** Rise8 writes the map and starts the triage guide now, from the bug reports and incidents that have come in so far, then starts the handover period. Neither the map nor the guide waits on a decision. Before handoff, we need the product owner's decision on who owns the parts built with code, so the escalation list names the right owners, and the name of the team taking over, so we can check its clearances and its Foundry experience.
-
----
-
-## Epic 32 — Get status from every unit my command needs
-
-Value 5 · Confidence 50% · Complexity 2 · Score 1.25
-
-**The problem.** Only the units that use the product publish their status. For every other unit a command depends on, its watch officers still get status by phone, chat or email, and each of those units is asked by every command that needs it. Today the product team adds each new unit by hand, which doesn't grow with the number of units and won't outlast Rise8.
-
-**What we would do.** Let the product team add a unit with what it reports and the command that has tactical control of it, as data, with the platform's own tools and no release, or someone the product owner names add it through the form described under Epic 38, *Add my unit's reportables without the product team*. The unit's reporters get permission through the sign-in and permissions service, as every reporter does. A unit that stops reporting is retired and keeps its history.
-
-**Why it matters (Value 5 of 5).** Every command, for every unit it needs that doesn't publish yet, and each of those units, which then reports once instead of to everyone who asks. This is how the data grows into the enterprise's source of unit status, and keeps growing without Rise8.
-
-**How sure we are (Confidence 50%).** It is our belief that commands need status from units that don't publish yet. Most commands are still to meet.
-
-**How hard it is (Complexity 2 of 5).** Once the lists are data under Epic 23, *Keep each unit's list of systems as data, not code*, adding a unit is a data change, plus recording its command and setting up its reporters' permissions. We don't know whether someone outside Rise8 can onboard a unit without help, and if the product owner names someone outside the product team, it needs the form from Epic 38.
-
-**Next step.** Ask the commands beyond CSpOC and NSDC which units they need status from that don't publish yet, as we meet them. If none, we drop the epic.
 
 ---
 
