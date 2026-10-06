@@ -717,7 +717,7 @@ Every published report, and every version of it, is kept, so what was reported a
 At shift handover, what the unit has reported lives in the outgoing reporter's inbox, chat and memory. The incoming reporter has to ask them or search for it, and may report a change again or not know a reportable's reported status. We believe this, but haven't confirmed it with users.
 
 **Output**
-- A history for each unit, listing every report newest submission first. Each report is shown as its latest version, with its reportable, status, time of incident, report fields, reporter and submission time. The history names each value as a report's versions do (see Epic 12, *See every version of a report*): the status reason as *Status Reason*, the user who changed the status as *Status Changed By*, the latest version's submitter as *Submitted By* and its submission time as *Updated At*, and the report's submission time as *Originally Submitted At*.
+- A history for each unit, listing every report newest submission first. Each report is shown as its latest version, with its reportable, status, time of incident, report fields, reporter and submission time. The history names each value as a report's versions do (see Epic 12, *See every version of a report*): the report's status as *Status*, the status reason as *Status Reason*, the user who changed the status as *Status Changed By*, the latest version's submitter as *Submitted By* and its submission time as *Updated At*, and the report's submission time as *Originally Submitted At*.
 - An invalidated report stays in the list, marked invalid (see Epic 11, *Invalidate a report whose status change was wrong*).
 - Selecting a report shows every version of it (see Epic 12, *See every version of a report*).
 
@@ -772,7 +772,7 @@ Tested by discovery items: none. Epic 5 was in use before its problem was measur
 **5.7 · Success**
 - **Given** User 1 recorded a status change of System 1 of Unit A. User 2 submitted its report with a status reason, and User 3 later corrected it
 - **When** The reporter opens Unit A's history
-- **Then** The status reason shows under *Status Reason* and User 1 under *Status Changed By*, the same as in the published dataset. User 3 shows under *Submitted By*, the correction's submission time under *Updated At*, and User 2's under *Originally Submitted At*. No label reads *Status Changed Due To*, *Current As Of* or *Report Submitted By*
+- **Then** The status reason shows under *Status Reason* and User 1 under *Status Changed By*, the same as in the published dataset. User 3 shows under *Submitted By*, the correction's submission time under *Updated At*, and User 2's under *Originally Submitted At*. The report's status shows under *Status*. No label reads *Status Changed Due To*, *Current As Of*, *Report Submitted By* or *Reported Status*
 
 ---
 
@@ -784,7 +784,7 @@ Tested by discovery items: none. Epic 5 was in use before its problem was measur
 A unit's history shows each report as its latest version (see Epic 5, *Look back at what was reported*). A command or HQ asks the unit what it reported and when, often about a decision made on a version that was later corrected. The reporter has to search email and chat for what the report said at the time. We believe this, but haven't confirmed it with users.
 
 **Output**
-- Selecting a report in a unit's history lists every version of it, newest submission first, each with its report fields, reporter and submission time. Each version names its submitter *Submitted By* and its submission time *Updated At*, and the report's status change names the user who changed the status *Status Changed By*, as the unit's history does. The status change's own status stays *Status*, apart from the report's *Reported Status*, because recording a status change doesn't report it.
+- Selecting a report in a unit's history lists every version of it, newest submission first, each with its report fields, reporter and submission time. Each version names its submitter *Submitted By* and its submission time *Updated At*, and the report's status change names the user who changed the status *Status Changed By*, as the unit's history does. The report's status and its status change's own status are both named *Status*, each shown with the report or the status change it belongs to, and kept apart because recording a status change doesn't report it.
 - The latest version is marked as the one subscribers see. An invalidation shows as the latest version (see Epic 11, *Invalidate a report whose status change was wrong*).
 
 **User outcome**
@@ -833,7 +833,7 @@ Tested by discovery items: none. Epic 12 was in use before its problem was measu
 **12.6 · Success**
 - **Given** User 2 submitted a report in Unit A's history, and User 3 later corrected it
 - **When** The reporter selects it
-- **Then** The correction shows User 3 under *Submitted By* and the first version shows User 2, each with its own submission time under *Updated At*. The report shows its status under *Reported Status*, and the status change shows its own status under *Status* and the user who recorded it under *Status Changed By*. No label reads *Created By* or *Updated By*
+- **Then** The correction shows User 3 under *Submitted By* and the first version shows User 2, each with its own submission time under *Updated At*. The report shows its status under *Status*, and the status change shows its own status, also under *Status*, and the user who recorded it under *Status Changed By*. No label reads *Created By*, *Updated By* or *Reported Status*
 
 ---
 

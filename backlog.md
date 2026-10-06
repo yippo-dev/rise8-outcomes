@@ -260,9 +260,9 @@ We build in the roadmap's order, and ask in the order of what the answers are wo
 
 **Item 85 — See my submitted reports' values under the right names** · Score 9.00
 - **Epic** Epic 5 — Look back at what was reported; Epic 12 — See every version of a report · **Kind** Delivery · **Gate** — · **Blocked by** nothing
-- **Stake 3.** The history shows the status reason under *Status Changed Due To* and the user who changed the status under *Status Reason*, so an incoming reporter reads the wrong reason a reportable is down and may report or correct it again. Other labels differ between the history and a report's versions, so the reporter has to work out which values match. The status change keeps its own *Status*, apart from the report's *Reported Status*, because recording a status change doesn't report it. Watch officers are unaffected, since they read the published dataset, which is right.
+- **Stake 3.** The history shows the status reason under *Status Changed Due To* and the user who changed the status under *Status Reason*, so an incoming reporter reads the wrong reason a reportable is down and may report or correct it again. Other labels differ between the history and a report's versions, so the reporter has to work out which values match. The report's status and its status change's own status are both named *Status*, each shown with what it belongs to, because recording a status change doesn't report it. Watch officers are unaffected, since they read the published dataset, which is right.
 - **Odds 3.** A confirmed fault: reporters see the two values swapped in the history, the product team confirmed watch officers see them correctly, and the names match the published dataset's or each other's.
-- **Effort 1.** Changing which value two labels show and renaming four labels, with low-code tools, and two automated tests.
+- **Effort 1.** Changing which value two labels show and renaming five labels, with low-code tools, and two automated tests.
 
 **Item 77 — Get changes to reporting sooner, from one path through each workflow** · Score 4.00
 - **Epic** Epic 10 — Record a status change; Epic 7 — Hold a status change until it's confirmed; Epic 1 — Report once, reach every subscriber; Epic 8 — Correct a report I got wrong; Epic 28 — Report an incident's status changes together; Epic 6 — Change only the units I have permission for; Epic 9 — Show each reportable only to people cleared for it; Epic 30 — Get a failed submission fixed without reporting it · **Kind** Upkeep · **Gate** — · **Blocked by** nothing
@@ -1645,14 +1645,16 @@ A unit's history lists every submitted report as its latest version (see Epic 5)
 - **User who changed the status** · History today: Status Reason · Versions today: Updated By, on the status change · Both after this slice: Status Changed By
 - **Latest version's submitter** · History today: Report Submitted By · Versions today: Created By · Both after this slice: Submitted By
 - **Latest version's submission time** · History today: Current As Of · Versions today: Updated At · Both after this slice: Updated At
+- **Status the report reported** · History today: Reported Status · Versions today: Reported Status · Both after this slice: Status
 
-Every other label already matches: Classification, Name, Time of Incident, Mission Impact, Actions Taken, Threat Determination and Originally Submitted At, and *Reported Status*, the status the report reported, in both. The status change shown with a report's versions keeps its own *Status*, because a status change and a reported status change are not the same thing: recording a status change drafts a report but reports nothing, and only submitting the report publishes it to subscribers. Its *Updated At*, when it was last updated, keeps its name too, and its *Notes* and *Change Type* show only there. This slice fixes the swap, renames the labels, and adds cases 5.7 and 12.6, so the suite catches a swap or a mismatched name.
+Every other label already matches: Classification, Name, Time of Incident, Mission Impact, Actions Taken, Threat Determination and Originally Submitted At. The status change shown with a report's versions keeps its own *Status*, so the report's status takes the same name. The two stay separate values, each shown with the report or the status change it belongs to, because a status change and a reported status change are not the same thing: recording a status change drafts a report but reports nothing, and only submitting the report publishes it to subscribers. Its *Updated At*, when it was last updated, keeps its name too, and its *Notes* and *Change Type* show only there. This slice fixes the swap, renames the labels, and adds cases 5.7 and 12.6, so the suite catches a swap or a mismatched name.
 
 **We ship**
 - In a unit's history, each submitted report shows its status reason under *Status Reason*, and the user who recorded its status change under *Status Changed By*, the same as the published dataset holds for them.
+- In the history and in a report's versions, the report's status shows under *Status*, renamed from *Reported Status*.
 - In the history, the latest version's submitter shows under *Submitted By*, renamed from *Report Submitted By*, and its submission time under *Updated At*, renamed from *Current As Of*.
 - In a report's versions, each version's submitter shows under *Submitted By*, renamed from *Created By*.
-- In the status change shown with a report's versions, the user who recorded it shows under *Status Changed By*, renamed from *Updated By*. Its own status keeps the label *Status*, apart from the report's *Reported Status*, because recording a status change doesn't report it.
+- In the status change shown with a report's versions, the user who recorded it shows under *Status Changed By*, renamed from *Updated By*. Its own status keeps the label *Status*, shown with the status change, apart from the report's status, because recording a status change doesn't report it.
 - Every report already submitted shows correctly once the fix ships, because the saved values were never swapped. No report, version or published field changes.
 - Drafts and what is published are not changed.
 - Built with Warp Core's low-code tools.
@@ -1666,16 +1668,16 @@ Copied from Epic 5 and Epic 12. The epics own them, so a change is made there fi
 **5.7 · Success**
 - **Given** User 1 recorded a status change of System 1 of Unit A. User 2 submitted its report with a status reason, and User 3 later corrected it
 - **When** The reporter opens Unit A's history
-- **Then** The status reason shows under *Status Reason* and User 1 under *Status Changed By*, the same as in the published dataset. User 3 shows under *Submitted By*, the correction's submission time under *Updated At*, and User 2's under *Originally Submitted At*. No label reads *Status Changed Due To*, *Current As Of* or *Report Submitted By*
+- **Then** The status reason shows under *Status Reason* and User 1 under *Status Changed By*, the same as in the published dataset. User 3 shows under *Submitted By*, the correction's submission time under *Updated At*, and User 2's under *Originally Submitted At*. The report's status shows under *Status*. No label reads *Status Changed Due To*, *Current As Of*, *Report Submitted By* or *Reported Status*
 
 **12.6 · Success**
 - **Given** User 2 submitted a report in Unit A's history, and User 3 later corrected it
 - **When** The reporter selects it
-- **Then** The correction shows User 3 under *Submitted By* and the first version shows User 2, each with its own submission time under *Updated At*. The report shows its status under *Reported Status*, and the status change shows its own status under *Status* and the user who recorded it under *Status Changed By*. No label reads *Created By* or *Updated By*
+- **Then** The correction shows User 3 under *Submitted By* and the first version shows User 2, each with its own submission time under *Updated At*. The report shows its status under *Status*, and the status change shows its own status, also under *Status*, and the user who recorded it under *Status Changed By*. No label reads *Created By*, *Updated By* or *Reported Status*
 
 **Done when**
 - An automated test citing case 5.7 and one citing case 12.6 each fail against today's views and pass once the fix ships. Cases 5.1 to 5.6 and 12.1 to 12.5 still pass.
-- In Secret production, a reporter opens their unit's history and sees the status reason under *Status Reason* and the user who changed the status under *Status Changed By*, matching what a watch officer reads for the same report, and the history and a report's versions use the names in the list above. A report's versions show the report's *Reported Status* apart from its status change's own *Status*.
+- In Secret production, a reporter opens their unit's history and sees the status reason under *Status Reason* and the user who changed the status under *Status Changed By*, matching what a watch officer reads for the same report, and the history and a report's versions use the names in the list above. A report's versions show the report's *Status* with the report, apart from its status change's own *Status*.
 
 ---
 
