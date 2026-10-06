@@ -25,7 +25,7 @@ What the enterprise dataset is ultimately for, beyond these four parts, is for l
 
 Subscribers' own development teams integrate the published dataset into their products and build their own dashboards on it. Choosing which units to follow, showing their status on a board, in whatever colours they give each status level, alerting when a unit degrades or a report arrives, flagging status that is overdue, acknowledging a report, going from a reportable's status to its latest report and earlier versions, and building timelines or exports of reports for their own after-action reviews are theirs to build, so this spec has no epics for them. Getting the published reports to the platforms where subscribers build is this product's part (see Epic 32, *Get the status of MD3's units presented to my command*, in backlog.md).
 
-The OPSCAP dashboard stays as the product team built it, for its own purposes. A subscriber's product may link to one of its tabs (see Epic 40, *Open the OPSCAP dashboard at the tab I need*, in backlog.md), but the product team builds no view on it for one subscriber, because more subscribers are coming to the published dataset than it could build for. A subscriber that needs its own view builds it in its own product, and the product team may help its development team get started.
+The OPSCAP dashboard stays as the product team built it, for its own purposes. A subscriber's product may link to one of its tabs (see Epic 40, *Open the OPSCAP dashboard at the tab I need*), but the product team builds no view on it for one subscriber, because more subscribers are coming to the published dataset than it could build for. A subscriber that needs its own view builds it in its own product, and the product team may help its development team get started.
 
 Alerts to commands show why. Leadership asked whether the product should alert a command when a report arrives. Commands such as CSpOC and NSDC read the published dataset only in their own products, so an alert built here would never reach their watch officers. The command with tactical control has already had the unit's call by then, within the timing standard, and many reports reach the dataset days or weeks after the incident, so an alert would often tell a watch officer about a change they heard of long before. Flagging late reports to the command could also single out the unit's reporter instead of finding why reports are late, and give reporters a reason to report by phone alone, which works against their choosing to use the product. Making the published dataset up to date, so that any alert a subscriber builds on it is timely, is this product's part (see Epic 27, *See the drafts I left waiting*).
 
@@ -61,7 +61,7 @@ Each epic has these parts:
 
 ### Reporting a status change
 
-- **Status change.** A change in one reportable's status, recorded by the unit reporter. It holds the reportable, the new status level (one the reportable allows) and the time of incident. It has the same classification as its reportable.
+- **Status change.** A change in one reportable's status, recorded by the unit reporter. It holds the reportable, the new status level (one the reportable allows) and the time of incident. It has the same classification as its reportable. Recording it reports nothing: it drafts a report, and the status change is reported only once that report is submitted and published to subscribers. So the product keeps a status change's own status apart from the status its report reported.
 - **Status changed by.** The user who recorded a status change, as submitted by is the user who submitted a version. The published dataset shows it under this name.
 - **Time of incident.** When the status actually changed. It cannot be in the future.
 - **Recording delay.** How long after its time of incident a status change is recorded in the product.
@@ -90,7 +90,7 @@ Each epic has these parts:
 - **Unit page.** The page in the product for one unit. Every change to a unit's data is made on its page and scoped to that unit.
 - **Test squad.** A unit in Secret production that is not real, open only to the product team. The product team tests on it in production and replicates problems there, without confusing real units or submitting real reports to a command. Its reportables have the same classification as every real unit's except 10 SOPS's, which are not released to allies (see Epic 33, *See 2 NWS's status now it is released to allies*, in backlog.md).
 - **Activity dashboard.** A dashboard on each network that tracks each unit's reports arriving in the published dataset, and rolls them up to the command with tactical control of the unit, over rolling windows, so the product team can see a stop in publishing (see Epic 31, *Keep reports reaching my command's network*). Which command has tactical control of each unit is classified, and is kept only in production.
-- **OPSCAP dashboard.** A dashboard on the published dataset in Warp Core Secret that the product team built to show units' status before subscribers had products of their own. HQ leadership read units' status on it, and some subscribers' products link to it. It has tabs and subtabs, and one address, which opens its main page. Opening it at a tab a link names is Epic 40, *Open the OPSCAP dashboard at the tab I need*, in backlog.md.
+- **OPSCAP dashboard.** A dashboard on the published dataset in Warp Core Secret that the product team built to show units' status before subscribers had products of their own. HQ leadership read units' status on it, and some subscribers' products link to it. It has tabs and subtabs, and its address names the tab and subtab it shows, so a link opens it there (see Epic 40, *Open the OPSCAP dashboard at the tab I need*).
 - **Feedback tool.** The form offered on every unit page through which a reporter tells the product team about a problem with the product. They choose its "Report Issue" option and describe the problem in its details, which are required. It records the problem with the reporter and the time, but not the unit or page, and notifies the product team only in the product. The reporter cannot see what became of it, except where What's new lists its fix. Every signed-in user can send a problem, whatever groups they hold in the shared identity service. Completing it is Epic 24, *Tell the team that runs the product when something is wrong*, and showing the reporter what became of each problem is Epic 39, *Know my problem is being worked on*, both in backlog.md.
 - **What's new.** The release notes in the product's menu, where the product team tells every user what has been released and fixed.
 
@@ -784,7 +784,7 @@ Tested by discovery items: none. Epic 5 was in use before its problem was measur
 A unit's history shows each report as its latest version (see Epic 5, *Look back at what was reported*). A command or HQ asks the unit what it reported and when, often about a decision made on a version that was later corrected. The reporter has to search email and chat for what the report said at the time. We believe this, but haven't confirmed it with users.
 
 **Output**
-- Selecting a report in a unit's history lists every version of it, newest submission first, each with its report fields, reporter and submission time. Each version names its submitter *Submitted By* and its submission time *Updated At*, and the report's status change names its status *Reported Status* and the user who changed the status *Status Changed By*, as the unit's history does.
+- Selecting a report in a unit's history lists every version of it, newest submission first, each with its report fields, reporter and submission time. Each version names its submitter *Submitted By* and its submission time *Updated At*, and the report's status change names the user who changed the status *Status Changed By*, as the unit's history does. The status change's own status stays *Status*, apart from the report's *Reported Status*, because recording a status change doesn't report it.
 - The latest version is marked as the one subscribers see. An invalidation shows as the latest version (see Epic 11, *Invalidate a report whose status change was wrong*).
 
 **User outcome**
@@ -833,7 +833,84 @@ Tested by discovery items: none. Epic 12 was in use before its problem was measu
 **12.6 · Success**
 - **Given** User 2 submitted a report in Unit A's history, and User 3 later corrected it
 - **When** The reporter selects it
-- **Then** The correction shows User 3 under *Submitted By* and the first version shows User 2, each with its own submission time under *Updated At*. The status change shows its status under *Reported Status* and the user who recorded it under *Status Changed By*. No label reads *Created By* or *Updated By*, and none reads *Status* alone
+- **Then** The correction shows User 3 under *Submitted By* and the first version shows User 2, each with its own submission time under *Updated At*. The report shows its status under *Reported Status*, and the status change shows its own status under *Status* and the user who recorded it under *Status Changed By*. No label reads *Created By* or *Updated By*
+
+---
+
+# Reading a unit's status
+
+Watch officers read units' status in their own commands' products, and reach the detail they need from there.
+
+---
+
+## Epic 40 — Open the OPSCAP dashboard at the tab I need
+
+**As a** watch officer at CSpOC, **I want** a link from my command's products that opens the OPSCAP dashboard at the tab and subtab I need, **so that** I reach a unit's status detail without navigating through the dashboard each time.
+
+**Problem**
+CSpOC's watch officers read units' status in their own products, OPS 360 and BLUESTAT, and BLUESTAT links to the OPSCAP dashboard for forces that aren't sensors. The dashboard has one address, which opens its main page, so a watch officer who follows a link has to navigate through its tabs and subtabs to the detail they need, every time. Dustin at CSpOC, who is building OPS 360, asked for links that open the dashboard at one section or tab.
+
+**Output**
+- The dashboard's address names the tab and subtab it shows, and changes as the user moves between them, so the user can copy, save or share it, and a subscriber's product can link to it.
+- Opening an address that names a tab and subtab opens the dashboard there.
+- An address whose tab or subtab part is malformed, wrongly encoded, out of date or names a tab the dashboard doesn't have opens the dashboard's main page, never an error page.
+- The base address opens the main page as before, and moving between tabs works as before.
+- A link changes only which tab opens. Each user sees on it what they would see by navigating there, whatever they are cleared for. Nothing is added to the published dataset, nothing is written, and no permission changes.
+- If the change goes wrong, the product team restores the dashboard's last revision before it, and every link opens the main page again.
+- The dashboard stays as the product team built it, for its own purposes. The product team builds no view on it for one subscriber (see *What subscribers build* in spec.md).
+
+**User outcome**
+The CSpOC watch officer goes from their own product straight to the dashboard tab they need, instead of navigating to it from the main page.
+
+**Impact**
+CSpOC's watch officers reach the detail behind a unit's status sooner, while CSpOC builds its own view in OPS 360 from the published dataset.
+
+**Validation signal**
+
+**40.V1 · Outcome reached**
+- **Given** CSpOC's watch officers and OPS 360's developer, named by the product owner
+- **When** Over the sample period after the release, we ask them how they reach the dashboard tab they need
+- **Then** They open it from a link in their own products, at the tab they need
+- **If not** Ask them what stops them. If they read the detail in a view of their own in OPS 360 instead, ask the product owner whether the epic should stay
+
+Tested by discovery items: Item 93, *Can CSpOC build the view it needs in OPS 360 from the published data?*, which tests A66, *CSpOC builds its own view of the reports*. It has no *Problem is real* item: CSpOC asked for the links, which confirms the problem, so 40.V1 measures the outcome directly, without a baseline.
+
+**Test cases**
+
+**40.1 · Success**
+- **Given** The dashboard has Tab 1, with Subtab A and Subtab B
+- **When** A user opens the dashboard's address naming Tab 1 and Subtab B
+- **Then** The dashboard opens at Subtab B of Tab 1, showing its content
+
+**40.2 · Success**
+- **Given** A user has the dashboard open at Subtab B of Tab 1
+- **When** They refresh the page, then copy its address and open it in a new session
+- **Then** Both open at Subtab B of Tab 1
+
+**40.3 · In progress**
+- **Given** A user opened the dashboard at Subtab B of Tab 1 from a link
+- **When** They move to Subtab C of Tab 2, then use the browser's back and then forward
+- **Then** While Subtab C is shown the address names Tab 2 and Subtab C. Back returns to Subtab B of Tab 1, and forward to Subtab C of Tab 2
+
+**40.4 · Failure**
+- **Given** The dashboard has no Tab 9
+- **When** A user opens an address naming Tab 9, or one whose tab part is malformed or wrongly encoded
+- **Then** The dashboard opens at its main page, not an error page
+
+**40.5 · Empty**
+- **Given** The dashboard's base address names no tab
+- **When** A user opens the base address
+- **Then** The dashboard opens at its main page, as before, and moving between tabs works as before
+
+**40.6 · Success**
+- **Given** A user from an allied stakeholder is cleared for REL TO FVEY only. Subtab B of Tab 1 shows Unit A, whose reportables are REL TO FVEY, and Unit B, whose reportables are NOFORN
+- **When** They open the address naming Tab 1 and Subtab B
+- **Then** They see Unit A's status and not Unit B's, the same as when they navigate there from the main page
+
+**40.7 · Reverted**
+- **Given** The product team has restored the dashboard's revision from before the change
+- **When** A user opens the address naming Tab 1 and Subtab B, and then the base address
+- **Then** Both open at the main page, and moving between tabs works as before
 
 ---
 
