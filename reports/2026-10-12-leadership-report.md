@@ -1,0 +1,55 @@
+# OPSCAP / SYSCAP Status Reporting — Leadership Report
+
+**Period:** 6–12 October 2026 · **Status:** DRAFT · **From:** Rise8 product team
+
+---
+
+## Our proposed vision
+
+This is the vision we propose, and we'd like to agree it with S9LA's leadership. A unit publishes its status once, and it reaches every command, stakeholder and system that needs it, without anyone asking the unit for another call, email or chat beyond the call its command needs within the timing standard. To get there, the data has to stay up to date, keep working and grow to more units without S9LA having to add each one, and matter enough to commands and units that they choose to use it.
+
+## Progress
+
+The three things that matter most to the vision this week. The detail, and everything else we did, is under *Progress in detail* below.
+
+- **Links into our OPSCAP dashboard are live.** Since Tuesday 6 October, a saved or shared link opens the dashboard at the tab and subtab it names, instead of the main page, so CSpOC's watch officers go from their own products straight to the detail they need. It changed only which tab opens: the same data, nothing written, and each reader still sees only what they're cleared for.
+
+## Plans
+
+Our three main plans for next week. The rest, and what carries over from this week, is under *Plans in detail* below.
+
+## Helps
+
+---
+
+## Progress in detail
+
+More on each point above, and everything else we did this week.
+
+### This week's plans
+
+- **Releasing a unit's status to our allied partners.** Scheduled for Tuesday 6 October at 10:00 Mountain Time.
+- **Releasing links into our OPSCAP dashboard.** Done. Released on Tuesday 6 October. Next we'll ask CSpOC's watch officers how they reach the detail they need.
+- **Helping CSpOC build its own view in OPS 360.** Under way.
+- **Finding out why the slowest units record changes late.** Under way.
+- **Making sure each report's details reach Maven, beside each unit's current status.** Under way.
+- **Moving each unit's list of what it reports out of the product's code and into data.** Under way.
+- **Sending failed reports again.** Carried over from last week, and under way.
+
+## Plans in detail
+
+## Helps in detail
+
+### For you to confirm when you have time
+
+---
+
+## Open questions before sending (delete this section)
+
+1. **This week's plans.** Each is marked "under way" or "scheduled". On 12 October, replace each with what actually happened, and move anything unfinished into Plans. Keep only as many new plans as this week's that finished, and for anything carried over a second week, such as sending failed reports again, recheck its epic's value, confidence and complexity, its item's stake, odds and effort, and its assumptions' severity and uncertainty.
+2. **The dashboard links.** The links were released on 6 October. Check that the product team's checks after the release passed, opening each tab as an allied reader would, and that Dustin at CSpOC confirmed a link from OPS 360 or BLUESTAT opens the tab it names, before saying so in Progress.
+3. **The allied release.** It was set for the same time as the links. Record whether it went out, whether anything had to be put back, and what the allied partners say they now see.
+4. **Leadership's answers to last week's asks.** Last week asked leadership to agree the vision, to set how up to date the data must be, and for a steer on who maintains the product in the long run, with the options brief. Record what they said. Carry an ask they haven't answered into Helps, and remove one they have, moving their answer into Progress. If they gave a steer on the maintainer, re-rank the roadmap and backlog against it before writing Plans.
+5. **Smaller recommendations.** Last week listed seven smaller recommendations for leadership to confirm when they have time. Carry over any they haven't confirmed into *For you to confirm when you have time*, and leave out those they have.
+6. **History labels.** Reporters see two values swapped in a unit's history: why a system is at its status shows under a label that reads like the cause of the change, and the person who changed it shows under the label for the reason. The fix keeps a recorded status change's own status apart from the status its report reported, because recording a status change reports nothing until its report is submitted. Decide whether leadership should hear about it once it ships. The published data, which commands read, was always right.
+7. **Laptops.** Last week asked for one more laptop on the SECRET network. Record whether it arrived, and keep or drop the ask.

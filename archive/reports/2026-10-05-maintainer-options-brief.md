@@ -1,6 +1,6 @@
 # Who maintains the product in the long run? — Options brief
 
-**Date:** 1 October 2026 · **Status:** DRAFT, for S9LA's leadership · **From:** Rise8 product team · **Goes with:** the leadership report for 29 September – 5 October 2026
+**Date:** 1 October 2026 · **Status:** Sent, for S9LA's leadership · **From:** Rise8 product team · **Goes with:** the leadership report for 29 September – 5 October 2026
 
 ## In short
 
