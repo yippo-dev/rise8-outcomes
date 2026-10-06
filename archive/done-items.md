@@ -1,6 +1,6 @@
 # Done items
 
-Backlog items that are done or withdrawn, most recent first, moved here from [backlog.md](../backlog.md) so the backlog holds only open work. Each result says what the item found or why it was withdrawn, and where the answer went. Terms are defined in the [spec.md](../spec.md) glossary.
+Backlog items that are done or withdrawn, most recent first, moved here from [backlog.md](../backlog.md) and [discovery.md](../discovery.md) so they hold only open work. Each result says what the item found or why it was withdrawn, and where the answer went. Terms are defined in the [spec.md](../spec.md) glossary.
 
 ## Done
 

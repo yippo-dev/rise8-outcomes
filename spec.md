@@ -38,7 +38,7 @@ Developers and the customer, S9LA (the government program office and leadership 
 
 ## Using this spec
 
-Epics are grouped by theme, and within a theme they follow the order the user meets them. An epic keeps its number wherever it sits, so the numbers are not in sequence. Each epic is self-contained: paste one epic per Jira ticket, starting from its `##` heading. Every epic here is delivered. Epics not yet delivered, including those being built, are in backlog.md, in priority order, beside the work that decides whether and how to build each epic, the slices that build or change them, and the assumptions that work tests.
+Epics are grouped by theme, and within a theme they follow the order the user meets them. An epic keeps its number wherever it sits, so the numbers are not in sequence. Each epic is self-contained: paste one epic per Jira ticket, starting from its `##` heading. Every epic here is delivered. Epics not yet delivered, including those being built, are in backlog.md, in priority order, beside the slices that build or change them and the assumptions they test. The questions that decide whether and how to build each epic are in discovery.md.
 
 Each epic has these parts:
 
@@ -46,7 +46,7 @@ Each epic has these parts:
 - **Output.** What we build and ship.
 - **User outcome.** How the user's behaviour or ability changes once they use the output.
 - **Impact.** The mission result.
-- **Validation signal.** Validation cases that say how we measure whether the user outcome is reached and each assumption that needs the running product holds, what result confirms it, and what we do if it doesn't. It then names the discovery items in backlog.md that measure, without the running product, whether the problem is real and each other assumption holds.
+- **Validation signal.** Validation cases that say how we measure whether the user outcome is reached and each assumption that needs the running product holds, what result confirms it, and what we do if it doesn't. It then names the discovery items in discovery.md that measure, without the running product, whether the problem is real and each other assumption holds.
 - **Test cases.** The single check that the output works: inputs and expected results for the success, failure, empty and in-progress states, and the reverted state when something can be undone.
 
 ## Glossary
@@ -105,7 +105,7 @@ Each epic has these parts:
 ### Validation
 
 - **Validation case.** One entry in an epic's validation signal: what we measure, how and when, the result that confirms a signal or an assumption, and what we do if it doesn't. Test cases check the output on fixtures before launch. Validation cases check with real data and real users whether the epic was worth building.
-- **Backlog item.** One piece of work in backlog.md. A discovery item settles whether an epic's problem is real, whether it can be built, or what it must do, and its result rescores the epic, closes an assumption, or gives a validation case its baseline. A delivery item builds one slice of a roadmap epic, or a change to a delivered one. A probe is a delivery item built to answer a discovery question. An upkeep item changes how the product is built, such as making its code simpler, but not what it does.
+- **Backlog item.** One piece of work in backlog.md or discovery.md. A discovery item, in discovery.md, settles whether an epic's problem is real, whether it can be built, or what it must do, and its result rescores the epic, closes an assumption, or gives a validation case its baseline. A delivery item, in backlog.md, builds one slice of a roadmap epic, or a change to a delivered one. A probe is a delivery item built to answer a discovery question. An upkeep item changes how the product is built, such as making its code simpler, but not what it does.
 - **Baseline.** A validation case's measure before the epic ships, taken by a backlog item from today's reporting or from the product's data, that its result after launch is compared with.
 - **Sample period.** The period over which a validation case counts. The product owner sets it.
 
@@ -145,7 +145,7 @@ Subscribers never see a status a reportable cannot have, or a time of incident i
 - **Then** The share is no higher than the target the product owner sets
 - **If not** Read the invalidated reports to find which mistakes still get through, and add an epic to the roadmap for them
 
-Tested by a discovery item in backlog.md: Item 3, *Does the time of incident matter to the commands and other subscribers?* (A61, *commands need the current status, not the time of incident*, and A53, *the late reports are the ones commands need*). Epic 10 is delivered, so it has no *Problem is real* item, and 10.V1 measures what reporters do directly.
+Tested by a discovery item in discovery.md: Item 3, *Does the time of incident matter to the commands and other subscribers?* (A61, *commands need the current status, not the time of incident*, and A53, *the late reports are the ones commands need*). Epic 10 is delivered, so it has no *Problem is real* item, and 10.V1 measures what reporters do directly.
 
 **Test cases**
 
@@ -285,7 +285,7 @@ Every subscriber acts on the same, consistent picture of unit capability, and re
 - **Then** None does. Close A37 as confirmed
 - **If not** Close A37 as disproved, and rewrite Epic 1's user outcome with the product owner
 
-Tested by a discovery item in backlog.md: Item 6 (Problem is real), kept although Epic 1 is delivered, because its baseline is the evidence leadership needs that the product changed reporting.
+Tested by a discovery item in discovery.md: Item 6 (Problem is real), kept although Epic 1 is delivered, because its baseline is the evidence leadership needs that the product changed reporting.
 
 **Test cases**
 
@@ -498,7 +498,7 @@ Reporters spend less of an incident on reporting, and every change from it reach
 - **Then** They record and submit its changes together, not one at a time
 - **If not** Ask them what stops them, and rewrite the epic
 
-Tested by discovery items in backlog.md: Item 60, *What is left when submitting in one go fails?* (A48). The product owner confirmed the problem when closing A11, so Epic 28 has no *Problem is real* item.
+Tested by discovery items in discovery.md: Item 60, *What is left when submitting in one go fails?* (A48). The product owner confirmed the problem when closing A11, so Epic 28 has no *Problem is real* item.
 
 28.V1 confirmed: operators at one unit told the product owner they reported incidents across several reportables with these features.
 
@@ -1054,7 +1054,7 @@ Before a change reached reporters, the product team tested the main reporting wo
 - End-to-end tests run on the copy of the product on NIPR, with placeholder data, and check the most important workflows as a reporter would use them: recording one status change, which makes its draft (see Epic 10, *Record a status change*), submitting one draft (see Epic 1, *Report once, reach every subscriber*), recording several status changes at once, submitting several drafts at once, recording several status changes and submitting their reports in one go (see Epic 28, *Report an incident's status changes together*), and correcting a published report (see Epic 8, *Correct a report I got wrong*).
 - Other workflows, such as dismissing a draft, invalidating a report, and the checks on unit permission and classification, are not covered by them.
 - They run on a government-furnished Windows machine, so the team taking over the product can run them without Rise8's machines (see A46, *the team taking over can run the end-to-end tests*).
-- They do not run in Warp Core Secret, where the product runs, so a change that breaks a workflow only there is not caught by them. Whether they can run there is Item 59, *Can the end-to-end tests run in Warp Core Secret?*, in backlog.md (see A45, *end-to-end tests can run in Warp Core Secret*).
+- They do not run in Warp Core Secret, where the product runs, so a change that breaks a workflow only there is not caught by them. Whether they can run there is Item 59, *Can the end-to-end tests run in Warp Core Secret?*, in discovery.md (see A45, *end-to-end tests can run in Warp Core Secret*).
 
 **User outcome**
 The reporter gets each fix and new feature sooner after the product team makes it, without it waiting hours of manual testing.
@@ -1076,7 +1076,7 @@ Changes reach reporters and watch officers sooner, and the product can keep chan
 - **Then** They run them on every change and read the results without Rise8. Close A46 as confirmed
 - **If not** Close A46 as disproved, and take to the product owner whether Rise8 writes a guide to running the tests, or the team taking over goes back to testing by hand
 
-Tested by discovery items in backlog.md: Item 59, *Can the end-to-end tests run in Warp Core Secret?* (A45). Epic 34 was in use before its problem was measured, and the product team took the hours of manual testing themselves, so it has no *Problem is real* item, and 34.V1 measures directly, without a baseline.
+Tested by discovery items in discovery.md: Item 59, *Can the end-to-end tests run in Warp Core Secret?* (A45). Epic 34 was in use before its problem was measured, and the product team took the hours of manual testing themselves, so it has no *Problem is real* item, and 34.V1 measures directly, without a baseline.
 
 **Test cases**
 

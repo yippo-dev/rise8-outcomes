@@ -11,7 +11,8 @@ products. The epics in spec.md come first. Code follows them.
 | file | holds |
 |---|---|
 | [spec.md](spec.md) | the vision, users, glossary, and the delivered epics with their test cases: the product as it is, plus any change a delivery item is building. Read it first |
-| [backlog.md](backlog.md) | the product team's working document, in three parts (see *Backlog layout*): • *Items*, the open items in one list, in priority order: the discovery that settles whether an epic's problem is real, whether it can be built and what it must do, the delivery stories that build roadmap epics or change delivered ones, and upkeep that changes how the product is built but not what it does<br>• *Roadmap epics*, the epics not yet delivered, including those being delivered, in the same format as spec.md's, ranked by score with the reasons for each number. Untested until their delivery starts<br>• *Open assumptions*, the open assumptions and risks that items or epics' validation cases test, scored by priority |
+| [backlog.md](backlog.md) | the product team's working document, in three parts (see *Backlog layout*): • *Items*, the open slices we build, in one list, in priority order: the delivery stories and probes that build roadmap epics or change delivered ones, and upkeep that changes how the product is built but not what it does<br>• *Roadmap epics*, the epics not yet delivered, including those being delivered, in the same format as spec.md's, ranked by score with the reasons for each number. Untested until their delivery starts<br>• *Open assumptions*, the open assumptions and risks that items or epics' validation cases test, scored by priority |
+| [discovery.md](discovery.md) | the open discovery items in one list, in priority order: the questions that settle whether an epic's problem is real, whether it can be built and what it must do (see *Discovery items*). Kept apart so backlog.md shows only what we build |
 | archive/ | what is finished, so the working files don't keep growing: [done-items.md](archive/done-items.md) for done and withdrawn items, [closed-assumptions.md](archive/closed-assumptions.md) for closed assumptions, archive/reports/ for leadership reports once sent |
 | reports/ | leadership reports not yet sent, one file per reporting period, and any brief sent with one (see *Leadership reports*) |
 | README.md | how a person sets up and runs the repo, once there is code |
@@ -19,7 +20,7 @@ products. The epics in spec.md come first. Code follows them.
 
 An epic lives in exactly one of spec.md or backlog.md's *Roadmap epics*. It
 moves to spec.md when it is delivered. There is no separate stakeholder
-roadmap: spec.md and backlog.md are the only working documents, and
+roadmap: spec.md, backlog.md and discovery.md are the only working documents, and
 government stakeholders read what comes next in the leadership reports. An
 unconfirmed belief goes in
 backlog.md's *Open assumptions* only when an item or a validation case tests it, never
@@ -103,9 +104,9 @@ file:
 **Group delivered epics by theme.** spec.md groups its epics under
 `# <theme>` headings, each with a one-line intro. Within a theme, epics follow
 the order the user meets them, so their numbers are not in sequence.
-backlog.md's *Roadmap epics* and *Items* have no groups: after its priority
-list, each holds its epics or items in one list, in the list's order, separated
-by `---` rules. Reorder them whenever the list is re-sorted.
+backlog.md's *Roadmap epics* and *Items*, and discovery.md, have no groups:
+after its priority list, each holds its epics or items in one list, in the
+list's order, separated by `---` rules. Reorder them whenever the list is re-sorted.
 
 **One epic, one outcome.** An epic has one user, one problem and one user
 outcome. If its output solves a second problem, or its user outcome has a
@@ -127,23 +128,30 @@ each under its own `#` heading, in this order and separated by `---` rules:
 3. `# Open assumptions`, which holds one `## <theme>` per theme (see
    *Assumptions format*).
 
-Its opening says what each part holds, and that an ID is found by searching
-for it or from the outline. Each part opens with what it holds and what its
-numbers mean.
+Its opening says what each part holds, that discovery items are in
+discovery.md, and that an ID is found by searching for it or from the
+outline. Each part opens with what it holds and what its numbers mean.
+
+discovery.md is laid out the same way as *Items*, under one `# Discovery`
+heading: its opening, then `## Discovery priority`, then every open
+discovery item. Its opening says what it holds, the guides in *Deliver to
+learn*, and what each kind and gate means.
 
 ## Backlog item format
 
-backlog.md's *Items* holds two kinds of work side by side: **discovery**, which settles
-what we don't know about an epic, and **delivery**, which builds a roadmap epic
-in slices or changes a delivered one. Discovery doesn't have to finish before delivery starts. Each
+Items are two kinds of work, kept in two files so the backlog shows only what
+we build: **delivery**, in backlog.md's *Items*, which builds a roadmap epic
+in slices or changes a delivered one, and **discovery**, in discovery.md,
+which settles what we don't know about an epic. The team works both lists
+side by side. Discovery doesn't have to finish before delivery starts. Each
 question's gate says whether it must (see *Deliver to learn*), and often
-delivery is the discovery. Item numbers are never reused,
-across both kinds.
+delivery is the discovery. Item numbers are shared by both files and never
+reused.
 
-**One list, in priority order.** After its priority list, *Items* holds
-every open item, discovery and delivery together, in the list's order, each
-under its own `## Item N` heading and separated by `---` rules, so the part
-reads from top to bottom. There are no epic headings: each item names its epic
+**One list per file, in priority order.** After its priority list, *Items*
+holds every open delivery item, probe and upkeep item, and discovery.md every
+open discovery item, in the list's order, each under its own `## Item N`
+heading and separated by `---` rules, so each reads from top to bottom. There are no epic headings: each item names its epic
 in its first line. Reorder the items whenever the priority list is re-sorted.
 
 **Discovery items stay short, delivery items are built out.** A discovery item
@@ -258,7 +266,7 @@ Decide, for each discovery item, what waits for it, and record that as its
 **Gate**:
 
 - **Before delivery.** The delivery items its answer could change list it
-  under *Blocked by*. Use it only when building on a wrong guess would be
+  under *Blocked by*, though it sits in discovery.md. Use it only when building on a wrong guess would be
   unsafe or costly to undo: it could expose a reportable to someone not
   cleared for it, let someone change a unit they have no permission for, or
   change a field that subscribers already build on, or the answer could
@@ -300,7 +308,7 @@ names. When a delivery item or probe is done, its covered test cases pass and
 it has been verified in the running product. A probe then records its result
 as a discovery item does. Remove a done item from the *Blocked by* of every
 item that lists it. Then delete its section and priority entry from
-backlog.md, and add a row at the top of the `## Done` table in
+backlog.md or discovery.md, and add a row at the top of the `## Done` table in
 archive/done-items.md, with the columns `Item | Date done | Result`, most
 recent first. An item withdrawn because it can no longer be done, or its epic
 was deleted, moves there too, and its result says why.
@@ -322,7 +330,7 @@ survives the copy:
   breaks in the markdown preview. To list several points in one cell, start
   each with `•` and put `<br>` before every point but the first, so each
   shows on its own line in the preview.
-- spec.md and backlog.md have no tables and no links, because
+- spec.md, backlog.md and discovery.md have no tables and no links, because
   the user copies them into Palantir Foundry, and neither survives that
   copy. A link copied from the preview still points at a file in the repo,
   and Foundry's own anchor links can only be made inside Foundry. So a
@@ -528,15 +536,17 @@ epics by theme*), so the list is the only place the ranking is decided.
 
 ## Backlog priority format
 
-backlog.md's *Items* opens with one `## Item priority` list. It is the only
-place the order is decided, and the items below it follow it. It ranks every open item,
-discovery, delivery and probe together. Each entry is a bold line with the
+backlog.md's *Items* opens with one `## Item priority` list, and discovery.md
+with one `## Discovery priority` list. Each is the only place its file's
+order is decided, and the items below it follow it. The item priority list
+ranks every open delivery item, probe and upkeep item, and the discovery
+priority list every open discovery item. Each entry is a bold line with the
 item's heading and its score (`**Item 58 — <title>** · Score 9.00`), then a
-bullet with **Epic**, **Kind**, **Gate** and **Blocked by**, separated by
-`·`, and a bullet each for **Stake N.**, **Odds N.** and **Effort N.**, each
-followed by why. *Gate* is `—` for a delivery item or probe. The point
-is to put slices in users' hands soonest and learn from what they do, to
-unblock other work, and to ask first only what a slice can't answer.
+bullet with **Epic**, **Kind** and **Blocked by**, separated by `·`, with
+**Gate** before *Blocked by* for a discovery item, and a bullet each for
+**Stake N.**, **Odds N.** and **Effort N.**, each followed by why. The
+point is to put slices in users' hands soonest and learn from what they do,
+to unblock other work, and to ask first only what a slice can't answer.
 
 - **Stake (1–5).** How much rides on the item. A delivery item ships value:
   the epic's Value when the slice delivers what the epic is for, less when it
@@ -562,32 +572,29 @@ unblock other work, and to ask first only what a slice can't answer.
   another epic to go live. Judge it as if everyone who needs access to Warp
   Core Secret has it.
 - **Score.** (Stake × Odds) ÷ Effort, to two decimal places.
-- Build in the roadmap's order, and ask in the order of what the answers
-  are worth. First comes a fix to a delivered epic that moves a part of
-  spec.md's *Vision*. Then the list alternates, starting with delivery,
-  between two streams, so the team takes up the next of each side by side.
-  The delivery stream is the delivery items and probes for roadmap epics,
-  in the order of the epic priority list, so what we build is
-  what the roadmap ranks next. An item on two epics sits
-  with the higher-ranked one. The discovery stream is the discovery items,
-  on any epic, by score. A discovery item's stake already counts what its
-  answer could save or change, so it isn't held behind its epic's rank, and
-  a cheap question about a part of the vision isn't buried behind the hard
-  epic it might lead to. When one stream runs out, the other continues.
-  Last comes every other
-  delivery or upkeep item on a delivered epic, such as a fix that moves no
-  part of the vision.
-- Within each epic, and within the discovery stream and the last group,
-  sort by score, highest first. Ties go to a delivery item or probe, then an
-  item that blocks another, then the item that can delete its epic, then
-  the higher stake, then the lower effort. No item comes before one it is
-  blocked by: an item that would sits directly below the last of its
-  blockers, wherever that is, and the alternation carries on after it.
+- Build in the roadmap's order. In the item priority list, first comes a fix
+  to a delivered epic that moves a part of spec.md's *Vision*. Then come the
+  delivery items and probes for roadmap epics, in the order of the epic
+  priority list, so what we build is what the roadmap ranks next. An item on
+  two epics sits with the higher-ranked one. Last comes every other delivery
+  or upkeep item on a delivered epic, such as a fix that moves no part of the
+  vision.
+- Ask in the order of what the answers are worth. The discovery priority
+  list ranks discovery items on any epic by score. A discovery item's stake
+  already counts what its answer could save or change, so it isn't held
+  behind its epic's rank, and a cheap question about a part of the vision
+  isn't buried behind the hard epic it might lead to.
+- Within each epic, and within the last group and the discovery priority
+  list, sort by score, highest first. Ties go to a probe, then an item that
+  blocks another, then the item that can delete its epic, then the higher
+  stake, then the lower effort. No item comes before one in the same list it
+  is blocked by: an item that would sits directly below the last of its
+  blockers. An item blocked by one in the other file keeps its place.
 - Re-sort the item priority list whenever the epic priority list is
   re-sorted.
 - An item is ready when everything in its *Blocked by* is done. The team works
-  the list from the top, taking up as many ready items, discovery and
-  delivery side by side, as it can work at once.
+  both lists from the top, side by side, taking up as many ready items as it
+  can work at once.
 - Keep each entry's *Blocked by* the same as its item's.
 - Rescore an item when an item it depends on is done or its epic is rescored.
 
@@ -595,9 +602,9 @@ unblock other work, and to ask first only what a slice can't answer.
 
 1. **backlog.md → spec.md → failing test → code.** If a request conflicts with
    the spec, change the spec first, with a delivery item for the change in
-   the same commit. Build only what a delivery item names. Work backlog.md's item priority list from the top, taking
-   up as many ready items, discovery and delivery side by side, as the team
-   can work at once, unless the product owner says otherwise. Each done item rescores its epic in
+   the same commit. Build only what a delivery item names. Work backlog.md's item priority list and discovery.md's
+   discovery priority list from the top, side by side, taking up as many
+   ready items as the team can work at once, unless the product owner says otherwise. Each done item rescores its epic in
    the epic priority list. Start delivering the roadmap
    epic at the top of the epic priority list once its *Before
    delivery* items are done, or sooner with a probe
@@ -619,28 +626,28 @@ unblock other work, and to ask first only what a slice can't answer.
    reason.
 6. **Measure each validation case after launch**, over its sample period, and
    act on the result where it changes something: close the assumption in
-   backlog.md, rescore the roadmap and backlog, or add or rewrite an epic
+   backlog.md, rescore the roadmap, backlog and discovery, or add or rewrite an epic
    as its *If not* says. An item that waits for this epic to go live becomes
    workable now, so rescore it.
 7. **Update the README** only when something a person types or sees changes,
    and run every command you put in it.
 8. **Clean up every document before committing**: spec.md,
-   backlog.md, archive/, README.md, this file, and the tests'
+   backlog.md, discovery.md, archive/, README.md, this file, and the tests'
    names, docstrings and comments. Archived rows are history: fix a broken
    link in them, but never rewrite their result.
    - Grep all of them for the terms the change touched, and fix every sentence
      it made false.
    - Check that every epic, item or assumption an ID points at still exists
-     under that ID, and that spec.md and backlog.md have no tables or
-     links.
+     under that ID, and that spec.md, backlog.md and discovery.md have no
+     tables or links.
    - Merge repeats, and cut history except the case that motivated a rule.
    - Reread the open assumptions. Close any that has been confirmed, disproved or
      withdrawn, and move the answer into the glossary or the epic it affects.
      Withdraw any whose item and epic were deleted, unless something else
      now tests it.
      Rescore open ones the change affected, and re-sort. Do the same for
-     the epic priority list and the item priority list, then
-     reorder the roadmap epics and the items to match.
+     the epic priority list, the item priority list and the discovery
+     priority list, then reorder the roadmap epics and the items to match.
    - Check every epic in spec.md and backlog.md still has all seven parts, all
      four test states, a Reverted case for every state that can be undone, and
      exactly one problem and one user outcome. Check that its validation cases
