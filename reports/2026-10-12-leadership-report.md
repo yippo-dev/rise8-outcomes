@@ -13,6 +13,7 @@ This is the vision we propose, and we'd like to agree it with S9LA's leadership.
 The three things that matter most to the vision this week. The detail, and everything else we did, is under *Progress in detail* below.
 
 - **Links into our OPSCAP dashboard are live.** Since Tuesday 6 October, a saved or shared link opens the dashboard at the tab and subtab it names, instead of the main page, so CSpOC's watch officers go from their own products straight to the detail they need. It changed only which tab opens: the same data, nothing written, and each reader still sees only what they're cleared for.
+- **We recommend not building the resend for failed reports, or the "Published" label.** We learned that on the SECRET network, submitting a report and publishing it happen as one step: either both succeed or the submission fails, and our team is already told at once when a submission fails. The link up to the TOP SECRET network isn't ours, and it already retries on its own. So a report can't be stuck between submitted and published, and there is nothing for the product to send again or to show.
 
 ## Plans
 
@@ -34,7 +35,7 @@ More on each point above, and everything else we did this week.
 - **Finding out why the slowest units record changes late.** Under way.
 - **Making sure each report's details reach Maven, beside each unit's current status.** Under way.
 - **Moving each unit's list of what it reports out of the product's code and into data.** Under way.
-- **Sending failed reports again.** Carried over from last week, and under way.
+- **Sending failed reports again.** Stopped, and we recommend not building it. A report can't fail to publish without its submission failing, which our team already hears about at once, and the link to the TOP SECRET network retries on its own. For the same reason we recommend dropping last week's plan to show reporters "Publishing", then "Published": a submitted report is already published, so it would only ever say "Published". The 15-minute limit we asked you to confirm last week is no longer needed.
 
 ## Plans in detail
 
@@ -42,15 +43,17 @@ More on each point above, and everything else we did this week.
 
 ### For you to confirm when you have time
 
+- **We recommend not building the resend for failed reports, or the "Publishing" and "Published" label for reporters.** This replaces last week's recommendations to build both, and the 15-minute limit you were asked to set. The reasons are under *This week's plans* above.
+
 ---
 
 ## Open questions before sending (delete this section)
 
-1. **This week's plans.** Each is marked "under way" or "scheduled". On 12 October, replace each with what actually happened, and move anything unfinished into Plans. Keep only as many new plans as this week's that finished, and for anything carried over a second week, such as sending failed reports again, recheck its epic's value, confidence and complexity, its item's stake, odds and effort, and its assumptions' severity and uncertainty.
+1. **This week's plans.** Each is marked "under way" or "scheduled". On 12 October, replace each with what actually happened, and move anything unfinished into Plans. Keep only as many new plans as this week's that finished, and for anything carried over a second week, recheck its epic's value, confidence and complexity, its item's stake, odds and effort, and its assumptions' severity and uncertainty.
 2. **The dashboard links.** The links were released on 6 October. Check that the product team's checks after the release passed, opening each tab as an allied reader would, and that Dustin at CSpOC confirmed a link from OPS 360 or BLUESTAT opens the tab it names, before saying so in Progress.
 3. **The allied release.** It was set for the same time as the links. Record whether it went out, whether anything had to be put back, and what the allied partners say they now see.
 4. **Leadership's answers to last week's asks.** Last week asked leadership to agree the vision, to set how up to date the data must be, and for a steer on who maintains the product in the long run, with the options brief. Record what they said. Carry an ask they haven't answered into Helps, and remove one they have, moving their answer into Progress. If they gave a steer on the maintainer, re-rank the roadmap and backlog against it before writing Plans.
-5. **Smaller recommendations.** Last week listed seven smaller recommendations for leadership to confirm when they have time. Carry over any they haven't confirmed into *For you to confirm when you have time*, and leave out those they have.
+5. **Smaller recommendations.** Last week listed seven smaller recommendations for leadership to confirm when they have time. Carry over any they haven't confirmed into *For you to confirm when you have time*, and leave out those they have. Leave out the 15-minute limit and showing reporters "Publishing" then "Published" in any case, because this week's recommendation not to build them replaces both.
 6. **History labels.** Reporters see two values swapped in a unit's history: why a system is at its status shows under a label that reads like the cause of the change, and the person who changed it shows under the label for the reason. The fix keeps a recorded status change's own status apart from the status its report reported, because recording a status change reports nothing until its report is submitted. Decide whether leadership should hear about it once it ships. The published data, which commands read, was always right.
 7. **Laptops.** Last week asked for one more laptop on the SECRET network. Record whether it arrived, and keep or drop the ask.
 8. **New priorities.** On 6 October the product owner put reaching every operational unit presented to or retained by a command first, about 20 of roughly 40 publishing today, then keeping status up to date and accurate, then supporting decisions, and the product's ability to adapt and be handed over last, since handoff is quarters away. Rewrite *Our proposed vision* in that order, take Plans from the new top of the rankings (keeping each unit's list of systems as data rather than code, and trying whether a unit's page can be generated from that data, so new units join without an engineer each; then getting reports to Maven and adding the first new unit, while we still gather which units join first and what they report), and drop handoff work from Plans. Record in Progress whether this came from S9LA's leadership, and if so remove last week's ask to agree the vision.

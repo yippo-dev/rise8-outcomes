@@ -76,24 +76,6 @@ We build in the roadmap's order. A fix to a delivered epic that moves a part of 
 - **Odds 3.** Only our belief.
 - **Effort 2.** Guidance on the draft built with low-code tools, and counts of requests for help before and after it goes live.
 
-**Item 78 — Get my report published after publishing fails** · Score 6.00
-- **Epic** Epic 14 — Get my report published even when publishing fails · **Kind** Probe · **Blocked by** nothing
-- **Stake 4.** The retry, the notification and the record of every attempt are most of Epic 14, and if Warp Core Secret gives no way to catch a failed publish, Epic 14 is rewritten. The slice can be taken down again, so the build at risk is no more than Epic 14's complexity of 4. Tests A14, *a failed publish can be detected and retried*.
-- **Odds 3.** A14's uncertainty: nobody has seen how publishing fails in Warp Core Secret.
-- **Effort 2.** The product team catches the failure in the block that publishes a report and retries it there, with low-code tools, on the copy of the product on NIPR before promoting it, and judges that easier than asking.
-
-**Item 79 — Keep my reports in submission order while one is retried** · Score 3.00
-- **Epic** Epic 14 — Get my report published even when publishing fails · **Kind** Delivery · **Blocked by** Item 78
-- **Stake 3.** Without it a retried report could replace a later one as its reportable's latest, so subscribers would see a status that is no longer true.
-- **Odds 2.** Epic 14's confidence is 80%.
-- **Effort 2.** Holding each reportable's later reports behind one being retried, and publishing them in order once it is published.
-
-**Item 80 — Get my report fixed sooner when one fault fails many** · Score 2.00
-- **Epic** Epic 14 — Get my report published even when publishing fails · **Kind** Delivery · **Blocked by** Item 78
-- **Stake 2.** A fault that fails many reports would otherwise bury the product team in notifications, a small part of Epic 14.
-- **Odds 2.** Epic 14's confidence is 80%.
-- **Effort 2.** Telling which failures share a fault, from Item 78's record of attempts, and a reminder until the reports are published.
-
 **Item 66 — Find the fix for a reported problem from its notification** · Score 1.33
 - **Epic** Epic 26 — Get the problems I report fixed after handoff · **Kind** Delivery · **Blocked by** nothing
 - **Stake 2.** The triage guide and escalation list are most of Epic 26, whose Value is 2 now handoff is quarters away.
@@ -135,24 +117,6 @@ We build in the roadmap's order. A fix to a delivered epic that moves a part of 
 - **Stake 1.** One kind of problem, a missing reportable, in an epic whose Value is 2 now handoff is quarters away.
 - **Odds 2.** Epic 26's confidence is 80%.
 - **Effort 5.** One guide entry, but it waits for Epic 23, *Keep each unit's list of systems as data, not code*, to go live, so that a reportable can be added as data without code.
-
-**Item 74 — See that my report was published** · Score 3.00
-- **Epic** Epic 13 — Know my report was published · **Kind** Probe · **Blocked by** nothing
-- **Stake 2.** The whole of Epic 13, which is deleted if reporters say they are already sure their reports were published, and how they know. Tests Problem is real.
-- **Odds 3.** Only our belief that reporters take publishing on trust. Few called to check or submitted twice before it went live.
-- **Effort 2.** A state of "Publishing" or "Published" read back from the published dataset, without the publish time, built with low-code tools, and asking reporters how sure they are before and after it goes live.
-
-**Item 81 — See that my report is being retried** · Score 4.00
-- **Epic** Epic 14 — Get my report published even when publishing fails · **Kind** Delivery · **Blocked by** Item 78, Item 74
-- **Stake 2.** The reporter sees the retry instead of a report left on "Publishing", a small part of Epic 14.
-- **Odds 2.** Epic 14's confidence is 80%.
-- **Effort 1.** One more state on the publishing state Item 74, *See that my report was published*, shows, read from Item 78's record of attempts.
-
-**Item 82 — See the time my report was published** · Score 0.25
-- **Epic** Epic 13 — Know my report was published · **Kind** Delivery · **Blocked by** Item 74
-- **Stake 1.** The publish time, a small part of Epic 13 once Item 74, *See that my report was published*, shows whether the report was published.
-- **Odds 1.** Epic 13's confidence is 50%.
-- **Effort 4.** The product team judges reading the publish time back from the published dataset much harder than reading the state.
 
 **Item 85 — See my submitted reports' values under the right names** · Score 9.00
 - **Epic** Epic 5 — Look back at what was reported; Epic 12 — See every version of a report · **Kind** Delivery · **Blocked by** nothing
@@ -720,153 +684,6 @@ Copied from Epic 18. The epic owns them, so a change is made there first.
 
 ---
 
-## Item 78 — Get my report published after publishing fails
-
-**Epic** Epic 14 — Get my report published even when publishing fails · **Kind** Probe · **For** unit reporter · **Covers** 14.1, 14.2, 14.3, 14.6, 14.8, 14.9, 14.11 · **Blocked by** nothing · **Tests** A14, *a failed publish can be detected and retried*
-
-**As a** unit reporter, **I want** the product to retry my report when publishing it fails, and to tell the product team if it keeps failing, **so that** my report still reaches every subscriber without my submitting it again.
-
-**Context**
-Submitting a report saves it in the private dataset and publishes it to the published dataset (see Epic 1, *Report once, reach every subscriber*). If publishing fails, nothing retries it and nobody is told: the activity dashboard shows a stop in publishing to a whole network, but not one failed report (see Epic 31, *Keep reports reaching my command's network*). This slice catches a failed publish in the block that publishes a report, retries it, notifies the product team, and records every attempt, and it starts Epic 14's delivery. The product team judged building it cheaper than asking whether it can be built, and it adds no field to the published dataset, so it can be taken down again. It replaces Item 24, *Can the product detect and retry a failed publish?* The product team's starting settings are a first retry 30 seconds after the failure, each wait doubling with some random variation, and the product team notified after 5 retries, about 15 minutes, when the product stops retrying. Publishing and the published dataset are on the same platform, so a fault that clears on its own, such as a backend error saving the report, should clear within a few retries, and retrying for ever would only hide a fault the product team needs to fix. The code keeps them as named settings. The product owner had no concerns with them, and S9LA's leadership is asked to confirm them (see *To find out*). Keeping a reportable's reports in submission order while one is retried is Item 79, *Keep my reports in submission order while one is retried*. One notification per fault is Item 80, *Get my report fixed sooner when one fault fails many*. Showing the reporter that a report is being retried is Item 81, *See that my report is being retried*.
-
-**We ship**
-- When publishing a report fails with a fault that can clear on its own, such as a timeout or the platform being unavailable, the product retries it on the reporter's behalf, waiting longer before each retry. The reporter does nothing.
-- Each version is published once, by its identity, so a retry never adds a second copy of a version that was published before its attempt reported a failure.
-- If retrying still fails after a set number of retries, the product team is notified in the product with the report, the failure and the steps to fix it in Warp Core's own tools. The product then stops retrying the report, and it waits in the private dataset until the product team publishes it.
-- A fault that retrying cannot clear, such as a report the published dataset refuses, is not retried. The product team is notified at once, the same way.
-- The report stays in the private dataset until it is published, and is never lost. Meanwhile subscribers keep seeing the unit's last published report.
-- The private dataset records every attempt to publish a report: its version, the attempt number, the time and the error.
-- It is built with Warp Core's low-code tools only, so the product team can keep it working after handoff.
-
-**Out of scope**
-- Holding a reportable's later reports behind one being retried: Item 79.
-- One notification per fault, with reminders until its reports are published: Item 80.
-- "Not published yet" on the report: Item 81.
-- Whether the product team can fix a failed publish without code after handoff: Epic 14's case 14.V2, measured during the handover period.
-
-**Test cases**
-Copied from Epic 14. The epic owns them, so a change is made there first.
-
-**14.1 · Success**
-- **Given** Publishing Unit A's report fails once
-- **When** The product retries
-- **Then** The report appears in the published dataset exactly once. The reporter does nothing
-
-**14.2 · Failure**
-- **Given** Publishing Unit A's report keeps failing
-- **When** Retrying does not succeed
-- **Then** The product team is notified with the report, the failure and the steps to fix it. The report stays in the private dataset
-
-**14.3 · In progress**
-- **Given** Unit A's report is being retried
-- **When** A subscriber reads the published dataset
-- **Then** The report is not there yet, and Unit A's last published report is still shown
-
-**14.6 · Empty**
-- **Given** Every report has been published
-- **When** No publish fails
-- **Then** The product team gets no notification
-
-**14.8 · In progress**
-- **Given** Publishing Unit A's report has failed twice
-- **When** The product retries a third time
-- **Then** The private dataset holds a record of each of the three attempts, with the report's version, the attempt number, its time and its error
-
-**14.9 · Failure**
-- **Given** Publishing Unit A's report fails with a fault retrying cannot clear, such as a report the published dataset refuses
-- **When** The product handles the failure
-- **Then** It does not retry. The product team is notified at once with the report, the failure and the steps to fix it. The report stays in the private dataset
-
-**14.11 · Failure**
-- **Given** Publishing Unit A's report has failed the set number of retries, and the product team has been notified
-- **When** The fault clears without anyone fixing it
-- **Then** The product does not retry again. The report stays in the private dataset, unpublished, until the product team publishes it
-
-**We believe** the product can catch a failed publish in Warp Core Secret, tell a fault that can clear on its own from one that can't, and retry it, as the product team expects it can on the copy of the product on NIPR.
-
-**To find out** while building it, the product team makes publishing fail on the copy of the product on NIPR with placeholder data, once with a fault that clears and once with a report the published dataset refuses. Once it is promoted to Warp Core Secret, the product team makes publishing fail the same two ways for the test squad, and reads the record of attempts, which case 14.8 asserts the product keeps: whether each failure was caught, and whether the retried report was published exactly once. We don't wait for publishing to fail on its own, which may not happen for months. The product owner had no concerns with a report waiting about 15 minutes, as the starting settings allow, before the product team is told. While it is built, we ask S9LA's leadership in the leadership report to confirm that explicitly.
-
-**We'll know** when both failures made in Warp Core Secret have a record of their attempts, the report whose fault clears was published exactly once, and the report the published dataset refuses was notified to the product team. Close A14 as confirmed, and change the settings if S9LA's leadership gives a different limit.
-
-**If not** if Warp Core Secret doesn't let the product catch a failed publish, or tell the two kinds of fault apart, close A14 as disproved, take the retry down if it publishes a version twice, ask the platform owners at Palantir what the platform does give, and rewrite Epic 14 around it.
-
-**Done when**
-- An automated test for each of cases 14.1, 14.2, 14.3, 14.6, 14.8, 14.9 and 14.11, citing its ID, fails against a stub and passes against the product. Publishing to the published dataset is mocked, because it crosses the system boundary.
-- In the running product on Warp Core Secret, a report on the test squad whose publish is made to fail is retried and published exactly once, and one the published dataset refuses notifies the product team.
-- Epic 14's *Problem* no longer says the product team hasn't seen how publishing fails in Warp Core Secret.
-
----
-
-## Item 79 — Keep my reports in submission order while one is retried
-
-**Epic** Epic 14 — Get my report published even when publishing fails · **Kind** Delivery · **For** unit reporter · **Covers** 14.4, 14.5 · **Blocked by** Item 78
-
-**As a** unit reporter, **I want** my reports for a reportable published in the order I submitted them, even while an earlier one is being retried, **so that** subscribers see my latest report as the reportable's latest.
-
-**Context**
-Item 78, *Get my report published after publishing fails*, retries a report whose publish failed, and publishes it once the fault clears or the product team fixes it. On its own, a later report for the same reportable could be published first, and the earlier one would then replace it as the latest. This slice keeps each reportable's reports in submission order. Item 80, *Get my report fixed sooner when one fault fails many*, and Item 81, *See that my report is being retried*, build the rest of Epic 14.
-
-**We ship**
-- While a report is being retried, later reports for the same reportable wait behind it, and are published after it in the order they were submitted, so the last one submitted stays the latest.
-- Once publishing resumes, because the product team has fixed the fault or it has cleared, every waiting report is published exactly once, in submission order.
-- Each waiting report stays in the private dataset until it is published.
-- It is built with Warp Core's low-code tools only, so the product team can keep it working after handoff.
-
-**Out of scope**
-- Retrying a failed report and notifying the product team: Item 78.
-- Why a later report waits: it shows "Publishing", as Item 74, *See that my report was published*, shows any report not yet published, and nothing says why.
-
-**Test cases**
-Copied from Epic 14. The epic owns them, so a change is made there first.
-
-**14.4 · In progress**
-- **Given** An earlier report for System 1 is being retried
-- **When** A later report for System 1 is submitted
-- **Then** Both are published in the order they were submitted, and the later one stays the latest
-
-**14.5 · Success**
-- **Given** The product team has fixed a publishing fault
-- **When** Publishing resumes
-- **Then** Every waiting report appears in the published dataset exactly once, in submission order
-
-**Done when**
-- An automated test for each of cases 14.4 and 14.5, citing its ID, fails against a stub and passes against the product.
-- In the running product, on the test squad, a later report submitted while an earlier one is retried is published after it, and stays the latest.
-
----
-
-## Item 80 — Get my report fixed sooner when one fault fails many
-
-**Epic** Epic 14 — Get my report published even when publishing fails · **Kind** Delivery · **For** unit reporter · **Covers** 14.10 · **Blocked by** Item 78
-
-**As a** unit reporter, **I want** the product team told once about a fault that fails many reports, with every report listed, **so that** they fix the fault that holds my report instead of working through a notification per report.
-
-**Context**
-Item 78, *Get my report published after publishing fails*, notifies the product team about each report whose retries keep failing. A fault such as the platform being unavailable fails every report submitted while it lasts, so the product team would get one notification per report. This slice sends one per fault. Item 79, *Keep my reports in submission order while one is retried*, and Item 81, *See that my report is being retried*, build the rest of Epic 14.
-
-**We ship**
-- Reports failed by the same fault send the product team one notification in the product, listing every report, with the failure and the steps to fix it in Warp Core's own tools.
-- Until the reports are published, the product team gets a reminder at a set interval, listing the reports still waiting, not a new notification per report.
-- It is built with Warp Core's low-code tools only, so the product team can keep it working after handoff.
-
-**Out of scope**
-- Retrying, and the notification for a single failed report: Item 78.
-- A stop in publishing to a whole network: the activity dashboard already shows it (see Epic 31, *Keep reports reaching my command's network*).
-
-**Test cases**
-Copied from Epic 14. The epic owns them, so a change is made there first.
-
-**14.10 · Failure**
-- **Given** One publishing fault fails the reports of Unit A and Unit B
-- **When** Retrying still fails after the set number of retries
-- **Then** The product team gets one notification listing both reports, then a reminder at the set interval until both are published, not a notification per report
-
-**Done when**
-- An automated test for case 14.10, citing its ID, fails against a stub and passes against the product.
-- In the running product, two reports on the test squad failed by one staged fault give the product team one notification listing both.
-
----
-
 ## Item 66 — Find the fix for a reported problem from its notification
 
 **Epic** Epic 26 — Get the problems I report fixed after handoff · **Kind** Delivery · **For** unit reporter · **Covers** 26.2, 26.3, 26.6, 26.9 · **Blocked by** nothing
@@ -889,7 +706,6 @@ The feedback tool records each problem a reporter sends and notifies the product
 - The map: Item 65.
 - Whether the team taking over knows Foundry: Item 88, before launch.
 - Agreement from each owner the escalation list names: Item 43, before launch.
-- Steps for fixing a failed publish: Epic 14, *Get my report published even when publishing fails*, which puts them in its own notification.
 - An entry for a missing reportable that uses the form from Epic 23, *Keep each unit's list of systems as data, not code*: Item 69.
 
 **Test cases**
@@ -971,7 +787,6 @@ The product team is Rise8. Leadership is exploring handing the product to anothe
 - Access is granted with Warp Core's and the shared identity service's own tools, so the team taking over can grant it to the people who join it later.
 
 **Out of scope**
-- Notifications of a failed publish: Epic 14, *Get my report published even when publishing fails*, once it is built.
 - Running the end-to-end tests: Epic 34, *Get changes to the product without waiting on manual testing*, and A46, *the team taking over can run the end-to-end tests*.
 
 **Test cases**
@@ -1184,126 +999,6 @@ Copied from Epic 26. The epic owns them, so a change is made there first.
 
 ---
 
-## Item 74 — See that my report was published
-
-**Epic** Epic 13 — Know my report was published · **Kind** Probe · **For** unit reporter · **Covers** 13.1, 13.3, 13.4, 13.5 · **Blocked by** nothing · **Tests** Problem is real
-
-**As a** unit reporter, **I want** to see that my report was published, **so that** I'm confident it reached the published dataset without calling anyone to check.
-
-**Context**
-A submitted report is saved in the private dataset and then published to the published dataset (see Epic 1, *Report once, reach every subscriber*). The reporter sees nothing of this. This slice shows each submitted report's publishing state, read back from the published dataset, and builds most of Epic 13 as a probe. The time a report was published is Item 82, *See the time my report was published*, because the product team judges reading it back much harder than the state, and the probe doesn't need it. Before it went live, we counted few reports in the published dataset submitted twice for the same reportable, status and time of incident, and reporters and watch officers said reporters seldom call to check that a report went through, so the state would save few calls or duplicate reports. Whether reporters take publishing on trust, and would be surer with the state, is only our belief, and a state that can be taken down again, and adds no field to the published dataset, answers it more cheaply than asking. It replaces Item 23, *Do reporters call to check a report went through?* Showing that a failed report is being retried is Item 81, *See that my report is being retried*, which waits for this slice and for Item 78, *Get my report published after publishing fails*.
-
-**We ship**
-- Each submitted report shows "Publishing" until it appears in the published dataset on SECRET, then "Published".
-- A report that never reaches the published dataset keeps showing "Publishing", never "Published".
-- The state covers the published dataset on SECRET only. Nothing comes back down the diode, so it cannot show that a report reached the TOP SECRET network.
-- A unit with no submitted reports says so.
-- It reads the published dataset and adds no field to it. It is built with Warp Core's low-code tools only, so the product team can keep it working after handoff.
-
-**Out of scope**
-- The time a report was published: Item 82.
-- Retrying a failed report: Item 78, *Get my report published after publishing fails*. "Not published yet" on a report being retried: Item 81.
-
-**Test cases**
-Copied from Epic 13. The epic owns them, so a change is made there first.
-
-**13.1 · Success**
-- **Given** Unit A's report has been published
-- **When** The reporter views it
-- **Then** It shows "Published"
-
-**13.3 · In progress**
-- **Given** The reporter has submitted, and the report is not yet in the published dataset
-- **When** The reporter views the report
-- **Then** It shows "Publishing" until the dataset confirms it, then "Published"
-
-**13.4 · Empty**
-- **Given** Unit A has not submitted any reports
-- **When** The reporter opens its reports
-- **Then** The page says there are no submitted reports
-
-**13.5 · Failure**
-- **Given** Unit A's report was submitted, but never reached the published dataset
-- **When** The reporter views it
-- **Then** It shows "Publishing", never "Published"
-
-**We believe** after submitting, reporters cannot tell whether a report reached the published dataset, so they take it on trust and can't be sure that subscribers see it.
-
-**To find out** before it goes live, we ask reporters how sure they are that their reports reached the published dataset, and how they know. Once it is live, we ask the same reporters the same questions over the sample period.
-
-**We'll know** when reporters say before it goes live that they aren't sure, or are sure only on trust. That confirms the problem, and their answers are the baseline for 13.V1, the epic's *Outcome reached* case.
-
-**If not** if reporters say they are already sure, and can say how they know, take the state down and delete Epic 13.
-
-**Done when**
-- An automated test for each case above, citing its ID, fails against a stub and passes against the product.
-- In the running product, a submitted report shows "Publishing", then "Published".
-- The baseline is taken from reporters before it goes live.
-
----
-
-## Item 81 — See that my report is being retried
-
-**Epic** Epic 14 — Get my report published even when publishing fails · **Kind** Delivery · **For** unit reporter · **Covers** 14.7 · **Blocked by** Item 78, Item 74
-
-**As a** unit reporter, **I want** to see that my report is not published yet and is being retried, **so that** I don't submit it again or send it another way.
-
-**Context**
-Item 74, *See that my report was published*, shows each submitted report as "Publishing" until it appears in the published dataset, then "Published". Item 78, *Get my report published after publishing fails*, retries a report whose publish failed, and records every attempt. Without this slice, a report being retried keeps showing "Publishing", and the reporter can't tell that it failed. Item 79, *Keep my reports in submission order while one is retried*, and Item 80, *Get my report fixed sooner when one fault fails many*, build the rest of Epic 14.
-
-**We ship**
-- While the product retries a report whose publish failed, the report shows "Not published yet" and that it is being retried, where Item 74 shows its publishing state.
-- Once it is published, it shows "Published", as Item 74 does.
-- It reads Item 78's record of attempts, and adds no field to the published dataset. It is built with Warp Core's low-code tools only, so the product team can keep it working after handoff.
-
-**Out of scope**
-- Why the publish failed, or when the next retry is: nothing builds it. The product team gets the failure in its notification (Item 78).
-
-**Test cases**
-Copied from Epic 14. The epic owns them, so a change is made there first.
-
-**14.7 · Failure**
-- **Given** Publishing Unit A's report has failed, and the product is retrying it
-- **When** The reporter views the report
-- **Then** It shows "Not published yet" and that it is being retried
-
-**Done when**
-- An automated test for case 14.7, citing its ID, fails against a stub and passes against the product.
-- In the running product, a report on the test squad whose publish is made to fail shows "Not published yet" and that it is being retried, then "Published" once it is published.
-
----
-
-## Item 82 — See the time my report was published
-
-**Epic** Epic 13 — Know my report was published · **Kind** Delivery · **For** unit reporter · **Covers** 13.6 · **Blocked by** Item 74
-
-**As a** unit reporter, **I want** to see the time my report was published, **so that** I know when subscribers could first see it.
-
-**Context**
-Item 74, *See that my report was published*, shows each submitted report as "Publishing" until it appears in the published dataset on SECRET, then "Published". It doesn't show when, because the product team judges reading the publish time back from the published dataset much harder than reading the state. This slice adds the time, and finishes Epic 13. It waits for Item 74, because if reporters tell Item 74 they are already sure their reports were published, Epic 13 is deleted and this slice is withdrawn.
-
-**We ship**
-- Each published report shows the time it was published, beside "Published", where Item 74 shows its publishing state.
-- The time is when the report appeared in the published dataset on SECRET, not its submission time. Nothing comes back down the diode, so it is not the time the report reached the TOP SECRET network.
-- It reads the published dataset and adds no field to it. It is built with Warp Core's low-code tools only, so the product team can keep it working after handoff.
-
-**Out of scope**
-- The publishing state itself: Item 74. A report being retried: Item 81, *See that my report is being retried*.
-
-**Test cases**
-Copied from Epic 13. The epic owns them, so a change is made there first.
-
-**13.6 · Success**
-- **Given** Unit A's report has been published
-- **When** The reporter views it
-- **Then** It shows the time the report was published, beside "Published"
-
-**Done when**
-- An automated test for case 13.6, citing its ID, fails against a stub and passes against the product.
-- In the running product, a published report on the test squad shows "Published" with the time it appeared in the published dataset.
-
----
-
 ## Item 85 — See my submitted reports' values under the right names
 
 **Epic** Epic 5 — Look back at what was reported, and Epic 12 — See every version of a report · **Kind** Delivery · **For** unit reporter · **Covers** 5.7, 12.6 · **Blocked by** nothing
@@ -1468,13 +1163,8 @@ Leadership is exploring handing the product to another team, which would change 
 - **Confidence 50%.** Problem unconfirmed. Epic 7 is live, so Item 73, *Be told how to fix a locked draft field*, a probe, ships the guidance and counts requests for help before and after it.
 - **Complexity 1.** Guidance and a warning on top of the dismiss and record actions that Epics 7 and 10, *Hold a status change until it's confirmed* and *Record a status change*, already give.
 
-**Epic 14 — Get my report published even when publishing fails** · Score 0.80
-- **Value 4.** The vision's *up to date and accurate*. Every report to every subscriber: a failed report means no subscriber sees the change, so every subscriber is left deciding on a status that is no longer true. Every report is pushed from the private dataset to the published one on SECRET, so it matters even though no command relies on the published reports on TOP SECRET today. The activity dashboard now shows a stop in publishing to a whole network (see Epic 31, *Keep reports reaching my command's network*, in spec.md), but not one failed report, and nothing retries it. Addresses A14, *a failed publish can be detected and retried*, and A33, *a failed publish can be fixed without code*.
-- **Confidence 80%.** Publishing has failed, since data stopped reaching Warp Core Top Secret, and the product team judges it can catch a failed publish in the product and retry it, but nobody has seen how publishing fails in Warp Core Secret (see A14, which Item 78, *Get my report published after publishing fails*, a probe, answers by recording every attempt), or whether the product team can fix a fault without code (see A33).
-- **Complexity 4.** The product team expects catching and retrying a failed publish to be simple, which lowers it from 5, but it still needs notifications with steps a non-engineer can follow, one notification per fault, and exactly-once publishing in submission order, on a platform whose failure behaviour we haven't seen.
-
 **Epic 26 — Get the problems I report fixed after handoff** · Score 0.53
-- **Value 2.** The vision's *adaptable*, which comes last, and the product owner expects handoff to be quarters away. Every reporter, on every problem, for as long as the product runs after handoff. Without it, Epic 24, *Tell the team that runs the product when something is wrong*, reports problems nobody can fix. Addresses A35, *the product team can learn to fix problems without Rise8*, A36, *every part built with code has an owner after handoff*, A29, *the team taking over uses only low-code tools*, A33, *a failed publish can be fixed without code*, and A64, *the team taking over knows Palantir Foundry*.
+- **Value 2.** The vision's *adaptable*, which comes last, and the product owner expects handoff to be quarters away. Every reporter, on every problem, for as long as the product runs after handoff. Without it, Epic 24, *Tell the team that runs the product when something is wrong*, reports problems nobody can fix. Addresses A35, *the product team can learn to fix problems without Rise8*, A36, *every part built with code has an owner after handoff*, A29, *the team taking over uses only low-code tools*, and A64, *the team taking over knows Palantir Foundry*.
 - **Confidence 80%.** Leadership is exploring the handoff, and a problem of this kind has already happened: in summer 2026 an update to the shared identity service stopped several units reporting for a day or two, until Rise8 created the groups and permissions it expected, which a team that doesn't write code could not have done (see A36). Whether the product team can learn to fix the rest without Rise8 is still only our belief (see A35), and the product team judges that most triage needs coding experience. The map and the triage guide pay off whoever maintains the product, Rise8 after months away included (see the options brief), so the number holds though the handoff isn't decided.
 - **Complexity 3.** No feature code, and the triage guide starts from the bug reports and incidents that have come in so far, but most triage needs coding experience, so the guide is written for a reader who knows Foundry (see A64) and passes fixes that need code to the escalation list. Access and escalation need agreement from several owners, and the handover period's length rests on A35.
 
@@ -1492,11 +1182,6 @@ Leadership is exploring handing the product to another team, which would change 
 - **Value 4.** The vision's *up to date and accurate*. In the product's data from March to July 2026, nearly all the wait between an incident and its published report came before the reporter recorded the status change (see Item 44, *Why are reports submitted days to months after the incident?*). For a system that reports its own status, the draft would arrive the moment the change happens, with any report fields its data holds, whatever holds the reporter up. Only systems that report their own status, and it is worth most if their late changes are ones commands needed sooner (see A53, *the late reports are the ones commands need*). Readers want it too: on 30 September 2026 a component command receiving its first units asked for their reporting to be automated from the start, and a former commander called putting OPSCAP and SYSCAP reports together a waste of their time. In a follow-up, the component command's operations cell said a system it believes is working but isn't puts the mission at risk, and that a report days after the change is not acceptable (see A53). Addresses A12, *no system reports its own status*, A34, *systems can be connected without code*, A47, *a system's own data can fill in report fields*, A50, *the call comes first*, A51, *the time of incident is the real one*, A52, *late recording is local*, and A53.
 - **Confidence 50%.** We don't know whether any system reports its own status (see A12), where that data is kept or who owns it, what it holds (see A47), or whether it can be connected without code (see A34), so we don't yet know where to start.
 - **Complexity 5.** An integration for each system, on data and interfaces we haven't seen and whose owners we don't know, that the product team must keep working after handoff. We can't size it until we know where to start.
-
-**Epic 13 — Know my report was published** · Score 0.33
-- **Value 2.** The vision's *reach every unit*, a little. Every reporter after every submission, but before it went live few reporters called to check a report or submitted one twice, so it saves few calls or duplicate reports, and what it gives reporters is being sure, from the product, that subscribers see their report. It addresses no open assumption.
-- **Confidence 50%.** Only our belief that reporters take publishing on trust and want to be sure, so Item 74, *See that my report was published*, a probe, ships the publishing state and asks reporters how sure they are before and after it.
-- **Complexity 3.** Reading each report's publishing state back from the published dataset is simple, adds no field to it, and can be taken down again, but the product team judges reading back the time it was published much harder, so that is Item 82, *See the time my report was published*, built only once the probe confirms the problem. Showing a failed report being retried is left to Epic 14, *Get my report published even when publishing fails*, so this epic doesn't wait on A14, *a failed publish can be detected and retried*.
 
 **Epic 19 — Link a status change to the change that caused it** · Score 0.33
 - **Value 2.** The vision's *mission relevant*, a little. Only a subscriber who needs to see which reports share an incident, perhaps for later analyses. Subscribers haven't asked for it, and watch officers need each reportable's latest status, not the incident. Addresses A24, *a unit may have any number of reportables*, and A55, *a field added on SECRET reaches TOP SECRET*.
@@ -1743,7 +1428,7 @@ Every command plans and tasks on each operational unit's own account of its stat
 - **Given** The baseline from Item 56: how up to date and how accurate the status each command got of each named unit was before the unit published, and whether it was enough to decide on, from the commands' watch officers
 - **When** Over the sample period after each unit launches, we ask the same watch officers the same questions about its published status
 - **Then** They find its published status at least as up to date and accurate as before, and enough to decide on
-- **If not** Ask them what is late, wrong or missing, and add an epic to the roadmap for it, or rescore the one that covers it, such as Epic 14, *Get my report published even when publishing fails*, or Epic 20, *Get a draft from a system's own status*
+- **If not** Ask them what is late, wrong or missing, and add an epic to the roadmap for it, or rescore the one that covers it, such as Epic 20, *Get a draft from a system's own status*
 
 Tested by discovery items in discovery.md: Item 56 (Problem is real), Item 83 (Problem is real, A59, A60), Item 94, *If a unit's data were ready tomorrow, how soon could its reporters try the product?* (A68), Item 95, *Which unit joins first, and what must it report?* (A69), and Item 97, *How do reporters feel about reporting through the product?* (A67, *reporters keep using the product they report through*). Item 96, *Try reporting my unit's status through the product*, a probe, also tests A69. A65 is tested for Epic 23 by a probe, Item 91, *Report from a page generated for my unit*.
 
@@ -2066,103 +1751,6 @@ Tested in backlog.md by Item 73, a probe that ships the output and takes the bas
 
 ---
 
-## Epic 14 — Get my report published even when publishing fails
-
-**As a** unit reporter, **I want** the product to retry publishing my report a few times if publishing fails, and to get it fixed if it keeps failing, **so that** my report still reaches every subscriber without my submitting it again.
-
-**Problem**
-A submitted report is saved in the private dataset and then published to the published dataset. If publishing fails, the reporter has no way to know it or fix it, so subscribers may never see the change. Publishing has failed: data stopped reaching Warp Core Top Secret, and the activity dashboard caught it (see Epic 31, *Keep reports reaching my command's network*, in spec.md). The dashboard shows a stop on a whole network, but not one report that failed, and nothing retries it. The product team expects to catch a failed publish in the product and retry it, but hasn't yet seen how publishing fails in Warp Core Secret (see A14, *a failed publish can be detected and retried*). After handoff, the product team fixing it will not write code (see A33, *a failed publish can be fixed without code*).
-
-**Output**
-- If a submitted report cannot be published because of a fault that can clear on its own, such as a timeout or the platform being unavailable, the product retries on the reporter's behalf, waiting longer before each retry. The report stays in the private dataset and is never lost.
-- Each version is published once, by its identity, so a retry never adds a second copy of a version that was published before its attempt reported a failure.
-- If retrying still fails after a set number of retries, or the fault is one retrying cannot clear, such as a report the published dataset refuses, the product team is notified with the report, the failure and the steps to fix it in Warp Core's own tools, so they can get the report to subscribers as soon as possible. The product then stops retrying the report, and it waits in the private dataset until the product team publishes it. A fault that retrying cannot clear is not retried.
-- A fault that fails several reports sends the product team one notification listing them, and a reminder at a set interval until they are published, not one notification per report.
-- The private dataset records every attempt to publish a report: its version, the attempt number, the time and the error, so the product team can see what failed and how often.
-- Reports for the same reportable are published in the order they were submitted, so a retried report never replaces a later one.
-- While a report is being retried, the reporter sees it as "Not published yet", and that it is being retried, where Epic 13, *Know my report was published*, shows its publishing state.
-
-**User outcome**
-The reporter submits once and returns to the incident, even when publishing fails. They don't re-submit or fall back to email, chat or phone.
-
-**Impact**
-A publishing fault doesn't stop a status change reaching subscribers, and it is fixed sooner.
-
-**Validation signal**
-
-**14.V1 · Outcome reached**
-- **Given** The published dataset and reporters
-- **When** After launch, over the sample period, we count the reports submitted twice for the same status change, and ask reporters whether they sent a report another way because publishing failed
-- **Then** None was re-submitted or sent another way because publishing failed
-- **If not** Ask reporters why, and change the epic
-
-**14.V2 · A33**
-- **Given** A publishing fault staged during the handover period
-- **When** The product team fixes it from the notification's steps, with Warp Core's own tools
-- **Then** They fix it without code or Rise8. Close A33 as confirmed
-- **If not** Close A33 as disproved, and name who fixes publishing faults after handoff (see Epic 26, *Get the problems I report fixed after handoff*)
-
-Tested in backlog.md by Item 78, *Get my report published after publishing fails*, a probe that ships the retry and records every attempt (A14). Item 25, *Does publishing fail often enough to handle?* (Problem is real), is done: publishing to Warp Core Top Secret has failed.
-
-**Test cases**
-
-**14.1 · Success**
-- **Given** Publishing Unit A's report fails once
-- **When** The product retries
-- **Then** The report appears in the published dataset exactly once. The reporter does nothing
-
-**14.2 · Failure**
-- **Given** Publishing Unit A's report keeps failing
-- **When** Retrying does not succeed
-- **Then** The product team is notified with the report, the failure and the steps to fix it. The report stays in the private dataset
-
-**14.3 · In progress**
-- **Given** Unit A's report is being retried
-- **When** A subscriber reads the published dataset
-- **Then** The report is not there yet, and Unit A's last published report is still shown
-
-**14.4 · In progress**
-- **Given** An earlier report for System 1 is being retried
-- **When** A later report for System 1 is submitted
-- **Then** Both are published in the order they were submitted, and the later one stays the latest
-
-**14.5 · Success**
-- **Given** The product team has fixed a publishing fault
-- **When** Publishing resumes
-- **Then** Every waiting report appears in the published dataset exactly once, in submission order
-
-**14.6 · Empty**
-- **Given** Every report has been published
-- **When** No publish fails
-- **Then** The product team gets no notification
-
-**14.7 · Failure**
-- **Given** Publishing Unit A's report has failed, and the product is retrying it
-- **When** The reporter views the report
-- **Then** It shows "Not published yet" and that it is being retried
-
-**14.8 · In progress**
-- **Given** Publishing Unit A's report has failed twice
-- **When** The product retries a third time
-- **Then** The private dataset holds a record of each of the three attempts, with the report's version, the attempt number, its time and its error
-
-**14.9 · Failure**
-- **Given** Publishing Unit A's report fails with a fault retrying cannot clear, such as a report the published dataset refuses
-- **When** The product handles the failure
-- **Then** It does not retry. The product team is notified at once with the report, the failure and the steps to fix it. The report stays in the private dataset
-
-**14.10 · Failure**
-- **Given** One publishing fault fails the reports of Unit A and Unit B
-- **When** Retrying still fails after the set number of retries
-- **Then** The product team gets one notification listing both reports, then a reminder at the set interval until both are published, not a notification per report
-
-**14.11 · Failure**
-- **Given** Publishing Unit A's report has failed the set number of retries, and the product team has been notified
-- **When** The fault clears without anyone fixing it
-- **Then** The product does not retry again. The report stays in the private dataset, unpublished, until the product team publishes it
-
----
-
 ## Epic 26 — Get the problems I report fixed after handoff
 
 **As a** unit reporter, **I want** the problems I report to be fixed by the team that runs the product after handoff, **so that** I keep reporting status through the product instead of going back to phone and email.
@@ -2174,7 +1762,7 @@ If leadership hands the product to another team, as it is exploring, a problem a
 - A map of the product, kept in Warp Core Secret next to it. For everything a reporter sees on a unit page, it shows the Warp Core resource behind it and what that resource does.
 - A triage guide, linked from every problem notification (see Epic 24). For each kind of problem reported so far, in bug reports and incidents, and each kind reporters send after, it gives the likely cause, where to look and the fix. It is written for a reader who knows Palantir Foundry, the platform Warp Core runs on (see A64, *the team taking over knows Palantir Foundry*). Most triage needs coding experience, so where a fix needs code, the guide says so and names who to pass it to. It also says what must never be changed: a submitted version, a field of the published dataset (see *Published dataset* in the spec.md glossary), or a reportable's classification without an order to change it (see Epic 33, *See 2 NWS's status now it is released to allies*).
 - An escalation list naming who fixes each thing the product team cannot: the platform owners, the owners of the shared identity service, and whoever owns each part built with code.
-- The product team's access, in place before handoff: edit rights on the product, markings for every reportable's classification (see A30, *the team taking over is cleared for every reportable*), and the problem, failed-submission and publishing-fault notifications (see Epic 30, *Get a failed submission fixed without reporting it*, in spec.md, and Epic 14, *Get my report published even when publishing fails*).
+- The product team's access, in place before handoff: edit rights on the product, markings for every reportable's classification (see A30, *the team taking over is cleared for every reportable*), and the problem and failed-submission notifications (see Epic 30, *Get a failed submission fixed without reporting it*, in spec.md).
 - A handover period in which Rise8 and the product team fix reported problems together, until the product team fixes each kind on its own. Each fix is recorded on its problem with when it was fixed and whether the product team could have made it alone, and a problem whose fix is undone shows as open again.
 
 **User outcome**
@@ -2208,12 +1796,6 @@ The product outlives Rise8's part in it. Units keep publishing once, and command
 - **When** They make one change in each part of the product the map shows, alone, with Warp Core's low-code tools and their own permissions
 - **Then** Every change is made without code or help. Close A29 as confirmed
 - **If not** Close A29 as disproved, and add the missing permissions to their access or name an owner in the escalation list
-
-**26.V5 · A33, *a failed publish can be fixed without code***
-- **Given** A publishing fault staged during the handover period
-- **When** The product team fixes it from the notification's steps, with Warp Core's own tools
-- **Then** They fix it without code or Rise8. Close A33 as confirmed
-- **If not** Close A33 as disproved, and name who fixes publishing faults in the escalation list
 
 Tested by discovery items in discovery.md: Item 43, *Does every part built with code have an owner after handoff?* (A36), Item 41, *Is the team taking over cleared for every reportable?* (A30), Item 88, *Does the team taking over know Palantir Foundry?* (A64).
 
@@ -2456,62 +2038,6 @@ Tested by a discovery item in discovery.md: Item 44, *Why are reports submitted 
 - **Given** System 2 does not report its own status
 - **When** Its status changes
 - **Then** No draft is made. The reporter records the change by hand (see Epic 10, *Record a status change*)
-
----
-
-## Epic 13 — Know my report was published
-
-**As a** unit reporter, **I want** to see that my report was published and when, **so that** I'm confident it reached the published dataset without calling anyone to check.
-
-**Problem**
-After submitting, the reporter cannot tell whether the report made it into the published dataset. Few reporters call a command to check, and few submit the same report again (see Item 74, *See that my report was published*). We believe they take publishing on trust instead, so they can't be sure that subscribers see their report, but we haven't confirmed it with reporters.
-
-**Output**
-- Each submitted report shows its publishing state: "Publishing" until it appears in the published dataset, then "Published" with the publish time. Showing that a failed report is being retried is Epic 14, *Get my report published even when publishing fails*.
-- The state covers the published dataset on SECRET only. Nothing comes back down the diode, so the report cannot show that it reached the TOP SECRET network.
-
-**User outcome**
-The reporter knows from the product, not on trust, that the report reached the published dataset, and follows up only when it stays unpublished.
-
-**Impact**
-Reporters can see that publishing once reached every subscriber, so they keep trusting the published dataset and have no reason to send the report another way to be sure.
-
-**Validation signal**
-
-**13.V1 · Outcome reached**
-- **Given** The baseline from Item 74: how sure reporters said they were, before it went live, that their reports reached the published dataset, and how they knew
-- **When** After launch, over the sample period, we ask the same reporters the same questions
-- **Then** More reporters say they are sure, and name the publishing state as how they know
-- **If not** Ask reporters what would make them sure, and change the epic, or ask the product owner whether it should stay
-
-Tested in backlog.md by Item 74, a probe that ships the publishing state and takes the baseline (Problem is real). Item 82, *See the time my report was published*, adds the publish time once the probe has confirmed the problem.
-
-**Test cases**
-
-**13.1 · Success**
-- **Given** Unit A's report has been published
-- **When** The reporter views it
-- **Then** It shows "Published"
-
-**13.3 · In progress**
-- **Given** The reporter has submitted, and the report is not yet in the published dataset
-- **When** The reporter views the report
-- **Then** It shows "Publishing" until the dataset confirms it, then "Published"
-
-**13.4 · Empty**
-- **Given** Unit A has not submitted any reports
-- **When** The reporter opens its reports
-- **Then** The page says there are no submitted reports
-
-**13.5 · Failure**
-- **Given** Unit A's report was submitted, but never reached the published dataset
-- **When** The reporter views it
-- **Then** It shows "Publishing", never "Published"
-
-**13.6 · Success**
-- **Given** Unit A's report has been published
-- **When** The reporter views it
-- **Then** It shows the time the report was published, beside "Published"
 
 ---
 
@@ -2782,18 +2308,6 @@ The open assumptions and risks that the product team can do something about. Eac
 Open assumptions are grouped under spec.md's themes, plus one for roadmap epics that fit none of them, each under the theme of the epic whose risk it carries, and sorted by priority, highest first. Ties go to the higher severity, then the older date. Closed assumptions are in archive/closed-assumptions.md, most recently closed first, with the date each closed and how: *Confirmed*, *Disproved* or *Withdrawn*, then who settled it and where the answer now lives.
 
 ## Reporting a status change
-
-**A14 · A failed publish can be detected and retried** · Priority 9
-- **Opened** 2026-09-25 · **Severity** 3 · **Uncertainty** 3
-- **Assumption.** The product can tell when publishing a report from the private dataset to the published dataset fails, retry it, and notify the product team.
-- **Risk.** Warp Core Secret gives no way to detect or retry a failed publish, so a report sits unpublished, nobody knows, and no subscriber sees the change.
-- **Addressed by.** Item 78, *Get my report published after publishing fails* (Epic 14)
-
-**A33 · A failed publish can be fixed without code** · Priority 9
-- **Opened** 2026-09-27 · **Severity** 3 · **Uncertainty** 3
-- **Assumption.** After handoff, the product team can find and fix a failed publish with Warp Core's own tools, without writing code.
-- **Risk.** A publishing fault needs an engineer the product team doesn't have, so reports sit unpublished until one is found and no subscriber sees the change.
-- **Addressed by.** Epic 14, *Get my report published even when publishing fails* (14.V2); Epic 26, *Get the problems I report fixed after handoff* (26.V5)
 
 **A37 · Stakeholders stop asking for their own copy** · Priority 9
 - **Opened** 2026-09-27 · **Severity** 3 · **Uncertainty** 3
