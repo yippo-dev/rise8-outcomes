@@ -11,7 +11,6 @@ products. The epics in spec.md come first. Code follows them.
 | file | holds |
 |---|---|
 | [spec.md](spec.md) | the vision, users, glossary, and the delivered epics with their test cases: the product as it is, plus any change a delivery item is building. Read it first |
-| [roadmap.md](roadmap.md) | the roadmap as S9LA and other government stakeholders read it: the top ten roadmap epics of backlog.md, in the same order, with each one's problem, what we would build, its value, confidence, complexity and next step in plain words. It names no item, assumption or case ID and carries no links (see *Stakeholder roadmap format*) |
 | [backlog.md](backlog.md) | the product team's working document, in three parts (see *Backlog layout*): • *Items*, the open items in one list, in priority order: the discovery that settles whether an epic's problem is real, whether it can be built and what it must do, the delivery stories that build roadmap epics or change delivered ones, and upkeep that changes how the product is built but not what it does<br>• *Roadmap epics*, the epics not yet delivered, including those being delivered, in the same format as spec.md's, ranked by score with the reasons for each number. Untested until their delivery starts<br>• *Open assumptions*, the open assumptions and risks that items or epics' validation cases test, scored by priority |
 | archive/ | what is finished, so the working files don't keep growing: [done-items.md](archive/done-items.md) for done and withdrawn items, [closed-assumptions.md](archive/closed-assumptions.md) for closed assumptions, archive/reports/ for leadership reports once sent |
 | reports/ | leadership reports not yet sent, one file per reporting period, and any brief sent with one (see *Leadership reports*) |
@@ -19,8 +18,10 @@ products. The epics in spec.md come first. Code follows them.
 | CLAUDE.md | how we write epics, items, code and tests (this file) |
 
 An epic lives in exactly one of spec.md or backlog.md's *Roadmap epics*. It
-moves to spec.md when it is delivered. roadmap.md tells the top ten roadmap
-epics, and nothing else, in plain words. An unconfirmed belief goes in
+moves to spec.md when it is delivered. There is no separate stakeholder
+roadmap: spec.md and backlog.md are the only working documents, and
+government stakeholders read what comes next in the leadership reports. An
+unconfirmed belief goes in
 backlog.md's *Open assumptions* only when an item or a validation case tests it, never
 in an epic.
 
@@ -321,7 +322,7 @@ survives the copy:
   breaks in the markdown preview. To list several points in one cell, start
   each with `•` and put `<br>` before every point but the first, so each
   shows on its own line in the preview.
-- roadmap.md, spec.md and backlog.md have no tables and no links, because
+- spec.md and backlog.md have no tables and no links, because
   the user copies them into Palantir Foundry, and neither survives that
   copy. A link copied from the preview still points at a file in the repo,
   and Foundry's own anchor links can only be made inside Foundry. So a
@@ -415,11 +416,11 @@ listed but only the few that matter most ask for their time now.
   (who told us, when, what the data showed). Use a technical term when it
   says the thing more exactly than plain words would, such as NOFORN, Maven
   or low-code, and explain it in passing the first time a reader who isn't
-  on the team meets it. roadmap.md and the leadership reports are read by
-  government stakeholders, so they name no item, assumption or case ID, and
-  say what each assumption is in words instead.
+  on the team meets it. The leadership reports are read by government
+  stakeholders, so they name no item, assumption or case ID, and say what
+  each assumption is in words instead.
 - **Serve the vision.** spec.md's *Vision* says what the product is for, in
-  four parts. Every epic moves at least one of them, or says in its roadmap
+  four parts. Every epic moves at least one of them, or says in its
   *Value* entry that it moves none directly and scores low for it. Only the
   product owner and leadership change the vision. Until the customer has
   agreed it, it is marked as proposed in spec.md and in every report.
@@ -494,8 +495,11 @@ epics by theme*), so the list is the only place the ranking is decided.
 - **Value (1–5).** Reach and impact together, judged against spec.md's
   *Vision*: how many users it helps, how often, and how far it moves the
   product toward each part of the vision, including the risk it removes
-  from the open assumptions it addresses. An epic that moves no part of the
-  vision directly scores low, however useful it is to someone.
+  from the open assumptions it addresses. The vision's parts are in priority
+  order, so the highest-ranked part an epic moves caps its Value: *reach
+  every unit* up to 5, *up to date and accurate* up to 4, *mission relevant*
+  up to 3 and *adaptable* up to 2. An epic that moves no part of the vision
+  directly scores 1, however useful it is to someone.
 - **Confidence (50%, 80% or 100%).** How sure we are of the Value and
   Complexity. 100% when users or the product owner have confirmed the problem
   and the platform owners the approach, 80% with indirect evidence such as
@@ -521,49 +525,6 @@ epics by theme*), so the list is the only place the ranking is decided.
   items is done, when an assumption it depends on closes, or when an epic it
   depends on is delivered, and re-sort. A *Problem is real* item that fails
   deletes the epic.
-
-## Stakeholder roadmap format
-
-roadmap.md is the roadmap as S9LA and other government stakeholders read
-it, and the one copied for them into Palantir Foundry. It holds the top ten
-epics of backlog.md's epic priority list, in the same order, with the same
-numbers, and nothing else, so stakeholders read only what comes next. Change
-it in the same commit as any change to the epic priority list or to one of
-those ten epics, and never write a number, date or fact in it that
-backlog.md doesn't hold.
-
-It opens with what it is and who it is for, then `## How we rank the work`,
-which explains Value, Confidence, Complexity and Score in plain words,
-including why anything that needs code after handoff raises Complexity, and
-what a probe is. Then `## The order`, a numbered list with each of the
-ten epics' title and its four numbers. Then one
-`## Epic N — <title>` entry per epic, in rank order, separated by `---`
-rules, each with these parts:
-
-1. A line with the four numbers.
-2. **The problem.** What stops the user today and the evidence we have for
-   it: who told us, when, and what the product's data shows.
-3. **What we would do.** The output, in words a reader who has never seen
-   the product can follow.
-4. **Why it matters (Value N of 5).** Who it reaches, how often, and which
-   parts of the vision it moves, named in words.
-5. **How sure we are (Confidence N%).** What we know and what is only our
-   belief.
-6. **How hard it is (Complexity N of 5).** Why that number, including what
-   would need code after handoff.
-7. **What we are assuming.** Only when the epic depends on open
-   assumptions: each stated as something we take to be true, what goes
-   wrong if it isn't, and how we will check it, never by ID.
-8. **Next step.** What we do next for the epic, from its items in
-   backlog.md, in words, and what the answer would change: build it, drop
-   it or rescore it. A decision that is leadership's says so.
-
-It names no item, assumption or case ID. Epic numbers appear only in
-headings, in *The order*, and when an entry points at another epic, by
-number and title ("Epic 23, *Report a new reportable without waiting for a
-release*"). It has no tables and no links, because neither survives the
-copy into Palantir Foundry (see *Preview formatting*), and every entry
-reads on its own.
 
 ## Backlog priority format
 
@@ -607,7 +568,7 @@ unblock other work, and to ask first only what a slice can't answer.
   between two streams, so the team takes up the next of each side by side.
   The delivery stream is the delivery items and probes for roadmap epics,
   in the order of the epic priority list, so what we build is
-  what the roadmap tells stakeholders comes next. An item on two epics sits
+  what the roadmap ranks next. An item on two epics sits
   with the higher-ranked one. The discovery stream is the discovery items,
   on any epic, by score. A discovery item's stake already counts what its
   answer could save or change, so it isn't held behind its epic's rank, and
@@ -637,14 +598,13 @@ unblock other work, and to ask first only what a slice can't answer.
    the same commit. Build only what a delivery item names. Work backlog.md's item priority list from the top, taking
    up as many ready items, discovery and delivery side by side, as the team
    can work at once, unless the product owner says otherwise. Each done item rescores its epic in
-   the epic priority list, and roadmap.md with it. Start delivering the roadmap
+   the epic priority list. Start delivering the roadmap
    epic at the top of the epic priority list once its *Before
    delivery* items are done, or sooner with a probe
    (see *Deliver to learn*): gate its open discovery items
    and add its delivery items. Once every one of them is done and verified in
    the running product, move the epic to the end of the theme it fits in spec.md, keep
-   its number and case IDs, delete its priority entry and its roadmap.md
-   entry, and add the next epic to roadmap.md.
+   its number and case IDs, and delete its priority entry.
 2. **Watch each new test fail on its own assertion**, against a stub that
    returns a wrong answer. An import error or a missing file doesn't count. A
    test that passes against the stub asserts nothing.
@@ -664,16 +624,15 @@ unblock other work, and to ask first only what a slice can't answer.
    workable now, so rescore it.
 7. **Update the README** only when something a person types or sees changes,
    and run every command you put in it.
-8. **Clean up every document before committing**: spec.md, roadmap.md,
+8. **Clean up every document before committing**: spec.md,
    backlog.md, archive/, README.md, this file, and the tests'
    names, docstrings and comments. Archived rows are history: fix a broken
    link in them, but never rewrite their result.
    - Grep all of them for the terms the change touched, and fix every sentence
      it made false.
    - Check that every epic, item or assumption an ID points at still exists
-     under that ID, that spec.md, roadmap.md and backlog.md have no tables or
-     links, and that roadmap.md still tells the top ten roadmap epics,
-     in their order, with their numbers.
+     under that ID, and that spec.md and backlog.md have no tables or
+     links.
    - Merge repeats, and cut history except the case that motivated a rule.
    - Reread the open assumptions. Close any that has been confirmed, disproved or
      withdrawn, and move the answer into the glossary or the epic it affects.
@@ -681,9 +640,7 @@ unblock other work, and to ask first only what a slice can't answer.
      now tests it.
      Rescore open ones the change affected, and re-sort. Do the same for
      the epic priority list and the item priority list, then
-     reorder the roadmap epics and the items to match, and
-     rewrite roadmap.md's order and entries to match (see *Stakeholder
-     roadmap format*).
+     reorder the roadmap epics and the items to match.
    - Check every epic in spec.md and backlog.md still has all seven parts, all
      four test states, a Reverted case for every state that can be undone, and
      exactly one problem and one user outcome. Check that its validation cases
