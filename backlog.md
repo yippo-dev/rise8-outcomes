@@ -34,12 +34,6 @@ We build in the roadmap's order. A fix to a delivered epic that moves a part of 
 - **Odds 2.** A65's uncertainty: a template already generates a unit page from a list of a unit's reportables, but nobody knows what else it needs.
 - **Effort 2.** Trying the template with a placeholder unit on the NIPR copy to find everything it needs, and writing a guide that another member of the product team follows.
 
-**Item 89 — Read every report on Maven, beside each unit's status** · Score 8.00
-- **Epic** Epic 32 — Get the status of every operational unit presented to or retained by my command · **Kind** Delivery · **Blocked by** nothing
-- **Stake 4.** Lets the component commands read why a unit is down from its own report, which is most of Epic 32 for them.
-- **Odds 2.** Epic 32's confidence is 80%.
-- **Effort 1.** A check of what reaches Maven, and, only if the reports don't, connecting them with the platform's own tools, which Palantir says is simple.
-
 **Item 98 — See a demo of my unit's page and settle it in our first meeting** · Score 6.00
 - **Epic** Epic 32 — Get the status of every operational unit presented to or retained by my command · **Kind** Probe · **Blocked by** nothing
 - **Stake 4.** Every unit that joins goes through this step, so what it learns changes how all of Epic 32's units join, and its page on the NIPR copy can be taken down again, so no more than Epic 32's complexity of 4. Tests A70, *one demonstration settles what a unit reports*, A68, *the remaining units can be added within quarters*, and A69, *a new unit can report with what the product does today*.
@@ -57,6 +51,12 @@ We build in the roadmap's order. A fix to a delivered epic that moves a part of 
 - **Stake 5.** The whole of what Epic 32 is for: the operational units that don't publish yet publish their status.
 - **Odds 2.** Epic 32's confidence is 80%.
 - **Effort 2.** Adding a unit, its command and its reporters' permissions to the data Item 91 creates, and retiring one, with Warp Core's own tools, and releasing it, with its page generated if Item 91 shows it can be, or built as unit pages are today if not.
+
+**Item 89 — Read every report on Maven Top Secret, beside each unit's status** · Score 3.00
+- **Epic** Epic 32 — Get the status of every operational unit presented to or retained by my command · **Kind** Delivery · **Blocked by** nothing
+- **Stake 3.** Lets the component commands that work on the TOP SECRET network, if any do, read why a unit is down from its own report, part of Epic 32 (see A71, *MD3's component commands read on Maven Top Secret*). The rest of what it was for is done, because the published dataset already reaches Maven Secret with no work from developers.
+- **Odds 2.** Epic 32's confidence is 80%.
+- **Effort 2.** A check of what reaches Maven Secret and Maven Top Secret, and, only if the published dataset doesn't reach Maven Top Secret, connecting it there with the platform's own tools, which nobody on the product team has done on the TOP SECRET network.
 
 **Item 87 — Get a new reportable offered without waiting on an engineer** · Score 1.33
 - **Epic** Epic 23 — Keep each unit's list of systems as data, not code · **Kind** Delivery · **Blocked by** Item 90
@@ -284,70 +284,6 @@ Copied from Epic 23. The epic owns them, so a change is made there first.
 
 ---
 
-## Item 89 — Read every report on Maven, beside each unit's status
-
-**Epic** Epic 32 — Get the status of every operational unit presented to or retained by my command · **Kind** Delivery · **For** watch officer · **Covers** 32.6–32.12 · **Blocked by** nothing
-
-**As a** watch officer at a component command, **I want** every published report to reach Maven with its report fields and earlier versions, beside each reportable's current status, **so that** my command's products can show why a unit's reportable is down, when it will be back and what is being done, from the unit's own report.
-
-**Context**
-The published dataset already reaches Maven, the joint force's instance of the platform, where the component commands that MD3's units are presented to build their products. Nobody has checked whether the published reports arrive there, or only the published reportables with their current status. Palantir says the way the product publishes makes sending its data to another instance of its platform simple, and adds no field, and Maven and Warp Core Secret are both Palantir Foundry, so each report's classification controls who sees it on Maven as it does on Warp Core Secret. So this slice is mostly a check: the product team confirms the reports arrive, and connects them only if they don't. It starts Epic 32's delivery. Item 90, *Get a new unit's status published without a code change*, adds the units. Where the component command learns why a unit is down today is taken by Item 83, *Where does the component command learn why a unit is down?*, before this slice launches.
-
-**We ship**
-- Every version of every published report reaches Maven with its report fields and the latest version marked, beside the published reportables, with the same fields as in Warp Core Secret. No field is added, renamed or removed.
-- Each report reaches Maven with its own classification and its status change's, and Maven shows a reportable, its status changes and each report only to users allowed to see them, as on Warp Core Secret (see Epic 9, *Show each reportable only to people cleared for it*).
-- Only published reports reach Maven. A draft never does.
-- If the reports already reach Maven, nothing is built and the slice is the check. If they don't, they are connected with the platform's own tools.
-
-**Out of scope**
-- Going from a reportable's status to its report and earlier versions in a component command's own products: theirs to build (see *What subscribers build* in spec.md).
-- Adding the units the component commands need: Item 90.
-
-**Test cases**
-Copied from Epic 32. The epic owns them, so a change is made there first.
-
-**32.6 · Success**
-- **Given** Unit A has published a report for System 1 at NMC with every required report field
-- **When** A subscriber on Maven reads the published dataset
-- **Then** They see System 1 at NMC, and the report with its status reason, mission impact, actions taken, ETRO and submission time, the same as on Warp Core Secret
-
-**32.7 · Success**
-- **Given** A report of Unit A has been corrected twice
-- **When** A subscriber on Maven reads it
-- **Then** All three versions are there in order, and the latest is marked as the one subscribers see
-
-**32.8 · Success**
-- **Given** One of Unit A's reports for System 1 has been invalidated
-- **When** A subscriber on Maven reads the published dataset
-- **Then** The report is there, marked invalid, and System 1's current status comes from its remaining valid reports
-
-**32.9 · Failure**
-- **Given** A user on Maven is not allowed to see System 3's classification, and System 3's reports have its classification
-- **When** They read the published dataset on Maven
-- **Then** System 3, its status changes and its reports are not shown
-
-**32.10 · Failure**
-- **Given** A report for System 3 is classified lower than System 3, and a user on Maven is allowed to see only the report's classification
-- **When** They read the published dataset on Maven
-- **Then** They see its report fields but not System 3 or its status change
-
-**32.11 · In progress**
-- **Given** Unit A has a draft for System 2 waiting
-- **When** A subscriber on Maven reads the published dataset
-- **Then** Nothing of the draft is there, and System 2's current status comes from its last published report
-
-**32.12 · Empty**
-- **Given** Unit B has never reported
-- **When** A subscriber on Maven reads Unit B's reports
-- **Then** They find none, and no error
-
-**Done when**
-- An automated test for each case above, citing its ID, fails against a stub and passes against the product.
-- On Maven, the product team reads the test squad's reports with every version and the latest marked, and a user not allowed to see a reportable's classification sees neither it nor its reports.
-- The *Maven* entry in the spec.md glossary no longer says nobody has checked that the published reports arrive.
-
----
-
 ## Item 98 — See a demo of my unit's page and settle it in our first meeting
 
 **Epic** Epic 32 — Get the status of every operational unit presented to or retained by my command · **Kind** Probe · **For** unit reporter · **Tests** A70, *one demonstration settles what a unit reports*, A68, *the remaining units can be added within quarters*, and A69, *a new unit can report with what the product does today* · **Covers** no new case: the page it shows lists reportables in the order the unit's data gives, which Epic 23's case 23.9, *the unit page lists reportables in their order*, asserts, and the example reports reaching the NIPR copy's published dataset are asserted by Epic 1's case 1.1, *a submitted report appears in the published dataset once* · **Blocked by** nothing
@@ -415,7 +351,7 @@ About 20 of CFC's roughly 40 operational units publish through the product, and 
 - The units after the first, and recording each unit's command in the data: Item 90.
 - Finding what the template needs, and the guide to creating a unit page from it: Item 91.
 - Moving the units already in the product into data: Item 87.
-- Getting the unit's reports to Maven: Item 89.
+- Getting the unit's reports to Maven Top Secret: Item 89. They reach Maven Secret with no work from developers.
 
 **Test cases**
 None of its own. Epic 1's case 1.1 asserts that each report the unit submits appears in the published dataset once.
@@ -441,7 +377,7 @@ None of its own. Epic 1's case 1.1 asserts that each report the unit submits app
 **As a** watch officer, **I want** each operational unit presented to or retained by my command added to the product as data, with the command that has tactical control of it, **so that** I read its status in my command's products instead of calling it.
 
 **Context**
-Item 91, *Spike and guide: get my unit's page generated from the template*, keeps a joining unit as data with a page generated from it, and writes the guide this slice follows to create each unit's page, and Item 96, *Report my unit's real status through the product*, makes the first joining unit usable that way in Secret production. This slice adds the next units the same way, to see whether it scales: it adds a whole unit as data, with the command that has tactical control of it and its reporters' permissions, and retires a unit that stops reporting. Item 87, *Get a new reportable offered without waiting on an engineer*, moves the units already in the product into data only once this slice shows it scales. The units are the operational units that don't publish yet, after the first. Each first settles its reportables and reporters in a demonstration of its page on the copy of the product on NIPR, as Item 98, *See a demo of my unit's page and settle it in our first meeting*, does for the first unit, and is added with what it settled there. They join in the order Item 56, *Which operational units, and which of their statuses, does each command need?*, gives, starting with MD3's, the electronic warfare units CFC is presenting to component commands. Item 89, *Read every report on Maven, beside each unit's status*, gets their reports to Maven.
+Item 91, *Spike and guide: get my unit's page generated from the template*, keeps a joining unit as data with a page generated from it, and writes the guide this slice follows to create each unit's page, and Item 96, *Report my unit's real status through the product*, makes the first joining unit usable that way in Secret production. This slice adds the next units the same way, to see whether it scales: it adds a whole unit as data, with the command that has tactical control of it and its reporters' permissions, and retires a unit that stops reporting. Item 87, *Get a new reportable offered without waiting on an engineer*, moves the units already in the product into data only once this slice shows it scales. The units are the operational units that don't publish yet, after the first. Each first settles its reportables and reporters in a demonstration of its page on the copy of the product on NIPR, as Item 98, *See a demo of my unit's page and settle it in our first meeting*, does for the first unit, and is added with what it settled there. They join in the order Item 56, *Which operational units, and which of their statuses, does each command need?*, gives, starting with MD3's, the electronic warfare units CFC is presenting to component commands. Their reports reach Maven Secret with no work from developers, and Item 89, *Read every report on Maven Top Secret, beside each unit's status*, gets them to Maven Top Secret.
 
 **We ship**
 - The product team adds a unit with its reportables as data, with Warp Core's own data tools, with no code change. It still reaches reporters through a release. Only the product team holds edit rights on the data, and a unit added by anyone else is refused.
@@ -453,7 +389,7 @@ Item 91, *Spike and guide: get my unit's page generated from the template*, keep
 - It is built with Warp Core's low-code tools.
 
 **Out of scope**
-- Getting the unit's reports to Maven: Item 89.
+- Getting the unit's reports to Maven Top Secret: Item 89. They reach Maven Secret with no work from developers.
 - Which units to add first: Item 56.
 - The first unit: Item 96.
 - Moving the units already in the product into data: Item 87.
@@ -491,6 +427,71 @@ Copied from Epic 32. The epic owns them, so a change is made there first.
 - An automated test for each case above, citing its ID, fails against a stub and passes against the product.
 - On the NIPR copy, the product team adds and retires a placeholder unit. In Secret production, it adds the next unit Item 56 names, a reporter with unit permission submits a report, and the report appears in the published dataset and on each network's activity dashboard under its command, once it is released.
 - Epic 32's *Problem* no longer says the product team adds each unit in code.
+
+---
+
+## Item 89 — Read every report on Maven Top Secret, beside each unit's status
+
+**Epic** Epic 32 — Get the status of every operational unit presented to or retained by my command · **Kind** Delivery · **For** watch officer · **Covers** 32.6–32.12 · **Blocked by** nothing
+
+**As a** watch officer at a component command that works on the TOP SECRET network, **I want** every published report to reach Maven Top Secret with its report fields and earlier versions, beside each reportable's current status, **so that** my command's products there can show why a unit's reportable is down, when it will be back and what is being done, from the unit's own report.
+
+**Context**
+Maven is the joint force's instance of the platform, where the component commands that MD3's units are presented to build their products. It has one instance on SIPR, Maven Secret, and one on the TOP SECRET network, Maven Top Secret. The published dataset, its published reportables and its published reports alike, already reaches Maven Secret with no work from developers, and the latest reports of that sync put it at about 5 seconds. Nobody has checked whether it reaches Maven Top Secret. The published dataset already crosses the diode to Warp Core Top Secret, so Maven Top Secret could take it from there, as Maven Secret takes it from Warp Core Secret. Some of MD3's component commands may read unit status on Maven Top Secret, but none has said so yet (see A71, *MD3's component commands read on Maven Top Secret*, which Item 56, *Which operational units, and which of their statuses, does each command need?*, asks). Maven and Warp Core are both Palantir Foundry, so each report's classification controls who sees it on Maven as it does on Warp Core Secret. So this slice is mostly a check: on Maven Secret, the product team confirms what already arrives against the cases, and on Maven Top Secret it checks whether the published dataset arrives, and connects it only if it doesn't. Item 90, *Get a new unit's status published without a code change*, adds the units. Where the component command learns why a unit is down today is taken by Item 83, *Where does the component command learn why a unit is down?*, before Epic 32 launches.
+
+**We ship**
+- Every version of every published report reaches Maven Top Secret with its report fields and the latest version marked, beside the published reportables, with the same fields as in Warp Core Secret, as it already does on Maven Secret. No field is added, renamed or removed.
+- Each report reaches Maven Top Secret with its own classification and its status change's, and Maven, on either network, shows a reportable, its status changes and each report only to users allowed to see them, as on Warp Core Secret (see Epic 9, *Show each reportable only to people cleared for it*).
+- Only published reports reach Maven. A draft never does.
+- If the published dataset already reaches Maven Top Secret, nothing is built and the slice is the check. If it doesn't, it is connected with the platform's own tools.
+
+**Out of scope**
+- Getting the published dataset to Maven Secret: nothing, because it already arrives with no work from developers.
+- Going from a reportable's status to its report and earlier versions in a component command's own products: theirs to build (see *What subscribers build* in spec.md).
+- Adding the units the component commands need: Item 90.
+
+**Test cases**
+Copied from Epic 32. The epic owns them, so a change is made there first.
+
+**32.6 · Success**
+- **Given** Unit A has published a report for System 1 at NMC with every required report field
+- **When** A subscriber on Maven Secret or Maven Top Secret (one case each) reads the published dataset
+- **Then** They see System 1 at NMC, and the report with its status reason, mission impact, actions taken, ETRO and submission time, the same as on Warp Core Secret
+
+**32.7 · Success**
+- **Given** A report of Unit A has been corrected twice
+- **When** A subscriber on Maven Secret or Maven Top Secret (one case each) reads it
+- **Then** All three versions are there in order, and the latest is marked as the one subscribers see
+
+**32.8 · Success**
+- **Given** One of Unit A's reports for System 1 has been invalidated
+- **When** A subscriber on Maven Secret or Maven Top Secret (one case each) reads the published dataset
+- **Then** The report is there, marked invalid, and System 1's current status comes from its remaining valid reports
+
+**32.9 · Failure**
+- **Given** A user on Maven Secret or Maven Top Secret (one case each) is not allowed to see System 3's classification, and System 3's reports have its classification
+- **When** They read the published dataset there
+- **Then** System 3, its status changes and its reports are not shown
+
+**32.10 · Failure**
+- **Given** A report for System 3 is classified lower than System 3, and a user on Maven Secret or Maven Top Secret (one case each) is allowed to see only the report's classification
+- **When** They read the published dataset there
+- **Then** They see its report fields but not System 3 or its status change
+
+**32.11 · In progress**
+- **Given** Unit A has a draft for System 2 waiting
+- **When** A subscriber on Maven Secret or Maven Top Secret (one case each) reads the published dataset
+- **Then** Nothing of the draft is there, and System 2's current status comes from its last published report
+
+**32.12 · Empty**
+- **Given** Unit B has never reported
+- **When** A subscriber on Maven Secret or Maven Top Secret (one case each) reads Unit B's reports
+- **Then** They find none, and no error
+
+**Done when**
+- An automated test for each case above, citing its ID, fails against a stub and passes against the product.
+- On Maven Secret and on Maven Top Secret, the product team reads the test squad's reports with every version and the latest marked, and a user not allowed to see a reportable's classification sees neither it nor its reports.
+- The *Maven* entry in the spec.md glossary no longer says nobody has checked whether the published dataset reaches Maven Top Secret.
 
 ---
 
@@ -1216,9 +1217,9 @@ Leadership is exploring handing the product to another team, which would change 
 - **Complexity 2.** Units and reportables moved from code into data that Epics 9 and 10, *Show each reportable only to people cleared for it* and *Record a status change*, then read, edited with Warp Core's own data tools. It is more than configuration, because a unit reports from its own unit page, so a unit added as data needs a page generated from its data. A template already generates one from a list of reportables, but the product team doesn't yet know what else it needs (see A65). The form for people outside the product team, which could be very hard, is Epic 38, *Add my unit's reportables without the product team*. Restricted reportables need someone cleared for them (see A30, *the team taking over is cleared for every reportable*). It stays at 2, though nobody knows how hard the page is, because Item 91 is a clear stopping point: if the template can't generate a usable page, we stop there, and the units already in the product keep their pages.
 
 **Epic 32 — Get the status of every operational unit presented to or retained by my command** · Score 1.00
-- **Value 5.** The vision's *reach every unit*, then *up to date and accurate* and *mission relevant*. About 20 of CFC's roughly 40 operational units publish today, and the product owner said on 6 October 2026 that every operational unit presented to or retained by a command must. Each unit that joins reports once instead of to every command that asks, and its commands read its status, and why each reportable is down, from its own report instead of second-hand status that may be late or wrong. MD3's units, the electronic warfare units CFC is presenting to component commands, join first, and the component commands read the reports on Maven. A component command told us on 30 September 2026 that its products show only that a unit's system is down, and that it learns why second-hand, and its new operations cell updates its status page on Maven by hand from each status email. Addresses A42, *units can be onboarded without Rise8*, A58, *presented units report once their component command can read them*, A59, *a component command builds its own view of the reports*, A60, *readers know what each status level means*, A67, *reporters keep using the product they report through*, A68, *the remaining units can be added within quarters*, A69, *a new unit can report with what the product does today*, and A70, *one demonstration settles what a unit reports*.
+- **Value 5.** The vision's *reach every unit*, then *up to date and accurate* and *mission relevant*. About 20 of CFC's roughly 40 operational units publish today, and the product owner said on 6 October 2026 that every operational unit presented to or retained by a command must. Each unit that joins reports once instead of to every command that asks, and its commands read its status, and why each reportable is down, from its own report instead of second-hand status that may be late or wrong. MD3's units, the electronic warfare units CFC is presenting to component commands, join first, and the component commands read the reports on Maven, which the published dataset already reaches on SIPR. A component command told us on 30 September 2026 that its products show only that a unit's system is down, and that it learns why second-hand, and its new operations cell updates its status page on Maven by hand from each status email. Addresses A42, *units can be onboarded without Rise8*, A58, *presented units report once their component command can read them*, A59, *a component command builds its own view of the reports*, A60, *readers know what each status level means*, A67, *reporters keep using the product they report through*, A68, *the remaining units can be added within quarters*, A69, *a new unit can report with what the product does today*, A70, *one demonstration settles what a unit reports*, and A71, *MD3's component commands read on Maven Top Secret*.
 - **Confidence 80%.** The product owner confirmed on 6 October 2026 that every operational unit presented to or retained by a command must publish, and the component commands that MD3's units are presented to get those units' status second-hand today, which two staffs at one of them confirmed. How fast units can be added (see A68), and whether each can report with what the product does today (see A69), is still only our belief. Which units, and which of their statuses, each command needs is still being gathered by Item 56, *Which operational units, and which of their statuses, does each command need?*, and where the component commands learn why a unit is down today by Item 83, *Where does the component command learn why a unit is down?*
-- **Complexity 4.** About 20 units, each with its own reportables, command, reporters' permissions and page. Adding each is a data change once Epic 23, *Keep each unit's list of systems as data, not code*, keeps units as data, and its page is generated from its data if Epic 23's probe shows it can be (see A65, *a unit's page can be generated from its data*), and otherwise the product team builds it, as every unit's page is built today. Most of the epic rests on Epic 23, so Epic 23 comes first, while each unit's reportables and reporters are gathered before its first meeting and settled in a demonstration of its page on the copy of the product on NIPR (see Item 98, *See a demo of my unit's page and settle it in our first meeting*, and A70, *one demonstration settles what a unit reports*). The first unit's page is generated from a template the product team already has, so the first unit waits for no other work, and the units already in the product move into data only after the joining units. Some units may need a kind of reportable the product doesn't offer (see A69), and nobody has timed adding a unit (see A68). Palantir says the way the product publishes makes sending its data to another instance of its platform simple, and it adds no field, and Maven and Warp Core Secret are both Palantir Foundry, so each report's classification controls who sees it on Maven as it does on Warp Core Secret (see Epic 9, *Show each reportable only to people cleared for it*, in spec.md).
+- **Complexity 4.** About 20 units, each with its own reportables, command, reporters' permissions and page. Adding each is a data change once Epic 23, *Keep each unit's list of systems as data, not code*, keeps units as data, and its page is generated from its data if Epic 23's probe shows it can be (see A65, *a unit's page can be generated from its data*), and otherwise the product team builds it, as every unit's page is built today. Most of the epic rests on Epic 23, so Epic 23 comes first, while each unit's reportables and reporters are gathered before its first meeting and settled in a demonstration of its page on the copy of the product on NIPR (see Item 98, *See a demo of my unit's page and settle it in our first meeting*, and A70, *one demonstration settles what a unit reports*). The first unit's page is generated from a template the product team already has, so the first unit waits for no other work, and the units already in the product move into data only after the joining units. Some units may need a kind of reportable the product doesn't offer (see A69), and nobody has timed adding a unit (see A68). The published dataset already reaches Maven Secret with no work from developers, and reaching Maven Top Secret adds no field, but nobody has checked whether it arrives there, or connected it if not (see Item 89, *Read every report on Maven Top Secret, beside each unit's status*). Maven and Warp Core Secret are both Palantir Foundry, so each report's classification controls who sees it on Maven as it does on Warp Core Secret (see Epic 9, *Show each reportable only to people cleared for it*, in spec.md).
 
 **Epic 27 — See the drafts I left waiting** · Score 1.00
 - **Value 2.** The vision's *up to date and accurate*, for the drafts that wait only. In the product's data from March to July 2026, the typical draft was submitted within about 2 minutes of its status change, and nearly all the wait came before the change was recorded, which this epic doesn't touch (see A50, *the call comes first*, tested for Epic 20, *Get a draft from a system's own status*). The drafts that wait hours or days may still be reports a command needed sooner (see A53, *the late reports are the ones commands need*), and each leaves stakeholders an old status and a reason to ask the unit for their own copy (see A37, *stakeholders stop asking for their own copy*). Addresses A53.
@@ -1469,7 +1470,7 @@ Tested by a discovery item in discovery.md: Item 62 (Problem is real). A65 is te
 **Problem**
 About 20 of CFC's roughly 40 operational units publish their status through the product. The product owner told us on 6 October 2026 that the product must reach every operational unit that is presented to a command or retained by one. Until a unit publishes, the commands it is presented to or retained by get its status second-hand, from CSpOC, other commands' reporting, other people and other commands' pages, which may be out of date or disagree with what the unit reported, and each unit is asked for its status by every command that needs it. Status that is late or wrong is worse than none, because commands decide on it. Mission Delta 3's (MD3's) units, the electronic warfare units of CFC, are being presented to component commands and are the first to join. Today the product team adds each unit in the product's code, which won't keep pace with 20 units joining (see A68, *the remaining units can be added within quarters*). Joining also takes several meetings: the product team asks a unit what it reports in a first meeting, the unit sends what it didn't have to hand afterwards, the product team builds its page, and a second meeting reviews it (see A70, *one demonstration settles what a unit reports*). A unit joining may also need to report something the product doesn't offer yet (see A69, *a new unit can report with what the product does today*). Which units, and which of their statuses, each command needs is still being gathered.
 
-The component commands build their products on Maven, the joint force's instance of the platform, where the combatant commands build theirs too. Their products show that a unit's reportable is down, but not why. SPACEFOR-NORTH, one of them, told us this on 30 September 2026, and said it would rather read the status from the source. Its staff pull unit status from many places, including chat, three times a week to brief their commander, and a new operations cell with a small staff updates its status page on Maven by hand from each status email. A reader who sees only a status level, or the colour their own products give it, may also not know what it means, since each command with tactical control sets its own status levels (see A60, *readers know what each status level means*). The published reports already hold why a reportable is at its status, what that means for the mission, what the unit is doing about it and the ETRO, with every earlier version. Maven already receives the published dataset, and Palantir says the way the product publishes makes sending the published reports there simple, but nobody has checked that they arrive, rather than only the published reportables with their current status. Where SPACEFOR-NORTH learns why a unit is down today is being gathered (see Item 83, *Where does the component command learn why a unit is down?*). MD3's units also want to know their component command can read what it needs before they report through the product (see A58, *presented units report once their component command can read them*).
+The component commands build their products on Maven, the joint force's instance of the platform, where the combatant commands build theirs too. It has one instance on SIPR, Maven Secret, and one on the TOP SECRET network, Maven Top Secret. Their products show that a unit's reportable is down, but not why. SPACEFOR-NORTH, one of them, told us this on 30 September 2026, and said it would rather read the status from the source. Its staff pull unit status from many places, including chat, three times a week to brief their commander, and a new operations cell with a small staff updates its status page on Maven by hand from each status email. A reader who sees only a status level, or the colour their own products give it, may also not know what it means, since each command with tactical control sets its own status levels (see A60, *readers know what each status level means*). The published reports already hold why a reportable is at its status, what that means for the mission, what the unit is doing about it and the ETRO, with every earlier version. The published dataset, its published reportables and its published reports alike, already reaches Maven Secret with no work from developers, in about 5 seconds by the latest reports of that sync. Some of MD3's component commands may also read unit status on Maven Top Secret (see A71, *MD3's component commands read on Maven Top Secret*), and nobody has checked whether the published dataset reaches it. Where SPACEFOR-NORTH learns why a unit is down today is being gathered (see Item 83, *Where does the component command learn why a unit is down?*). MD3's units also want to know their component command can read what it needs before they report through the product (see A58, *presented units report once their component command can read them*).
 
 **Output**
 - Before its first meeting, each operational unit that doesn't publish yet sends its reportables, each with its classification and dissemination control, status levels and place in the unit's list, and its reporters. In that meeting it sees its own page on the copy of the product on NIPR, example status changes and reports are recorded and submitted on it, reporters who have a Warp Core account try it, and the product team changes what is wrong there and then. NIPR lacks Warp Core Secret's markings, so the dissemination control is recorded there but can't be fully enforced, and anything classified, such as the real status levels, is stood in for by a placeholder.
@@ -1477,8 +1478,8 @@ The component commands build their products on Maven, the joint force's instance
 - The same data records the command with tactical control of the unit, which the activity dashboard needs to roll its activity up to the command (see Epic 31, *Keep reports reaching my command's network*, in spec.md). It is classified, and is entered only in production.
 - The unit's reporters report from its unit page. Epic 23 generates the page from the unit's data if it can (see A65, *a unit's page can be generated from its data*). If it can't, the product team builds the page, as every unit's page is built today, so the units don't wait on it. They get unit permission from the shared identity service, as every reporter does (see Epic 6, *Change only the units I have permission for*, in spec.md).
 - A unit that stops reporting through the product is retired. It is no longer offered for new status changes, and its reports stay in its history and in the published dataset.
-- Every published report reaches Maven, every version with its report fields and the latest version marked, beside the published reportables, with the same fields as in Warp Core Secret. No field is added, renamed or removed. Palantir says the way the product publishes makes this simple, so the product team checks that they arrive, and connects them only if they don't.
-- Each report reaches Maven with its own classification and its status change's, and Maven shows a reportable, its status changes and each report only to users allowed to see them, as on Warp Core Secret (see Epic 9, *Show each reportable only to people cleared for it*, in spec.md).
+- Every published report reaches Maven Secret and Maven Top Secret, every version with its report fields and the latest version marked, beside the published reportables, with the same fields as in Warp Core Secret. No field is added, renamed or removed. It already reaches Maven Secret with no work from developers, so the product team checks whether it reaches Maven Top Secret, and connects it only if it doesn't.
+- Each report reaches Maven, on either network, with its own classification and its status change's, and Maven shows a reportable, its status changes and each report only to users allowed to see them, as on Warp Core Secret (see Epic 9, *Show each reportable only to people cleared for it*, in spec.md).
 - Going from a reportable's status to its report and earlier versions, in a command's own products, is theirs to build (see *What subscribers build* in spec.md, and A59, *a component command builds its own view of the reports*).
 
 **User outcome**
@@ -1519,7 +1520,7 @@ Every command plans and tasks on each operational unit's own account of its stat
 - **Then** They find its published status at least as up to date and accurate as before, and enough to decide on
 - **If not** Ask them what is late, wrong or missing, and add an epic to the roadmap for it, or rescore the one that covers it, such as Epic 20, *Get a draft from a system's own status*
 
-Tested by discovery items in discovery.md: Item 56 (Problem is real), Item 83 (Problem is real, A59, A60), and Item 97, *How do reporters feel about reporting through the product?* (A67, *reporters keep using the product they report through*). Two probes test the rest: Item 98, *See a demo of my unit's page and settle it in our first meeting* (A70, A68, A69), and Item 96, *Report my unit's real status through the product* (A69). A65 is tested for Epic 23 by a probe, Item 91, *Spike and guide: get my unit's page generated from the template*.
+Tested by discovery items in discovery.md: Item 56 (Problem is real, A71), Item 83 (Problem is real, A59, A60), and Item 97, *How do reporters feel about reporting through the product?* (A67, *reporters keep using the product they report through*). Two probes test the rest: Item 98, *See a demo of my unit's page and settle it in our first meeting* (A70, A68, A69), and Item 96, *Report my unit's real status through the product* (A69). A65 is tested for Epic 23 by a probe, Item 91, *Spike and guide: get my unit's page generated from the template*.
 
 **Test cases**
 
@@ -1550,37 +1551,37 @@ Tested by discovery items in discovery.md: Item 56 (Problem is real), Item 83 (P
 
 **32.6 · Success**
 - **Given** Unit A has published a report for System 1 at NMC with every required report field
-- **When** A subscriber on Maven reads the published dataset
+- **When** A subscriber on Maven Secret or Maven Top Secret (one case each) reads the published dataset
 - **Then** They see System 1 at NMC, and the report with its status reason, mission impact, actions taken, ETRO and submission time, the same as on Warp Core Secret
 
 **32.7 · Success**
 - **Given** A report of Unit A has been corrected twice
-- **When** A subscriber on Maven reads it
+- **When** A subscriber on Maven Secret or Maven Top Secret (one case each) reads it
 - **Then** All three versions are there in order, and the latest is marked as the one subscribers see
 
 **32.8 · Success**
 - **Given** One of Unit A's reports for System 1 has been invalidated
-- **When** A subscriber on Maven reads the published dataset
+- **When** A subscriber on Maven Secret or Maven Top Secret (one case each) reads the published dataset
 - **Then** The report is there, marked invalid, and System 1's current status comes from its remaining valid reports
 
 **32.9 · Failure**
-- **Given** A user on Maven is not allowed to see System 3's classification, and System 3's reports have its classification
-- **When** They read the published dataset on Maven
+- **Given** A user on Maven Secret or Maven Top Secret (one case each) is not allowed to see System 3's classification, and System 3's reports have its classification
+- **When** They read the published dataset there
 - **Then** System 3, its status changes and its reports are not shown
 
 **32.10 · Failure**
-- **Given** A report for System 3 is classified lower than System 3, and a user on Maven is allowed to see only the report's classification
-- **When** They read the published dataset on Maven
+- **Given** A report for System 3 is classified lower than System 3, and a user on Maven Secret or Maven Top Secret (one case each) is allowed to see only the report's classification
+- **When** They read the published dataset there
 - **Then** They see its report fields but not System 3 or its status change
 
 **32.11 · In progress**
 - **Given** Unit A has a draft for System 2 waiting
-- **When** A subscriber on Maven reads the published dataset
+- **When** A subscriber on Maven Secret or Maven Top Secret (one case each) reads the published dataset
 - **Then** Nothing of the draft is there, and System 2's current status comes from its last published report
 
 **32.12 · Empty**
 - **Given** Unit B has never reported
-- **When** A subscriber on Maven reads Unit B's reports
+- **When** A subscriber on Maven Secret or Maven Top Secret (one case each) reads Unit B's reports
 - **Then** They find none, and no error
 
 ---
@@ -2473,7 +2474,7 @@ Open assumptions are grouped under spec.md's themes, plus one for roadmap epics 
 **A55 · A field added on SECRET reaches TOP SECRET** · Priority 3
 - **Opened** 2026-09-29 · **Severity** 1 · **Uncertainty** 3
 - **Assumption.** When the published dataset in Warp Core Secret gains a field that its copy in Warp Core Top Secret doesn't have yet, reports keep crossing the diode and arrive there with the new field, whichever network gets the change first.
-- **Risk.** The transfer fails, or drops the field, until Warp Core Top Secret has the change, so watch officers on the TOP SECRET network stop getting reports, or get them without the field, and the order of deployment has to be managed. No command relies on the published reports there today: when they stopped arriving there, NSDC, the only command reading the published dataset there, kept its unit status, because it reads only the published reportables and their current status, which kept arriving. A field added to the published reportables would put NSDC's unit status at risk, and a command that comes to rely on the published reports there would lose them, and the product may take on a customer that works on the TOP SECRET network, which is not confirmed. Raise the severity if it is.
+- **Risk.** The transfer fails, or drops the field, until Warp Core Top Secret has the change, so watch officers on the TOP SECRET network stop getting reports, or get them without the field, and the order of deployment has to be managed. No command relies on the published reports there today: when they stopped arriving there, NSDC, the only command reading the published dataset there, kept its unit status, because it reads only the published reportables and their current status, which kept arriving. A field added to the published reportables would put NSDC's unit status at risk, and a command that comes to rely on the published reports there would lose them, and the product may take on a customer that works on the TOP SECRET network, which is not confirmed (see A71, *MD3's component commands read on Maven Top Secret*). Raise the severity if it is.
 - **Addressed by.** Epic 21, *Say why I invalidated a report* (when its delivery starts); Epic 19, *Link a status change to the change that caused it* (when its delivery starts); Epic 37, *See which part of a system is broken* (when its delivery starts)
 
 ## Who may change and see a unit's data
@@ -2533,6 +2534,12 @@ Open assumptions are grouped under spec.md's themes, plus one for roadmap epics 
 - **Assumption.** A unit joining the product can send its reportables, each with its classification and dissemination control, status levels and order, and its reporters, before its first meeting with the product team, and settle them in that meeting, in a demonstration of its own page on the copy of the product on NIPR, with no second meeting to review a page built afterwards.
 - **Risk.** Units can't send it ahead, or the demonstration leaves too much to change, so each unit still takes a meeting, a wait, a page built and a second meeting, and the roughly 20 units take longer to join than the product owner plans (see A68, *the remaining units can be added within quarters*). On NIPR a unit sees placeholders for anything classified, such as its real status levels, so some of what it settles may still change in Secret production.
 - **Addressed by.** Item 98, *See a demo of my unit's page and settle it in our first meeting*, a probe (Epic 32)
+
+**A71 · MD3's component commands read on Maven Top Secret** · Priority 6
+- **Opened** 2026-10-07 · **Severity** 2 · **Uncertainty** 3
+- **Assumption.** Some of the component commands that MD3's units are presented to read unit status on Maven Top Secret, so they need the published reportables and reports there, as well as on Maven Secret, which the published dataset already reaches.
+- **Risk.** None of them does, so connecting the published dataset to Maven Top Secret is work nobody uses, and one more network on which a new field must arrive before a command builds on it (see A55, *a field added on SECRET reaches TOP SECRET*). Nobody has asked them which network they read on.
+- **Addressed by.** Item 56, *Which operational units, and which of their statuses, does each command need?* (Epic 32)
 
 **A66 · CSpOC builds its own view of the reports** · Priority 4
 - **Opened** 2026-10-02 · **Severity** 2 · **Uncertainty** 2
