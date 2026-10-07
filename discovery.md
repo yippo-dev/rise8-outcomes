@@ -24,12 +24,6 @@ Score = (Stake × Odds) ÷ Effort, for every item. A discovery item ships nothin
 
 We ask in the order of what the answers are worth, on any epic, by score, highest first, so a cheap question about a part of the vision isn't buried behind the hard epic it might lead to. Ties go to an item that blocks another, then the item that can delete its epic, then the higher stake, then the lower effort. No item comes before one it is blocked by. An item is ready when everything it is blocked by is done. The team works this list from the top, beside backlog.md's, taking up as many ready items as it can at once.
 
-**Item 95 — Which unit joins first, and what must it report?** · Score 6.00
-- **Epic** Epic 32 — Get the status of every operational unit presented to or retained by my command · **Kind** Requirement · **Gate** Before delivery · **Blocked by** nothing
-- **Stake 3.** A unit added with the wrong reportables or classification could show a reportable to someone not cleared for it, and a kind of reportable the product doesn't offer changes what Epic 32 builds first. Tests A69, *a new unit can report with what the product does today*.
-- **Odds 2.** A69's uncertainty: the product offers OPSCAP and SYSCAP reportables, but no unit outside those that publish has been asked what it reports.
-- **Effort 1.** Questions to the product owner and the unit.
-
 **Item 44 — Why are reports submitted days to months after the incident?** · Score 6.00
 - **Epic** Epic 20 — Get a draft from a system's own status; Epic 17 — See how long a draft has been waiting · **Kind** Value · **Gate** Before delivery · **Blocked by** nothing
 - **Stake 4.** Epic 20, whose complexity is 5, is rescored or rewritten for the cause reporters name, Epic 17 is deleted if the call comes first, and a cause of recording delay that no epic fixes adds one. It is the one question each epic asks before its delivery starts. Tests A50, *the call comes first*, A51, *the time of incident is the real one*, and A52, *late recording is local*.
@@ -41,12 +35,6 @@ We ask in the order of what the answers are worth, on any epic, by score, highes
 - **Stake 4.** Epic 10 is delivered, but if no subscriber needs a report sooner than the days some units take to record it, Epic 20, *Get a draft from a system's own status*, Epic 27, *See the drafts I left waiting*, and Item 44, *Why are reports submitted days to months after the incident?*, lose most of their value. Tests A61, *commands need the current status, not the time of incident*, and A53, *the late reports are the ones commands need*.
 - **Odds 3.** A61's and A53's uncertainty: the command with tactical control hears of each change on the unit's call, but one component command's operations cell says a report days late puts the mission at risk.
 - **Effort 2.** Questions to the watch officers of the commands with tactical control of the slowest units and of a few other subscribers
-
-**Item 94 — If a unit's data were ready tomorrow, how soon could its reporters try the product?** · Score 4.50
-- **Epic** Epic 32 — Get the status of every operational unit presented to or retained by my command · **Kind** Feasibility · **Gate** Before launch · **Blocked by** nothing
-- **Stake 3.** The answer rescores Epic 32's complexity and changes which step the product team works on first, but not whether units are added. Tests A68, *the remaining units can be added within quarters*.
-- **Odds 3.** A68's uncertainty: nobody has timed adding a unit, or added more than one at a time.
-- **Effort 2.** Adding one placeholder unit end to end on the NIPR copy, timed.
 
 **Item 86 — Who should keep units and their reportables up to date?** · Score 3.00
 - **Epic** Epic 38 — Add my unit's reportables without the product team · **Kind** Requirement · **Gate** Before delivery · **Blocked by** nothing
@@ -140,20 +128,6 @@ We ask in the order of what the answers are worth, on any epic, by score, highes
 
 ---
 
-## Item 95 — Which unit joins first, and what must it report?
-
-**Epic** Epic 32 — Get the status of every operational unit presented to or retained by my command · **Kind** Requirement · **For** unit reporter · **Tests** A69, *a new unit can report with what the product does today* · **Gate** Before delivery · **Blocked by** nothing
-
-**We believe** the product owner can name the first of the operational units that don't publish yet, and that its reportables are OPSCAP and SYSCAP reportables like those the product already offers, each with status levels and a classification, so it can join with what the product does today (see A69).
-
-**To find out** before Item 96, *Try reporting my unit's status through the product*, starts, we ask the product owner which unit joins first and which commands it is presented to or retained by, and ask the unit for each of its reportables: its kind, the status levels it allows and its classification, and who its reporters are.
-
-**We'll know** when the first unit and each of its reportables are named, with kind, status levels and classification, and every kind is one the product already offers. Item 96 then adds the unit. The real status levels and the command with tactical control are entered only in Secret production.
-
-**If not** if the unit needs a kind of reportable, or something else, the product doesn't offer, close A69 as disproved for that need, add it to Epic 32 or a new epic, with a delivery item, and ask the product owner whether another unit that needs nothing new should join first.
-
----
-
 ## Item 44 — Why are reports submitted days to months after the incident?
 
 **Epic** Epic 20 — Get a draft from a system's own status • Epic 17 — See how long a draft has been waiting · **Kind** Value · **For** unit reporter · **Tests** A50, *the call comes first*, A51, *the time of incident is the real one*, and A52, *late recording is local* · **Gate** Before delivery · **Blocked by** nothing
@@ -179,20 +153,6 @@ We ask in the order of what the answers are worth, on any epic, by score, highes
 **We'll know** when the commands with tactical control of the slowest units, and the other subscribers asked, say whether those late reports and their times of incident mattered to them, and why. Their answers are what S9LA's leadership needs to set how up to date the published dataset must be. If they need only each unit's current status, close A61 as confirmed. If any of them needed a late report sooner, close A53 as confirmed. If a command expects the report by a set time after the call, the delays that matter to it are the ones past that time.
 
 **If not** if subscribers read the time of incident itself, close A61 as disproved, and tell Item 44 that a wrong time of incident misleads them as well as our measures. If none of them needed the late reports sooner, close A53 as disproved, rescore Epics 20 and 27 and Item 44 down, and ask the product owner whether Item 44 is still needed.
-
----
-
-## Item 94 — If a unit's data were ready tomorrow, how soon could its reporters try the product?
-
-**Epic** Epic 32 — Get the status of every operational unit presented to or retained by my command · **Kind** Feasibility · **For** unit reporter · **Tests** A68, *the remaining units can be added within quarters* · **Gate** Before launch · **Blocked by** nothing
-
-**We believe** that once a unit's reportables are known, the product team can add it and put the product in its reporters' hands quickly enough to add the roughly 20 operational units that don't publish yet within months to quarters, as the product owner plans (see A68).
-
-**To find out** alongside Epic 32's delivery, the product team adds a placeholder unit on the copy of the product on NIPR, end to end: its reportables, its command, its reporters' permissions, its page and the release. It times each step, the way units are added today and again once Item 87, *Get a new reportable offered without waiting on an engineer*, and Item 91, *Report from a page generated for my unit*, are done, and lists what it needs from each unit before it can start.
-
-**We'll know** when we know how long one unit takes from its data to its reporters trying the product, which step takes longest, and what each unit must supply. If 20 units fit the product owner's plan, close A68 as confirmed.
-
-**If not** close A68 as disproved, rescore Epic 32's complexity, raise the work on the step that takes longest, such as Item 91's generated page, and ask the product owner which units come first.
 
 ---
 
