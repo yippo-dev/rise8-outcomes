@@ -50,7 +50,7 @@ We build in the roadmap's order. A fix to a delivered epic that moves a part of 
 - **Epic** Epic 32 — Get the status of every operational unit presented to or retained by my command · **Kind** Delivery · **Blocked by** Item 96
 - **Stake 5.** The whole of what Epic 32 is for: the operational units that don't publish yet publish their status.
 - **Odds 2.** Epic 32's confidence is 80%.
-- **Effort 2.** Adding a unit, its command and its reporters' permissions to the data Item 91 creates, and retiring one, with Warp Core's own tools, and releasing it, with its page generated if Item 91 shows it can be, or built as unit pages are today if not.
+- **Effort 2.** Adding a unit, its command and its reporters' permissions to the data Item 91 creates, checking its status shows on the OPSCAP dashboard on both Warp Core networks, and retiring one, with Warp Core's own tools, and releasing it, with its page generated if Item 91 shows it can be, or built as unit pages are today if not.
 
 **Item 89 — Read every report on Maven Top Secret, beside each unit's status** · Score 3.00
 - **Epic** Epic 32 — Get the status of every operational unit presented to or retained by my command · **Kind** Delivery · **Blocked by** nothing
@@ -372,24 +372,26 @@ None of its own. Epic 1's case 1.1 asserts that each report the unit submits app
 
 ## Item 90 — Get a new unit's status published without a code change
 
-**Epic** Epic 32 — Get the status of every operational unit presented to or retained by my command · **Kind** Delivery · **For** watch officer · **Covers** 32.1–32.5 · **Blocked by** Item 96
+**Epic** Epic 32 — Get the status of every operational unit presented to or retained by my command · **Kind** Delivery · **For** watch officer · **Covers** 32.1–32.5, 32.13 · **Blocked by** Item 96
 
 **As a** watch officer, **I want** each operational unit presented to or retained by my command added to the product as data, with the command that has tactical control of it, **so that** I read its status in my command's products instead of calling it.
 
 **Context**
-Item 91, *Spike and guide: get my unit's page generated from the template*, keeps a joining unit as data with a page generated from it, and writes the guide this slice follows to create each unit's page, and Item 96, *Report my unit's real status through the product*, makes the first joining unit usable that way in Secret production. This slice adds the next units the same way, to see whether it scales: it adds a whole unit as data, with the command that has tactical control of it and its reporters' permissions, and retires a unit that stops reporting. Item 87, *Get a new reportable offered without waiting on an engineer*, moves the units already in the product into data only once this slice shows it scales. The units are the operational units that don't publish yet, after the first. Each first settles its reportables and reporters in a demonstration of its page on the copy of the product on NIPR, as Item 98, *See a demo of my unit's page and settle it in our first meeting*, does for the first unit, and is added with what it settled there. They join in the order Item 56, *Which operational units, and which of their statuses, does each command need?*, gives, starting with MD3's, the electronic warfare units CFC is presenting to component commands. Their reports reach Maven Secret with no work from developers, and Item 89, *Read every report on Maven Top Secret, beside each unit's status*, gets them to Maven Top Secret.
+Item 91, *Spike and guide: get my unit's page generated from the template*, keeps a joining unit as data with a page generated from it, and writes the guide this slice follows to create each unit's page, and Item 96, *Report my unit's real status through the product*, makes the first joining unit usable that way in Secret production. This slice adds the next units the same way, to see whether it scales: it adds a whole unit as data, with the command that has tactical control of it and its reporters' permissions, and retires a unit that stops reporting. Item 87, *Get a new reportable offered without waiting on an engineer*, moves the units already in the product into data only once this slice shows it scales. The units are the operational units that don't publish yet, after the first. Each first settles its reportables and reporters in a demonstration of its page on the copy of the product on NIPR, as Item 98, *See a demo of my unit's page and settle it in our first meeting*, does for the first unit, and is added with what it settled there. They join in the order Item 56, *Which operational units, and which of their statuses, does each command need?*, gives, starting with MD3's, the electronic warfare units CFC is presenting to component commands. Each unit's status must then show on the OPSCAP dashboard, which the product team runs on Warp Core Secret and Warp Core Top Secret for readers who need CFC's units' status and nothing more. Commands such as CSpOC and NSDC decide on more than that, so they build their own products on the published dataset. The dashboard isn't on Maven, where MD3's component commands build theirs, because each instance of the platform would need its own install and every change made by hand in each (see *What subscribers build* in spec.md, and A72, *readers who need only CFC's status read it on the OPSCAP dashboard*). Their reports reach Maven Secret with no work from developers, and Item 89, *Read every report on Maven Top Secret, beside each unit's status*, gets them to Maven Top Secret.
 
 **We ship**
 - The product team adds a unit with its reportables as data, with Warp Core's own data tools, with no code change. It still reaches reporters through a release. Only the product team holds edit rights on the data, and a unit added by anyone else is refused.
 - The same data records the command with tactical control of the unit, which the activity dashboard reads to show the unit's activity under that command (see Epic 31, *Keep reports reaching my command's network*), including the first unit's, which Item 96 recorded as commands are recorded today. It is classified, and is entered only in Secret production. The NIPR copy and the tests use placeholder commands.
 - The unit's reporters report from its unit page, generated from its data if Item 91 shows a page can be (see A65, *a unit's page can be generated from its data*), or built for it by the product team, as unit pages are built today, if it can't.
 - The unit's reporters get unit permission from the shared identity service, as every reporter does. A user without it sees the unit's page read-only, with how to request it (see Epic 6, *Change only the units I have permission for*).
+- Once the unit publishes, its reportables show at their current status on the OPSCAP dashboard on Warp Core Secret and on Warp Core Top Secret, beside the units already there, each only to users allowed to see it (see Epic 9, *Show each reportable only to people cleared for it*). If the dashboard doesn't pick up a new unit from the published dataset on its own, the product team adds it there in the same release.
 - A unit added with no reportables lists none, and no status change can be recorded for it.
 - A retired unit is no longer offered for new status changes. Its reports stay in its history and in the published dataset.
 - It is built with Warp Core's low-code tools.
 
 **Out of scope**
 - Getting the unit's reports to Maven Top Secret: Item 89. They reach Maven Secret with no work from developers.
+- The OPSCAP dashboard on Maven: nothing. The component commands there read the published dataset in their own products (see *What subscribers build* in spec.md). Whether a command that needs only CFC's status reads only on Maven is asked by Item 56.
 - Which units to add first: Item 56.
 - The first unit: Item 96.
 - Moving the units already in the product into data: Item 87.
@@ -423,9 +425,14 @@ Copied from Epic 32. The epic owns them, so a change is made there first.
 - **When** The product team retires Unit C
 - **Then** Unit C is no longer offered for new status changes. Its reports stay in its history and in the published dataset
 
+**32.13 · Success**
+- **Given** Unit C has been added, and has published a report for System 5 at NMC
+- **When** A user allowed to see System 5 opens the OPSCAP dashboard on Warp Core Secret or Warp Core Top Secret (one case each)
+- **Then** They see Unit C with System 5 at NMC, beside the units already there
+
 **Done when**
 - An automated test for each case above, citing its ID, fails against a stub and passes against the product.
-- On the NIPR copy, the product team adds and retires a placeholder unit. In Secret production, it adds the next unit Item 56 names, a reporter with unit permission submits a report, and the report appears in the published dataset and on each network's activity dashboard under its command, once it is released.
+- On the NIPR copy, the product team adds and retires a placeholder unit. In Secret production, it adds the next unit Item 56 names, a reporter with unit permission submits a report, and the report appears in the published dataset, at its status on the OPSCAP dashboard on Warp Core Secret and Warp Core Top Secret, and on each network's activity dashboard under its command, once it is released.
 - Epic 32's *Problem* no longer says the product team adds each unit in code.
 
 ---
@@ -1477,13 +1484,14 @@ The component commands build their products on Maven, the joint force's instance
 - Each unit is then added to the product with what its demonstration settled: first one unit, whose reporters try it out, then the rest in the order the commands need them, starting with MD3's units. Each is added as data (see Epic 23, *Keep each unit's list of systems as data, not code*), by the product team with Warp Core's own data tools, with no code change, so the joining units are where Epic 23 is tried before the units already in the product move into data. Each still reaches reporters through a release.
 - The same data records the command with tactical control of the unit, which the activity dashboard needs to roll its activity up to the command (see Epic 31, *Keep reports reaching my command's network*, in spec.md). It is classified, and is entered only in production.
 - The unit's reporters report from its unit page. Epic 23 generates the page from the unit's data if it can (see A65, *a unit's page can be generated from its data*). If it can't, the product team builds the page, as every unit's page is built today, so the units don't wait on it. They get unit permission from the shared identity service, as every reporter does (see Epic 6, *Change only the units I have permission for*, in spec.md).
+- Once a unit publishes, its status shows on the OPSCAP dashboard on Warp Core Secret and on Warp Core Top Secret, beside the units already there, for readers who need CFC's units' status and nothing more. The dashboard isn't installed on Maven, because each instance would need its own install and every change made by hand in each (see *What subscribers build* in spec.md, and A72, *readers who need only CFC's status read it on the OPSCAP dashboard*).
 - A unit that stops reporting through the product is retired. It is no longer offered for new status changes, and its reports stay in its history and in the published dataset.
 - Every published report reaches Maven Secret and Maven Top Secret, every version with its report fields and the latest version marked, beside the published reportables, with the same fields as in Warp Core Secret. No field is added, renamed or removed. It already reaches Maven Secret with no work from developers, so the product team checks whether it reaches Maven Top Secret, and connects it only if it doesn't.
 - Each report reaches Maven, on either network, with its own classification and its status change's, and Maven shows a reportable, its status changes and each report only to users allowed to see them, as on Warp Core Secret (see Epic 9, *Show each reportable only to people cleared for it*, in spec.md).
 - Going from a reportable's status to its report and earlier versions, in a command's own products, is theirs to build (see *What subscribers build* in spec.md, and A59, *a component command builds its own view of the reports*).
 
 **User outcome**
-The watch officer reads the status of every operational unit presented to or retained by their command in their command's products, and learns why a reportable is down and when it will be back from the unit's own report, instead of relying on second-hand reporting and other commands' pages.
+The watch officer reads the status of every operational unit presented to or retained by their command in their command's products, or on the OPSCAP dashboard if CFC's status is all they need, and learns why a reportable is down and when it will be back from the unit's own report, instead of relying on second-hand reporting and other commands' pages.
 
 **Impact**
 Every command plans and tasks on each operational unit's own account of its status, the same one every other subscriber reads, and each unit reports once instead of to every command that asks. Because units are added as data, the published dataset can keep growing the same way, even where a unit's page must still be built.
@@ -1520,7 +1528,7 @@ Every command plans and tasks on each operational unit's own account of its stat
 - **Then** They find its published status at least as up to date and accurate as before, and enough to decide on
 - **If not** Ask them what is late, wrong or missing, and add an epic to the roadmap for it, or rescore the one that covers it, such as Epic 20, *Get a draft from a system's own status*
 
-Tested by discovery items in discovery.md: Item 56 (Problem is real, A71), Item 83 (Problem is real, A59, A60), and Item 97, *How do reporters feel about reporting through the product?* (A67, *reporters keep using the product they report through*). Two probes test the rest: Item 98, *See a demo of my unit's page and settle it in our first meeting* (A70, A68, A69), and Item 96, *Report my unit's real status through the product* (A69). A65 is tested for Epic 23 by a probe, Item 91, *Spike and guide: get my unit's page generated from the template*.
+Tested by discovery items in discovery.md: Item 56 (Problem is real, A71, A72), Item 83 (Problem is real, A59, A60), and Item 97, *How do reporters feel about reporting through the product?* (A67, *reporters keep using the product they report through*). Two probes test the rest: Item 98, *See a demo of my unit's page and settle it in our first meeting* (A70, A68, A69), and Item 96, *Report my unit's real status through the product* (A69). A65 is tested for Epic 23 by a probe, Item 91, *Spike and guide: get my unit's page generated from the template*.
 
 **Test cases**
 
@@ -1583,6 +1591,11 @@ Tested by discovery items in discovery.md: Item 56 (Problem is real, A71), Item 
 - **Given** Unit B has never reported
 - **When** A subscriber on Maven Secret or Maven Top Secret (one case each) reads Unit B's reports
 - **Then** They find none, and no error
+
+**32.13 · Success**
+- **Given** Unit C has been added, and has published a report for System 5 at NMC
+- **When** A user allowed to see System 5 opens the OPSCAP dashboard on Warp Core Secret or Warp Core Top Secret (one case each)
+- **Then** They see Unit C with System 5 at NMC, beside the units already there
 
 ---
 
@@ -2546,6 +2559,12 @@ Open assumptions are grouped under spec.md's themes, plus one for roadmap epics 
 - **Assumption.** CSpOC's development team can build the view its watch officers need in OPS 360 from the published dataset and the views Warp Core already has for reading reports, and keep it up, because CSpOC's choice of which systems and statuses it wants changes rarely.
 - **Risk.** Its watch officers keep reading the detail on the OPSCAP dashboard, CSpOC asks the product team to shape the dashboard to its mission, and each new subscriber may ask the same, so the published dataset reaches readers only through what the product team builds. CSpOC's team worries that a view of its own would be hard to keep up.
 - **Addressed by.** Item 93, *Can CSpOC build the view it needs in OPS 360 from the published data?* (Epic 40)
+
+**A72 · Readers who need only CFC's status read it on the OPSCAP dashboard** · Priority 4
+- **Opened** 2026-10-07 · **Severity** 2 · **Uncertainty** 2
+- **Assumption.** A command or stakeholder that needs CFC's units' status and nothing more to make its mission decisions can read it on the OPSCAP dashboard on Warp Core Secret or Warp Core Top Secret, and one that needs more builds its own products on the published dataset, as CSpOC and NSDC do.
+- **Risk.** A command that needs only CFC's status works only on another instance of the platform, such as Maven, where the dashboard isn't. It then has to build a view it wouldn't otherwise need, or asks the product team to install the dashboard there, which means a separate install and every change made by hand in each instance, more than the product team can keep up as instances are added.
+- **Addressed by.** Item 56, *Which operational units, and which of their statuses, does each command need?* (Epic 32)
 
 ## Keeping the product working
 

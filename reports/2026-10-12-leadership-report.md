@@ -38,6 +38,10 @@ More on each point above, and everything else we did this week.
 - **Moving each unit's list of what it reports out of the product's code and into data.** We recommend changing the order. We'll try it first on the next unit to join: enter what it reports as data, generate its page from that, show it to the unit, and get it working for real reporting. Once that works for the next few units, we'll move the units already publishing. Their reporting isn't touched until the approach has been proven on new units.
 - **Sending failed reports again.** Stopped, and we recommend not building it. A report can't fail to publish without its submission failing, which our team already hears about at once, and the link to the TOP SECRET network retries on its own. For the same reason we recommend dropping last week's plan to show reporters "Publishing", then "Published": a submitted report is already published, so it would only ever say "Published". The 15-minute limit we asked you to confirm last week is no longer needed.
 
+### Also this week
+
+- **Where our OPSCAP dashboard fits.** We recommend keeping our OPSCAP dashboard for readers who need CFC's units' status and nothing more to make their mission decisions, on the SECRET and TOP SECRET networks where it is today. We learned that CSpOC and NSDC build their own products because they decide on more than CFC's status. As each new unit joins, its status will show on the dashboard. We recommend not installing the dashboard on Maven, where the component commands our electronic warfare units are presented to build their products. Each copy of the dashboard has to be installed, and every change made, by hand, one copy at a time, which we couldn't keep up as more are needed. Commands on Maven already get the same data there, to read in their own products. We hold this loosely, and will ask each command we meet whether it needs anything beyond CFC's status, and where it can read it. If a command needs only CFC's status but works only on Maven, we'll ask the platform owners whether one change could update every copy of the dashboard.
+
 ## Plans in detail
 
 ## Helps in detail
@@ -46,6 +50,7 @@ More on each point above, and everything else we did this week.
 
 - **We recommend not building the resend for failed reports, or the "Publishing" and "Published" label for reporters.** This replaces last week's recommendations to build both, and the 15-minute limit you were asked to set. The reasons are under *This week's plans* above.
 - **We recommend trying out lists kept as data, and pages generated from them, on new units first.** The units already publishing would move only once the approach has been proven on new units, so their reporting isn't put at risk. The reasons are under *This week's plans* above.
+- **We recommend keeping our OPSCAP dashboard for readers who need only CFC's units' status, and not installing it on Maven.** The reasons are under *Also this week* above.
 
 ---
 
