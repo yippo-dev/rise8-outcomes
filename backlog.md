@@ -42,7 +42,7 @@ We build in the roadmap's order. A fix to a delivered epic that moves a part of 
 
 **Item 96 — Report my unit's real status through the product** · Score 3.00
 - **Epic** Epic 32 — Get the status of every operational unit presented to or retained by my command · **Kind** Probe · **Blocked by** Item 98
-- **Stake 3.** Puts the first new unit, on its generated page, in its reporters' hands for real reporting, part of Epic 32, and what they can't do changes what every later unit needs. The unit can be taken out again, so no more than Epic 32's complexity of 4. Tests A69, *a new unit can report with what the product does today*.
+- **Stake 3.** Puts the first newly onboarded unit, on its generated page, in its reporters' hands for real reporting, part of Epic 32, and what they can't do changes what every later unit needs. Its users are that unit's reporters, not those at the units that already publish. The unit can be taken out again, so no more than Epic 32's complexity of 4. Tests A69, *a new unit can report with what the product does today*.
 - **Odds 2.** A69's uncertainty.
 - **Effort 2.** Adding one unit in Secret production as data, with its generated page, what its demonstration settled and its real status levels, and its reporters' first real reports.
 
@@ -329,12 +329,12 @@ None of its own. Epic 23's case 23.9 asserts that the unit page lists reportable
 
 ## Item 96 — Report my unit's real status through the product
 
-**Epic** Epic 32 — Get the status of every operational unit presented to or retained by my command · **Kind** Probe · **For** unit reporter · **Tests** A69, *a new unit can report with what the product does today* · **Covers** no new case: the page generated from the unit's data is asserted by Epic 23's case 23.8, *a unit added as data gets a generated page*, and the reports this slice counts reaching the published dataset are asserted by Epic 1's case 1.1, *a submitted report appears in the published dataset once* · **Blocked by** Item 98
+**Epic** Epic 32 — Get the status of every operational unit presented to or retained by my command · **Kind** Probe · **For** unit reporter at the newly onboarded unit · **Tests** A69, *a new unit can report with what the product does today* · **Covers** no new case: the page generated from the unit's data is asserted by Epic 23's case 23.8, *a unit added as data gets a generated page*, and the reports this slice counts reaching the published dataset are asserted by Epic 1's case 1.1, *a submitted report appears in the published dataset once* · **Blocked by** Item 98
 
-**As a** unit reporter at the first operational unit to join the product, **I want** my unit and its reportables in the product, on a page generated from its data, and to report a real status change through it, **so that** I find out whether it does what my commands need, and tell the product team what is missing.
+**As a** unit reporter at the first operational unit newly onboarded to the product, **I want** my unit and its reportables in the product, on a page generated from its data, and to report a real status change through it, **so that** I find out whether it does what my commands need, and tell the product team what is missing.
 
 **Context**
-This is real reporting, not the demonstration: it runs in Secret production with the real status levels, and the unit's own reporters submit real status, to find out whether the product does what the unit's commands need. The demonstration on the NIPR copy that settles the unit's page first is Item 98, *See a demo of my unit's page and settle it in our first meeting*.
+This is real reporting, not the demonstration: it runs in Secret production with the real status levels, and the unit's own reporters submit real status, to find out whether the product does what the unit's commands need. Its users are the reporters at the newly onboarded unit, who have never reported through the product, not those at the roughly 20 units that already publish. How reporters at those units feel about the product is Item 97, *How do reporters feel about reporting through the product?* The demonstration on the NIPR copy that settles the unit's page first is Item 98, *See a demo of my unit's page and settle it in our first meeting*.
 
 About 20 of CFC's roughly 40 operational units publish through the product, and the product owner wants every operational unit presented to or retained by a command to publish. The plan is to make one unit demoable, iterate until it is valuable to its commands, then add the next units, starting with MD3's. Item 98, *See a demo of my unit's page and settle it in our first meeting*, shows the first unit its page on the copy of the product on NIPR, where it settles its reportables, their status levels, classification and order, and its reporters. Item 91, *Spike and guide: get my unit's page generated from the template*, finds what the template that generates a unit's page needs, and writes the guide to it. This slice adds the first unit to Secret production as data, with what its demonstration settled and its page generated from it, and puts the product in its reporters' hands for real reporting, to get the generated page usable and learn what they can and can't do. Item 90, *Get a new unit's status published without a code change*, then adds the next units the same way, to see whether it scales, and only then does Item 87, *Get a new reportable offered without waiting on an engineer*, move the units already in the product into data.
 
@@ -358,7 +358,7 @@ None of its own. Epic 1's case 1.1 asserts that each report the unit submits app
 
 **We believe** a unit joining the product can report its OPSCAP and SYSCAP to its commands with what the product does today (see A69).
 
-**To find out** the product records each report the unit submits in the published dataset, with its reporter and submission time. Over the sample period after the unit is added in Secret production, we count the unit's reports there, and ask its reporters what they could and couldn't do to report to their commands, and whether they still sent its status any other way.
+**To find out** the product records each report the unit submits in the published dataset, with its reporter and submission time. Over the sample period after the unit is added in Secret production, we count the unit's reports there, and ask its reporters, and only its reporters, what they could and couldn't do to report to their commands, and whether they still sent its status any other way.
 
 **We'll know** when the unit's reporters submit its status changes through the product and name nothing they can't do. Close A69 as confirmed: the unit is usable on its generated page, and Item 90 adds the next units.
 
