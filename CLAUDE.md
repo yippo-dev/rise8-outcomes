@@ -15,7 +15,7 @@ products. The epics in spec.md come first. Code follows them.
 | [discovery.md](discovery.md) | the open discovery items in one list, in priority order: the questions that settle whether an epic's problem is real, whether it can be built and what it must do (see *Discovery items*). Kept apart so backlog.md shows only what we build |
 | archive/ | what is finished, so the working files don't keep growing: [done-items.md](archive/done-items.md) for done and withdrawn items, [closed-assumptions.md](archive/closed-assumptions.md) for closed assumptions, archive/reports/ for leadership reports once sent |
 | reports/ | leadership reports not yet sent, one file per reporting period, and any brief sent with one (see *Leadership reports*) |
-| cfc-unit-reach-map.tsv | every CFC operational unit the product must reach, one row per reportable once they are known: its delta, the command it is presented to or retained by, whether it publishes today, and each reportable's classification and dissemination control, so units can be grouped into onboarding phases. Its second row explains each column. A classified reportable name or status level is never entered here |
+| cfc-unit-reach-map.tsv | part of the spec: every CFC operational unit the product must reach, one row per reportable once they are known: its delta, the command it is presented to or retained by, whether it publishes today, and each reportable's group, classification, dissemination control and status levels, so units can be grouped into onboarding phases. Units already in the product are phase 0. Its second row explains each column. Kept up to date as we deliver, like spec.md. A classified reportable name or status level is never entered here, only a placeholder |
 | README.md | how a person sets up and runs the repo, once there is code |
 | CLAUDE.md | how we write epics, items, code and tests (this file) |
 
@@ -612,7 +612,10 @@ to unblock other work, and to ask first only what a slice can't answer.
    (see *Deliver to learn*): gate its open discovery items
    and add its delivery items. Once every one of them is done and verified in
    the running product, move the epic to the end of the theme it fits in spec.md, keep
-   its number and case IDs, and delete its priority entry.
+   its number and case IDs, and delete its priority entry. When a done item
+   puts a unit or reportable in the product, or changes one's group,
+   classification, dissemination control or status levels, update
+   cfc-unit-reach-map.tsv in the same commit, and set a new unit's phase to 0.
 2. **Watch each new test fail on its own assertion**, against a stub that
    returns a wrong answer. An import error or a missing file doesn't count. A
    test that passes against the stub asserts nothing.
@@ -633,7 +636,7 @@ to unblock other work, and to ask first only what a slice can't answer.
 7. **Update the README** only when something a person types or sees changes,
    and run every command you put in it.
 8. **Clean up every document before committing**: spec.md,
-   backlog.md, discovery.md, archive/, README.md, this file, and the tests'
+   cfc-unit-reach-map.tsv, backlog.md, discovery.md, archive/, README.md, this file, and the tests'
    names, docstrings and comments. Archived rows are history: fix a broken
    link in them, but never rewrite their result.
    - Grep all of them for the terms the change touched, and fix every sentence
