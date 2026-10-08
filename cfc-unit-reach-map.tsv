@@ -86,24 +86,6 @@ Phase	Mission Delta	CFC Operational Unit	Publishes today	Command (presented/reta
 0	DEL8	10 SOPS	Y	CSpOC	Ground segment / MUOS Radio Access Facilities (RAF)	Geraldton	SECRET	NOFORN		
 0	DEL8	10 SOPS	Y	CSpOC	Ground segment / MUOS Radio Access Facilities (RAF)	Geraldton 1	SECRET	NOFORN		
 0	DEL8	10 SOPS	Y	CSpOC	Ground segment / MUOS Radio Access Facilities (RAF)	Geraldton 2	SECRET	NOFORN		
-0	DEL8	10 SOPS	Y	CSpOC	Ground segment / Space Control Network	HULA A	SECRET	NOFORN		View only on 10 SOPS's page, so likely reported by another unit
-0	DEL8	10 SOPS	Y	CSpOC	Ground segment / Space Control Network	HULA B	SECRET	NOFORN		
-0	DEL8	10 SOPS	Y	CSpOC	Ground segment / Space Control Network	COOK A	SECRET	NOFORN		
-0	DEL8	10 SOPS	Y	CSpOC	Ground segment / Space Control Network	COOK B	SECRET	NOFORN		
-0	DEL8	10 SOPS	Y	CSpOC	Ground segment / Space Control Network	COOK D	SECRET	NOFORN		
-0	DEL8	10 SOPS	Y	CSpOC	Ground segment / Space Control Network	BOSS A	SECRET	NOFORN		
-0	DEL8	10 SOPS	Y	CSpOC	Ground segment / Space Control Network	BOSS B	SECRET	NOFORN		
-0	DEL8	10 SOPS	Y	CSpOC	Ground segment / Space Control Network	BOSS C	SECRET	NOFORN		
-0	DEL8	10 SOPS	Y	CSpOC	Ground segment / Space Control Network	POGO B	SECRET	NOFORN		
-0	DEL8	10 SOPS	Y	CSpOC	Ground segment / Space Control Network	POGO C	SECRET	NOFORN		
-0	DEL8	10 SOPS	Y	CSpOC	Ground segment / Space Control Network	LION A	SECRET	NOFORN		
-0	DEL8	10 SOPS	Y	CSpOC	Ground segment / Space Control Network	LION B	SECRET	NOFORN		
-0	DEL8	10 SOPS	Y	CSpOC	Ground segment / Space Control Network	LION C	SECRET	NOFORN		
-0	DEL8	10 SOPS	Y	CSpOC	Ground segment / Space Control Network	REEF A	SECRET	NOFORN		
-0	DEL8	10 SOPS	Y	CSpOC	Ground segment / Space Control Network	REEF B	SECRET	NOFORN		
-0	DEL8	10 SOPS	Y	CSpOC	Ground segment / Space Control Network	GUAM A	SECRET	NOFORN		
-0	DEL8	10 SOPS	Y	CSpOC	Ground segment / Space Control Network	GUAM B	SECRET	NOFORN		
-0	DEL8	10 SOPS	Y	CSpOC	Ground segment / Space Control Network	GUAM C	SECRET	NOFORN		
 0	DEL8	10 SOPS	Y	CSpOC	Link segment / DISA Data Lines	DISA 7S7F	SECRET	NOFORN		
 0	DEL8	10 SOPS	Y	CSpOC	Link segment / DISA Data Lines	DISA 710C	SECRET	NOFORN		
 0	DEL8	10 SOPS	Y	CSpOC	Link segment / DISA Data Lines	DISA 7VAG	SECRET	NOFORN		
