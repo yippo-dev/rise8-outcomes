@@ -59,6 +59,51 @@ Phase	Mission Delta	CFC Operational Unit	Publishes today	Command (presented/reta
 0	DEL8	10 SOPS	Y	CSpOC	Space segment / MUOS	M3 P/L WCDMA	SECRET	NOFORN	FMC; PMC; NMC; Standby	
 0	DEL8	10 SOPS	Y	CSpOC	Space segment / MUOS	M4 P/L WCDMA	SECRET	NOFORN	FMC; PMC; NMC; Standby	
 0	DEL8	10 SOPS	Y	CSpOC	Space segment / MUOS	M5 P/L WCDMA	SECRET	NOFORN	FMC; PMC; NMC; Standby	
+0	DEL8	10 SOPS	Y	CSpOC	Ground segment / Site status	SOC	SECRET	NOFORN		
+0	DEL8	10 SOPS	Y	CSpOC	Ground segment / Site status	Det A	SECRET	NOFORN		
+0	DEL8	10 SOPS	Y	CSpOC	Ground segment / Site status	Det C	SECRET	NOFORN		
+0	DEL8	10 SOPS	Y	CSpOC	Ground segment / Site status	Det D	SECRET	NOFORN		
+0	DEL8	10 SOPS	Y	CSpOC	Ground segment / Dedicated SGLS/USB antennas	EHF FOT "MEFT"	SECRET	NOFORN		
+0	DEL8	10 SOPS	Y	CSpOC	Ground segment / Dedicated SGLS/USB antennas	9.1m SGLS/USB SOC	SECRET	NOFORN		
+0	DEL8	10 SOPS	Y	CSpOC	Ground segment / Dedicated SGLS/USB antennas	60 ft SGLS	SECRET	NOFORN		
+0	DEL8	10 SOPS	Y	CSpOC	Ground segment / Dedicated SGLS/USB antennas	EHF FOT "MANE"	SECRET	NOFORN		
+0	DEL8	10 SOPS	Y	CSpOC	Ground segment / Dedicated SGLS/USB antennas	9.1m SGLS/USB Det A	SECRET	NOFORN		
+0	DEL8	10 SOPS	Y	CSpOC	Ground segment / Dedicated SGLS/USB antennas	5m SGLS	SECRET	NOFORN		
+0	DEL8	10 SOPS	Y	CSpOC	Ground segment / Dedicated SGLS/USB antennas	EHF FOT "WPTE"	SECRET	NOFORN		
+0	DEL8	10 SOPS	Y	CSpOC	Ground segment / Dedicated SGLS/USB antennas	9.1m SGLA/USB Det C	SECRET	NOFORN		Spelled SGLA on the page, likely meant SGLS
+0	DEL8	10 SOPS	Y	CSpOC	Ground segment / MUOS Radio Access Facilities (RAF)	Wahiawa	SECRET	NOFORN		Monitor only on 10 SOPS's page
+0	DEL8	10 SOPS	Y	CSpOC	Ground segment / MUOS Radio Access Facilities (RAF)	Wahiawa 1	SECRET	NOFORN		
+0	DEL8	10 SOPS	Y	CSpOC	Ground segment / MUOS Radio Access Facilities (RAF)	Wahiawa 2	SECRET	NOFORN		
+0	DEL8	10 SOPS	Y	CSpOC	Ground segment / MUOS Radio Access Facilities (RAF)	Wahiawa SF	SECRET	NOFORN		
+0	DEL8	10 SOPS	Y	CSpOC	Ground segment / MUOS Radio Access Facilities (RAF)	Wahiawa NMF	SECRET	NOFORN		
+0	DEL8	10 SOPS	Y	CSpOC	Ground segment / MUOS Radio Access Facilities (RAF)	NW VA	SECRET	NOFORN		
+0	DEL8	10 SOPS	Y	CSpOC	Ground segment / MUOS Radio Access Facilities (RAF)	NW VA 1	SECRET	NOFORN		
+0	DEL8	10 SOPS	Y	CSpOC	Ground segment / MUOS Radio Access Facilities (RAF)	NW VA 2	SECRET	NOFORN		
+0	DEL8	10 SOPS	Y	CSpOC	Ground segment / MUOS Radio Access Facilities (RAF)	NW VA SF	SECRET	NOFORN		
+0	DEL8	10 SOPS	Y	CSpOC	Ground segment / MUOS Radio Access Facilities (RAF)	Sicily	SECRET	NOFORN		
+0	DEL8	10 SOPS	Y	CSpOC	Ground segment / MUOS Radio Access Facilities (RAF)	Sicily 1	SECRET	NOFORN		
+0	DEL8	10 SOPS	Y	CSpOC	Ground segment / MUOS Radio Access Facilities (RAF)	Sicily 2	SECRET	NOFORN		
+0	DEL8	10 SOPS	Y	CSpOC	Ground segment / MUOS Radio Access Facilities (RAF)	Geraldton	SECRET	NOFORN		
+0	DEL8	10 SOPS	Y	CSpOC	Ground segment / MUOS Radio Access Facilities (RAF)	Geraldton 1	SECRET	NOFORN		
+0	DEL8	10 SOPS	Y	CSpOC	Ground segment / MUOS Radio Access Facilities (RAF)	Geraldton 2	SECRET	NOFORN		
+0	DEL8	10 SOPS	Y	CSpOC	Ground segment / Space Control Network	HULA A	SECRET	NOFORN		View only on 10 SOPS's page, so likely reported by another unit
+0	DEL8	10 SOPS	Y	CSpOC	Ground segment / Space Control Network	HULA B	SECRET	NOFORN		
+0	DEL8	10 SOPS	Y	CSpOC	Ground segment / Space Control Network	COOK A	SECRET	NOFORN		
+0	DEL8	10 SOPS	Y	CSpOC	Ground segment / Space Control Network	COOK B	SECRET	NOFORN		
+0	DEL8	10 SOPS	Y	CSpOC	Ground segment / Space Control Network	COOK D	SECRET	NOFORN		
+0	DEL8	10 SOPS	Y	CSpOC	Ground segment / Space Control Network	BOSS A	SECRET	NOFORN		
+0	DEL8	10 SOPS	Y	CSpOC	Ground segment / Space Control Network	BOSS B	SECRET	NOFORN		
+0	DEL8	10 SOPS	Y	CSpOC	Ground segment / Space Control Network	BOSS C	SECRET	NOFORN		
+0	DEL8	10 SOPS	Y	CSpOC	Ground segment / Space Control Network	POGO B	SECRET	NOFORN		
+0	DEL8	10 SOPS	Y	CSpOC	Ground segment / Space Control Network	POGO C	SECRET	NOFORN		
+0	DEL8	10 SOPS	Y	CSpOC	Ground segment / Space Control Network	LION A	SECRET	NOFORN		
+0	DEL8	10 SOPS	Y	CSpOC	Ground segment / Space Control Network	LION B	SECRET	NOFORN		
+0	DEL8	10 SOPS	Y	CSpOC	Ground segment / Space Control Network	LION C	SECRET	NOFORN		
+0	DEL8	10 SOPS	Y	CSpOC	Ground segment / Space Control Network	REEF A	SECRET	NOFORN		
+0	DEL8	10 SOPS	Y	CSpOC	Ground segment / Space Control Network	REEF B	SECRET	NOFORN		
+0	DEL8	10 SOPS	Y	CSpOC	Ground segment / Space Control Network	GUAM A	SECRET	NOFORN		
+0	DEL8	10 SOPS	Y	CSpOC	Ground segment / Space Control Network	GUAM B	SECRET	NOFORN		
+0	DEL8	10 SOPS	Y	CSpOC	Ground segment / Space Control Network	GUAM C	SECRET	NOFORN		
 0	DEL8	53 SOPS	Y	CSpOC			SECRET	REL TO FVEY		
 0	DEL9	1 SOPS	Y	NSDC			SECRET	REL TO FVEY		
 0	MD31	2 NWS	Y	CSpOC			SECRET	NOFORN		Item 58 changes it to REL TO FVEY; release to production was targeted for 6 Oct 2026, item still open
