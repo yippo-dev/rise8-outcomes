@@ -104,6 +104,28 @@ Phase	Mission Delta	CFC Operational Unit	Publishes today	Command (presented/reta
 0	DEL8	10 SOPS	Y	CSpOC	Ground segment / Space Control Network	GUAM A	SECRET	NOFORN		
 0	DEL8	10 SOPS	Y	CSpOC	Ground segment / Space Control Network	GUAM B	SECRET	NOFORN		
 0	DEL8	10 SOPS	Y	CSpOC	Ground segment / Space Control Network	GUAM C	SECRET	NOFORN		
+0	DEL8	10 SOPS	Y	CSpOC	Link segment / DISA Data Lines	DISA 7S7F	SECRET	NOFORN		
+0	DEL8	10 SOPS	Y	CSpOC	Link segment / DISA Data Lines	DISA 710C	SECRET	NOFORN		
+0	DEL8	10 SOPS	Y	CSpOC	Link segment / DISA Data Lines	DISA 7VAG	SECRET	NOFORN		
+0	DEL8	10 SOPS	Y	CSpOC	Link segment / DISA Data Lines	DISA 7EHG	SECRET	NOFORN		
+0	DEL8	10 SOPS	Y	CSpOC	Link segment / DISA Data Lines	DISA AR41	SECRET	NOFORN		
+0	DEL8	10 SOPS	Y	CSpOC	Link segment / DISA Data Lines	DISA 70ZA	SECRET	NOFORN		
+0	DEL8	10 SOPS	Y	CSpOC	Link segment / DISA Data Lines	DISA 7P3F	SECRET	NOFORN		
+0	DEL8	10 SOPS	Y	CSpOC	Link segment / DISA Data Lines	DISA 730C	SECRET	NOFORN		
+0	DEL8	10 SOPS	Y	CSpOC	Link segment / DISA Data Lines	DISA 7UNG	SECRET	NOFORN		
+0	DEL8	10 SOPS	Y	CSpOC	Link segment / DISA Data Lines	DISA 7YAG	SECRET	NOFORN		
+0	DEL8	10 SOPS	Y	CSpOC	Link segment / DISA Data Lines	DISA AB31	SECRET	NOFORN		
+0	DEL8	10 SOPS	Y	CSpOC	Link segment / DISA Data Lines	DISA 7D8G	SECRET	NOFORN		
+0	DEL8	10 SOPS	Y	CSpOC	Link segment / Commercial Data Lines	Commercial 7WCG	SECRET	NOFORN		
+0	DEL8	10 SOPS	Y	CSpOC	Link segment / RAF Circuits	XAUK	SECRET	NOFORN		Monitor only on 10 SOPS's page
+0	DEL8	10 SOPS	Y	CSpOC	Link segment / RAF Circuits	7SRQ	SECRET	NOFORN		
+0	DEL8	10 SOPS	Y	CSpOC	Link segment / RAF Circuits	WQ00	SECRET	NOFORN		
+0	DEL8	10 SOPS	Y	CSpOC	Link segment / RAF Circuits	XVCG	SECRET	NOFORN		
+0	DEL8	10 SOPS	Y	CSpOC	Link segment / RAF Circuits	XBUK	SECRET	NOFORN		
+0	DEL8	10 SOPS	Y	CSpOC	Link segment / RAF Circuits	7WRQ	SECRET	NOFORN		
+0	DEL8	10 SOPS	Y	CSpOC	Link segment / RAF Circuits	WR00	SECRET	NOFORN		
+0	DEL8	10 SOPS	Y	CSpOC	Link segment / RAF Circuits	XUCG	SECRET	NOFORN		
+0	DEL8	10 SOPS	Y	CSpOC	Link segment / RAF Circuits	XCCP	SECRET	NOFORN		
 0	DEL8	53 SOPS	Y	CSpOC			SECRET	REL TO FVEY		
 0	DEL9	1 SOPS	Y	NSDC			SECRET	REL TO FVEY		
 0	MD31	2 NWS	Y	CSpOC			SECRET	NOFORN		Item 58 changes it to REL TO FVEY; release to production was targeted for 6 Oct 2026, item still open
