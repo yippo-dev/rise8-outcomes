@@ -71,21 +71,21 @@ Phase	Mission Delta	CFC Operational Unit	Publishes today	Command (presented/reta
 0	DEL8	10 SOPS	Y	CSpOC	Ground segment / Dedicated SGLS/USB antennas	5m SGLS	SECRET	NOFORN		
 0	DEL8	10 SOPS	Y	CSpOC	Ground segment / Dedicated SGLS/USB antennas	EHF FOT "WPTE"	SECRET	NOFORN		
 0	DEL8	10 SOPS	Y	CSpOC	Ground segment / Dedicated SGLS/USB antennas	9.1m SGLA/USB Det C	SECRET	NOFORN		Spelled SGLA on the page, likely meant SGLS
-0	DEL8	10 SOPS	Y	CSpOC	Ground segment / MUOS Radio Access Facilities (RAF)	Wahiawa	SECRET	NOFORN		Monitor only on 10 SOPS's page
-0	DEL8	10 SOPS	Y	CSpOC	Ground segment / MUOS Radio Access Facilities (RAF)	Wahiawa 1	SECRET	NOFORN		
-0	DEL8	10 SOPS	Y	CSpOC	Ground segment / MUOS Radio Access Facilities (RAF)	Wahiawa 2	SECRET	NOFORN		
-0	DEL8	10 SOPS	Y	CSpOC	Ground segment / MUOS Radio Access Facilities (RAF)	Wahiawa SF	SECRET	NOFORN		
-0	DEL8	10 SOPS	Y	CSpOC	Ground segment / MUOS Radio Access Facilities (RAF)	Wahiawa NMF	SECRET	NOFORN		
-0	DEL8	10 SOPS	Y	CSpOC	Ground segment / MUOS Radio Access Facilities (RAF)	NW VA	SECRET	NOFORN		
-0	DEL8	10 SOPS	Y	CSpOC	Ground segment / MUOS Radio Access Facilities (RAF)	NW VA 1	SECRET	NOFORN		
-0	DEL8	10 SOPS	Y	CSpOC	Ground segment / MUOS Radio Access Facilities (RAF)	NW VA 2	SECRET	NOFORN		
-0	DEL8	10 SOPS	Y	CSpOC	Ground segment / MUOS Radio Access Facilities (RAF)	NW VA SF	SECRET	NOFORN		
-0	DEL8	10 SOPS	Y	CSpOC	Ground segment / MUOS Radio Access Facilities (RAF)	Sicily	SECRET	NOFORN		
-0	DEL8	10 SOPS	Y	CSpOC	Ground segment / MUOS Radio Access Facilities (RAF)	Sicily 1	SECRET	NOFORN		
-0	DEL8	10 SOPS	Y	CSpOC	Ground segment / MUOS Radio Access Facilities (RAF)	Sicily 2	SECRET	NOFORN		
-0	DEL8	10 SOPS	Y	CSpOC	Ground segment / MUOS Radio Access Facilities (RAF)	Geraldton	SECRET	NOFORN		
-0	DEL8	10 SOPS	Y	CSpOC	Ground segment / MUOS Radio Access Facilities (RAF)	Geraldton 1	SECRET	NOFORN		
-0	DEL8	10 SOPS	Y	CSpOC	Ground segment / MUOS Radio Access Facilities (RAF)	Geraldton 2	SECRET	NOFORN		
+0	DEL8	10 SOPS	Y	CSpOC	Ground segment / MUOS Radio Access Facilities (RAF)	Wahiawa	SECRET	NOFORN		Monitor only on 10 SOPS's page; not confirmed whether 10 SOPS reports it, so remove if not reportable
+0	DEL8	10 SOPS	Y	CSpOC	Ground segment / MUOS Radio Access Facilities (RAF)	Wahiawa 1	SECRET	NOFORN		Monitor only on 10 SOPS's page; not confirmed whether 10 SOPS reports it, so remove if not reportable
+0	DEL8	10 SOPS	Y	CSpOC	Ground segment / MUOS Radio Access Facilities (RAF)	Wahiawa 2	SECRET	NOFORN		Monitor only on 10 SOPS's page; not confirmed whether 10 SOPS reports it, so remove if not reportable
+0	DEL8	10 SOPS	Y	CSpOC	Ground segment / MUOS Radio Access Facilities (RAF)	Wahiawa SF	SECRET	NOFORN		Monitor only on 10 SOPS's page; not confirmed whether 10 SOPS reports it, so remove if not reportable
+0	DEL8	10 SOPS	Y	CSpOC	Ground segment / MUOS Radio Access Facilities (RAF)	Wahiawa NMF	SECRET	NOFORN		Monitor only on 10 SOPS's page; not confirmed whether 10 SOPS reports it, so remove if not reportable
+0	DEL8	10 SOPS	Y	CSpOC	Ground segment / MUOS Radio Access Facilities (RAF)	NW VA	SECRET	NOFORN		Monitor only on 10 SOPS's page; not confirmed whether 10 SOPS reports it, so remove if not reportable
+0	DEL8	10 SOPS	Y	CSpOC	Ground segment / MUOS Radio Access Facilities (RAF)	NW VA 1	SECRET	NOFORN		Monitor only on 10 SOPS's page; not confirmed whether 10 SOPS reports it, so remove if not reportable
+0	DEL8	10 SOPS	Y	CSpOC	Ground segment / MUOS Radio Access Facilities (RAF)	NW VA 2	SECRET	NOFORN		Monitor only on 10 SOPS's page; not confirmed whether 10 SOPS reports it, so remove if not reportable
+0	DEL8	10 SOPS	Y	CSpOC	Ground segment / MUOS Radio Access Facilities (RAF)	NW VA SF	SECRET	NOFORN		Monitor only on 10 SOPS's page; not confirmed whether 10 SOPS reports it, so remove if not reportable
+0	DEL8	10 SOPS	Y	CSpOC	Ground segment / MUOS Radio Access Facilities (RAF)	Sicily	SECRET	NOFORN		Monitor only on 10 SOPS's page; not confirmed whether 10 SOPS reports it, so remove if not reportable
+0	DEL8	10 SOPS	Y	CSpOC	Ground segment / MUOS Radio Access Facilities (RAF)	Sicily 1	SECRET	NOFORN		Monitor only on 10 SOPS's page; not confirmed whether 10 SOPS reports it, so remove if not reportable
+0	DEL8	10 SOPS	Y	CSpOC	Ground segment / MUOS Radio Access Facilities (RAF)	Sicily 2	SECRET	NOFORN		Monitor only on 10 SOPS's page; not confirmed whether 10 SOPS reports it, so remove if not reportable
+0	DEL8	10 SOPS	Y	CSpOC	Ground segment / MUOS Radio Access Facilities (RAF)	Geraldton	SECRET	NOFORN		Monitor only on 10 SOPS's page; not confirmed whether 10 SOPS reports it, so remove if not reportable
+0	DEL8	10 SOPS	Y	CSpOC	Ground segment / MUOS Radio Access Facilities (RAF)	Geraldton 1	SECRET	NOFORN		Monitor only on 10 SOPS's page; not confirmed whether 10 SOPS reports it, so remove if not reportable
+0	DEL8	10 SOPS	Y	CSpOC	Ground segment / MUOS Radio Access Facilities (RAF)	Geraldton 2	SECRET	NOFORN		Monitor only on 10 SOPS's page; not confirmed whether 10 SOPS reports it, so remove if not reportable
 0	DEL8	10 SOPS	Y	CSpOC	Link segment / DISA Data Lines	DISA 7S7F	SECRET	NOFORN		
 0	DEL8	10 SOPS	Y	CSpOC	Link segment / DISA Data Lines	DISA 710C	SECRET	NOFORN		
 0	DEL8	10 SOPS	Y	CSpOC	Link segment / DISA Data Lines	DISA 7VAG	SECRET	NOFORN		
