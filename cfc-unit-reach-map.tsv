@@ -1,51 +1,94 @@
-Phase	Mission Delta	CFC Operational Unit	Publishes today	Command (presented/retained to)	Reportable	Classification	Dissemination Control	Status levels	Notes
-1, 2, … for units whose reportables are all SECRET or below; TBD for any unit with a reportable above SECRET	The Mission Delta or Delta the unit sits under, such as MD2 or DEL6	The unit's name	Y/N, so the roughly 20 units that already publish can be filtered out or checked	CSpOC, NSDC, …	The reportable's name, or a placeholder such as System 1 if its name is classified	SECRET, TOP SECRET, …	NOFORN or REL TO FVEY (data can't be released with no caveat at SECRET)	The levels the reportable allows, separated by semicolons. Left blank here if they are classified	Anything else
-	MD2	15 SPSS	Y	NSDC		SECRET	REL TO FVEY		Has one reportable (per backlog); In product as 3 pages: 15 SPSS, Det 1, Det 2
-	MD2	18 SDS	Y	NSDC		SECRET	REL TO FVEY		
-	MD2	19 SDS	Y	NSDC		SECRET	REL TO FVEY		In product as 2 pages, one per site
-	MD2	20 SPSS	Y	NSDC		SECRET	REL TO FVEY		
-	MD2	2 STS	N						
-	MD2	62 CYS	N						
-	MD3	4 EWS	N						
-	MD3	5 EWS	N						
-	MD3	16 EWS	N						
-	MD3	23 EWS	N						
-	MD3	37 TIS	N						
-	MD3	3 CTS	N						
-	MD4	2 SWS	Y	CSpOC		SECRET	REL TO FVEY		
-	MD4	3 SCS	N						
-	MD4	4 STS	N						
-	MD4	5 SWS	Y	CSpOC		SECRET	REL TO FVEY		In product as 4 pages: Det 1 to Det 4, none for 5 SWS itself
-	MD4	6 SWS	Y	CSpOC		SECRET	REL TO FVEY		
-	MD4	7 SWS	Y	CSpOC		SECRET	REL TO FVEY		
-	MD4	10 SWS	Y	CSpOC		SECRET	REL TO FVEY		
-	MD4	11 SWS	Y	CSpOC		SECRET	REL TO FVEY		
-	MD4	12 SWS	Y	CSpOC		SECRET	REL TO FVEY		
-	MD4	13 SWS	Y	CSpOC		SECRET	REL TO FVEY		
-	MD4	64 CYS	N						
-	MD4	Fylingdales	Y	CSpOC		SECRET	REL TO FVEY		An allied force, with its own page in the product
-	MD4	Cobra Dane	Y	CSpOC		SECRET	REL TO FVEY		A weapon system, with its own page in the product
-	DEL6	65 CYS	N						
-	DEL6	66 COS	N						
-	DEL6	68 CYS	N						
-	DEL6	69 CYS	N						
-	DEL6	645 CYS	N						
-	DEL7	72 ISRS	N						
-	DEL7	73 ISRS	N						
-	DEL7	74 ISRS	N						
-	DEL7	75 ISRS	N						
-	DEL7	76 ISRS	N						
-	DEL8	4 SOPS	Y	CSpOC		SECRET	REL TO FVEY		
-	DEL8	10 SOPS	Y	CSpOC		SECRET	NOFORN		Only unit kept NOFORN (per spec)
-	DEL8	53 SOPS	Y	CSpOC		SECRET	REL TO FVEY		
-	DEL8	8 CTS	N						
-	DEL9	1 SOPS	Y	NSDC		SECRET	REL TO FVEY		
-	DEL9	3 SOPS	N						
-	DEL9	5 SOPS	N						
-	DEL9	9 CTS	N						
-	MD31	2 NWS	Y	CSpOC		SECRET	NOFORN		Item 58 changes it to REL TO FVEY; release to production was targeted for 6 Oct 2026, item still open
-	MD31	21 SOPS	N						
-	MD31	22 SOPS	Y	CSpOC		SECRET	REL TO FVEY		
-	MD31	23 SOPS	N						
-	MD31	31 CDS	N						
-	MD31	31 STS	N						
+Phase	Mission Delta	CFC Operational Unit	Publishes today	Command (presented/retained to)	Reportable group	Reportable	Classification	Dissemination Control	Status levels	Notes
+0 for units already in the product; 1, 2, … for units whose reportables are all SECRET or below; TBD for any unit with a reportable above SECRET	The Mission Delta or Delta the unit sits under, such as MD2 or DEL6	The unit's name	Y/N, so the roughly 20 units that already publish can be filtered out or checked	CSpOC, NSDC, …	The tab and heading the reportable sits under on the unit's page, such as Space segment / MUOS	The reportable's name, or a placeholder such as System 1 if its name is classified	SECRET, TOP SECRET, …	NOFORN or REL TO FVEY (data can't be released with no caveat at SECRET)	The levels the reportable allows, separated by semicolons. If they are classified, the placeholders FMC; PMC; NMC; Standby	Anything else
+0	MD2	15 SPSS	Y	NSDC			SECRET	REL TO FVEY		Has one reportable (per backlog); In product as 3 pages: 15 SPSS, Det 1, Det 2
+0	MD2	18 SDS	Y	NSDC			SECRET	REL TO FVEY		
+0	MD2	19 SDS	Y	NSDC			SECRET	REL TO FVEY		In product as 2 pages, one per site
+0	MD2	20 SPSS	Y	NSDC			SECRET	REL TO FVEY		
+0	MD4	2 SWS	Y	CSpOC			SECRET	REL TO FVEY		
+0	MD4	5 SWS	Y	CSpOC			SECRET	REL TO FVEY		In product as 4 pages: Det 1 to Det 4, none for 5 SWS itself
+0	MD4	6 SWS	Y	CSpOC			SECRET	REL TO FVEY		
+0	MD4	7 SWS	Y	CSpOC			SECRET	REL TO FVEY		
+0	MD4	10 SWS	Y	CSpOC			SECRET	REL TO FVEY		
+0	MD4	11 SWS	Y	CSpOC			SECRET	REL TO FVEY		
+0	MD4	12 SWS	Y	CSpOC			SECRET	REL TO FVEY		
+0	MD4	13 SWS	Y	CSpOC			SECRET	REL TO FVEY		
+0	MD4	Fylingdales	Y	CSpOC			SECRET	REL TO FVEY		An allied force, with its own page in the product
+0	MD4	Cobra Dane	Y	CSpOC			SECRET	REL TO FVEY		A weapon system, with its own page in the product
+0	DEL8	4 SOPS	Y	CSpOC			SECRET	REL TO FVEY		
+0	DEL8	10 SOPS	Y	CSpOC	Site status	HQ Site Status	SECRET	NOFORN	Generic Option 2; Generic Option 3; Generic Option 4.1; Generic Option 5.1; Generic Option 6.1; Hot Backup; Prime for Operations	only unit kept NOFORN (per spec); reportable names are the dev environment's placeholders
+0	DEL8	10 SOPS	Y	CSpOC	Site status	Det D Site Status	SECRET	NOFORN	Generic Option 2; Generic Option 3; Generic Option 4.2; Generic Option 5.2; Generic Option 6.2; Hot Backup; Prime for Operations	
+0	DEL8	10 SOPS	Y	CSpOC	Mission status	HQ Mission Status	SECRET	NOFORN	FMC; PMC; NMC; Standby	
+0	DEL8	10 SOPS	Y	CSpOC	Mission status	Det D Mission Status	SECRET	NOFORN	FMC; PMC; NMC; Standby	
+0	DEL8	10 SOPS	Y	CSpOC	Space segment / FLTSAT	F8	SECRET	NOFORN	FMC; PMC; NMC	
+0	DEL8	10 SOPS	Y	CSpOC	Space segment / FLTSAT	FLTSAT F8 Bus	SECRET	NOFORN	FMC; PMC; NMC	
+0	DEL8	10 SOPS	Y	CSpOC	Space segment / FLTSAT	F8 P/L UHF	SECRET	NOFORN	FMC; PMC; NMC	
+0	DEL8	10 SOPS	Y	CSpOC	Space segment / Overall mission status	UHF	SECRET	NOFORN	FMC; PMC; NMC	
+0	DEL8	10 SOPS	Y	CSpOC	Space segment / Overall mission status	WCDMA	SECRET	NOFORN	FMC; PMC; NMC	
+0	DEL8	10 SOPS	Y	CSpOC	Space segment / UFO	U2	SECRET	NOFORN	FMC; PMC; NMC	
+0	DEL8	10 SOPS	Y	CSpOC	Space segment / UFO	UFO U2 Bus	SECRET	NOFORN	FMC; PMC; NMC	
+0	DEL8	10 SOPS	Y	CSpOC	Space segment / UFO	U2 P/L UHF	SECRET	NOFORN	FMC; PMC; NMC	
+0	DEL8	10 SOPS	Y	CSpOC	Space segment / UFO	U4	SECRET	NOFORN	FMC; PMC; NMC	
+0	DEL8	10 SOPS	Y	CSpOC	Space segment / UFO	UFO U4 Bus	SECRET	NOFORN	FMC; PMC; NMC	
+0	DEL8	10 SOPS	Y	CSpOC	Space segment / UFO	U4 P/L UHF	SECRET	NOFORN	FMC; PMC; NMC	
+0	DEL8	10 SOPS	Y	CSpOC	Space segment / UFO	U4 P/L EHF	SECRET	NOFORN	FMC; PMC; NMC	
+0	DEL8	10 SOPS	Y	CSpOC	Space segment / UFO	U10	SECRET	NOFORN	FMC; PMC; NMC	
+0	DEL8	10 SOPS	Y	CSpOC	Space segment / UFO	UFO U10 Bus	SECRET	NOFORN	FMC; PMC; NMC	
+0	DEL8	10 SOPS	Y	CSpOC	Space segment / UFO	U10 P/L UHF	SECRET	NOFORN	FMC; PMC; NMC	
+0	DEL8	10 SOPS	Y	CSpOC	Space segment / UFO	U10 P/L EHF	SECRET	NOFORN	FMC; PMC; NMC	
+0	DEL8	10 SOPS	Y	CSpOC	Space segment / UFO	U11	SECRET	NOFORN	FMC; PMC; NMC	
+0	DEL8	10 SOPS	Y	CSpOC	Space segment / UFO	UFO U11 Bus	SECRET	NOFORN	FMC; PMC; NMC	
+0	DEL8	10 SOPS	Y	CSpOC	Space segment / UFO	U11 P/L UHF	SECRET	NOFORN	FMC; PMC; NMC	
+0	DEL8	10 SOPS	Y	CSpOC	Space segment / UFO	U11 P/L EHF	SECRET	NOFORN	FMC; PMC; NMC	
+0	DEL8	10 SOPS	Y	CSpOC	Space segment / MUOS	MUOS M1 (M501)	SECRET	NOFORN	FMC; PMC; NMC; Standby	
+0	DEL8	10 SOPS	Y	CSpOC	Space segment / MUOS	MUOS M2 (M502)	SECRET	NOFORN	FMC; PMC; NMC; Standby	
+0	DEL8	10 SOPS	Y	CSpOC	Space segment / MUOS	MUOS M3 (M504)	SECRET	NOFORN	FMC; PMC; NMC; Standby	
+0	DEL8	10 SOPS	Y	CSpOC	Space segment / MUOS	MUOS M4 (M505)	SECRET	NOFORN	FMC; PMC; NMC; Standby	
+0	DEL8	10 SOPS	Y	CSpOC	Space segment / MUOS	MUOS M5 (M503)	SECRET	NOFORN	FMC; PMC; NMC; Standby	
+0	DEL8	10 SOPS	Y	CSpOC	Space segment / MUOS	M1 Bus	SECRET	NOFORN	FMC; PMC; NMC; Standby	
+0	DEL8	10 SOPS	Y	CSpOC	Space segment / MUOS	M2 Bus	SECRET	NOFORN	FMC; PMC; NMC; Standby	
+0	DEL8	10 SOPS	Y	CSpOC	Space segment / MUOS	M3 Bus	SECRET	NOFORN	FMC; PMC; NMC; Standby	
+0	DEL8	10 SOPS	Y	CSpOC	Space segment / MUOS	M4 Bus	SECRET	NOFORN	FMC; PMC; NMC; Standby	
+0	DEL8	10 SOPS	Y	CSpOC	Space segment / MUOS	M5 Bus	SECRET	NOFORN	FMC; PMC; NMC; Standby	
+0	DEL8	10 SOPS	Y	CSpOC	Space segment / MUOS	M1 P/L UHF	SECRET	NOFORN	FMC; PMC; NMC; Standby	
+0	DEL8	10 SOPS	Y	CSpOC	Space segment / MUOS	M2 P/L UHF	SECRET	NOFORN	FMC; PMC; NMC; Standby	
+0	DEL8	10 SOPS	Y	CSpOC	Space segment / MUOS	M3 P/L UHF	SECRET	NOFORN	FMC; PMC; NMC; Standby	
+0	DEL8	10 SOPS	Y	CSpOC	Space segment / MUOS	M4 P/L UHF	SECRET	NOFORN	FMC; PMC; NMC; Standby	
+0	DEL8	10 SOPS	Y	CSpOC	Space segment / MUOS	M5 P/L UHF	SECRET	NOFORN	FMC; PMC; NMC; Standby	
+0	DEL8	10 SOPS	Y	CSpOC	Space segment / MUOS	M1 P/L WCDMA	SECRET	NOFORN	FMC; PMC; NMC; Standby	
+0	DEL8	10 SOPS	Y	CSpOC	Space segment / MUOS	M2 P/L WCDMA	SECRET	NOFORN	FMC; PMC; NMC; Standby	
+0	DEL8	10 SOPS	Y	CSpOC	Space segment / MUOS	M3 P/L WCDMA	SECRET	NOFORN	FMC; PMC; NMC; Standby	
+0	DEL8	10 SOPS	Y	CSpOC	Space segment / MUOS	M4 P/L WCDMA	SECRET	NOFORN	FMC; PMC; NMC; Standby	
+0	DEL8	10 SOPS	Y	CSpOC	Space segment / MUOS	M5 P/L WCDMA	SECRET	NOFORN	FMC; PMC; NMC; Standby	
+0	DEL8	53 SOPS	Y	CSpOC			SECRET	REL TO FVEY		
+0	DEL9	1 SOPS	Y	NSDC			SECRET	REL TO FVEY		
+0	MD31	2 NWS	Y	CSpOC			SECRET	NOFORN		Item 58 changes it to REL TO FVEY; release to production was targeted for 6 Oct 2026, item still open
+0	MD31	22 SOPS	Y	CSpOC			SECRET	REL TO FVEY		
+	MD2	2 STS	N							
+	MD2	62 CYS	N							
+	MD3	4 EWS	N							
+	MD3	5 EWS	N							
+	MD3	16 EWS	N							
+	MD3	23 EWS	N							
+	MD3	37 TIS	N							
+	MD3	3 CTS	N							
+	MD4	3 SCS	N							
+	MD4	4 STS	N							
+	MD4	64 CYS	N							
+	DEL6	65 CYS	N							
+	DEL6	66 COS	N							
+	DEL6	68 CYS	N							
+	DEL6	69 CYS	N							
+	DEL6	645 CYS	N							
+	DEL7	72 ISRS	N							
+	DEL7	73 ISRS	N							
+	DEL7	74 ISRS	N							
+	DEL7	75 ISRS	N							
+	DEL7	76 ISRS	N							
+	DEL8	8 CTS	N							
+	DEL9	3 SOPS	N							
+	DEL9	5 SOPS	N							
+	DEL9	9 CTS	N							
+	MD31	21 SOPS	N							
+	MD31	23 SOPS	N							
+	MD31	31 CDS	N							
+	MD31	31 STS	N							
