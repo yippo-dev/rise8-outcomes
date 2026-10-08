@@ -36,9 +36,15 @@ We ask in the order of what the answers are worth, on any epic, by score, highes
 - **Odds 3.** A61's and A53's uncertainty: the command with tactical control hears of each change on the unit's call, but one component command's operations cell says a report days late puts the mission at risk.
 - **Effort 2.** Questions to the watch officers of the commands with tactical control of the slowest units and of a few other subscribers
 
+**Item 99 — Which units need to report on the TOP SECRET network, and why?** · Score 4.50
+- **Epic** Epic 41 — Report my unit's status on the TOP SECRET network · **Kind** Value · **Gate** Before delivery · **Blocked by** nothing
+- **Stake 3.** Epic 41 is deleted if no unit needs to report there, so its whole Value of 3 is at stake, and its thinnest slice runs the product on a second network, which costs far more than asking.
+- **Odds 3.** Only the product team's expectation.
+- **Effort 2.** Questions to the product owner, and to the units they name.
+
 **Item 86 — Who should keep units and their reportables up to date?** · Score 3.00
 - **Epic** Epic 38 — Add my unit's reportables without the product team · **Kind** Requirement · **Gate** Before delivery · **Blocked by** nothing
-- **Stake 2.** Epic 38 is deleted if nobody outside the product team will keep the data, so its whole Value of 2 is at stake, and its form can be taken down again.
+- **Stake 2.** Epic 38 is deleted if nobody outside the product team will keep the data, so its whole Value of 2 is at stake, and its form can be taken down again. Tests A73, *a command will keep its own units' reportables*.
 - **Odds 3.** Only our belief: the people we meet at commands build views rather than maintain inputs, and the answer is leadership's choice between the options for who maintains the product.
 - **Effort 2.** One question to the product owner and to the people they name, but it waits on leadership's steer on the options brief.
 
@@ -156,15 +162,29 @@ We ask in the order of what the answers are worth, on any epic, by score, highes
 
 ---
 
+## Item 99 — Which units need to report on the TOP SECRET network, and why?
+
+**Epic** Epic 41 — Report my unit's status on the TOP SECRET network · **Kind** Value · **For** unit reporter · **Tests** Problem is real · **Gate** Before delivery · **Blocked by** nothing
+
+**We believe** some units need to report a status on the TOP SECRET network, such as one whose reportable is classified above SECRET, and report it there by phone or email today because the product runs only on SIPR.
+
+**To find out** before Epic 41's delivery starts, we ask the product owner which units need to report on the TOP SECRET network, and ask each unit they name what it reports there, how often, how, and to whom.
+
+**We'll know** when the product owner names at least one unit, and it says it reports a status there outside the product. What those units report there today, and how, is the baseline for 41.V1, the epic's *Outcome reached* case.
+
+**If not** delete Epic 41.
+
+---
+
 ## Item 86 — Who should keep units and their reportables up to date?
 
-**Epic** Epic 38 — Add my unit's reportables without the product team · **Kind** Requirement · **For** unit reporter · **Tests** Problem is real · **Gate** Before delivery · **Blocked by** nothing
+**Epic** Epic 38 — Add my unit's reportables without the product team · **Kind** Requirement · **For** unit reporter · **Tests** Problem is real, and A73, *a command will keep its own units' reportables* · **Gate** Before delivery · **Blocked by** nothing
 
 **We believe** the product owner will name people outside the product team, at the command with tactical control or at the unit, to add units and their reportables and change the status levels they allow, so that the published dataset grows without the product team as the gate. Which of the options for who maintains the product leadership chooses decides it (see the options brief).
 
-**To find out** before Epic 38's delivery starts, once S9LA's leadership has given its steer on the options brief, we ask the product owner whether anyone outside the product team will keep units and reportables up to date, who, and for which units, and we ask those people whether they would.
+**To find out** before Epic 38's delivery starts, once S9LA's leadership has given its steer on the options brief, we ask the product owner whether anyone outside the product team will keep units and reportables up to date, who, and for which units, and we ask those people, and their commands, whether they would. No command has agreed to use the product's data tools yet, so the product team uses them itself first.
 
-**We'll know** when the product owner names at least one person outside the product team, and that person says they would make the changes for their units. Who they are, and how their units' changes reach the product today, is the baseline for 38.V1, the epic's *Outcome reached* case.
+**We'll know** when the product owner names at least one person outside the product team, and that person and their command say they would make the changes for their units, which closes A73. Who they are, and how their units' changes reach the product today, is the baseline for 38.V1, the epic's *Outcome reached* case.
 
 **If not** delete Epic 38: the product team keeps the data with Warp Core's own tools under Epic 23, *Keep each unit's list of systems as data, not code*, and no form is needed.
 
