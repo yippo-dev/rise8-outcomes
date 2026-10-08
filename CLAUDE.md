@@ -15,6 +15,7 @@ products. The epics in spec.md come first. Code follows them.
 | [discovery.md](discovery.md) | the open discovery items in one list, in priority order: the questions that settle whether an epic's problem is real, whether it can be built and what it must do (see *Discovery items*). Kept apart so backlog.md shows only what we build |
 | archive/ | what is finished, so the working files don't keep growing: [done-items.md](archive/done-items.md) for done and withdrawn items, [closed-assumptions.md](archive/closed-assumptions.md) for closed assumptions, archive/reports/ for leadership reports once sent |
 | reports/ | leadership reports not yet sent, one file per reporting period, and any brief sent with one (see *Leadership reports*) |
+| cfc-unit-reach-map.tsv | every CFC operational unit the product must reach, one row per reportable once they are known: its delta, the command it is presented to or retained by, whether it publishes today, and each reportable's classification and dissemination control, so units can be grouped into onboarding phases. Its second row explains each column. A classified reportable name or status level is never entered here |
 | README.md | how a person sets up and runs the repo, once there is code |
 | CLAUDE.md | how we write epics, items, code and tests (this file) |
 
@@ -410,14 +411,14 @@ listed but only the few that matter most ask for their time now.
   for any unit. Never write real system names, locations, frequencies,
   vulnerabilities or real status data.
 - **Keep classified values out of the repo.** The real status levels, their
-  criteria, and which command has tactical control of a unit are classified.
-  The real levels, and which command has tactical control of each unit, are
+  criteria, and the names of some reportables are classified, so they are
   entered only in production. The product never needs the criteria, because
-  the reporter applies them, and only the activity dashboard needs tactical
-  control, to roll unit activity up to commands. Publishing doesn't need it,
-  because subscribers read the published dataset. Tests and fixtures use
-  placeholder values, such as FMC, PMC, NMC and Standby for status levels,
-  and Command 1 and Command 2 for commands.
+  the reporter applies them. Which command has tactical control of each unit
+  is unclassified. Only the activity dashboard needs it, to roll unit
+  activity up to commands, and publishing doesn't, because subscribers read
+  the published dataset. Tests and fixtures use placeholder values, such as
+  FMC, PMC, NMC and Standby for status levels, System 1 for reportables, and
+  Command 1 and Command 2 for commands.
 - **Write for a person with a few minutes.** Every document is written as a
   person would explain it to a colleague: short sentences, one idea each,
   "because" and "so" rather than chains of nouns, and the evidence named
