@@ -412,8 +412,9 @@ listed but only the few that matter most ask for their time now.
   vulnerabilities or real status data.
 - **Keep classified values out of the repo.** The real status levels, their
   criteria, and the names of some reportables are classified, so they are
-  entered only in production. The product never needs the criteria, because
-  the reporter applies them. Which command has tactical control of each unit
+  entered only in production. The reporter applies the criteria, and a
+  unit's job aid rules, which the product keeps for some units, are entered
+  only in production too. Which command has tactical control of each unit
   is unclassified. Only the activity dashboard needs it, to roll unit
   activity up to commands, and publishing doesn't, because subscribers read
   the published dataset. Tests and fixtures use placeholder values, such as

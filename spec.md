@@ -58,12 +58,14 @@ Each epic has these parts:
 - **Reportable.** Anything whose status a unit reports. Every reportable is either OPSCAP or SYSCAP, and a unit may have several of each (see A24, *a unit may have any number of reportables*). Each reportable has its own status levels, timing standard and classification.
 - **OPSCAP.** Operational capability: a kind of reportable for a unit's ability to perform an assigned mission.
 - **SYSCAP.** System capability: a kind of reportable for the condition of a system the unit operates.
-- **Status level.** A level of capability that a reportable's status can take. The command with tactical control of the unit sets which levels each reportable allows, and may change them. Each command has its own levels, finer than FMC, PMC, NMC and Standby. The real levels, their granularity and their criteria are classified and are kept only in the product's configuration in Secret production. The reporter applies the criteria. The product publishes a status level, never a colour: how a subscriber shows a level, in colour or otherwise, is the subscriber's to decide. This repo uses four unclassified placeholders that roughly match every command's levels, Fully Mission Capable (FMC), Partially Mission Capable (PMC), Not Mission Capable (NMC) and Standby, and each placeholder reportable allows its own set: some have no Standby, some have no PMC, and some have no NMC.
+- **Status level.** A level of capability that a reportable's status can take. The command with tactical control of the unit sets which levels each reportable allows, and may change them. Each command has its own levels, finer than FMC, PMC, NMC and Standby. The real levels, their granularity and their criteria are classified and are kept only in the product's configuration in Secret production. The reporter applies the criteria, helped for some reportables by a job aid. The product publishes a status level, never a colour: how a subscriber shows a level, in colour or otherwise, is the subscriber's to decide. This repo uses four unclassified placeholders that roughly match every command's levels, Fully Mission Capable (FMC), Partially Mission Capable (PMC), Not Mission Capable (NMC) and Standby, and each placeholder reportable allows its own set: some have no Standby, some have no PMC, and some have no NMC.
 - **Classification.** Every reportable has a predefined classification, and its status changes have the same one. It controls who may see the reportable and its status changes. A classification may carry a caveat, a dissemination control: NOFORN keeps it from allied stakeholders, and REL TO FVEY releases it to the allied stakeholders of the Five Eyes (FVEY). Data cannot be released with no caveat, because Palantir Foundry does not support the NOCAVEAT marking. A report also has its own classification, which the reporter sets as one of the report fields, and which controls who may see the report. It may be lower than its reportable's, and then a user allowed to see only the report's classification sees the report fields but not its status change.
 
 ### Reporting a status change
 
 - **Status change.** A change in one reportable's status, recorded by the unit reporter. It holds the reportable, the new status level (one the reportable allows) and the time of incident. It has the same classification as its reportable. Recording it reports nothing: it drafts a report, and the status change is reported only once that report is submitted and published to subscribers. So the product keeps a status change's own status apart from the status its report reported.
+- **Job aid.** A unit's own rules for which status level a reportable should take, given the statuses of the systems it depends on. Each system may be a reportable or not. For some units the product keeps these rules as data, only in Secret production, as it keeps status levels (see Epic 44, *See the status my job aid gives a reportable*).
+- **Calculated status.** The status level a unit's job aid gives a reportable from the latest statuses of its systems. The product shows it to the reporter, who decides what to report, because mission conditions change and the rules may be out of date. It is saved with the status change in the private dataset and never published.
 - **Status changed by.** The user who recorded a status change, as submitted by is the user who submitted a version. The published dataset shows it under this name.
 - **Time of incident.** When the status actually changed. It cannot be in the future.
 - **Recording delay.** How long after its time of incident a status change is recorded in the product.
@@ -105,7 +107,7 @@ Each epic has these parts:
 - **Component command.** A Space Force command that serves a combatant command, such as SPACEFOR-NORTH, and receives forces that CFC presents to it. Once it reads the published dataset, it is a subscriber like any other.
 - **Product team.** The team that builds and runs the product. It is Rise8 today. Leadership is exploring handing the product to another team, which would change it only with Warp Core's low-code tools (see A29, *the team taking over uses only low-code tools*). That is likely but not decided, and no date is set, so the product is built as if it will be handed over.
 - **Shared identity service.** The identity service, run outside this product and shared with other products, that says which units a user may change. Each product that uses it defines the permissions it needs, and grants them to groups of users. This product's are two: unit permission, and a permission to manage a group's membership, which decides who holds the group's unit permissions. The product checks only unit permission. The service's spec is not in this repo.
-- **Unit permission.** A user's permission to change one unit's data on its unit page: recording status changes, changing, dismissing and submitting drafts, and correcting and invalidating published reports. The shared identity service grants it to groups of users, unit by unit, and a group need not match one unit: one group may hold it for several. A user has it for every unit a group they belong to holds it for, so they may have it for several units, or for none. Reading a unit's data needs no unit permission.
+- **Unit permission.** A user's permission to change one unit's data on its unit page: recording status changes, setting the status of a system that isn't a reportable (see Epic 44, *See the status my job aid gives a reportable*), changing, dismissing and submitting drafts, and correcting and invalidating published reports. The shared identity service grants it to groups of users, unit by unit, and a group need not match one unit: one group may hold it for several. A user has it for every unit a group they belong to holds it for, so they may have it for several units, or for none. Reading a unit's data needs no unit permission.
 
 ### Validation
 
@@ -192,7 +194,7 @@ Tested by discovery items: none. The product owner asked for training mode, and 
 
 # Reporting a status change
 
-The unit reporter records a status change, holds it as a draft until it is confirmed, submits it once to every subscriber, reports several from one incident together, invalidates or corrects it if it was wrong, and drafts an email from it for a stakeholder who still wants one.
+The unit reporter records a status change, holds it as a draft until it is confirmed, submits it once to every subscriber, reports several from one incident together, invalidates or corrects it if it was wrong, drafts an email from it for a stakeholder who still wants one, and, for some units, sees the status their job aid gives.
 
 ---
 
@@ -705,6 +707,76 @@ Tested by discovery items: none. Epic 43 was in use before its problem was measu
 - **Given** User 1 drafts an email from a report of System 1 of Unit A
 - **When** The product team reads the product's record of status emails
 - **Then** It holds User 1, the report and the time they drafted it. Nothing about it is in the published dataset
+
+---
+
+## Epic 44 — See the status my job aid gives a reportable
+
+**As a** unit reporter, **I want** the product to work out the status my unit's job aid gives a reportable from the latest statuses of its systems, **so that** I report the right status without working it out by hand, and still decide what to report.
+
+**Problem**
+For some units, a reportable's status depends on the statuses of several systems, some of them reportables and some not, and the unit's job aid says which status level each combination gives. Without help, the reporter works it out from the job aid by hand while working the incident, and can report a level the job aid wouldn't give. But the rules can't decide alone, because mission conditions change and a job aid's rules may be out of date, so the reporter must keep the final say.
+
+**Output**
+- For some units, the product keeps each job aid's rules as data, only in Secret production, as it keeps status levels. The product team changes them with Warp Core's data tools when a job aid changes, without changing code.
+- A system that isn't a reportable has a status the reporter sets on the unit page. It is saved in the private dataset and never published. Every system always has a status, so the job aid always gives one.
+- A system that is a reportable counts at its latest recorded status change, even while its report is still a draft.
+- When the reporter records a status change of a reportable with a job aid, the product shows its calculated status beside the status choice. The reporter chooses any status the reportable allows (see Epic 10, *Record a status change*).
+- The calculated status is saved with the status change in the private dataset, so a status that differs from it can be counted. Only the status the reporter chose is published.
+- Only a user with unit permission for the unit may set a system's status (see Epic 6, *Change only the units I have permission for*).
+
+**User outcome**
+The reporter reports the status their job aid gives without working it out by hand, and reports a different one only when mission conditions call for it.
+
+**Impact**
+Subscribers get the status the unit's own rules give, with fewer mistakes, and the reporter's judgement still decides, so the status stays right when conditions or rules change. It is also the first step toward drafting a reportable's status from its systems' own statuses, so the reporter only approves it (see Epic 20, *Get a draft from a system's own status*, in backlog.md).
+
+**Validation signal**
+
+**44.V1 · Outcome reached**
+- **Given** The product's data: each status change of a reportable with a job aid, with its calculated status beside it (see case 44.2)
+- **When** After launch, over the sample period, we count the status changes whose status differs from their calculated status, and ask their reporters why
+- **Then** No larger a share differs than the target the product owner sets, and each difference was the reporter's judgement of mission conditions, not a rule that was out of date
+- **If not** Where a rule was out of date, change it with the unit. If reporters rarely report the calculated status for another reason, ask them why, and ask the product owner whether the epic should stay
+
+Epic 44 is delivered, so it has no *Problem is real* item, and 44.V1 measures what reporters do directly.
+
+**Test cases**
+
+**44.1 · Success**
+- **Given** Unit A's job aid gives System 3 NMC when System 1 is NMC. System 1 is a reportable, System 4 is not, and both are FMC
+- **When** The reporter records a status change of System 1 to NMC, then starts recording a status change of System 3
+- **Then** NMC is shown beside the status choice as System 3's calculated status, and every status System 3 allows is offered
+
+**44.2 · Success**
+- **Given** System 3's calculated status is NMC
+- **When** The reporter chooses PMC and records the status change
+- **Then** The status change is recorded at PMC, with NMC saved beside it in the private dataset. Once its report is submitted, only PMC is published
+
+**44.3 · Failure**
+- **Given** A user without unit permission for Unit A
+- **When** They try to set System 4's status
+- **Then** It is refused, and System 3's calculated status is unchanged
+
+**44.4 · Empty**
+- **Given** System 2 of Unit A has no job aid
+- **When** The reporter records a status change of System 2
+- **Then** No calculated status is shown, and the reporter chooses its status as in Epic 10
+
+**44.5 · In progress**
+- **Given** The status change of System 1 to NMC is still a draft
+- **When** The reporter starts recording a status change of System 3
+- **Then** Its calculated status already counts System 1 at NMC
+
+**44.6 · Success**
+- **Given** Unit A's job aid gives System 3 PMC when System 4 alone is NMC, and System 4 is FMC
+- **When** The reporter sets System 4 to NMC on Unit A's page
+- **Then** System 4's status is saved in the private dataset and not published, and System 3's calculated status is PMC
+
+**44.7 · Reverted**
+- **Given** System 4 was set to NMC, so System 3's calculated status is PMC
+- **When** The reporter sets System 4 back to FMC
+- **Then** System 3's calculated status returns to FMC, and nothing about System 4 is published
 
 ---
 
