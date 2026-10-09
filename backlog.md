@@ -136,6 +136,12 @@ We build in the roadmap's order. A fix to a delivered epic that moves a part of 
 - **Odds 3.** The product team's records show the branching slows and breaks changes: changes went back to development because they worked for only some of the 7 paths, and one path missed while hardening the code was caught only by manual testing, which meant going through development, testing and release again.
 - **Effort 3.** Three workflows, one at a time, each checked against the full suite and the end-to-end tests.
 
+**Item 101 — Get asked about the status emails I draft** · Score 3.00
+- **Epic** Epic 43 — Send my report by email without retyping it · **Kind** Delivery · **Blocked by** nothing
+- **Stake 1.** It changes nothing a reporter sees. It records who drafts a status email, so 43.V1 can find the reporters to ask who still wants their status by email.
+- **Odds 3.** The product team asked for it on 8 October 2026, because without it they can't tell who uses the action.
+- **Effort 1.** One record written when the action runs, with low-code tools, and one automated test.
+
 **Item 100 — Get my joining unit's changes made from one squadron type** · Score 1.00
 - **Epic** Epic 23 — Keep each unit's list of systems as data, not code, and each delivered epic whose parts the inventory finds still reading [FS] Squadron · **Kind** Upkeep · **Blocked by** nothing
 - **Stake 2.** The vision's *adaptable* only: it reaches no new unit and changes nothing a reporter sees. While units sit in two squadron types, a joining unit kept only as [FS2] Squadron can't be opened in the resource management pages, so each change to it takes hand steps in Foundry, and a team taking over inherits both types.
@@ -1235,6 +1241,39 @@ None of its own. These cases guard each path, and pass unchanged before and afte
 - The full suite passes unchanged, and the end-to-end tests pass on the copy of the product on NIPR, before and after each workflow's commit, and again after promotion to Warp Core Secret.
 - In Secret production, the product team records a status change, submits a report and corrects it on the test squad, submitting each way once, and each behaves as before.
 - No problem from the feedback tool or failure notification traces back to the change.
+
+---
+
+## Item 101 — Get asked about the status emails I draft
+
+**Epic** Epic 43 — Send my report by email without retyping it · **Kind** Delivery · **For** unit reporter · **Covers** 43.6 · **Blocked by** nothing
+
+**As a** unit reporter, **I want** each status email I draft recorded with who drafted it, from which report and when, **so that** the product team can ask me who still wants my status by email and fit the email to what I send.
+
+**Context**
+On a submitted report in its unit's history, a reporter can draft an email. The product opens a status email in Notepad, built from the report's latest version, for the reporter to copy into their own email (see Epic 43). The product doesn't record who drafts one, so the product team can't find the reporters who use it to ask them who they send it to and why. This slice adds that record, which 43.V1 needs. It is the only open item on Epic 43.
+
+**We ship**
+- Each time a reporter drafts a status email, the product records the user, the report and the time.
+- The product team can read the record. It is never published, so no field is added to the published dataset and subscribers see no change.
+- The status email and the way it opens are unchanged.
+- Built with Warp Core's low-code tools.
+
+**Out of scope**
+- Asking the reporters who they send it to: nothing, because 43.V1 does that once this ships.
+- Changing the status email's text: nothing, until 43.V1 shows a change is needed.
+
+**Test cases**
+Copied from Epic 43. The epic owns them, so a change is made there first.
+
+**43.6 · Success**
+- **Given** User 1 drafts an email from a report of System 1 of Unit A
+- **When** The product team reads the product's record of status emails
+- **Then** It holds User 1, the report and the time they drafted it. Nothing about it is in the published dataset
+
+**Done when**
+- An automated test citing case 43.6 fails against today's product and passes once the record ships. Cases 43.1 to 43.5 still pass.
+- In Secret production, a product team member drafts a status email from a test squad report and finds it in the record with their name, the report and the time, and the published dataset is unchanged.
 
 ---
 

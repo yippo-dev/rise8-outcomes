@@ -79,6 +79,7 @@ Each epic has these parts:
 - **Correction.** An edit to the report fields of a published report. Submitting it saves a new version. The reportable, status and time of incident cannot be corrected, because they belong to the status change. A wrong one is fixed by invalidation.
 - **Invalidation.** Marking a published report as wrong because its reportable, status or time of incident is wrong. It saves a last version of the report, marked invalid. The report stays visible, but no longer counts toward current status, and it cannot be corrected or restored. The reporter then records the right status change.
 - **Current status.** A reportable's status from its valid report with the latest time of incident. A report counts by its latest version, and an invalidated report does not count. When two valid reports have the same time of incident, the one with the later submission time wins.
+- **Status email.** The text of an email that the product drafts from a submitted report, for the reporter to send to a stakeholder who still wants the unit's status by email (see Epic 43, *Send my report by email without retyping it*). It is not a draft: the product sends and publishes nothing, and the reporter copies it into their own email.
 
 ### Platform and data
 
@@ -191,7 +192,7 @@ Tested by discovery items: none. The product owner asked for training mode, and 
 
 # Reporting a status change
 
-The unit reporter records a status change, holds it as a draft until it is confirmed, submits it once to every subscriber, reports several from one incident together, and invalidates or corrects it if it was wrong.
+The unit reporter records a status change, holds it as a draft until it is confirmed, submits it once to every subscriber, reports several from one incident together, invalidates or corrects it if it was wrong, and drafts an email from it for a stakeholder who still wants one.
 
 ---
 
@@ -631,6 +632,79 @@ Tested by discovery items in discovery.md: Item 60, *What is left when submittin
 - **Given** The reporter has selected System 1 and System 2 to record and submit in one go, and the time of incident is later than now
 - **When** They submit
 - **Then** It is refused with a message that the time of incident cannot be in the future. Neither report is published
+
+---
+
+## Epic 43 — Send my report by email without retyping it
+
+**As a** unit reporter, **I want** to draft an email from a submitted report, **so that** a stakeholder who still wants my unit's status by email gets the report's own words without my typing them again.
+
+**Problem**
+Some stakeholders still want a unit's status by email, as a situation, cause, action, impact and ETRO. Typing it out repeats what the submitted report already says, while the reporter is still working the incident, and a retyped email can disagree with the report that subscribers read in the published dataset. We believe this, but haven't confirmed it with users.
+
+**Output**
+- On a submitted report in its unit's history (see Epic 5, *Look back at what was reported*), the reporter chooses to draft an email. The product opens a status email in Notepad, for the reporter to copy into their own email. It sends and publishes nothing.
+- The status email takes the report's latest version, in these lines:
+
+```
+OVERALL REPORT CLASSIFICATION: (<the report's classification>)
+Situation: <reportable> <status> at <the latest version's submission time>
+Cause: <status reason>
+Action: <actions taken>
+Impact: <mission impact>
+ETRO: <ETRO>
+```
+
+- Each time is in UTC to the millisecond, such as 2026-09-25T21:57:02.301+00:00.
+- Each time a reporter drafts a status email, the product records who drafted it, from which report, and when, so the product team can find the reporters who use it and ask them about it. The record is never published.
+
+**User outcome**
+The reporter sends the drafted email to a stakeholder who wants one, instead of typing the report out again.
+
+**Impact**
+A stakeholder who still gets status by email reads the same words as the published report, so the two never disagree, and reporting takes fewer operator hours.
+
+**Validation signal**
+
+**43.V1 · Outcome reached**
+- **Given** The product's record of who drafted each status email, from which report (see case 43.6), and the reporters it names
+- **When** Over the sample period, we count the status emails drafted, and ask the reporters who drafted them who they sent each one to, whether they changed its text, and why that stakeholder doesn't read the published dataset
+- **Then** Reporters send the status email as drafted, without retyping it. Who they send it to names the stakeholders who still want a copy, for Epic 1's case 1.V3, *stakeholders stop asking for their own copy*
+- **If not** Ask the reporters what they change or type instead, and rewrite the status email with the product owner, or ask the product owner whether Epic 43 should stay
+
+Tested by discovery items: none. Epic 43 was in use before its problem was measured, so 43.V1 measures what reporters do directly, without a baseline.
+
+**Test cases**
+
+**43.1 · Success**
+- **Given** Unit A published a report of System 1 at NMC, classified CUI, with a status reason, mission impact, actions taken and ETRO
+- **When** The reporter drafts an email from it
+- **Then** Notepad opens with the status email: the report's classification in brackets, System 1 at NMC at the report's submission time, then the status reason as the cause, the actions taken as the action, the mission impact as the impact, and the ETRO, each time in UTC to the millisecond
+
+**43.2 · Success**
+- **Given** A report of System 1 of Unit A has been corrected
+- **When** The reporter drafts an email from it
+- **Then** The status email takes the correction's report fields, and its situation gives the correction's submission time
+
+**43.3 · Failure**
+- **Given** Unit A has a draft for System 1 that has not been submitted
+- **When** The reporter looks for a way to draft an email from it
+- **Then** None is offered, because only a submitted report has a status email
+
+**43.4 · Empty**
+- **Given** Unit B has never submitted a report
+- **When** The reporter opens Unit B's history
+- **Then** There is no report to draft an email from
+
+**43.5 · In progress**
+- **Given** The reporter has drafted an email from a report of System 1, and Notepad is still open
+- **When** A subscriber reads the published dataset
+- **Then** Nothing has been sent or published, and the report is unchanged
+
+**43.6 · Success**
+- **Given** User 1 drafts an email from a report of System 1 of Unit A
+- **When** The product team reads the product's record of status emails
+- **Then** It holds User 1, the report and the time they drafted it. Nothing about it is in the published dataset
 
 ---
 
