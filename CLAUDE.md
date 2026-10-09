@@ -17,6 +17,7 @@ products. The epics in spec.md come first. Code follows them.
 | reports/ | leadership reports not yet sent, one file per reporting period, and any brief sent with one (see *Leadership reports*) |
 | cfc-unit-reach-map.tsv | part of the spec: every CFC operational unit the product must reach, one row per reportable once they are known: its delta, the command it is presented to or retained by, whether it publishes today, and each reportable's group, classification, dissemination control and status levels, so units can be grouped into onboarding phases. Units already in the product are phase 0. Its second row explains each column. Kept up to date as we deliver, like spec.md. A classified reportable name or status level is never entered here, only a placeholder |
 | README.md | how a person sets up and runs the repo, once there is code |
+| scripts/ | tools for working on the documents, such as simplify_docs.py, which rewrites changed paragraphs in plainer language and records what it has done in .simplify-state.json |
 | CLAUDE.md | how we write epics, items, code and tests (this file) |
 
 An epic lives in exactly one of spec.md or backlog.md's *Roadmap epics*. It
