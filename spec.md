@@ -87,8 +87,10 @@ Each epic has these parts:
 - **Warp Core Secret.** The Palantir Foundry platform on SIPR where the product runs.
 - **Warp Core Top Secret.** The Palantir Foundry platform on the TOP SECRET network, where the published dataset arrives through the diode.
 - **Maven.** The joint force's instance of Palantir's platform, used across the combatant commands. It has one instance on SIPR, Maven Secret, and one on the TOP SECRET network, Maven Top Secret. The published dataset, its published reportables and its published reports alike, reaches Maven Secret with no work from developers, so a field added to it reaches Maven Secret too, and the latest reports of that sync put it at about 5 seconds. Subscribers such as CSpOC build products there. Nobody has yet checked whether the published dataset reaches Maven Top Secret (see Epic 32, *Get the status of every operational unit presented to or retained by my command*, in backlog.md).
-- **Private dataset.** The product's internal dataset in Warp Core Secret. Every version of a report is saved here first. Subscribers never see it.
-- **Published dataset.** The external-facing dataset of status reports in Warp Core Secret that subscribers consume. The product publishes each version of a report into it from the private dataset, so that changes inside the product don't affect subscribers. Saving a version and publishing it are one step on SIPR, so a version is never saved without being published: if publishing fails, the submission fails (see Epic 30, *Get a failed submission fixed without reporting it*). Subscribers build on its fields, so the product team doesn't remove, rename or change the type of one, and adds a new field instead. It keeps every version, with the latest version of each report marked, so subscribers see the latest and can still use earlier ones. Units publish to it once, and never address a report to a particular command. It can go anywhere Warp Core data can go. It has two parts: the published reports, every version of every report, and the published reportables, each reportable with its current status, kept up to date as reports arrive. Only the published reports hold report fields, the text reporters type.
+- **Private dataset.** The product's internal dataset in Warp Core Secret. Every version of a report submitted in operations mode is saved here first. Subscribers never see it.
+- **Published dataset.** The external-facing dataset of status reports in Warp Core Secret that subscribers consume. The product publishes each version of a report into it from the private dataset, so that changes inside the product don't affect subscribers. In operations mode, saving a version and publishing it are one step on SIPR, so a version is never saved without being published: if publishing fails, the submission fails (see Epic 30, *Get a failed submission fixed without reporting it*). Subscribers build on its fields, so the product team doesn't remove, rename or change the type of one, and adds a new field instead. It keeps every version, with the latest version of each report marked, so subscribers see the latest and can still use earlier ones. Units publish to it once, and never address a report to a particular command. It can go anywhere Warp Core data can go. It has two parts: the published reports, every version of every report, and the published reportables, each reportable with its current status, kept up to date as reports arrive. Only the published reports hold report fields, the text reporters type.
+- **Operations mode.** The mode in which the product is used for real reporting. What a reporter records and submits in it is saved in the private dataset and published to the published dataset. Everything this spec says about reporting describes operations mode, unless it names training mode.
+- **Training mode.** The mode in which reporters train on the product before using it for real reporting, so they learn how it works. Nothing recorded or submitted in it is published, so it never reaches a command or other subscriber. It is kept in the training dataset, apart from the private and published datasets, and it persists there, so several reporters can train at the same time and each sees what the others recorded (see Epic 42, *Train on the product before I report for real*).
 - **Unit page.** The page in the product for one unit. Every change to a unit's data is made on its page and scoped to that unit.
 - **Test squad.** A unit in Secret production that is not real, open only to the product team. The product team tests on it in production and replicates problems there, without confusing real units or submitting real reports to a command. Its reportables have the same classification as every real unit's except 10 SOPS's, which are not released to allies (see Epic 33, *See 2 NWS's status now it is released to allies*, in backlog.md).
 - **Activity dashboard.** A dashboard on each network that tracks each unit's reports arriving in the published dataset, and rolls them up to the command with tactical control of the unit, over rolling windows, so the product team can see a stop in publishing (see Epic 31, *Keep reports reaching my command's network*).
@@ -110,6 +112,80 @@ Each epic has these parts:
 - **Backlog item.** One piece of work in backlog.md or discovery.md. A discovery item, in discovery.md, settles whether an epic's problem is real, whether it can be built, or what it must do, and its result rescores the epic, closes an assumption, or gives a validation case its baseline. A delivery item, in backlog.md, builds one slice of a roadmap epic, or a change to a delivered one. A probe is a delivery item built to answer a discovery question. An upkeep item changes how the product is built, such as making its code simpler, but not what it does.
 - **Baseline.** A validation case's measure before the epic ships, taken by a backlog item from today's reporting or from the product's data, that its result after launch is compared with.
 - **Sample period.** The period over which a validation case counts. The product owner sets it.
+
+---
+
+# Learning to report
+
+The unit reporter learns how the product works in training mode before reporting for real in operations mode.
+
+---
+
+## Epic 42 — Train on the product before I report for real
+
+**As a** unit reporter, **I want** to practise reporting in a training mode that publishes nothing, **so that** I learn how the product works before I use it to report my unit's real status.
+
+**Problem**
+A reporter who has never used the product learns it on real reports. Each report they submit is published to every subscriber, and every version is kept for good, so a mistake made while learning reaches commands and stays in the published dataset. The product owner asked for a way for reporters to train before the product is used in operations.
+
+**Output**
+- The product has two modes, training mode and operations mode. Operations mode is real reporting, as the rest of this spec describes.
+- In training mode, the reporter uses the product as in operations mode, to learn how it works. What they record and submit is kept in the training dataset, apart from the private and published datasets, and is never published to the published dataset, so no command or other subscriber receives it.
+- The training dataset persists. Several reporters can train at the same time, and each sees in training mode what the others recorded and submitted there.
+- What is in the training dataset is not offered in operations mode, and what is in the private and published datasets is not offered in training mode.
+
+**User outcome**
+A new reporter practises recording and submitting reports in training mode before their first real report, so they report for real already knowing how the product works.
+
+**Impact**
+Units that join the product report correctly from their first real report, so subscribers don't receive the mistakes of reporters learning the product.
+
+**Validation signal**
+
+**42.V1 · Outcome reached**
+- **Given** The training dataset, which records who recorded and submitted each training report (see case 42.1), and reporters at units named by the product owner who began reporting through the product during the sample period
+- **When** Over the sample period, we check whether each of them recorded or submitted a report in training mode before their first report in operations mode, and ask them whether they knew how to report when they first reported for real
+- **Then** They trained in training mode first, and say they knew how to report when they first reported for real
+- **If not** Ask them what stopped them training, or what training mode didn't teach them, and ask the product owner whether Epic 42 should stay
+
+Tested by discovery items: none. The product owner asked for training mode, and it was in use before this epic was written, so 42.V1 measures the outcome directly, without a baseline.
+
+**Test cases**
+
+**42.1 · Success**
+- **Given** A reporter in training mode on Unit A's page, and every required report field filled in for System 1
+- **When** They record a status change for System 1 to NMC and submit its report
+- **Then** The report is in the training dataset, with the reporter as status changed by and submitted by. It is not in the private or published dataset, and System 1's current status in the published dataset is unchanged
+
+**42.2 · Success**
+- **Given** Reporter 1 and Reporter 2 are both in training mode, and Reporter 1 has recorded a status change for System 1 of Unit A
+- **When** Reporter 2 opens Unit A's page in training mode, once while Reporter 1 is still working and once after Reporter 1 has signed out
+- **Then** Both times Reporter 2 sees Reporter 1's draft for System 1
+
+**42.3 · Success**
+- **Given** A reporter in operations mode on Unit A's page, and every required report field filled in for System 1
+- **When** They record a status change for System 1 to NMC and submit its report
+- **Then** The report is in the private and published datasets, as Epic 1, *Report once, reach every subscriber*, says, and not in the training dataset
+
+**42.4 · Failure**
+- **Given** A reporter has a draft for System 1 of Unit A in training mode
+- **When** They open Unit A's page in operations mode
+- **Then** The training draft is not offered there, so it can't be submitted to the published dataset
+
+**42.5 · Empty**
+- **Given** The training dataset holds nothing for Unit A, and Unit A has published reports in operations mode
+- **When** A reporter opens Unit A's page in training mode
+- **Then** No drafts or reports are offered, and none of Unit A's published reports appear
+
+**42.6 · In progress**
+- **Given** A reporter has recorded a status change for System 1 of Unit A in training mode and not submitted its draft
+- **When** They sign out, sign back in and open Unit A's page in training mode
+- **Then** The draft is still there, unsubmitted, and nothing for it is in the private or published dataset
+
+**42.7 · Reverted**
+- **Given** A reporter has submitted reports for Unit A in training mode
+- **When** They return to operations mode and open Unit A's page, then open it again in training mode
+- **Then** In operations mode they see only Unit A's operations drafts and published reports. Back in training mode, their training reports are still there
 
 ---
 
@@ -258,7 +334,7 @@ Today the reporter calls the command that has tactical control of the unit to me
 
 **Output**
 - The reporter submits a draft (see Epic 7, *Hold a status change until it's confirmed*). Every required report field must be filled in before it can be submitted. The ETRO is required only when the new status is not FMC. Optional fields may be left empty.
-- On submission, the report is saved in the private dataset, published once to the published dataset, and carried across the diode to the TOP SECRET network. The reporter never addresses it to anyone.
+- On submission in operations mode, the report is saved in the private dataset, published once to the published dataset, and carried across the diode to the TOP SECRET network. The reporter never addresses it to anyone.
 - Only a user with unit permission for the unit may submit (see Epic 6, *Change only the units I have permission for*).
 
 **User outcome**
