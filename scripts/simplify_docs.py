@@ -5,7 +5,9 @@ block whose hash is in .simplify-state.json is done. Every other block is
 sent to Claude with the rest of its section as context, checked against the
 format rules, and written back. Headings, rules, code fences, tables and
 test cases are never rewritten: test cases are copied between an epic and
-its items, so the two copies must stay identical.
+its items, so the two copies must stay identical. Nor are the sections in
+KEEP_SECTIONS: the glossary defines the terms every document uses, and only
+the product owner and leadership change the vision.
 
     python scripts/simplify_docs.py --init backlog.md    # mark today's text as done
     python scripts/simplify_docs.py                      # simplify what changed since
@@ -30,6 +32,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 STATE_FILE = ROOT / ".simplify-state.json"
 DEFAULT_FILES = ["backlog.md", "discovery.md", "spec.md"]
+KEEP_SECTIONS = {"## Vision", "## Glossary"}
 MODEL = "claude-opus-5-5"
 
 PROTECTED_TERMS = [
@@ -340,7 +343,8 @@ def run_file(name, args, state, ask):
 
     done = set(state.get(name, []))
     changed = [i for i, b in enumerate(blocks)
-               if b.kind == "prose" and (args.all or b.hash not in done)]
+               if b.kind == "prose" and (args.all or b.hash not in done)
+               and heading_of(blocks, b).strip() not in KEEP_SECTIONS]
     if not changed:
         print(f"{name}: nothing changed")
     by_section = {}
