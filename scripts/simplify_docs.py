@@ -16,6 +16,7 @@ import argparse
 import concurrent.futures
 import hashlib
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -330,6 +331,20 @@ def run_file(name, args, state, client):
     state[name] = sorted({b.hash for i, b in enumerate(blocks) if b.kind != "blank" and i not in failed})
 
 
+def load_env():
+    """Read KEY=value lines from .env at the repo root, without overriding the environment."""
+    path = ROOT / ".env"
+    if not path.exists():
+        return
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if line and not line.startswith("#") and "=" in line:
+            key, value = line.split("=", 1)
+            value = value.strip().strip("\"'")
+            if value:  # an empty key would hide any other credentials
+                os.environ.setdefault(key.strip(), value)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("files", nargs="*", default=DEFAULT_FILES, help="documents, relative to the repo root")
@@ -341,6 +356,7 @@ def main():
 
     client = None
     if not (args.init or args.dry_run):
+        load_env()
         import anthropic
         client = anthropic.Anthropic()
 
