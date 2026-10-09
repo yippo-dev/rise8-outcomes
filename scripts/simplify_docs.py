@@ -10,6 +10,9 @@ its items, so the two copies must stay identical.
     python scripts/simplify_docs.py --init backlog.md    # mark today's text as done
     python scripts/simplify_docs.py                      # simplify what changed since
     python scripts/simplify_docs.py --dry-run            # list what would be sent
+
+It asks Claude through Claude Code, signed in with your claude.ai account.
+With --api it uses the Anthropic API and ANTHROPIC_API_KEY instead.
 """
 
 import argparse
@@ -18,7 +21,10 @@ import hashlib
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -217,28 +223,78 @@ def section_text(blocks, start):
     return "\n".join(b.text for b in blocks[start:end])
 
 
-def simplify_section(client, context, targets):
+def simplify_section(ask, context, targets):
     """Send one section's changed blocks to Claude. Returns ({id: text}, notes)."""
     listed = "\n\n".join(f'<block id="{bid}">\n{text}\n</block>' for bid, text in targets.items())
     prompt = (f"<section>\n{context}\n</section>\n\n"
               f"Rewrite these blocks from the section:\n\n{listed}")
-    with client.beta.messages.stream(
-        model=MODEL,
-        max_tokens=64000,
-        system=SYSTEM_PROMPT,
-        messages=[{"role": "user", "content": prompt}],
-        output_config={"effort": "medium", "format": {"type": "json_schema", "schema": OUTPUT_SCHEMA}},
-        betas=["server-side-fallback-2026-07-01"],
-        fallbacks="default",
-    ) as stream:
-        response = stream.get_final_message()
-    if response.stop_reason == "refusal":
-        raise RuntimeError("Claude declined to rewrite this section")
-    if response.stop_reason == "max_tokens":
-        raise RuntimeError("the reply was cut off at the token limit")
-    text = next(b.text for b in response.content if b.type == "text")
-    data = json.loads(text)
+    data = ask(prompt)
     return {b["id"]: b["text"].strip("\n") for b in data["blocks"]}, data["notes"]
+
+
+def find_claude_cli():
+    """The Claude Code CLI: CLAUDE_CLI, then claude on PATH, then the newest copy an editor extension carries."""
+    if os.environ.get("CLAUDE_CLI"):
+        return os.environ["CLAUDE_CLI"]
+    on_path = shutil.which("claude")
+    if on_path:
+        return on_path
+    home = Path.home()
+    found = []
+    for editor in (".vscode", ".vscode-insiders", ".cursor", ".antigravity-ide", ".windsurf"):
+        found += (home / editor / "extensions").glob("anthropic.claude-code-*/resources/native-binary/claude*")
+    if found:
+        return str(max(found, key=lambda p: p.stat().st_mtime))
+    sys.exit("Can't find the Claude Code CLI. Install Claude Code and sign in with your claude.ai "
+             "account, or set CLAUDE_CLI in .env to the path of the claude program.")
+
+
+def ask_with_claude_ai():
+    """Ask through Claude Code in headless mode, signed in with your claude.ai account."""
+    cli = find_claude_cli()
+    workdir = tempfile.mkdtemp(prefix="simplify-")  # so no project's CLAUDE.md or settings load
+
+    def ask(prompt):
+        result = subprocess.run(
+            [cli, "-p", "--model", MODEL, "--effort", "medium", "--system-prompt", SYSTEM_PROMPT,
+             "--tools", "", "--strict-mcp-config", "--setting-sources", "", "--no-session-persistence",
+             "--output-format", "json", "--json-schema", json.dumps(OUTPUT_SCHEMA)],
+            input=prompt, capture_output=True, text=True, encoding="utf-8", cwd=workdir,
+        )
+        try:
+            reply = json.loads(result.stdout)
+        except json.JSONDecodeError:
+            raise RuntimeError(f"Claude Code failed: {(result.stderr or result.stdout).strip()[:300]}")
+        if reply.get("is_error") or "structured_output" not in reply:
+            raise RuntimeError(f"Claude Code failed: {str(reply.get('result'))[:300]}")
+        return reply["structured_output"]
+
+    return ask
+
+
+def ask_with_api():
+    """Ask through the Anthropic API, with the key in ANTHROPIC_API_KEY."""
+    import anthropic
+    client = anthropic.Anthropic()
+
+    def ask(prompt):
+        with client.beta.messages.stream(
+            model=MODEL,
+            max_tokens=64000,
+            system=SYSTEM_PROMPT,
+            messages=[{"role": "user", "content": prompt}],
+            output_config={"effort": "medium", "format": {"type": "json_schema", "schema": OUTPUT_SCHEMA}},
+            betas=["server-side-fallback-2026-07-01"],
+            fallbacks="default",
+        ) as stream:
+            response = stream.get_final_message()
+        if response.stop_reason == "refusal":
+            raise RuntimeError("Claude declined to rewrite this section")
+        if response.stop_reason == "max_tokens":
+            raise RuntimeError("the reply was cut off at the token limit")
+        return json.loads(next(b.text for b in response.content if b.type == "text"))
+
+    return ask
 
 
 # --- Main --------------------------------------------------------------------
@@ -267,7 +323,7 @@ def heading_of(blocks, block):
     return blocks[block.section].lines[0] if block.section is not None else "(top of file)"
 
 
-def run_file(name, args, state, client):
+def run_file(name, args, state, ask):
     path = ROOT / name
     text, newline = read_doc(path)
     blocks = parse(text)
@@ -302,7 +358,7 @@ def run_file(name, args, state, client):
 
     def work(section, indexes):
         targets = {f"B{i}": blocks[i].text for i in indexes}
-        return section, indexes, simplify_section(client, section_text(blocks, section), targets)
+        return section, indexes, simplify_section(ask, section_text(blocks, section), targets)
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
         futures = [pool.submit(work, s, ix) for s, ix in by_section.items()]
@@ -352,17 +408,18 @@ def main():
     mode.add_argument("--init", action="store_true", help="mark the current text as done, without calling Claude")
     mode.add_argument("--dry-run", action="store_true", help="list the blocks that would be sent, without calling Claude")
     mode.add_argument("--all", action="store_true", help="simplify every block, not only the changed ones")
+    parser.add_argument("--api", action="store_true",
+                        help="use the Anthropic API and ANTHROPIC_API_KEY instead of your claude.ai account")
     args = parser.parse_args()
 
-    client = None
+    ask = None
     if not (args.init or args.dry_run):
         load_env()
-        import anthropic
-        client = anthropic.Anthropic()
+        ask = ask_with_api() if args.api else ask_with_claude_ai()
 
     state = load_state()
     for name in args.files:
-        run_file(name, args, state, client)
+        run_file(name, args, state, ask)
     if not args.dry_run:
         save_state(state)
 

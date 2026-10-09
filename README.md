@@ -6,7 +6,9 @@ The product's documents live in this repo. What each file holds is in CLAUDE.md.
 
 `scripts/simplify_docs.py` sends the paragraphs that changed since its last run to Claude, and writes back a plainer version of each one. It keeps headings, bold labels, IDs, italic names, numbers and test cases exactly as they are. If a rewrite breaks one of those rules, the script keeps the original and says why. It records what is done in `.simplify-state.json`, so commit that file with the documents.
 
-Set it up once, with Python 3.10 or later. Put your Anthropic API key in a file named `.env` at the repo root, as the line `ANTHROPIC_API_KEY=<your key>`. Git ignores `.env`, so the key is never committed. A key already set in your environment wins over the file.
+It asks Claude through Claude Code, signed in with your claude.ai account, so it uses your plan and needs no API key. It needs Python 3.10 or later and Claude Code. It finds the `claude` program on your PATH, or the copy the Claude Code extension installs in VS Code, Cursor, Windsurf or Antigravity. If it can't find one, set `CLAUDE_CLI=<path to claude>` in a file named `.env` at the repo root. Git ignores `.env`.
+
+To use the Anthropic API instead, add `--api` to each run, put `ANTHROPIC_API_KEY=<your key>` in `.env`, and install the SDK once:
 
 ```
 python -m venv .venv
