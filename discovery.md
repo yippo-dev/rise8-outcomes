@@ -98,7 +98,7 @@ We ask questions in the order of what their answers are worth, by score, highest
 
 **Item 26 — Do subscribers call about invalidated reports?** · Score 1.20
 - **Epic** Epic 21 — Say why I invalidated a report · **Kind** Value · **Gate** Before delivery · **Blocked by** nothing
-- **Stake 2.** Epic 21 is deleted if not. Its complexity is only 1. But it adds a field to the published dataset, which can't be undone once subscribers build on it. So we can't deliver it to find out.
+- **Stake 2.** Epic 21 is deleted if subscribers don't call. Its complexity is only 1. But it adds a field to the published dataset, and that field can't be undone once subscribers build on it. So we can't deliver the epic to find out.
 - **Odds 3.** Only our belief.
 - **Effort 5.** It waits for Epic 11, *Invalidate a report whose status change was wrong*, to go live. Then we find the units that invalidated a report in the product's data, and ask them questions.
 
@@ -348,7 +348,7 @@ The try succeeds step by step when:
 
 **We believe** subscribers cannot tell why a report was invalidated or whether a replacement is coming. So they call the unit to ask in the middle of the incident.
 
-**To find out** Once Epic 11, *Invalidate a report whose status change was wrong*, is live, over the sample period we count the calls and messages about an invalidated report that the units who invalidated it got.
+**To find out** Once Epic 11, *Invalidate a report whose status change was wrong*, is live, we count calls and messages over the sample period. We count only those about an invalidated report, received by the unit that invalidated it.
 
 **We'll know** when we find some. The count is the baseline for 21.V1, the epic's *Outcome reached* case.
 

@@ -203,7 +203,7 @@ The unit reporter records a status change and holds it as a draft until it is co
 **As a** unit reporter, **I want** to record a status change by choosing its reportable, new status and time of incident from only the valid options, **so that** every status change I record is valid for that reportable.
 
 **Problem**
-Today a reporter can send a status that a reportable doesn't have, or a time of incident that cannot be right. Nobody notices until someone reads the report. A status change cannot be edited once it is recorded. So a mistake that gets through means recording a new status change, and invalidating the wrong report once that is delivered (see Epic 11, *Invalidate a report whose status change was wrong*, in backlog.md). We believe this, but haven't confirmed it with users.
+Today a reporter can send a status that a reportable doesn't have, or a time of incident that cannot be right. Nobody notices until someone reads the report. A status change cannot be edited once it is recorded. So to fix a mistake that gets through, the reporter must record a new status change. Once invalidation is delivered, they must also invalidate the wrong report (see Epic 11, *Invalidate a report whose status change was wrong*, in backlog.md). We believe this, but haven't confirmed it with users.
 
 **Output**
 - On the unit page, the reporter selects a reportable, then its new status, then the time of incident.
@@ -222,7 +222,7 @@ Subscribers never see a status a reportable cannot have, or a time of incident i
 
 **10.V1 · Outcome reached**
 - **Given** The product's data
-- **When** After launch, over the sample period, we count the published reports that a later report for the same reportable and time of incident replaced, or that were later invalidated (see Epic 11). We work out their share of all published reports
+- **When** After launch, over the sample period, we count the published reports that were later replaced or invalidated (see Epic 11). A report counts as replaced if a later report for the same reportable and time of incident replaced it. We work out their share of all published reports
 - **Then** The share is no higher than the target the product owner sets
 - **If not** Read the replaced and invalidated reports to find which mistakes still get through. Add an epic to the roadmap for them
 
@@ -416,9 +416,9 @@ Today a wrong report can only be fixed with another email or call. Subscribers m
 
 **Output**
 - The reporter edits a published report directly and can correct every report field. The reporter cannot edit the reportable, status or time of incident, because they belong to the status change.
-- If the status is wrong, the reporter records the right status change with the same time of incident (see Epic 10, *Record a status change*) and submits its report. Its report then gives the current status, because its status change was recorded later. A wrong reportable, or a time of incident later than the real one, can't be fixed this way. Invalidating the wrong report is Epic 11, *Invalidate a report whose status change was wrong*, in backlog.md.
+- If the status is wrong, the reporter records the right status change with the same time of incident (see Epic 10, *Record a status change*) and submits its report. That report then gives the current status, because its status change was recorded later. This doesn't fix a wrong reportable, or a time of incident later than the real one. Epic 11, *Invalidate a report whose status change was wrong*, in backlog.md, covers invalidating the wrong report.
 - Submitting the edit publishes a new version of the report (see Epic 1, *Report once, reach every subscriber*). The product keeps the earlier version, and every version stays attached to the same status change. Nothing is ever changed or hidden. So the mistake stays visible next to its fix, and operators cannot cover a mistake.
-- Each reportable's current status comes from the latest version of its report. Latest means the latest time of incident first, then the status change recorded latest, whichever report was submitted first. So a fix replaces the mistake.
+- Each reportable's current status comes from the latest version of its report. Latest means the latest time of incident first, then the status change recorded latest. It doesn't matter which report was submitted first. So a fix replaces the mistake.
 - Only a user with unit permission for the unit may correct its reports (see Epic 6, *Change only the units I have permission for*).
 
 **User outcome**
@@ -876,7 +876,7 @@ Every published report, and every version of it, is kept, so what was reported a
 At shift handover, what the unit has reported lives in the outgoing reporter's inbox, chat and memory. The incoming reporter has to ask them or search for it. So they may report a change again, or not know a reportable's reported status. We believe this, but haven't confirmed it with users.
 
 **Output**
-- A history for each unit that lists every report, newest submission first. Each report shows its latest version, with its reportable, status, time of incident, report fields, reporter and submission time. The history uses the same names for each value as a report's versions do (see Epic 12, *See every version of a report*). It labels the report's status *Status*, the status reason *Status Reason* and the user who changed the status *Status Changed By*. It labels the latest version's submitter *Submitted By* and that version's submission time *Updated At*. It labels the report's submission time *Originally Submitted At*.
+- A history for each unit that lists every report, newest submission first. Each report shows its latest version, with its reportable, status, time of incident, report fields, reporter and submission time. The history names each value the same way a report's versions do (see Epic 12, *See every version of a report*). It labels the report's status *Status*, the status reason *Status Reason* and the user who changed the status *Status Changed By*. It labels the latest version's submitter *Submitted By* and that version's submission time *Updated At*. It labels the report's submission time *Originally Submitted At*.
 - An invalidated report stays in the list, marked invalid (see Epic 11, *Invalidate a report whose status change was wrong*, in backlog.md).
 - Selecting a report shows every version of it (see Epic 12, *See every version of a report*).
 
@@ -943,7 +943,7 @@ Tested by discovery items: none. Epic 5 was in use before anyone measured its pr
 A unit's history shows each report as its latest version (see Epic 5, *Look back at what was reported*). A command or HQ asks the unit what it reported and when. Often they ask about a decision made on a version that was later corrected. The reporter has to search email and chat to find what the report said at the time. We believe this, but haven't confirmed it with users.
 
 **Output**
-- Selecting a report in a unit's history lists every version of it, newest submission first. Each version shows its report fields, reporter and submission time. As in the unit's history, each version labels its submitter *Submitted By* and its submission time *Updated At*. The report's status change labels the user who changed the status *Status Changed By*. The report's status and the status change's own status are both labelled *Status*. Each appears with the report or status change it belongs to. They are kept apart because recording a status change doesn't report it.
+- Selecting a report in a unit's history lists every version of it, newest submission first. Each version shows its report fields, reporter and submission time. As in the unit's history, each version labels its submitter *Submitted By* and its submission time *Updated At*. The report's status change labels the user who changed the status *Status Changed By*. The report's status and the status change's own status are both labelled *Status*. Each one appears with the report or status change it belongs to. They are kept apart because recording a status change doesn't report it.
 - The latest version is marked as the one subscribers see. An invalidation shows as the latest version (see Epic 11, *Invalidate a report whose status change was wrong*, in backlog.md).
 
 **User outcome**
@@ -1088,8 +1088,8 @@ When submitting a draft or correcting a published report fails, the report doesn
 
 **Output**
 - When submitting a report fails, the product team is notified of the failure and when it happened, however the report was submitted. This covers submitting one draft (see Epic 1, *Report once, reach every subscriber*), submitting several drafts at once, and recording several status changes and submitting their reports in one go (see Epic 28, *Report an incident's status changes together*). It also covers correcting a published report (see Epic 8, *Correct a report I got wrong*).
-- The product doesn't monitor recording a status change (see Epic 10, *Record a status change*), whether on its own or in one go with submitting its report. In one go, the product saves the status changes first and then submits their reports, so only a failure in submitting is notified. The product refuses a time of incident in the future only once the whole form is sent (case 10.2, *a time of incident in the future is refused*). Monitoring sees that refusal as a failure, so the product team would be notified of every one. To tell them apart, the product would need a first step that checks the time of incident before the rest of the form. That adds a step to every status change the reporter records. It is also unclear what monitoring would add, because the activity dashboards already show the reports that arrive (see Epic 31, *Keep reports reaching my command's network*). Instead, a reporter whose status change fails tells the product team through the feedback tool (see A38, *reporters report a failed status change through the feedback tool*).
-- Invalidating a report, once it is delivered (see Epic 11, *Invalidate a report whose status change was wrong*, in backlog.md), is not monitored.
+- The product doesn't monitor recording a status change (see Epic 10, *Record a status change*), whether on its own or in one go with submitting its report. In one go, the product saves the status changes first and then submits their reports. So only a failure in submitting is notified. The product refuses a time of incident in the future only once the whole form is sent (case 10.2, *a time of incident in the future is refused*). Monitoring sees that refusal as a failure, so the product team would be notified of every one. To tell a refusal apart from a fault, the product would need a first step that checks the time of incident before the rest of the form. That adds a step to every status change the reporter records. It is also unclear what monitoring would add, because the activity dashboards already show the reports that arrive (see Epic 31, *Keep reports reaching my command's network*). Instead, a reporter whose status change fails tells the product team through the feedback tool (see A38, *reporters report a failed status change through the feedback tool*).
+- The product doesn't monitor invalidating a report once it is delivered (see Epic 11, *Invalidate a report whose status change was wrong*, in backlog.md).
 - Saving a report and publishing it are one step. So a report that fails to publish fails to submit, and the product team is notified as above. If reports stop reaching the TOP SECRET network, the activity dashboard shows it (see Epic 31, *Keep reports reaching my command's network*).
 
 **User outcome**

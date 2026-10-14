@@ -670,6 +670,17 @@ to unblock other work, and to ask first only what a slice can't answer.
      probes. If they do, prune as *Deliver to learn* says.
    - Delete tests that the change made redundant, or that no longer assert
      anything, and say why in the commit message.
+   - Run `python scripts/simplify_docs.py` on every change to spec.md,
+     backlog.md or discovery.md, without being asked. It rewrites only the
+     blocks that changed since its last run. Never pass `--all` unless the
+     user asks, and if a whole file was rewritten by mistake, revert it and
+     run again on the changed blocks. Then read its diff and its notes for
+     drift in meaning, such as a pronoun that now points at something else,
+     a qualifier dropped or added, or two steps merged into one. Fix each
+     drift by hand, changing only the words that drifted. Once
+     `--dry-run` shows nothing pending but those fixes, run
+     `python scripts/simplify_docs.py --init <file>` so they aren't sent
+     again. Do this before the rest of this clean-up's checks.
 9. **Commit without being asked.** The message cites the epic, item and
    test-case IDs (for example "Epic 1, cases 1.3–1.4" or "Item 7") and says
    what is unfinished. Never commit secrets, local environments or build
