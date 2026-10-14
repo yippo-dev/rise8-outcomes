@@ -1,6 +1,6 @@
 # OPSCAP / SYSCAP Status Reporting — Leadership Report
 
-**Period:** 6–12 October 2026 · **Status:** DRAFT · **From:** Rise8 product team
+**Period:** 6–12 October 2026 · **Status:** Sent · **From:** Rise8 product team
 
 ---
 
@@ -52,16 +52,3 @@ More on each point above, and everything else we did this week.
 - **We recommend not building the resend for failed reports, or the "Publishing" and "Published" label for reporters.** This replaces last week's recommendations to build both, and the 15-minute limit you were asked to set. The reasons are under *This week's plans* above.
 - **We recommend trying out lists kept as data, and pages generated from them, on new units first.** The units already publishing would move only once the approach has been proven on new units, so their reporting isn't put at risk. For now, only our product team would change the lists, with a guide to each change kept up to date for any team that takes over. The reasons are under *This week's plans* above.
 - **We recommend keeping our OPSCAP dashboard for readers who need only CFC's units' status, and not installing it on Maven.** The reasons are under *Also this week* above.
-
----
-
-## Open questions before sending (delete this section)
-
-1. **This week's plans.** Each is marked "under way" or "scheduled". On 12 October, replace each with what actually happened, and move anything unfinished into Plans. Keep only as many new plans as this week's that finished, and for anything carried over a second week, recheck its epic's value, confidence and complexity, its item's stake, odds and effort, and its assumptions' severity and uncertainty.
-2. **The dashboard links.** The links were released on 6 October. Check that the product team's checks after the release passed, opening each tab as an allied reader would, and that Dustin at CSpOC confirmed a link from OPS 360 or BLUESTAT opens the tab it names, before saying so in Progress.
-3. **The allied release.** It went out on 8 October at 11:00 MT, and the checks on SIPR confirmed 2 NWS's status changes and reports. Before sending, record whether the four-hour watch afterwards found anything to put back, whether the test squad and 10 SOPS checked out, and what the allied partners say they now see. Record why it moved from 6 October if leadership will ask, and trim Progress to about three points.
-4. **Leadership's answers to last week's asks.** Last week asked leadership to agree the vision, to set how up to date the data must be, and for a steer on who maintains the product in the long run, with the options brief. Record what they said. Carry an ask they haven't answered into Helps, and remove one they have, moving their answer into Progress. If they gave a steer on the maintainer, re-rank the roadmap and backlog against it before writing Plans.
-5. **Smaller recommendations.** Last week listed seven smaller recommendations for leadership to confirm when they have time. Carry over any they haven't confirmed into *For you to confirm when you have time*, and leave out those they have. Leave out the 15-minute limit and showing reporters "Publishing" then "Published" in any case, because this week's recommendation not to build them replaces both.
-6. **History labels.** Reporters see two values swapped in a unit's history: why a system is at its status shows under a label that reads like the cause of the change, and the person who changed it shows under the label for the reason. The fix keeps a recorded status change's own status apart from the status its report reported, because recording a status change reports nothing until its report is submitted. Decide whether leadership should hear about it once it ships. The published data, which commands read, was always right.
-7. **Laptops.** Last week asked for one more laptop on the SECRET network. Record whether it arrived, and keep or drop the ask.
-8. **New priorities.** On 6 October the product owner put reaching every operational unit presented to or retained by a command first, about 20 of roughly 40 publishing today, then keeping status up to date and accurate, then supporting decisions, and the product's ability to adapt and be handed over last, since handoff is quarters away. Rewrite *Our proposed vision* in that order, take Plans from the new top of the rankings (trying whether a joining unit's page can be generated from its data, then bringing the first new unit on with it and the next few after it, and moving the units already publishing into data only once that works, so new units join without an engineer each; alongside, getting reports to Maven on the TOP SECRET network if the component commands read there, while we still gather which units join first and what they report), and drop handoff work from Plans. Record in Progress whether this came from S9LA's leadership, and if so remove last week's ask to agree the vision.
