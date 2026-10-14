@@ -13,6 +13,7 @@ This is the vision we propose, and we'd like to agree it with S9LA's leadership.
 The things that matter most to the vision this week. The detail is under *Progress in detail* below.
 
 - **We know which units join, and in what order.** 19 operational units publish through the product today. 15 more are to join: first MD3's four electronic warfare squadrons, 4, 5, 16 and 23 EWS, which report to their component field command; then 3 and 5 SOPS, presented to NSDC; then the cyber and ISR squadrons, once we know which command retains each. We recommend that 13 other units don't publish, because they have nothing to report, report through another unit, or may no longer exist.
+- **We found a fault that can undo a reporter's fix.** Reporters often fix a wrong status by sending the right one for the same moment. About 600 reports have been sent that way. But when they do, the product can keep showing the wrong status to every reader.
 
 ## Plans
 
@@ -20,6 +21,8 @@ Our main plans for next week. The rest is under *Plans in detail* below.
 
 - **Generate a joining unit's page from data.** This tests whether a new unit can join without an engineer building its page, so the 15 units can join within quarters. It moves *reach every unit*.
 - **Show the first electronic warfare squadron a demo of its page.** We'll bring it to the first meeting, so the unit can settle what it reports in one meeting instead of several. It moves *reach every unit*.
+
+- **Fix that fault, then let reporters mark a wrong report as wrong.** Fixing the fault comes first. Marking a wrong report as wrong is the only way to take out a report sent for the wrong system or the wrong time. It moves *up to date and accurate*.
 
 ## Helps
 
@@ -41,6 +44,17 @@ We went through every CFC operational unit and recorded, for each, which command
 
 We'll still find out, for each system a unit has, whether the unit reports it to its command or only monitors it.
 
+### A fault that can undo a reporter's fix
+
+A reporter can't change the status in a report once it's sent, so to fix a wrong status they send another report for the same system and the same moment. The product's data holds about 600 reports that share their system and moment with another, so reporters do this often. We found that the product doesn't always show the status the reporter recorded last. A reporter marked a system fully capable, then partly capable at the same moment, and sent both. Every reader still saw fully capable. We don't yet know what rule the product follows, so finding it is the first step of the fix. We recommend that the status the reporter recorded last always wins.
+
+There is also no way yet to mark a sent report as wrong. A report sent for the wrong system, or for a moment later than the real one, can't be fixed at all, and a wrong report stays in the record looking as valid as its fix. How often reporters fix mistakes makes this more important than we thought, so we recommend building it right after the work on 2 NWS.
+
 ## Plans in detail
 
 ## Helps in detail
+
+Smaller recommendations to confirm when you have time. The reasons are under *Progress in detail*.
+
+- **Confirm that the status a reporter recorded last wins** when two reports are for the same system and the same moment.
+- **Confirm that marking a wrong report as wrong comes right after the work on 2 NWS.**

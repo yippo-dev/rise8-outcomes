@@ -78,12 +78,6 @@ We ask questions in the order of what their answers are worth, by score, highest
 - **Odds 3.** A48's uncertainty: nobody knows what is left today.
 - **Effort 1.** The product team forces one failed submit on the copy of the product on NIPR.
 
-**Item 26 — Do subscribers call about invalidated reports?** · Score 2.00
-- **Epic** Epic 21 — Say why I invalidated a report · **Kind** Value · **Gate** Before delivery · **Blocked by** nothing
-- **Stake 2.** Epic 21 is deleted if not. Its complexity is only 1. But it adds a field to the published dataset, which can't be undone once subscribers build on it. So we can't deliver it to find out.
-- **Odds 3.** Only our belief.
-- **Effort 3.** Epic 11, *Invalidate a report whose status change was wrong*, is live. So we find the units that invalidated a report in the product's data, and ask them questions.
-
 **Item 56 — Which operational units, and which of their statuses, does each command need?** · Score 2.00
 - **Epic** Epic 32 — Get the status of every operational unit presented to or retained by my command · **Kind** Value · **Gate** Before launch · **Blocked by** nothing
 - **Stake 3.** The answer decides which units, and which of their statuses, Epic 32 adds first. It is the baseline for 32.V1 and 32.V5. It also tests A71, *MD3's component commands read on Maven Top Secret*, which decides whether Item 89, *Read every report on Maven Top Secret, beside each unit's status*, is built. And it tests A72, *readers who need only CFC's status read it on the OPSCAP dashboard*, which decides whether the dashboard should reach Maven. It doesn't decide whether Epic 32 is built, because the product owner confirmed on 6 October 2026 that every operational unit must publish.
@@ -101,6 +95,12 @@ We ask questions in the order of what their answers are worth, by score, highest
 - **Stake 1.** The answer changes only who Epic 26's escalation list names, not what is built. Handoff is quarters away, though a part with no owner stops working after handoff. Tests A36, *every part built with code has an owner after handoff*.
 - **Odds 3.** A36's uncertainty: S9LA's leadership has not chosen among the owners the options brief sets out.
 - **Effort 2.** A decision from S9LA's leadership, and agreement from each owner it names.
+
+**Item 26 — Do subscribers call about invalidated reports?** · Score 1.20
+- **Epic** Epic 21 — Say why I invalidated a report · **Kind** Value · **Gate** Before delivery · **Blocked by** nothing
+- **Stake 2.** Epic 21 is deleted if not. Its complexity is only 1. But it adds a field to the published dataset, which can't be undone once subscribers build on it. So we can't deliver it to find out.
+- **Odds 3.** Only our belief.
+- **Effort 5.** It waits for Epic 11, *Invalidate a report whose status change was wrong*, to go live. Then we find the units that invalidated a report in the product's data, and ask them questions.
 
 **Item 6 — Do reporters send the same status more than once?** · Score 1.00
 - **Epic** Epic 1 — Report once, reach every subscriber · **Kind** Value · **Gate** Anytime · **Blocked by** nothing
@@ -300,20 +300,6 @@ The try succeeds step by step when:
 
 ---
 
-## Item 26 — Do subscribers call about invalidated reports?
-
-**Epic** Epic 21 — Say why I invalidated a report · **Kind** Value · **For** unit reporter · **Tests** Problem is real · **Gate** Before delivery · **Blocked by** nothing
-
-**We believe** subscribers cannot tell why a report was invalidated or whether a replacement is coming. So they call the unit to ask in the middle of the incident.
-
-**To find out** Epic 11, *Invalidate a report whose status change was wrong*, is now live. Over the sample period, we count the calls and messages about an invalidated report that the units who invalidated it got.
-
-**We'll know** when we find some. The count is the baseline for 21.V1, the epic's *Outcome reached* case.
-
-**If not** delete Epic 21.
-
----
-
 ## Item 56 — Which operational units, and which of their statuses, does each command need?
 
 **Epic** Epic 32 — Get the status of every operational unit presented to or retained by my command · **Kind** Value · **For** watch officer · **Tests** Problem is real, A71, *MD3's component commands read on Maven Top Secret*, and A72, *readers who need only CFC's status read it on the OPSCAP dashboard* · **Gate** Before launch · **Blocked by** nothing
@@ -353,6 +339,20 @@ The try succeeds step by step when:
 **We'll know** when every part has an owner who agrees, whether Rise8 or another. Then close A36 as confirmed. If Rise8 keeps any part, correct the glossary's *Product team* entry to say which.
 
 **If not** close A36 as disproved. Take each part with no owner back to S9LA's leadership. That part is then either rebuilt with low-code tools or given another owner from the options brief. Either way, the escalation list from Item 66, *Find the fix for a reported problem from its notification*, names only owners who agreed.
+
+---
+
+## Item 26 — Do subscribers call about invalidated reports?
+
+**Epic** Epic 21 — Say why I invalidated a report · **Kind** Value · **For** unit reporter · **Tests** Problem is real · **Gate** Before delivery · **Blocked by** nothing
+
+**We believe** subscribers cannot tell why a report was invalidated or whether a replacement is coming. So they call the unit to ask in the middle of the incident.
+
+**To find out** Once Epic 11, *Invalidate a report whose status change was wrong*, is live, over the sample period we count the calls and messages about an invalidated report that the units who invalidated it got.
+
+**We'll know** when we find some. The count is the baseline for 21.V1, the epic's *Outcome reached* case.
+
+**If not** delete Epic 21.
 
 ---
 
