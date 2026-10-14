@@ -28,11 +28,11 @@ We build in the roadmap's order. A fix to a delivered epic that moves a part of 
 - **Odds 3.** The product team reproduced the defect. The product's data shows how often reporters rely on this way of fixing a mistake.
 - **Effort 2.** Nobody knows what rule the product follows today, so the first step is to find it. Then we change the rule and work out the published reportables again.
 
-**Item 58 — See 2 NWS's status now it is released to allies** · Score 9.00
+**Item 104 — Get an ally's problem with a unit's status replicated on the test squad, with 10 SOPS still hidden** · Score 6.00
 - **Epic** Epic 33 — See 2 NWS's status now it is released to allies · **Kind** Delivery · **Blocked by** nothing
-- **Stake 3.** The whole of Epic 33, which carries out the order releasing 2 NWS to allies.
-- **Odds 3.** Epic 33's confidence is 100%, because the order names 2 NWS.
-- **Effort 1.** One custom Action, now run in Secret production. It changes the classification of 2 NWS's and the test squad's reportables and their status changes, with no change to code. What is left is the rest of its *Done when*.
+- **Stake 2.** The rest of Epic 33. Item 58, *See 2 NWS's status now it is released to allies*, released 2 NWS. This item makes the test squad match 2 NWS. It also confirms that 10 SOPS stays hidden from allies, as the order requires.
+- **Odds 3.** Epic 33's confidence is 100%.
+- **Effort 1.** Checks on SIPR. Also, if the test squad's reportables still carry the NOFORN caveat, running the same custom Action on them. No change to code.
 
 **Item 103 — Invalidate a report whose status change was wrong** · Score 2.67
 - **Epic** Epic 11 — Invalidate a report whose status change was wrong · **Kind** Delivery · **Blocked by** Item 102
@@ -196,57 +196,30 @@ Copied from Epic 8. The epic owns them, so make any change there first.
 
 ---
 
-## Item 58 — See 2 NWS's status now it is released to allies
+## Item 104 — Get an ally's problem with a unit's status replicated on the test squad, with 10 SOPS still hidden
 
-**Epic** Epic 33 — See 2 NWS's status now it is released to allies · **Kind** Delivery · **For** watch officer · **Covers** 33.1, 33.3–33.9 · **Blocked by** nothing
+**Epic** Epic 33 — See 2 NWS's status now it is released to allies · **Kind** Delivery · **For** watch officer · **Covers** 33.7–33.8 · **Blocked by** nothing
 
-**As a** watch officer at an allied stakeholder, **I want** every status change of 2 NWS classified SECRET with the REL TO FVEY caveat, **so that** I read them in my own products from the published dataset.
+**As a** watch officer at an allied stakeholder, **I want** a problem I have with a unit's status replicated on the test squad, and 10 SOPS kept from me as the order requires, **so that** what I read from the published dataset is fixed without showing me a unit I am not cleared for.
 
 **Context**
-Until 8 October 2026, every reportable of 10 SOPS and 2 NWS was classified SECRET with the NOFORN caveat. Each status change has its reportable's classification (see Epic 10, *Record a status change*). The product hides a reportable and its status changes from anyone not allowed to see their classification. It hides each report only from those not allowed to see that report's own classification (see Epic 9, *Show each reportable only to people cleared for it*). So for 10 SOPS and 2 NWS, allied stakeholders see only the text of the reports each reporter released. They do not see the reportable, its status level or the time of incident. Reporters cannot change a reportable's classification (Epic 9's case 9.4, *a reportable's classification cannot be edited*). The order names only 2 NWS, and this slice changes the classification for 2 NWS. 2 NWS cannot be released with no caveat. So it is classified SECRET with the REL TO FVEY caveat, as the product team did before for other units whose status changes allies could not see. 10 SOPS is not released and keeps the NOFORN caveat. Afterwards, every real unit's reportables are SECRET with the REL TO FVEY caveat except 10 SOPS's. The slice changes the test squad's reportables the same way. This means a problem an allied stakeholder has with a unit's status can be replicated on the test squad. The order covers every status change 2 NWS has recorded, including earlier ones. It does not cover their reports, which can be at any classification (found by Item 57, *Does the order release what the two units reported before it?*). The change is to the data alone, made with a custom Action. Nothing in the product's code or screens changes. 2 NWS has confirmed it is safe to release. The product team ran the Action on Secret staging and checked every workflow in every session scope. It then released the change to Secret production on 8 October 2026 at 1100 MT. After the release, the product team checked on SIPR. All 635 of 2 NWS's status changes carry the REL TO FVEY caveat. 539 of its reports still carry the NOFORN caveat, because reports keep the classification each reporter gave them. The item stays open until the rest of *Done when* is checked: the test squad and 10 SOPS, the four-hour watch, and an allied stakeholder seeing 2 NWS's next status change. Changing any unit's reportables with Warp Core's own tools, without a custom Action, is Epic 23, *Keep each unit's list of systems as data, not code*.
+Item 58, *See 2 NWS's status now it is released to allies*, is done. Since 8 October 2026 at 1100 MT, every reportable of 2 NWS and its status changes have been classified SECRET with the REL TO FVEY caveat. The product team checked three things: the activity dashboard still showed normal activity, 2 NWS's status changes and reports carry the right classification, and allied operators read them. The order names only 2 NWS. So 10 SOPS keeps the NOFORN caveat and is now the only real unit that does. Nobody has yet checked two things: that 10 SOPS's reportables and status changes still carry that caveat, and that allied stakeholders still see neither. The test squad is a unit in Secret production, open only to the product team (see *Test squad* in the spec.md glossary). Its reportables are to match 2 NWS's. That way, a problem an allied stakeholder has with a unit's status can be replicated on the test squad. Nobody has yet checked that the custom Action changed them. Only the data changes, using the same custom Action that Item 58 used. Nothing in the product's code or screens changes. Epic 23, *Keep each unit's list of systems as data, not code*, covers changing any unit's reportables with Warp Core's own tools, without a custom Action.
 
 **We ship**
-- Every reportable of 2 NWS is changed from SECRET with the NOFORN caveat to SECRET with the REL TO FVEY caveat. No other real unit's reportables change, and 10 SOPS keeps the NOFORN caveat.
-- Every reportable of the test squad is changed the same way. Nothing else about the test squad changes, and it stays open only to the product team.
-- Every status change of those reportables takes the new classification. This includes those recorded before the change and those still waiting as drafts.
-- Every report keeps the classification its reporter gave it, and no version is changed.
-- Reporters still set each new report's classification. A report classified SECRET with the REL TO FVEY caveat is shown in full to allied stakeholders. A report still carrying the NOFORN caveat shows them its reportable and status change but not its report fields.
-- Only the product team makes the change. It uses a custom Action, one of Warp Core's low-code tools, run on Secret staging and then in Secret production. The Action changes only the reportables of 2 NWS and the test squad and their status changes. It changes nothing in the product's code or screens.
-- If the change goes wrong, the product team changes the same reportables back to SECRET with the NOFORN caveat. Their status changes take that classification with them.
+- Every reportable of the test squad is classified SECRET with the REL TO FVEY caveat, the same as 2 NWS's. If one still carries the NOFORN caveat, the product team changes it with the custom Action, first on Secret staging and then in Secret production. Nothing else about the test squad changes, and it stays open only to the product team.
+- Every status change of those reportables takes the new classification. This includes status changes recorded before the change and those still waiting as drafts.
+- Every report on the test squad keeps the classification its reporter gave it. No version is changed.
+- Every reportable of 10 SOPS, and every one of its status changes, keeps the NOFORN caveat. Allied stakeholders see neither.
+- Only the product team makes the change. If it goes wrong, the product team changes the test squad's reportables back to SECRET with the NOFORN caveat. Their status changes take that classification with them.
 
 **Out of scope**
+- 2 NWS: done by Item 58.
 - Changing any report's classification: nothing, because the order leaves reports as they are.
+- Releasing 10 SOPS: nothing, because the order does not name it.
 - Changing a unit's reportables with Warp Core's own tools, without a custom Action: Epic 23.
-- 10 SOPS: nothing, because the order does not name it. It stays hidden from allied stakeholders.
-- Any other real unit: nothing, because every other one is already SECRET with the REL TO FVEY caveat.
 
 **Test cases**
 Copied from Epic 33. The epic owns them, so make any change there first.
-
-**33.1 · Success**
-- **Given** Unit A's System 1 is classified SECRET with the NOFORN caveat, and the order names Unit A
-- **When** The product team changes System 1 to SECRET with the REL TO FVEY caveat, then the reporter records a status change of System 1 and submits its report classified SECRET with the REL TO FVEY caveat
-- **Then** A user from an allied stakeholder reading the published dataset sees System 1, the status change and the report fields. The report is published with its own classification and its status change's
-
-**33.3 · Failure**
-- **Given** Unit A's System 1 has been changed to SECRET with the REL TO FVEY caveat
-- **When** The reporter submits a report for System 1 classified SECRET with the NOFORN caveat, and a user from an allied stakeholder reads the published dataset
-- **Then** They see System 1 and its status change, but not the report fields
-
-**33.4 · In progress**
-- **Given** A draft for Unit A's System 1 was recorded before the change
-- **When** The product team changes System 1 to SECRET with the REL TO FVEY caveat, then the reporter submits the draft classified SECRET with the REL TO FVEY caveat
-- **Then** Its status change takes the new classification, and a user from an allied stakeholder sees it and the report fields
-
-**33.5 · Empty**
-- **Given** Unit A's System 2 has never had a status change
-- **When** The product team changes System 2 to SECRET with the REL TO FVEY caveat, and a user from an allied stakeholder reads the published dataset
-- **Then** There is no status change or report of System 2 for them to see
-
-**33.6 · Success**
-- **Given** Unit A's System 1 has status changes whose reports were published before the change, classified SECRET with the NOFORN caveat
-- **When** The product team changes System 1 to SECRET with the REL TO FVEY caveat
-- **Then** Every earlier status change of System 1 takes the new classification, so a user from an allied stakeholder sees System 1's current status. Each report keeps its own classification and every version is unchanged, so they do not see those reports' fields
 
 **33.7 · Success**
 - **Given** The test squad's System 9 is classified SECRET with the NOFORN caveat, and Unit A's System 1 has been changed to SECRET with the REL TO FVEY caveat
@@ -258,16 +231,12 @@ Copied from Epic 33. The epic owns them, so make any change there first.
 - **When** The product team changes Unit A's reportables to SECRET with the REL TO FVEY caveat
 - **Then** System 3 and its status changes keep the NOFORN caveat, and a user from an allied stakeholder reading the published dataset sees neither System 3 nor its status changes
 
-**33.9 · Reverted**
-- **Given** Unit A's System 1 has been changed to SECRET with the REL TO FVEY caveat, and has status changes from before and after the change
-- **When** The product team changes System 1 back to SECRET with the NOFORN caveat
-- **Then** System 1 and every one of its status changes carry the NOFORN caveat again, so a user from an allied stakeholder sees neither. Each report keeps its own classification and every version is unchanged
-
 **Done when**
-- An automated test for each case above, citing its ID, fails against a stub and passes against the product.
-- In Secret production, every reportable of 2 NWS and of the test squad shows SECRET with the REL TO FVEY caveat. 10 SOPS's reportables still carry the NOFORN caveat, and they are the only ones that do. 2 NWS's earlier status changes show SECRET with the REL TO FVEY caveat, its reports keep their classification, and the test squad is still open only to the product team.
-- Before the Action runs in Secret production, the product team backs up the data it changes. For four hours afterwards, the team watches the activity dashboard and the production error alerts. If the dashboard stops showing normal activity, or an alert fires, the team changes the reportables back, which takes about 5 minutes. If the data was damaged, it restores the backup instead, which takes up to an hour.
-- An allied stakeholder confirms they see the next status change 2 NWS publishes. They also confirm they still see neither 10 SOPS's reportables nor its status changes.
+- Each case above has an automated test that cites its ID. Each test fails against a stub and passes against the product.
+- In Secret production, every reportable of the test squad and its status changes show SECRET with the REL TO FVEY caveat. The test squad is still open only to the product team.
+- In Secret production, 10 SOPS's reportables and status changes still carry the NOFORN caveat. No other real unit's reportables and status changes carry it.
+- An allied stakeholder confirms they see neither 10 SOPS's reportables nor its status changes.
+- If the custom Action runs again, the product team first backs up the data it changes. Afterwards, the team watches the activity dashboard and the production error alerts for four hours, as for Item 58.
 
 ---
 
@@ -1464,7 +1433,7 @@ Leadership is exploring handing the product to another team. That team would cha
 **Epic 33 — See 2 NWS's status now it is released to allies** · Score 3.00
 - **Value 3.** The vision's *reach every unit* and *mission relevant*. Allied stakeholders read the published dataset. But for 10 SOPS and 2 NWS, whose reportables carried the NOFORN caveat, they saw only the text of the reports each reporter released. They did not see the reportable, its status level or the time of incident. An order now releases 2 NWS to allies, including every status change, so allies see the current status of each of its reportables at once. It reaches only 2 NWS, because 10 SOPS keeps the NOFORN caveat. 2 NWS's reports keep the classification each reporter gave them. Addresses A44, *reporters drop the NOFORN caveat on 2 NWS's reports*.
 - **Confidence 100%.** Allied stakeholders could not see 10 SOPS's or 2 NWS's reportables or status changes. The order names only 2 NWS, and the product owner says it covers every status change 2 NWS has recorded. Warp Core markings are known to hide and show them. The product team has already released other units the same way, with the REL TO FVEY caveat, because they cannot be released with no caveat. 2 NWS confirmed in October 2026 that it is safe to release.
-- **Complexity 1.** The change is to the data alone, with no new feature and no change to the product's code or screens. A custom Action, one of Warp Core's low-code tools, re-classifies the reportables of 2 NWS and the test squad, and their status changes. The product team ran it on Secret staging, then in Secret production on 8 October 2026. Once Epic 23, *Keep each unit's list of systems as data, not code*, is delivered, a later order needs no custom Action. The product team can make it with Warp Core's own tools. Or someone the product owner names can make it through the form from Epic 38, *Add my unit's reportables without the product team*.
+- **Complexity 1.** Only the data changes. There is no new feature and no change to the product's code or screens. A custom Action, one of Warp Core's low-code tools, re-classifies the reportables of 2 NWS and the test squad, and their status changes. The product team ran it on Secret staging, then in Secret production on 8 October 2026. That released 2 NWS, which was Item 58, *See 2 NWS's status now it is released to allies*. What is left is the test squad and the check on 10 SOPS, in Item 104, *Get an ally's problem with a unit's status replicated on the test squad, with 10 SOPS still hidden*. Once Epic 23, *Keep each unit's list of systems as data, not code*, is delivered, a later order needs no custom Action. The product team can make it with Warp Core's own tools. Or someone the product owner names can make it through the form from Epic 38, *Add my unit's reportables without the product team*.
 
 **Epic 11 — Invalidate a report whose status change was wrong** · Score 1.60
 - **Value 4.** The vision's *up to date and accurate*. A report may name the wrong reportable, or give a time of incident later than the real one. Either way, every subscriber is left on a status that was never true, and nothing in the product removes it. A reporter can replace a wrong status by recording the right one with the same time of incident (see Item 102, *See the status I recorded last as current, when two share a time of incident*). But the wrong report still reads as valid in the published reports. It serves every reporter who makes a mistake, and the product's data shows mistakes are common. Addresses A55, *a field added on SECRET reaches TOP SECRET*.

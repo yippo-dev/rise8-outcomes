@@ -246,7 +246,7 @@ Phase	Command	Mission Delta	CFC Unit	Publishes?	Reportable group	Entity	Reportab
 0	NSDC	MD2	20 SPSS	Y		Function B		SECRET	REL TO FVEY	FMC; PMC; NMC	
 0	NSDC	MD2	20 SPSS	Y		ST-85		SECRET	REL TO FVEY	FMC; PMC; NMC	
 0	NSDC	MD2	20 SPSS	Y		Space Fence ST-20		SECRET	REL TO FVEY	FMC; PMC; NMC	
-0	CSpOC	MD31	2 NWS	Y		AEP C2 Capability		SECRET	REL TO FVEY	FMC; NMC	Changed from NOFORN by Item 58, released to Secret production 8 Oct 2026 at 1100 MT; item still open until its last checks
+0	CSpOC	MD31	2 NWS	Y		AEP C2 Capability		SECRET	REL TO FVEY	FMC; NMC	Changed from NOFORN by Item 58, released to Secret production 8 Oct 2026 at 1100 MT
 0	CSpOC	MD31	2 NWS	Y		Auxiliary Monitoring Capability		SECRET	REL TO FVEY	FMC; PMC; NMC	
 0	CSpOC	MD31	2 NWS	Y		C2 Capability		SECRET	REL TO FVEY	FMC; PMC; NMC	
 0	CSpOC	MD31	2 NWS	Y		Concurrent Integrity Faults		SECRET	REL TO FVEY	FMC; PMC; NMC	

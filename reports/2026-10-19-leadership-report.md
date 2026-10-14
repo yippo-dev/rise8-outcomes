@@ -50,6 +50,10 @@ A reporter can't change the status in a report once it's sent, so to fix a wrong
 
 There is also no way yet to mark a sent report as wrong. A report sent for the wrong system, or for a moment later than the real one, can't be fixed at all, and a wrong report stays in the record looking as valid as its fix. How often reporters fix mistakes makes this more important than we thought, so we recommend building it right after the work on 2 NWS.
 
+### 2 NWS's release to allies is confirmed
+
+We released 2 NWS's status to our Five Eyes partners on 8 October. Since then we've confirmed that the activity dashboard still shows normal activity, that 2 NWS's status changes and reports carry the right markings, and that allied operators can read them. What remains is small. We'll check that our test unit is marked the same way as 2 NWS, so we can reproduce any problem an ally has, and confirm that 10 SOPS is still hidden from allies, as ordered.
+
 ## Plans in detail
 
 ## Helps in detail
