@@ -48,11 +48,11 @@ We'll still find out, for each system a unit has, whether the unit reports it to
 
 A reporter can't change the status in a report once it's sent, so to fix a wrong status they send another report for the same system and the same moment. The product's data holds about 600 reports that share their system and moment with another, so reporters do this often. We found that the product doesn't always show the status the reporter recorded last. A reporter marked a system fully capable, then partly capable at the same moment, and sent both. Every reader still saw fully capable. We don't yet know what rule the product follows, so finding it is the first step of the fix. We recommend that the status the reporter recorded last always wins.
 
-There is also no way yet to mark a sent report as wrong. A report sent for the wrong system, or for a moment later than the real one, can't be fixed at all, and a wrong report stays in the record looking as valid as its fix. How often reporters fix mistakes makes this more important than we thought, so we recommend building it right after the work on 2 NWS.
+There is also no way yet to mark a sent report as wrong. A report sent for the wrong system, or for a moment later than the real one, can't be fixed at all, and a wrong report stays in the record looking as valid as its fix. How often reporters fix mistakes makes this more important than we thought, so we recommend building it as soon as that fault is fixed. A report marked wrong will carry a new field in the data every reader receives. Readers' own products will need to leave those reports out, so we'll tell each reader's development team about the field before it goes live. Our own status dashboard will leave them out too.
 
 ### 2 NWS's release to allies is confirmed
 
-We released 2 NWS's status to our Five Eyes partners on 8 October. Since then we've confirmed that the activity dashboard still shows normal activity, that 2 NWS's status changes and reports carry the right markings, and that allied operators can read them. What remains is small. We'll check that our test unit is marked the same way as 2 NWS, so we can reproduce any problem an ally has, and confirm that 10 SOPS is still hidden from allies, as ordered.
+We released 2 NWS's status to our Five Eyes partners on 8 October. Since then we've confirmed that the activity dashboard still shows normal activity, that 2 NWS's status changes and reports carry the right markings, and that allied operators can read them. What remains is small, and we recommend it waits behind the work above. We'll check that our test unit is marked the same way as 2 NWS, so we can reproduce any problem an ally has, and confirm that 10 SOPS is still hidden from allies, as ordered.
 
 ## Plans in detail
 
@@ -61,4 +61,4 @@ We released 2 NWS's status to our Five Eyes partners on 8 October. Since then we
 Smaller recommendations to confirm when you have time. The reasons are under *Progress in detail*.
 
 - **Confirm that the status a reporter recorded last wins** when two reports are for the same system and the same moment.
-- **Confirm that marking a wrong report as wrong comes right after the work on 2 NWS.**
+- **Confirm that marking a wrong report as wrong comes as soon as that fault is fixed.**
