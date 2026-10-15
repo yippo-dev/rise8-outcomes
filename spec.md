@@ -418,7 +418,8 @@ Today a wrong report can only be fixed with another email or call. Subscribers m
 - The reporter edits a published report directly and can correct every report field. The reporter cannot edit the reportable, status or time of incident, because they belong to the status change.
 - If the status is wrong, the reporter records the right status change with the same time of incident (see Epic 10, *Record a status change*) and submits its report. That report then gives the current status, because its status change was recorded later. This doesn't fix a wrong reportable, or a time of incident later than the real one. Epic 11, *Invalidate a report whose status change was wrong*, in backlog.md, covers invalidating the wrong report.
 - Submitting the edit publishes a new version of the report (see Epic 1, *Report once, reach every subscriber*). The product keeps the earlier version, and every version stays attached to the same status change. Nothing is ever changed or hidden. So the mistake stays visible next to its fix, and operators cannot cover a mistake.
-- Each reportable's current status comes from the latest version of its report. Latest means the latest time of incident first, then the status change recorded latest. It doesn't matter which report was submitted first. So a fix replaces the mistake.
+- Each reportable's current status comes from the latest version of its report. Latest means the one with the latest time of incident. If times of incident match, it means the one whose status change was recorded latest. It doesn't matter which report was submitted first. So a fix replaces the mistake.
+- The OPSCAP dashboard's list of reports, on Warp Core Secret and Warp Core Top Secret, shows each published report once, at its latest version. So a reader there sees the correction in place of the mistake.
 - Only a user with unit permission for the unit may correct its reports (see Epic 6, *Change only the units I have permission for*).
 
 **User outcome**
@@ -483,6 +484,11 @@ Epic 8 is delivered, so it has no *Problem is real* item. 8.V1 measures what rep
 - **Given** The reporter recorded a status change of System 1 of Unit A to FMC, then a second one to PMC with the same time of incident
 - **When** They submit both reports, in the order recorded, in the reverse order, or together (one case each)
 - **Then** System 1's current status is PMC, on Unit A's page and in the published reportables. Both reports stay in the published reports
+
+**8.11 · Success**
+- **Given** Unit A published a report for System 1, and the reporter has corrected it twice
+- **When** A reader opens the OPSCAP dashboard on Warp Core Secret or Warp Core Top Secret (one case each)
+- **Then** Its list of reports shows the report once, at its third version, the latest
 
 ---
 
