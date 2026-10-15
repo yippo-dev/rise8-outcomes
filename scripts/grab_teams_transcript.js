@@ -57,13 +57,16 @@ operational detail.
     await sleep(WAIT_MS);
   }
 
-  // Each row's aria-label is "<speaker> <h hours> <m minutes> <s seconds>".
+  // Each row's aria-label is "<speaker> <h hours> <m minutes> <s seconds>",
+  // and any part that is zero may be left out, as in "<speaker> 5 minutes".
   const paras = [];
   for (const [, r] of [...rows].sort((a, b) => a[0] - b[0])) {
     if (r.event) { paras.push(`(${r.event} ${r.text})`); continue; }
-    const m = r.label.match(/^(.*?)\s+(?:(\d+) hours? )?(\d+) minutes? (\d+) seconds?$/);
-    const speaker = m ? m[1] : r.label;
-    const time = m ? `${m[2] ? m[2] + ':' : ''}${m[3].padStart(2, '0')}:${m[4].padStart(2, '0')}` : '';
+    const m = r.label.match(/^(.*?)\s+(?:(\d+) hours?\s*)?(?:(\d+) minutes?\s*)?(?:(\d+) seconds?)?$/);
+    const timed = m && (m[2] || m[3] || m[4]);
+    const speaker = timed ? m[1] : r.label;
+    const pad = n => String(n || 0).padStart(2, '0');
+    const time = timed ? `${m[2] ? m[2] + ':' : ''}${pad(m[3])}:${pad(m[4])}` : '';
     const last = paras[paras.length - 1];
     if (last && typeof last === 'object' && last.speaker === speaker) last.text += ' ' + r.text;
     else paras.push({ speaker, time, text: r.text });

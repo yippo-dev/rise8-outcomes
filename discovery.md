@@ -42,6 +42,18 @@ We ask questions in the order of what their answers are worth, by score, highest
 - **Odds 3.** Only the product team's expectation.
 - **Effort 2.** Questions to the product owner, and to the units they name.
 
+**Item 110 — Where does a unit's planned maintenance come from, and would the unit publish it once?** · Score 3.00
+- **Epic** Epic 45 — See a unit's planned maintenance beside its status · **Kind** Value · **Gate** Before delivery · **Blocked by** nothing
+- **Stake 3.** Epic 45 is deleted or rewritten if units won't record their windows once. The same happens if the schedule is better taken from a tool that already holds it. So its whole Value of 3 is at stake. Its thinnest slice adds data to the published dataset that subscribers will build on, so it can't be undone. Tests A75, *a unit will record its planned maintenance once, in the product*.
+- **Odds 3.** A75's uncertainty: CSpOC told us units schedule maintenance in their own ways, and nobody has asked them.
+- **Effort 3.** Working sessions with CSpOC's team on SIPR, which it offered, then questions to reporters at a few units.
+
+**Item 111 — Which site is each system, and is it the product's to publish where it is?** · Score 3.00
+- **Epic** Epic 46 — See where each system is, by the name my command gives it · **Kind** Value · **Gate** Before delivery · **Blocked by** nothing
+- **Stake 3.** Epic 46 is deleted if no command needs it beyond CSpOC's own mapping. It is rewritten if shared records of sites already exist on Maven, or if a location can't be published at the reportable's classification. Its fields can't be undone once subscribers build on them, so its whole Value of 3 is at stake.
+- **Odds 3.** Only one developer at one command has asked.
+- **Effort 3.** Working sessions with OPS 360's developer on SIPR, and questions to the platform owners, the product owner and a second command.
+
 **Item 86 — Who should keep units and their reportables up to date?** · Score 3.00
 - **Epic** Epic 38 — Add my unit's reportables without the product team · **Kind** Requirement · **Gate** Before delivery · **Blocked by** nothing
 - **Stake 2.** Epic 38 is deleted if nobody outside the product team will keep the data. So its whole Value of 2 is at stake. Its form can be taken down again. Tests A73, *a command will keep its own units' reportables*.
@@ -57,7 +69,7 @@ We ask questions in the order of what their answers are worth, by score, highest
 **Item 84 — Do the published reports say what is broken and when it will be back?** · Score 3.00
 - **Epic** Epic 37 — See which part of a system is broken · **Kind** Value · **Gate** Before delivery · **Blocked by** nothing
 - **Stake 2.** Epic 37 is deleted if status reasons already name the broken part. It is also deleted if watch officers don't need the broken part as its own value. The epic adds a field to the published dataset. That field can't be taken back once subscribers build on it, so we can't deliver the epic to find out.
-- **Odds 3.** Only one reader has asked for the broken part. Its operations cell asked instead for personnel and maintenance windows, which may add epics rather than change this one.
+- **Odds 3.** Only one reader has asked for the broken part. Its operations cell asked instead for personnel and maintenance windows. These may add epics rather than change this one. Maintenance windows are now Item 110's question.
 - **Effort 2.** A count of status reasons in the published dataset, the component command's requirements when they arrive, and questions to watch officers at two commands.
 
 **Item 83 — Where does the component command learn why a unit is down?** · Score 3.00
@@ -114,12 +126,6 @@ We ask questions in the order of what their answers are worth, by score, highest
 - **Odds 1.** Changes are rare. Moving reportables into data is worth doing whatever a missing one costs. So the answer changes the epic's score, not whether we build it.
 - **Effort 2.** A question to the product owner, and questions to the reporters and watch officers of the units whose reportables changed most recently.
 
-**Item 93 — Can CSpOC build the view it needs in OPS 360 from the published data?** · Score 1.00
-- **Epic** Epic 40 — Open the OPSCAP dashboard at the tab I need · **Kind** Feasibility · **Gate** Anytime · **Blocked by** nothing
-- **Stake 1.** Epic 40 is delivered. The most the answer changes in it is whether its links stay, and they can be undone in under 10 minutes. The answer also shows whether a subscriber can build its own view from the published dataset.
-- **Odds 2.** A66, *CSpOC builds its own view of the reports*, has Uncertainty 2.
-- **Effort 2.** A few working sessions with OPS 360's developer on SIPR, then a question to its watch officers.
-
 **Item 41 — Is the team taking over cleared for every reportable?** · Score 0.80
 - **Epic** Epic 26 — Get the problems I report fixed after handoff · **Kind** Feasibility · **Gate** Before launch · **Blocked by** nothing
 - **Stake 2.** If not, restricted reportables cannot be kept up to date after handoff. Item 67, *Give the team taking over the access it needs*, also waits for this answer. But Epic 26's Value is 2 now that handoff is quarters away. Tests A30, *the team taking over is cleared for every reportable*.
@@ -152,7 +158,7 @@ We ask questions in the order of what their answers are worth, by score, highest
 
 **Epic** Epic 10 — Record a status change · **Kind** Value · **For** watch officer · **Tests** A61, *commands need the current status, not the time of incident*, and A53, *the late reports are the ones commands need* · **Gate** Anytime · **Blocked by** nothing
 
-**We believe** the command with tactical control is the subscriber that matters most. It needs each unit's current status, not the exact time the status changed (see A61). It also hears of each change on the unit's call within the timing standard. So a report recorded days after the incident may cost it nothing, and may even be what the command expects. But no subscriber sees a change in the published dataset until the unit submits its report. So a report recorded days late leaves every subscriber that didn't get the call on the old status for days. Those may be the changes a command needed sooner (see A53). In the product's data from March to July 2026, a few units typically recorded a change hours or days after the incident. For one of them, the delay was about 5 days. The time of incident starts empty and must be chosen. So for the many status changes recorded within a second or two of their time of incident, their reporters chose that time. Whether it is the real one is Item 44's question (see A51, *the time of incident is the real one*).
+**We believe** the command with tactical control is the subscriber that matters most. It needs each unit's current status, not the exact time the status changed (see A61). It also hears of each change on the unit's call within the timing standard. So a report recorded days after the incident may cost it nothing, and may even be what the command expects. But no subscriber sees a change in the published dataset until the unit submits its report. So when a report is recorded days late, every subscriber that didn't get the call sees the old status for days. Those may be the changes a command needed sooner (see A53). On 14 October 2026 CSpOC's combat development team lead, a former watch chief, said CSpOC hears of each change by phone, often in several calls. He said its floor hasn't complained that the published status is late. He said status within single-digit minutes is ideal, though he hasn't worked the floor lately. In the product's data from March to July 2026, a few units typically recorded a change hours or days after the incident. For one of them, the delay was about 5 days. The time of incident starts empty and must be chosen. So for the many status changes recorded within a second or two of their time of incident, their reporters chose that time. Whether it is the real one is Item 44's question (see A51, *the time of incident is the real one*).
 
 **To find out** we work alongside Item 44, *Why are reports submitted days to months after the incident?*, and do this before its answer decides what we build. The product team uses the product's data to list the units with the longest recording delays. It uses the activity dashboard in production to find the command with tactical control of each unit. It keeps both out of this repo. For each unit, it picks that unit's latest late reports, such as a handful recorded about a week after their incident. It then asks the watch officers of that command, and of a few other subscribers that read the unit, such as HQ: did it matter that the report reached you that long after the incident, did you hear of the change sooner some other way, and do you read its time of incident, and for what? We also ask each command with tactical control when it expects the unit's report after the call. That is the command's to set, not S9LA's. The answer says whether a report days later is what the command asked for.
 
@@ -173,6 +179,34 @@ We ask questions in the order of what their answers are worth, by score, highest
 **We'll know** when the product owner names at least one unit, and that unit says it reports a status there outside the product. What those units report there today, and how, is the baseline for 41.V1, the epic's *Outcome reached* case.
 
 **If not** delete Epic 41.
+
+---
+
+## Item 110 — Where does a unit's planned maintenance come from, and would the unit publish it once?
+
+**Epic** Epic 45 — See a unit's planned maintenance beside its status · **Kind** Value · **For** watch officer · **Tests** Problem is real, and A75, *a unit will record its planned maintenance once, in the product* · **Gate** Before delivery · **Blocked by** nothing
+
+**We believe** a command with tactical control approves and deconflicts its units' planned maintenance. It decides using each unit's current status, the maintenance coming up and its own special instructions. Those instructions say which sites may be down at the same time. At CSpOC, planned maintenance is kept only in BLUESTAT. CSpOC's operators key it in by hand from the units' calls. CSpOC's combat development team lead, a former watch chief, told us this on 14 October 2026. He called the schedule the biggest piece missing from the published dataset. He also said sites schedule maintenance their own ways, and different sensors use different scheduling systems. A component command's operations cell asked for maintenance windows on 30 September 2026. We believe units would record each window once in the product, if their commands read it from the published dataset (see A75).
+
+**To find out** before Epic 45's delivery starts, we work with CSpOC's team on SIPR, which it offered on 14 October 2026. We read its special instructions and its checklist for approving a change in a site's status. We list which details of a unit's planned maintenance those documents need, such as its start, its end and the status the site will take. We ask CSpOC how planned maintenance reaches BLUESTAT today, and how often its operators key it in. We ask reporters at a few units presented to CSpOC where they schedule maintenance, and whether they would record it in the product instead. We also ask the component command's operations cell what it means by maintenance windows.
+
+**We'll know** when CSpOC says it keys units' planned maintenance in by hand, and the units say they would record it once in the product. That confirms the problem and closes A75 as confirmed. The baseline for 45.V1, the epic's *Outcome reached* case, is how planned maintenance reaches each command today and how often their operators key it in. The needs of the special instructions and checklist set Epic 45's output.
+
+**If not** if units keep their schedule in a tool that could feed the published dataset, close A75 as disproved and rewrite Epic 45 to take the schedule from that tool. If units won't record it at all, close A75 as disproved and delete Epic 45. If no command needs units' planned maintenance beyond what BLUESTAT gives CSpOC, delete Epic 45.
+
+---
+
+## Item 111 — Which site is each system, and is it the product's to publish where it is?
+
+**Epic** Epic 46 — See where each system is, by the name my command gives it · **Kind** Value · **For** watch officer · **Tests** Problem is real · **Gate** Before delivery · **Blocked by** nothing
+
+**We believe** CSpOC's watch officers think of their forces by site and platform. The published dataset is arranged by unit. So CSpOC's developer matches the published reportables to sites by hand, and can't put published status on CSpOC's map. On 14 October 2026 he asked for each site's location in the published data. He said one site has several entries across the sources CSpOC reads. He wondered whether that needs a shared layer or the product's own data. We believe the unit is the right source of which site each reportable is and where it is on the ground. We don't know whether Maven already holds shared records of sites that the published reportables could point to instead.
+
+**To find out** before Epic 46's delivery starts, we work with OPS 360's developer on SIPR. We list how the view matches each published reportable to a site and a place today, and which ones it maps by hand. We list the other entries on Maven that stand for the same sites. We ask the platform owners whether Maven holds an authoritative record of each site that a published reportable could point to. We ask the product owner at what classification a site's location may be published. We ask a second command, such as NSDC, whether it would put published status on a map.
+
+**We'll know** the problem is confirmed when three things are true. CSpOC maps the published reportables to sites by hand. No shared record of sites exists for them to point to. A site's location can be published at its reportable's classification. The reportables CSpOC maps by hand, and how, are the baseline for 46.V1, the epic's *Outcome reached* case.
+
+**If not** if a shared record of sites exists, rewrite Epic 46 to publish only the reference to it. If a location can't be published at the reportable's classification, rewrite Epic 46 to publish the site name alone. If no command needs it beyond CSpOC's own mapping, delete Epic 46.
 
 ---
 
@@ -208,13 +242,13 @@ We ask questions in the order of what their answers are worth, by score, highest
 
 **Epic** Epic 37 — See which part of a system is broken · **Kind** Value · **For** watch officer · **Tests** Problem is real · **Gate** Before delivery · **Blocked by** nothing
 
-**We believe** watch officers need to know three things: which part of a system is broken, when it will be back and what is being done. We also believe the report fields give them the last two, in the ETRO and the actions taken. But the fields don't give them the first as a value their products can show. SPACEFOR-NORTH, a component command, asked on 30 September 2026 to go from a system's status to which part is broken, the fix time and its maintenance history. Its staff are working with the units being presented to it to write down what they need reported. The staff agreed to send this to the product team. In a follow-up, its new operations cell asked for the most basic things: OPSCAP and SYSCAP, personnel and maintenance windows. The component command will send example dashboards before saying what data it needs.
+**We believe** watch officers need to know three things: which part of a system is broken, when it will be back and what is being done. We also believe the report fields give them the last two, in the ETRO and the actions taken. But the fields don't give them the first as a value their products can show. On 30 September 2026, SPACEFOR-NORTH, a component command, asked to go from a system's status to which part is broken, the fix time and its maintenance history. Its staff are working with the units being presented to it to write down what they need reported. The staff agreed to send this to the product team. In a follow-up, its new operations cell asked for the most basic things: OPSCAP and SYSCAP, personnel and maintenance windows. The component command will send example dashboards before saying what data it needs. CSpOC also asked for units' planned maintenance on 14 October 2026. So maintenance windows are now Item 110's question: *Where does a unit's planned maintenance come from, and would the unit publish it once?*
 
-**To find out** before Epic 37's delivery starts, we read SPACEFOR-NORTH's requirements and example dashboards when they arrive. From the published dataset over the sample period, we count the reports of SYSCAP reportables below FMC whose status reason names a part of the system. We ask watch officers at SPACEFOR-NORTH and at CSpOC to read a sample of published reports. They tell us what is missing and how often they asked a unit or CSpOC which part was broken. They also tell us what they mean by a system's maintenance history, personnel and maintenance windows.
+**To find out** before Epic 37's delivery starts, we read SPACEFOR-NORTH's requirements and example dashboards when they arrive. From the published dataset over the sample period, we count the reports of SYSCAP reportables below FMC whose status reason names a part of the system. We ask watch officers at SPACEFOR-NORTH and at CSpOC to read a sample of published reports. They tell us what is missing and how often they asked a unit or CSpOC which part was broken. They also tell us what they mean by a system's maintenance history and personnel.
 
 **We'll know** when watch officers say the reports leave out which part is broken, and few status reasons name it. That confirms Epic 37's problem. The share of status reasons that name the part and the count of questions become the baselines for 37.V1, the epic's *Outcome reached* case.
 
-**If not** if status reasons already name the part, or watch officers don't need it as its own value, delete Epic 37. If by maintenance history they mean a reportable's earlier reports, show them where those are in the published reports. If they mean records kept in a maintenance system, add an epic to the roadmap to publish them. If they need the status of a unit's personnel, or its planned maintenance windows, add an epic to the roadmap for each.
+**If not** if status reasons already name the part, or watch officers don't need it as its own value, delete Epic 37. If by maintenance history they mean a reportable's earlier reports, show them where those are in the published reports. If they mean records kept in a maintenance system, add an epic to the roadmap to publish them. If they need the status of a unit's personnel, add an epic to the roadmap for it.
 
 ---
 
@@ -381,20 +415,6 @@ The try succeeds step by step when:
 **We'll know** when either is true. Some changes must reach the product sooner than a change in code and a release could make them. Or reporters reported outside the product, and watch officers called the unit, while the product lacked them. How they reported during that wait is the baseline for 23.V1, the epic's *Outcome reached* case.
 
 **If not** rescore Epic 23 down. Whoever maintains the product, it needs to keep reportables as data. So the epic's Value falls to what a change without code saves.
-
----
-
-## Item 93 — Can CSpOC build the view it needs in OPS 360 from the published data?
-
-**Epic** Epic 40 — Open the OPSCAP dashboard at the tab I need · **Kind** Feasibility · **For** watch officer · **Tests** A66, *CSpOC builds its own view of the reports* · **Gate** Anytime · **Blocked by** nothing
-
-**We believe** CSpOC's development team can build the view its watch officers need in OPS 360, and keep it up. It can build the view from the published dataset and the views Warp Core already has for reading reports. It can keep the view up because CSpOC rarely changes which systems and statuses it wants. CSpOC's team already reads the published dataset, but didn't know about those views. It worries that a view of its own would be hard to keep up. S9LA's leadership agreed that the product team helps CSpOC build it, alongside Epic 40's links.
-
-**To find out** now that Epic 40's links are released, the product team works with OPS 360's developer on SIPR. The product team shows them the published dataset and the platform's views for reading reports. It records which parts of the view CSpOC's watch officers need those give, which parts they don't, and what the developer builds in OPS 360. After the view is built, we ask the developer over the sample period about each time the view needed a change, and why.
-
-**We'll know** CSpOC's watch officers read the view in OPS 360. The view needs changing only when CSpOC changes which systems or statuses it wants. That closes A66 as confirmed. We ask the product owner whether Epic 40's links should stay.
-
-**If not** we list what the view needs that the published dataset doesn't hold. We add an epic to the roadmap for anything only the product can publish. We close A66 as disproved and rescore Epic 40, because the OPSCAP dashboard would stay where CSpOC reads the detail.
 
 ---
 

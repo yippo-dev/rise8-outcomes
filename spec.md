@@ -23,7 +23,7 @@ What the enterprise dataset is ultimately for, beyond these four parts, is for l
 
 ## What subscribers build
 
-Subscribers' own development teams integrate the published dataset into their products and build their own dashboards on it. Subscribers build these features themselves: choosing which units to follow; showing unit status on a board, in whatever colours they give each status level; alerting when a unit degrades or a report arrives; flagging overdue status; acknowledging a report; going from a reportable's status to its latest report and earlier versions; and building timelines or exports of reports for their own after-action reviews. So this spec has no epics for them. This product's part is to get the published reports to the platforms where subscribers build (see Epic 32, *Get the status of every operational unit presented to or retained by my command*, in backlog.md).
+Subscribers' own development teams integrate the published dataset into their products and build their own dashboards on it. Subscribers build the following features themselves. They choose which units to follow. They show unit status on a board, in whatever colours they give each status level. They alert when a unit degrades or a report arrives, flag overdue status and acknowledge a report. They go from a reportable's status to its latest report and earlier versions. They build timelines or exports of reports for their own after-action reviews. They join the published dataset with their other sources, such as a maintenance schedule, and check units' status against their own orders. So this spec has no epics for these features. This product's part is to get the published reports to the platforms where subscribers build (see Epic 32, *Get the status of every operational unit presented to or retained by my command*, in backlog.md).
 
 The OPSCAP dashboard is for readers who need only the status of CFC's units to make their mission decisions. It runs on Warp Core Secret and Warp Core Top Secret and shows every unit that publishes. Commands such as CSpOC and NSDC build their own products because they decide on more than CFC's status. So they read the published dataset there, beside their other data. A subscriber's product may link to one of the dashboard's tabs (see Epic 40, *Open the OPSCAP dashboard at the tab I need*). But the product team builds no view on the dashboard for any one subscriber. More subscribers are coming to the published dataset than the team could build for. A subscriber that needs its own view builds it in its own product. The product team may help that subscriber's development team get started.
 
@@ -81,6 +81,7 @@ Each epic has these parts:
 - **Correction.** An edit to the report fields of a published report. Submitting it saves a new version. The reportable, status and time of incident cannot be corrected, because they belong to the status change. A wrong status is replaced by recording the right one with the same time of incident. A wrong one is taken out by invalidation (see Epic 11, *Invalidate a report whose status change was wrong*, in backlog.md).
 - **Invalidation.** Marking a published report as wrong because its reportable, status or time of incident is wrong. It saves a last version of the report, marked invalid. The report stays visible, but no longer counts toward current status, and it cannot be corrected or restored. The reporter then records the right status change. Not yet delivered (see Epic 11, *Invalidate a report whose status change was wrong*, in backlog.md).
 - **Current status.** A reportable's status from its valid report with the latest time of incident. A report counts by its latest version, and an invalidated report does not count. When two valid reports have the same time of incident, the one whose status change was recorded later wins, whichever was submitted first.
+- **Planned maintenance window.** A period when a unit plans maintenance on one of its reportables: its planned start, its planned end and the status level the reportable will take. A command with tactical control approves it. Recording one doesn't change the reportable's current status. Not yet delivered (see Epic 45, *See a unit's planned maintenance beside its status*, in backlog.md).
 - **Status email.** The text of an email that the product drafts from a submitted report, for the reporter to send to a stakeholder who still wants the unit's status by email (see Epic 43, *Send my report by email without retyping it*). It is not a draft: the product sends and publishes nothing, and the reporter copies it into their own email.
 
 ### Platform and data
@@ -1045,7 +1046,7 @@ CSpOC's watch officers read units' status in their own products, OPS 360 and BLU
 The CSpOC watch officer goes from their own product straight to the dashboard tab they need, instead of navigating to it from the main page.
 
 **Impact**
-CSpOC's watch officers reach the detail behind a unit's status sooner. Meanwhile, CSpOC builds its own view in OPS 360 from the published dataset.
+CSpOC's watch officers reach the detail behind a unit's status sooner. CSpOC's own view in OPS 360 also reads the published dataset.
 
 **Validation signal**
 
@@ -1055,7 +1056,7 @@ CSpOC's watch officers reach the detail behind a unit's status sooner. Meanwhile
 - **Then** They open it from a link in their own products, at the tab they need
 - **If not** Ask them what stops them. If they read the detail in a view of their own in OPS 360 instead, ask the product owner whether the epic should stay
 
-Tested by discovery items: Item 93, *Can CSpOC build the view it needs in OPS 360 from the published data?*, which tests A66, *CSpOC builds its own view of the reports*. It has no *Problem is real* item. CSpOC asked for the links, which confirms the problem. So 40.V1 measures the outcome directly, without a baseline.
+The epic has no open discovery items. CSpOC built its own view on Maven from the published dataset. That closed A66, *CSpOC builds its own view of the reports*, as confirmed. The epic has no *Problem is real* item. CSpOC asked for the links, which confirms the problem. So 40.V1 measures the outcome directly, without a baseline.
 
 **Test cases**
 

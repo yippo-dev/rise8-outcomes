@@ -14,6 +14,7 @@ The things that matter most to the vision this week. The detail is under *Progre
 
 - **We know which units join, and in what order.** 19 operational units publish through the product today. 15 more are to join: first MD3's four electronic warfare squadrons, 4, 5, 16 and 23 EWS, which report to their component field command; then 3 and 5 SOPS, presented to NSDC; then the cyber and ISR squadrons, once we know which command retains each. We recommend that 13 other units don't publish, because they have nothing to report, report through another unit, or may no longer exist.
 - **We found a fault that can undo a reporter's fix.** Reporters often fix a wrong status by sending the right one for the same moment. About 600 reports have been sent that way. But when they do, the product can keep showing the wrong status to every reader.
+- **CSpOC told us how it uses units' status, and what it still lacks.** CSpOC built its own status board from our data. Its floor reads it, and a status the unit types itself carries more detail than the phone call did. But CSpOC approves maintenance on what is coming up, as well as on current status. Our data doesn't hold upcoming maintenance, so its operators still key it in by hand. Our data also doesn't say where each site is, so CSpOC can't put a status on its map.
 
 ## Plans
 
@@ -50,6 +51,16 @@ A reporter can't change the status in a report once it's sent, so to fix a wrong
 
 There is also no way yet to mark a sent report as wrong. A report sent for the wrong system, or for a moment later than the real one, can't be fixed at all, and a wrong report stays in the record looking as valid as its fix. How often reporters fix mistakes makes this more important than we thought, so we recommend building it as soon as that fault is fixed. A report marked wrong will carry a new field in the data every reader receives. Readers' own products will need to leave those reports out, so we'll tell each reader's development team about the field before it goes live. Our own status dashboard will leave them out too.
 
+### What CSpOC needs from units' status
+
+On 14 October we met CSpOC's combat development team lead, who builds CSpOC's own tools and has served as a watch chief on its floor.
+
+- **Our data is in use.** His team built CSpOC's status board from our data, with the platform's AI tools. The floor reads it, and nobody has said it is late. A status the unit types itself carries more detail than the phone call did, because nobody summarises it on the way.
+- **What CSpOC decides on.** CSpOC approves and deconflicts units' maintenance, and decides whether to call a site back from maintenance when another goes down unplanned. It decides on three things: each site's current status, the maintenance coming up and its own special instructions, which say which sites may be down at the same time. It still hears of each change by phone, often more than once. When its sources disagree, it calls the site to learn which is true.
+- **Missing: the maintenance coming up.** Our data holds only the current status. CSpOC keeps the maintenance schedule in another tool, and its operators key it in by hand from the units' calls. Another command asked for maintenance windows in September. Before we build anything, we'll find out where units' schedules come from and whether they would record them once with us, because readers will build on anything we publish.
+- **Missing: where each site is.** CSpOC thinks in sites, and our data is arranged by unit. So its developer matches them by hand and can't put a status on a map. Before we add sites, we'll ask whether the platform already holds shared records of them that our data could point to.
+- **What we recommend leaving to others.** CSpOC still keys units' status into five or six other systems, some owned by other commands. Connecting those is for their owners to agree, so we recommend we don't take it on yet. Checking units' status against the special instructions is a decision tool CSpOC can build on our data, as it built its board. We recommend CSpOC builds it, and we learn its instructions so our data serves it. CSpOC offered to walk us through them on the secret network.
+
 ### 2 NWS's release to allies is confirmed
 
 We released 2 NWS's status to our Five Eyes partners on 8 October. Since then we've confirmed that the activity dashboard still shows normal activity, that 2 NWS's status changes and reports carry the right markings, and that allied operators can read them. What remains is small, and we recommend it waits behind the work above. We'll check that our test unit is marked the same way as 2 NWS, so we can reproduce any problem an ally has, and confirm that 10 SOPS is still hidden from allies, as ordered.
@@ -62,3 +73,5 @@ Smaller recommendations to confirm when you have time. The reasons are under *Pr
 
 - **Confirm that the status a reporter recorded last wins** when two reports are for the same system and the same moment.
 - **Confirm that marking a wrong report as wrong comes as soon as that fault is fixed.**
+- **Confirm that we don't connect the other systems CSpOC keys status into**, such as those other commands own, until their owners agree to it.
+- **Confirm that CSpOC, not us, builds checks of units' status against its special instructions**, on our data.
