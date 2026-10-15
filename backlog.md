@@ -154,10 +154,16 @@ We build in the roadmap's order. A fix to a delivered epic that moves a part of 
 - **Odds 3.** A confirmed fault. Reporters see the two values swapped in the history, and the product team confirmed that watch officers see them correctly. The names match the published dataset's or each other's.
 - **Effort 1.** Changing which value two labels show and renaming five labels, with low-code tools, plus two automated tests.
 
+**Item 107 — Get real submission faults noticed, without false alarms from reporting in one go** · Score 6.00
+- **Epic** Epic 30 — Get a failed submission fixed without reporting it · **Kind** Delivery · **Blocked by** nothing
+- **Stake 2.** It changes nothing a reporter sees. It removes the false alarms from the product team's failure notifications, so a real fault in submitting stands out.
+- **Odds 3.** Reporting in one go refuses any time of incident in the future. Each time it does, the product team gets a failure notification, even though nothing failed.
+- **Effort 1.** Remove the failure notification from one way of submitting, and add three automated tests.
+
 **Item 77 — Get changes to reporting sooner, from one path through each workflow** · Score 4.00
-- **Epic** Epic 10 — Record a status change; Epic 7 — Hold a status change until it's confirmed; Epic 1 — Report once, reach every subscriber; Epic 8 — Correct a report I got wrong; Epic 28 — Report an incident's status changes together; Epic 6 — Change only the units I have permission for; Epic 9 — Show each reportable only to people cleared for it; Epic 30 — Get a failed submission fixed without reporting it · **Kind** Upkeep · **Blocked by** nothing
-- **Stake 4.** Recording a status change, submitting a report and correcting one are the workflows every report passes through. So every enhancement to reporting reaches reporters sooner and is less likely to stop them reporting. Whoever keeps the code after handoff also has one path to learn for each workflow instead of several (see A36, *every part built with code has an owner after handoff*).
-- **Odds 3.** The product team's records show the branching slows and breaks changes. Changes went back to development because they worked for only some of the 7 paths. One path was missed while hardening the code and was caught only by manual testing. That meant going through development, testing and release again.
+- **Epic** Epic 10 — Record a status change; Epic 7 — Hold a status change until it's confirmed; Epic 1 — Report once, reach every subscriber; Epic 8 — Correct a report I got wrong; Epic 28 — Report an incident's status changes together; Epic 6 — Change only the units I have permission for; Epic 9 — Show each reportable only to people cleared for it; Epic 30 — Get a failed submission fixed without reporting it · **Kind** Upkeep · **Blocked by** Item 107
+- **Stake 4.** Every report passes through three workflows: recording a status change, submitting a report and correcting one. So every enhancement to reporting reaches reporters sooner and is less likely to stop them reporting. Whoever keeps the code after handoff also has one path to learn for each workflow instead of several (see A36, *every part built with code has an owner after handoff*).
+- **Odds 3.** The product team's records show the branching slows changes and breaks them. Changes went back to development because they worked for only some of the 7 paths. One path was missed while hardening the code, and only manual testing caught it. That meant going through development, testing and release again.
 - **Effort 3.** Three workflows, one at a time, each checked against the full suite and the end-to-end tests.
 
 **Item 101 — Get asked about the status emails I draft** · Score 3.00
@@ -1386,9 +1392,52 @@ Copied from Epic 5 and Epic 12. The epics own them, so make any change there fir
 
 ---
 
+## Item 107 — Get real submission faults noticed, without false alarms from reporting in one go
+
+**Epic** Epic 30 — Get a failed submission fixed without reporting it · **Kind** Delivery · **For** unit reporter · **Covers** 30.1, 30.3, 30.7 · **Blocked by** nothing
+
+**As a** unit reporter, **I want** the product team's failure notifications to hold only real faults, **so that** a fault that stops my report is noticed and fixed, not lost among false alarms.
+
+**Context**
+A reporter can record several status changes and submit their reports in one go (see Epic 28, *Report an incident's status changes together*). The product checks the time of incident only once the whole form is sent, and refuses one in the future. In one go, the status change and its report go in one submission. So today, each time the product refuses a time of incident in the future, it notifies the product team that a submission failed, though nothing failed. These false alarms make a real fault harder to see. To tell a refusal apart from a fault, the product would need a first step that checks the time of incident before the rest of the form. That was rejected, because the extra step slows every report in one go. So the product stops notifying any failure in one go. Instead, the activity dashboard catches a real fault (see Epic 31, *Keep reports reaching my command's network*). If many reports go in one go, a fault in it shows there as a drop in activity. If few do, reporters can still record each status change and submit its report the regular way, so reporting goes on. Epic 30's *Output*, 30.V1 and case 30.1 now say so. Case 30.7 is new. Epic 31's *Output* changed to match. Case 30.3 already said a refused time of incident in one go notifies no one, but the product does notify today.
+
+**We ship**
+- When the reporter records status changes and submits their reports in one go, the product sends the product team no failure notification. This holds whatever the failure, including a refused time of incident in the future and a report that fails to save.
+- Submitting one draft, submitting several drafts at once and correcting a report still notify the product team of a failure and when it happened, as today.
+- The reporter sees the same refusal or error as today, in one go and everywhere else. A time of incident in the future is still refused in all three ways of reporting.
+- No field is added to, removed from or renamed in the published dataset.
+
+**Out of scope**
+- Telling a refused time of incident apart from a fault: nothing, because it needs a first step that slows every report in one go.
+- A new alert on the activity dashboard: nothing, because it already shows each command's activity (see Epic 31).
+
+**Test cases**
+Copied from Epic 30. The epic owns them, so make any change there first.
+
+**30.1 · Success**
+- **Given** Every required report field filled in for System 1 of Unit A
+- **When** The reporter submits its draft on its own, or submits it with System 2's draft at once (one case each), and saving a report fails
+- **Then** The product team is notified that a submission failed, and when
+
+**30.3 · Failure**
+- **Given** The time of incident is later than now
+- **When** The reporter records a status change on its own, or records it and submits its report in one go (one case each), and it is refused (see cases 10.2 and 28.10)
+- **Then** The product team is not notified
+
+**30.7 · Failure**
+- **Given** Every required report field filled in for System 1 and System 2 of Unit A, and a time of incident in the past
+- **When** The reporter records both and submits their reports in one go, and saving a report fails
+- **Then** The product team is not notified
+
+**Done when**
+- An automated test for each case of 30.1, 30.3 and 30.7, citing its ID, fails against a stub and passes against the product. Epic 28's case 28.10, *in one go refused with a time of incident in the future*, still passes.
+- In Secret production, on the test squad, a reporter records two reportables and submits their reports in one go with a time of incident in the future. They are refused, and the product team gets no notification.
+
+---
+
 ## Item 77 — Get changes to reporting sooner, from one path through each workflow
 
-**Epic** Epic 10 — Record a status change • Epic 7 — Hold a status change until it's confirmed • Epic 1 — Report once, reach every subscriber • Epic 8 — Correct a report I got wrong • Epic 28 — Report an incident's status changes together • Epic 6 — Change only the units I have permission for • Epic 9 — Show each reportable only to people cleared for it • Epic 30 — Get a failed submission fixed without reporting it · **Kind** Upkeep · **For** unit reporter · **Covers** no new case: every test case of Epics 10, 7, 1, 8, 28, 6, 9 and 30 still passes, unchanged · **Blocked by** nothing
+**Epic** Epic 10 — Record a status change • Epic 7 — Hold a status change until it's confirmed • Epic 1 — Report once, reach every subscriber • Epic 8 — Correct a report I got wrong • Epic 28 — Report an incident's status changes together • Epic 6 — Change only the units I have permission for • Epic 9 — Show each reportable only to people cleared for it • Epic 30 — Get a failed submission fixed without reporting it · **Kind** Upkeep · **For** unit reporter · **Covers** no new case: every test case of Epics 10, 7, 1, 8, 28, 6, 9 and 30 still passes, unchanged · **Blocked by** Item 107
 
 **As a** unit reporter, **I want** recording a status change, submitting a report and correcting one each to run through one path in the product's code, whatever the reportable, however I submit and whatever I'm allowed to change and see, **so that** fixes and new features reach me sooner and a release doesn't stop me reporting.
 
@@ -1433,7 +1482,7 @@ None of its own. These cases guard each path. They pass unchanged before and aft
 - 28.9, *in one go blocked when the status reason is empty*
 - 9.2, *hidden from a user not allowed to see its reportable's classification*
 - 9.3, *report fields shown without the status change to a user allowed only the report's classification*
-- 30.1, *the product team notified of a failed submission, however it is submitted*
+- 30.1, *the product team notified of a failed submission, on its own or with other drafts*
 
 **Correcting a report**
 - 8.1, *a correction publishes a new version and keeps the earlier one*
