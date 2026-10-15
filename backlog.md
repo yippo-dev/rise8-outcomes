@@ -82,6 +82,12 @@ We build in the roadmap's order. A fix to a delivered epic that moves a part of 
 - **Odds 3.** Only our belief that drafts wait because they are buried.
 - **Effort 2.** A small view built with low-code tools and shown only to a feature flag's group. Plus counts from the product's data before and after it goes live.
 
+**Item 106 — See my stale drafts above the list, whatever my unit** · Score 0.40
+- **Epic** Epic 27 — See the drafts I left waiting · **Kind** Delivery · **Blocked by** Item 63
+- **Stake 2.** The whole of Epic 27, for every unit's reporters rather than five units'.
+- **Odds 1.** Epic 27's confidence is 50%.
+- **Effort 5.** It waits for Item 63 to be live for the sample period. Then the counts come from the product's data. Removing the flag is a small low-code change.
+
 **Item 64 — Be warned before I classify a report lower than its reportable** · Score 3.00
 - **Epic** Epic 29 — Warn me before I classify a report lower than its reportable · **Kind** Probe · **Blocked by** nothing
 - **Stake 2.** The whole of Epic 29, which is deleted if no report was classified lower by mistake. Tests Problem is real.
@@ -728,7 +734,7 @@ When a status change is recorded, the product drafts a report (see Epic 7, *Hold
 - It is built with Warp Core's low-code tools only, so the product team can keep it working after handoff.
 
 **Out of scope**
-- Showing stale drafts to other units' reporters: once 27.V1, 27.V2 and 27.V4 have their counts, the product owner decides. Then an item adds the units to the group, or removes the flag, so that no flag is left behind.
+- Showing stale drafts to other units' reporters: Item 106, *See my stale drafts above the list, whatever my unit*, does this once 27.V1, 27.V2 and 27.V4 have their counts.
 - Notifying anyone of a stale draft: we build nothing for this, because flagging overdue status is for subscribers to build (see *What subscribers build* in spec.md).
 - Recording status changes sooner after the incident: Item 44 asks why they are late. Its answer decides which epic, if any, changes that.
 
@@ -794,6 +800,49 @@ Unless a case says otherwise, the user is in the feature flag's group.
 - An automated test for each case above, citing its ID, fails against a stub and passes against the product.
 - In the running product, a reporter of each of the five units, in the feature flag's group, sees a stale draft above the list and the count on the collapsed list. A reporter outside the group sees the unit page as today.
 - The baselines are counted from the product's data before it goes live, including 27.V4's.
+
+---
+
+## Item 106 — See my stale drafts above the list, whatever my unit
+
+**Epic** Epic 27 — See the drafts I left waiting · **Kind** Delivery · **For** unit reporter · **Covers** 27.10 · **Blocked by** Item 63
+
+**As a** unit reporter at any unit, **I want** my unit's stale drafts shown above its list of drafts, as the first five units' reporters see them, **so that** I submit or dismiss each one instead of losing it under newer drafts.
+
+**Context**
+Item 63, *See my stale drafts above the list*, shows stale drafts only to a feature flag's group: the reporters of 11 SWS, 5 SWS Det 1, 4 SOPS, 18 SDS and 15 SPSS Det 1. Item 63 also takes the baselines from the product's data before it goes live. This item measures what happened over the sample period after Item 63 went live. If the view worked, this item removes the flag so every reporter sees the view. If Item 63 found few stale drafts before it went live, Epic 27 is deleted and this item is withdrawn.
+
+Success is all three of Epic 27's validation cases that measure the view, over the sample period, compared with Item 63's baselines:
+- 27.V1, *Outcome reached*: the five units submit fewer reports after their draft became stale. None of their reporters says a draft waited because it was buried under newer drafts.
+- 27.V2, *Outcome reached*: fewer of the five units' drafts are stale at the end of the sample period than on the day Item 63 went live.
+- 27.V4, A74, *quick units gain from the stale-draft view*: at 18 SDS and 15 SPSS Det 1, the typical time from draft to submission is no longer than in the baseline. Fewer of their drafts wait until they are stale. Their reporters don't say the view gets in their way.
+
+Each change is also compared with the units outside the group over the same period. That way, a change at every unit isn't mistaken for the view's effect. 27.V3, *the late reports are the ones commands need*, isn't part of success. It rescores Epic 27 and Epic 20, *Get a draft from a system's own status*, but doesn't change whether the view helps reporters.
+
+**We ship**
+- Over the sample period, the product team takes 27.V1, 27.V2 and 27.V4's counts from the product's data. It also asks the reporters each case names. It records each result where the case says, and closes A74.
+- If all three succeed and the product owner agrees, the feature flag is removed. Every user with unit permission then sees the unit's stale drafts and their count, as the five units' reporters do. Only drafts the user may see are shown or counted (see Epic 9, *Show each reportable only to people cleared for it*).
+- The flag's group and check are removed with the flag, so no flag is left behind. 27.8 and 27.9 only hold while the flag exists, so they are deleted from Epic 27 with their tests.
+- If any of the three fails, the flag stays. Before the view reaches other units, the product team does what that case's *If not* says.
+- It is built with Warp Core's low-code tools only, so the product team can keep it working after handoff.
+
+**Out of scope**
+- Changing the view based on the results: the epic changes first, with its own delivery item.
+- Adding units to the group one at a time: nothing, because the five units already cover quick and slow units.
+
+**Test cases**
+Copied from Epic 27. The epic owns them, so a change is made there first.
+
+**27.10 · Success**
+- **Given** The feature flag has been removed, and Unit C has a stale draft for System 1. Its reporter was never in the flag's group
+- **When** The reporter opens Unit C's page
+- **Then** The System 1 draft is shown above the list as stale, and counted while the list is collapsed
+
+**Done when**
+- An automated test for 27.10, citing its ID, fails against a stub and passes against the product. The tests for 27.8 and 27.9 are deleted with their cases.
+- 27.V1, 27.V2 and 27.V4 are recorded as measured, and A74 is closed in archive/closed-assumptions.md.
+- In the running product, a reporter at a unit outside the first five sees a stale draft above the list and the count on the collapsed list.
+- Epic 27's Output and the intro to its test cases no longer mention the feature flag.
 
 ---
 
@@ -1930,7 +1979,7 @@ The published dataset shows each unit's current status. So stakeholders other th
 - **Then** Their typical time from draft to submission is no longer than in the baseline, and fewer of their drafts wait until they are stale. Close A74 as confirmed
 - **If not** Ask those reporters what slows them, and change the view before it reaches other units' reporters
 
-Item 63 in backlog.md tests this epic. It is a probe that ships the output and takes the baselines (Problem is real). 27.V1 counts each late report rather than a share on time. This is because one late report may be the one a command needed (see A53).
+Item 63 in backlog.md tests this epic. It is a probe that ships the output and takes the baselines (Problem is real). Once Item 63 is live, Item 106, *See my stale drafts above the list, whatever my unit*, measures 27.V1, 27.V2 and 27.V4. If they pass, Item 106 shows the view to every reporter. 27.V1 counts each late report, not a share on time, because one late report may be the one a command needed (see A53).
 
 **Test cases**
 
@@ -1980,6 +2029,11 @@ Unless a case says otherwise, the user is in the feature flag's group.
 - **Given** Unit A has a stale draft for System 1, and the product cannot check whether its reporter is in the feature flag's group
 - **When** The reporter opens Unit A's page
 - **Then** The page shows as it does for a user outside the group, with no error
+
+**27.10 · Success**
+- **Given** The feature flag has been removed, and Unit C has a stale draft for System 1. Its reporter was never in the flag's group
+- **When** The reporter opens Unit C's page
+- **Then** The System 1 draft is shown above the list as stale, and counted while the list is collapsed
 
 ---
 
