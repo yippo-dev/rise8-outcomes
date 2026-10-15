@@ -162,9 +162,9 @@ We build in the roadmap's order. A fix to a delivered epic that moves a part of 
 
 **Item 101 — Get asked about the status emails I draft** · Score 3.00
 - **Epic** Epic 43 — Send my report by email without retyping it · **Kind** Delivery · **Blocked by** nothing
-- **Stake 1.** It changes nothing a reporter sees. It records who drafts a status email, so 43.V1 can find the reporters to ask who still wants their status by email.
+- **Stake 1.** It changes nothing a reporter sees. It records who drafts a status email and shows the product team each unit's count on a Quiver dashboard. This lets 43.V1 find the reporters to ask who still wants their status by email.
 - **Odds 3.** The product team asked for it on 8 October 2026, because without it they can't tell who uses the action.
-- **Effort 1.** One record written when the action runs, with low-code tools, and one automated test.
+- **Effort 1.** One record written when the action runs and one Quiver dashboard of it, built with low-code tools. Plus two automated tests.
 
 **Item 100 — Get my joining unit's changes made from one squadron type** · Score 1.00
 - **Epic** Epic 23 — Keep each unit's list of systems as data, not code, and each delivered epic whose parts the inventory finds still reading [FS] Squadron · **Kind** Upkeep · **Blocked by** nothing
@@ -1458,16 +1458,17 @@ None of its own. These cases guard each path. They pass unchanged before and aft
 
 ## Item 101 — Get asked about the status emails I draft
 
-**Epic** Epic 43 — Send my report by email without retyping it · **Kind** Delivery · **For** unit reporter · **Covers** 43.6 · **Blocked by** nothing
+**Epic** Epic 43 — Send my report by email without retyping it · **Kind** Delivery · **For** unit reporter · **Covers** 43.6, 43.7 · **Blocked by** nothing
 
-**As a** unit reporter, **I want** each status email I draft recorded with who drafted it, from which report and when, **so that** the product team can ask me who still wants my status by email and fit the email to what I send.
+**As a** unit reporter, **I want** the product to record each status email I draft, with who drafted it, from which report and when, and to count them by unit where the product team looks, **so that** the product team can ask me who still wants my status by email. Then they can fit the email to what I send.
 
 **Context**
-On a submitted report in its unit's history, a reporter can draft an email. The product builds a status email from the report's latest version and opens it in Notepad. The reporter copies it into their own email (see Epic 43). The product doesn't record who drafts one. So the product team can't find the reporters who use it and ask them who they send it to and why. This slice adds that record, which 43.V1 needs. It is the only open item on Epic 43.
+A reporter can draft an email from a submitted report in its unit's history. The product builds a status email from the report's latest version and opens it in Notepad. The reporter copies it into their own email (see Epic 43). The product doesn't record who drafts one. So the product team can't find the reporters who use it and ask them who they send it to and why. This slice adds that record and a dashboard of it by unit, which 43.V1 needs. The product team already keeps a product portfolio dashboard in Quiver, Foundry's tool for analysis and dashboards. The new dashboard sits beside it. This item is the only open item on Epic 43.
 
 **We ship**
 - Each time a reporter drafts a status email, the product records the user, the report and the time.
 - The product team can read the record. It is never published, so no field is added to the published dataset and subscribers see no change.
+- A Quiver dashboard beside the product team's product portfolio dashboard shows the record by unit. For each unit whose reporters have drafted a status email, it shows the unit, how many they drafted in the last 30 days and how many in total. Only the product team can open it.
 - The status email and the way it opens are unchanged.
 - Built with Warp Core's low-code tools.
 
@@ -1483,9 +1484,14 @@ Copied from Epic 43. The epic owns them, so make any change there first.
 - **When** The product team reads the product's record of status emails
 - **Then** It holds User 1, the report and the time they drafted it. Nothing about it is in the published dataset
 
+**43.7 · Success**
+- **Given** Reporters of Unit A drafted 2 status emails 10 days ago and 1 status email 40 days ago, and nobody in Unit B has drafted one
+- **When** The product team opens the status email dashboard
+- **Then** It shows Unit A with 2 in the last 30 days and 3 in total, and doesn't list Unit B
+
 **Done when**
-- An automated test citing case 43.6 fails against today's product and passes once the record ships. Cases 43.1 to 43.5 still pass.
-- In Secret production, a product team member drafts a status email from a test squad report. They find it in the record with their name, the report and the time. The published dataset is unchanged.
+- Automated tests citing cases 43.6 and 43.7 fail against today's product and pass once the record and the dashboard ship. Cases 43.1 to 43.5 still pass.
+- In Secret production, a product team member drafts a status email from a test squad report. They find it in the record with their name, the report and the time. The test squad's counts in the dashboard each go up by one. The published dataset is unchanged.
 
 ---
 

@@ -594,6 +594,7 @@ ETRO: <ETRO>
 
 - Each time is in UTC to the millisecond, such as 2026-09-25T21:57:02.301+00:00.
 - Each time a reporter drafts a status email, the product records who drafted it, from which report, and when. This lets the product team find the reporters who use it and ask them about it. The record is never published.
+- A dashboard in Quiver, Foundry's tool for analysis and dashboards, shows the product team the record by unit. It sits beside the product team's product portfolio dashboard. It lists each unit whose reporters have drafted a status email, with how many they drafted in the last 30 days and in total. Only the product team can open it.
 
 **User outcome**
 The reporter sends the drafted email to a stakeholder who wants one, instead of typing the report out again.
@@ -604,8 +605,8 @@ A stakeholder who still gets status by email reads the same words as the publish
 **Validation signal**
 
 **43.V1 · Outcome reached**
-- **Given** The product's record of who drafted each status email, from which report (see case 43.6), and the reporters it names
-- **When** Over the sample period, we count the status emails drafted. We ask the reporters who drafted them who they sent each one to, whether they changed its text, and why that stakeholder doesn't read the published dataset
+- **Given** The product's record of who drafted each status email and from which report (see case 43.6), its dashboard of each unit's count (see case 43.7), and the reporters the record names
+- **When** Over the sample period, we count the status emails drafted. We ask each reporter who drafted one who they sent it to, whether they changed its text, and why that stakeholder doesn't read the published dataset
 - **Then** Reporters send the status email as drafted, without retyping it. The people they send it to are the stakeholders who still want a copy, for Epic 1's case 1.V3, *stakeholders stop asking for their own copy*
 - **If not** Ask the reporters what they change or type instead. Then rewrite the status email with the product owner, or ask the product owner whether Epic 43 should stay
 
@@ -642,6 +643,11 @@ Tested by discovery items: none. Epic 43 was in use before anyone measured its p
 - **Given** User 1 drafts an email from a report of System 1 of Unit A
 - **When** The product team reads the product's record of status emails
 - **Then** It holds User 1, the report and the time they drafted it. Nothing about it is in the published dataset
+
+**43.7 · Success**
+- **Given** Reporters of Unit A drafted 2 status emails 10 days ago and 1 status email 40 days ago, and nobody in Unit B has drafted one
+- **When** The product team opens the status email dashboard
+- **Then** It shows Unit A with 2 in the last 30 days and 3 in total, and doesn't list Unit B
 
 ---
 
