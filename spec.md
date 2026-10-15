@@ -133,9 +133,10 @@ A reporter who has never used the product learns it on real reports. Each report
 
 **Output**
 - The product has two modes, training mode and operations mode. Operations mode is real reporting, as the rest of this spec describes.
-- In training mode, the reporter uses the product as in operations mode, to learn how it works. The product keeps what they record and submit in the training dataset, apart from the private and published datasets. It never publishes this to the published dataset, so no command or other subscriber receives it.
+- In training mode, the reporter uses the product as in operations mode, to learn how it works. The product keeps what they record and submit in the training dataset, which is separate from the private and published datasets. It never publishes this to the published dataset, so no command or other subscriber receives it.
 - The training dataset persists. Several reporters can train at the same time. In training mode, each sees what the others recorded and submitted there.
 - Operations mode doesn't offer what is in the training dataset. Training mode doesn't offer what is in the private and published datasets.
+- The reporter changes between training mode and operations mode themselves, whenever they choose. Nothing the product shows during the change can stop it or stay open.
 
 **User outcome**
 A new reporter practises recording and submitting reports in training mode before their first real report. So when they report for real, they already know how the product works.
@@ -189,6 +190,11 @@ Tested by discovery items: none. The product owner asked for training mode, and 
 - **Given** A reporter has submitted reports for Unit A in training mode
 - **When** They return to operations mode and open Unit A's page, then open it again in training mode
 - **Then** In operations mode they see only Unit A's operations drafts and published reports. Back in training mode, their training reports are still there
+
+**42.8 · Success**
+- **Given** A reporter on Unit A's page, in operations mode or in training mode (one case each)
+- **When** They change to the other mode, then back again
+- **Then** Each change takes effect: the product is in the mode they chose and shows Unit A's page in it. No window is left open that they can't close
 
 ---
 

@@ -20,13 +20,31 @@ Each item is the story an engineer builds. Where the epic stays high level, each
 
 Score = (Stake × Odds) ÷ Effort, for every item. Stake (1–5) is how much rides on the item. It is the epic's Value when the slice delivers what the epic is for, and less when the slice builds only part of it. For a delivered epic, Stake is the size of the change. A probe takes the larger of the value it ships and the build its answer could save. Odds (1–3) is how likely the item is to change what we or users do. It is 1, 2 or 3 when its epic's Confidence is 50%, 80% or 100%. For a probe, Odds is how likely its answer is to change what we build. For an assumption, that is the assumption's Uncertainty. Effort (1–5) is how long it takes to build and verify the slice, and how many people. Effort is 5 for an item that has to wait for another epic to go live.
 
-We build in the roadmap's order. A fix to a delivered epic that moves a part of the vision comes first. Then come the delivery items and probes for roadmap epics, in the order of the epic priority list under *Roadmap epics*. An item on two epics sits with the higher-ranked one. Every other delivery or upkeep item on a delivered epic comes last. Within each epic and within the last group, the highest score comes first. Ties go to a probe, then to an item that blocks another, then to the higher stake, then to the lower effort. No item comes before an item that blocks it. If it would, it sits directly below the last of its blockers. An item blocked by a discovery item waits for it in discovery.md. An item is ready when everything that blocks it is done. The team works this list from the top, alongside the list in discovery.md, and takes up as many ready items as it can at once. Engineers build and test on the copy of the product on NIPR before they promote a slice to Warp Core Secret.
+We fix defects first, then build in the roadmap's order. A defect is an item that makes the product do what a delivered epic in spec.md already says, or stop doing something wrong that users meet. Every defect comes first, because users already rely on what it breaks. Next come the delivery items and probes for roadmap epics, in the order of the epic priority list under *Roadmap epics*. An item on two epics sits with the higher-ranked epic. Every other delivery or upkeep item on a delivered epic comes last. Within the defects, within each epic and within the last group, the highest score comes first. Ties go first to a probe, then to an item that blocks another, then to the higher stake, then to the lower effort. No item comes before an item that blocks it. If it would, it sits directly below the last of its blockers. An item blocked by a discovery item waits for it in discovery.md. An item is ready when everything that blocks it is done. The team works this list from the top, alongside the list in discovery.md. It takes up as many ready items as it can at once. Engineers build and test on the copy of the product on NIPR before they promote a slice to Warp Core Secret.
+
+**Item 85 — See my submitted reports' values under the right names** · Score 9.00
+- **Epic** Epic 5 — Look back at what was reported; Epic 12 — See every version of a report · **Kind** Delivery · **Blocked by** nothing
+- **Stake 3.** The history shows the status reason under *Status Changed Due To*, and the user who changed the status under *Status Reason*. So an incoming reporter reads the wrong reason a reportable is down, and may report or correct it again. Other labels differ between the history and a report's versions, so the reporter has to work out which values match. The report's status and its status change's own status are both named *Status*. Each is shown with what it belongs to, because recording a status change doesn't report it. Watch officers are unaffected, because they read the published dataset, which is right.
+- **Odds 3.** A confirmed fault. Reporters see the two values swapped in the history, and the product team confirmed that watch officers see them correctly. The names match the published dataset's or each other's.
+- **Effort 1.** Changing which value two labels show and renaming five labels, with low-code tools, plus two automated tests.
 
 **Item 102 — See the status I recorded last as current, when two share a time of incident** · Score 6.00
 - **Epic** Epic 8 — Correct a report I got wrong · **Kind** Delivery · **Blocked by** nothing
 - **Stake 4.** The vision's *up to date and accurate*. Reporters fix a wrong status by recording it again. The product's data held about 600 reports that share their reportable and time of incident with another report. When the defect hits, every subscriber keeps the wrong status, and the reporter has no way to fix it in the product.
 - **Odds 3.** The product team reproduced the defect. The product's data shows how often reporters rely on this way of fixing a mistake.
 - **Effort 2.** Nobody knows what rule the product follows today, so the first step is to find it. Then we change the rule and work out the published reportables again.
+
+**Item 108 — Change between training and operations mode, without a window I can't close** · Score 6.00
+- **Epic** Epic 42 — Train on the product before I report for real · **Kind** Delivery · **Blocked by** nothing
+- **Stake 4.** The vision's *up to date and accurate*, and *reach every unit*. A reporter stuck in training mode can't report for real, so their unit's published status goes out of date. A reporter stuck in operations mode can't train, so a joining unit's reporters learn on real reports that reach every subscriber.
+- **Odds 3.** The product team ran into the defect itself on 15 October 2026. Every attempt to change mode, in either direction, was stopped.
+- **Effort 2.** Nobody yet knows what opens the [FS2] window, so the first step is to find it. Then we fix it and check the change both ways, on the NIPR copy and in Secret production.
+
+**Item 107 — Get real submission faults noticed, without false alarms from reporting in one go** · Score 6.00
+- **Epic** Epic 30 — Get a failed submission fixed without reporting it · **Kind** Delivery · **Blocked by** nothing
+- **Stake 2.** It changes nothing a reporter sees. It removes the false alarms from the product team's failure notifications, so a real fault in submitting stands out.
+- **Odds 3.** Reporting in one go refuses any time of incident in the future. Each time it does, the product team gets a failure notification, even though nothing failed.
+- **Effort 1.** Remove the failure notification from one way of submitting, and add three automated tests.
 
 **Item 103 — Invalidate a report whose status change was wrong** · Score 2.67
 - **Epic** Epic 11 — Invalidate a report whose status change was wrong · **Kind** Delivery · **Blocked by** Item 102
@@ -148,18 +166,6 @@ We build in the roadmap's order. A fix to a delivered epic that moves a part of 
 - **Odds 2.** Epic 26's confidence is 80%.
 - **Effort 5.** One guide entry. But it waits for Epic 23, *Keep each unit's list of systems as data, not code*, to go live, so that a reportable can be added as data without code.
 
-**Item 85 — See my submitted reports' values under the right names** · Score 9.00
-- **Epic** Epic 5 — Look back at what was reported; Epic 12 — See every version of a report · **Kind** Delivery · **Blocked by** nothing
-- **Stake 3.** The history shows the status reason under *Status Changed Due To*, and the user who changed the status under *Status Reason*. So an incoming reporter reads the wrong reason a reportable is down, and may report or correct it again. Other labels differ between the history and a report's versions, so the reporter has to work out which values match. The report's status and its status change's own status are both named *Status*. Each is shown with what it belongs to, because recording a status change doesn't report it. Watch officers are unaffected, because they read the published dataset, which is right.
-- **Odds 3.** A confirmed fault. Reporters see the two values swapped in the history, and the product team confirmed that watch officers see them correctly. The names match the published dataset's or each other's.
-- **Effort 1.** Changing which value two labels show and renaming five labels, with low-code tools, plus two automated tests.
-
-**Item 107 — Get real submission faults noticed, without false alarms from reporting in one go** · Score 6.00
-- **Epic** Epic 30 — Get a failed submission fixed without reporting it · **Kind** Delivery · **Blocked by** nothing
-- **Stake 2.** It changes nothing a reporter sees. It removes the false alarms from the product team's failure notifications, so a real fault in submitting stands out.
-- **Odds 3.** Reporting in one go refuses any time of incident in the future. Each time it does, the product team gets a failure notification, even though nothing failed.
-- **Effort 1.** Remove the failure notification from one way of submitting, and add three automated tests.
-
 **Item 77 — Get changes to reporting sooner, from one path through each workflow** · Score 4.00
 - **Epic** Epic 10 — Record a status change; Epic 7 — Hold a status change until it's confirmed; Epic 1 — Report once, reach every subscriber; Epic 8 — Correct a report I got wrong; Epic 28 — Report an incident's status changes together; Epic 6 — Change only the units I have permission for; Epic 9 — Show each reportable only to people cleared for it; Epic 30 — Get a failed submission fixed without reporting it · **Kind** Upkeep · **Blocked by** Item 107
 - **Stake 4.** Every report passes through three workflows: recording a status change, submitting a report and correcting one. So every enhancement to reporting reaches reporters sooner and is less likely to stop them reporting. Whoever keeps the code after handoff also has one path to learn for each workflow instead of several (see A36, *every part built with code has an owner after handoff*).
@@ -180,6 +186,55 @@ We build in the roadmap's order. A fix to a delivered epic that moves a part of 
 
 ---
 
+## Item 85 — See my submitted reports' values under the right names
+
+**Epic** Epic 5 — Look back at what was reported, and Epic 12 — See every version of a report · **Kind** Delivery · **For** unit reporter · **Covers** 5.7, 12.6 · **Blocked by** nothing
+
+**As a** unit reporter, **I want** each value of a submitted report shown under the right name, the same in my unit's history and in the report's versions, **so that** at handover I can read why a reportable is at its status, and who changed and submitted it. I don't have to work out which label means what.
+
+**Context**
+A unit's history lists every submitted report as its latest version (see Epic 5). Selecting a report lists its versions (see Epic 12). In the history, the status reason shows under a label named *Status Changed Due To*. The user who changed the status shows under *Status Reason*. Drafts show both correctly. The published dataset also shows both correctly, and it names the user *status changed by*. So watch officers who read it in their own products see the right values. Only what the history shows is wrong. What was saved and published is unchanged. This is a defect. Reporters found it, and the product team confirmed it by 1 October 2026. The two views also give the same values different names:
+
+- **Status reason** · History today: Status Changed Due To · Versions today: Status Reason · Both after this slice: Status Reason
+- **User who changed the status** · History today: Status Reason · Versions today: Updated By, on the status change · Both after this slice: Status Changed By
+- **Latest version's submitter** · History today: Report Submitted By · Versions today: Created By · Both after this slice: Submitted By
+- **Latest version's submission time** · History today: Current As Of · Versions today: Updated At · Both after this slice: Updated At
+- **Status the report reported** · History today: Reported Status · Versions today: Reported Status · Both after this slice: Status
+
+Every other label already matches: Classification, Name, Time of Incident, Mission Impact, Actions Taken, Threat Determination and Originally Submitted At. The status change shown with a report's versions keeps its own *Status*, so the report's status takes the same name. The two stay separate values. Each shows with the report or the status change it belongs to. This is because a status change and a reported status change are not the same thing. Recording a status change drafts a report but reports nothing. Only submitting the report publishes it to subscribers. The status change's *Updated At*, the time it was last updated, also keeps its name. Its *Notes* and *Change Type* show only there. This slice fixes the swap, renames the labels, and adds cases 5.7 and 12.6, so the suite catches a swap or a mismatched name.
+
+**We ship**
+- In a unit's history, each submitted report shows its status reason under *Status Reason*. It shows the user who recorded its status change under *Status Changed By*. Both match what the published dataset holds for them.
+- In the history and in a report's versions, the report's status shows under *Status*, renamed from *Reported Status*.
+- In the history, the latest version's submitter shows under *Submitted By*, renamed from *Report Submitted By*. Its submission time shows under *Updated At*, renamed from *Current As Of*.
+- In a report's versions, each version's submitter shows under *Submitted By*, renamed from *Created By*.
+- In the status change shown with a report's versions, the user who recorded it shows under *Status Changed By*, renamed from *Updated By*. The status change keeps the label *Status* for its own status. That status shows with the status change, apart from the report's status, because recording a status change doesn't report it.
+- Every report already submitted shows correctly once the fix ships, because the saved values were never swapped. No report, version or published field changes.
+- Drafts and what is published are not changed.
+- Built with Warp Core's low-code tools.
+
+**Out of scope**
+- Drafts and the published dataset: nothing, because they already show the status reason and status changed by correctly.
+
+**Test cases**
+Copied from Epic 5 and Epic 12. The epics own them, so make any change there first.
+
+**5.7 · Success**
+- **Given** User 1 recorded a status change of System 1 of Unit A. User 2 submitted its report with a status reason, and User 3 later corrected it
+- **When** The reporter opens Unit A's history
+- **Then** The status reason shows under *Status Reason* and User 1 under *Status Changed By*, the same as in the published dataset. User 3 shows under *Submitted By*, the correction's submission time under *Updated At*, and User 2's under *Originally Submitted At*. The report's status shows under *Status*. No label reads *Status Changed Due To*, *Current As Of*, *Report Submitted By* or *Reported Status*
+
+**12.6 · Success**
+- **Given** User 2 submitted a report in Unit A's history, and User 3 later corrected it
+- **When** The reporter selects it
+- **Then** The correction shows User 3 under *Submitted By* and the first version shows User 2, each with its own submission time under *Updated At*. The report shows its status under *Status*, and the status change shows its own status, also under *Status*, and the user who recorded it under *Status Changed By*. No label reads *Created By*, *Updated By* or *Reported Status*
+
+**Done when**
+- An automated test citing case 5.7 and one citing case 12.6 each fail against today's views and pass once the fix ships. Cases 5.1 to 5.6 and 12.1 to 12.5 still pass.
+- In Secret production, a reporter opens their unit's history. They see the status reason under *Status Reason* and the user who changed the status under *Status Changed By*. These match what a watch officer reads for the same report. The history and a report's versions use the names in the list above. A report's versions show the report's *Status* with the report, apart from its status change's own *Status*.
+
+---
+
 ## Item 102 — See the status I recorded last as current, when two share a time of incident
 
 **Epic** Epic 8 — Correct a report I got wrong · **Kind** Delivery · **For** unit reporter · **Covers** 8.10 · **Blocked by** nothing
@@ -187,7 +242,7 @@ We build in the roadmap's order. A fix to a delivered epic that moves a part of 
 **As a** unit reporter, **I want** the status change I recorded last to give the current status when two share a time of incident, **so that** I can fix a wrong status by recording the right one.
 
 **Context**
-A report's status can't be corrected, because it belongs to its status change (see Epic 8). Invalidating a wrong report isn't delivered yet (see Epic 11, *Invalidate a report whose status change was wrong*). So a reporter fixes a wrong status by recording the right one with the same time of incident and submitting its report. In October 2026, about 600 reports in the product's data shared their reportable and time of incident with another report. So reporters do this often. The spec said that between two valid reports with the same time of incident, the later submission gives the current status. Then the product team found a defect. A reporter recorded a status change of a reportable to FMC, then one to PMC with the same time of incident, and submitted both reports. The reportable's current status was FMC, not PMC. Nobody yet knows what rule the product follows. This slice finds that rule. It then makes the status change recorded later give the current status, whichever report was submitted first. The spec.md glossary's *Current status* now says so. Item 103, *Invalidate a report whose status change was wrong*, builds invalidation.
+A report's status can't be corrected, because it belongs to its status change (see Epic 8). Invalidating a wrong report isn't delivered yet (see Epic 11, *Invalidate a report whose status change was wrong*). So a reporter fixes a wrong status by recording the right one with the same time of incident and submitting its report. In October 2026, about 600 reports in the product's data shared their reportable and time of incident with another report. So reporters do this often. The spec said that between two valid reports with the same time of incident, the later submission gives the current status. Then, by 13 October 2026, the product team found a defect. A reporter recorded a status change of a reportable to FMC, then one to PMC with the same time of incident, and submitted both reports. The reportable's current status was FMC, not PMC. Nobody yet knows what rule the product follows. This slice finds that rule. It then makes the status change recorded later give the current status, whichever report was submitted first. The spec.md glossary's *Current status* now says so. Item 103, *Invalidate a report whose status change was wrong*, builds invalidation.
 
 **We ship**
 - Wherever the product works out a reportable's current status, on the unit page and in the published reportables, the valid report with the latest time of incident gives it. If two share the same time of incident, the report whose status change was recorded later gives it, whichever was submitted first. A report still counts by its latest version.
@@ -211,6 +266,83 @@ Copied from Epic 8. The epic owns them, so make any change there first.
 - An automated test for each of 8.10's three cases, citing its ID, fails against a stub and passes against the product. Epic 8's case 8.9, *a report with an earlier time of incident doesn't replace a later one*, still passes.
 - The item's result records the rule the product followed before. It also records how many reportables' current status the new rule changes, counted before release.
 - In Secret production, on the test squad, a reporter records a status change of a reportable to FMC, then one to PMC with the same time of incident. They submit the PMC report first. The unit page and the published reportables show PMC.
+
+---
+
+## Item 108 — Change between training and operations mode, without a window I can't close
+
+**Epic** Epic 42 — Train on the product before I report for real · **Kind** Delivery · **For** unit reporter · **Covers** 42.8 · **Blocked by** nothing
+
+**As a** unit reporter, **I want** to change between training mode and operations mode whenever I choose, **so that** I can train, and then report my unit's real status.
+
+**Context**
+The product has two modes (see Epic 42). In training mode, nothing a reporter records or submits is published. In operations mode, it is. The reporter changes mode themselves. On 15 October 2026 the product team found a defect. When a reporter tries to change to training mode or to operations mode, a window about [FS2] Squadron opens. The reporter can't close it or change anything in it. So the reporter stays in the mode they were in. A reporter stuck in training mode can't report for real. A reporter stuck in operations mode can't train. Nobody yet knows what opens the window. The product's data is part way through moving units from a legacy squadron type, [FS] Squadron, to a new one, [FS2] Squadron (see Item 100, *Get my joining unit's changes made from one squadron type*). So the change of mode may ask for a squadron it can't find. This slice finds the cause and fixes it. Epic 42's *Output* now says the reporter changes mode themselves. Case 42.8 is new.
+
+**We ship**
+- A reporter changes from operations mode to training mode, and back, whenever they choose. The change takes effect, and the unit page shows the mode they chose, as cases 42.4 to 42.7 already say.
+- During the change, no window opens that the reporter can't close. If the change needs the reporter to choose something, the window lets them choose it, or close it and stay in the mode they were in.
+- This holds for every unit in the product, whether it is kept as [FS] Squadron and [FS2] Squadron or only as [FS2] Squadron.
+- Nothing is published from training mode. No field is added to, removed from or renamed in the published dataset.
+- Built with Warp Core's low-code tools where the cause allows. If the fix needs code, the item's result says so, because a team taking over would change it only with those tools (see A29, *the team taking over uses only low-code tools*).
+
+**Out of scope**
+- Moving the rest of the product off [FS] Squadron: Item 100.
+
+**Test cases**
+Copied from Epic 42. The epic owns them, so make any change there first.
+
+**42.8 · Success**
+- **Given** A reporter on Unit A's page, in operations mode or in training mode (one case each)
+- **When** They change to the other mode, then back again
+- **Then** Each change takes effect: the product is in the mode they chose and shows Unit A's page in it. No window is left open that they can't close
+
+**Done when**
+- An automated test for each case of 42.8, citing its ID, fails against a stub and passes against the product. Cases 42.1 to 42.7 still pass.
+- The item's result records what opened the window, and which units it affected.
+- In Secret production, a reporter changes from operations mode to training mode and back, on a unit kept as both squadron types and on the test squad. Each change takes effect, and no window is left open.
+
+---
+
+## Item 107 — Get real submission faults noticed, without false alarms from reporting in one go
+
+**Epic** Epic 30 — Get a failed submission fixed without reporting it · **Kind** Delivery · **For** unit reporter · **Covers** 30.1, 30.3, 30.7 · **Blocked by** nothing
+
+**As a** unit reporter, **I want** the product team's failure notifications to hold only real faults, **so that** a fault that stops my report is noticed and fixed, not lost among false alarms.
+
+**Context**
+A reporter can record several status changes and submit their reports in one go (see Epic 28, *Report an incident's status changes together*). The product checks the time of incident only once the whole form is sent, and refuses one in the future. In one go, the status change and its report go in one submission. So today, each time the product refuses a time of incident in the future, it tells the product team that a submission failed. In fact, nothing failed. These false alarms make a real fault harder to see. The product team found this defect in its own failure notifications by 15 October 2026. To tell a refusal apart from a fault, the product would need a first step that checks the time of incident before the rest of the form. That was rejected, because the extra step slows every report in one go. So the product stops notifying any failure in one go. Instead, the activity dashboard catches a real fault (see Epic 31, *Keep reports reaching my command's network*). If many reports go in one go, a fault in it shows there as a drop in activity. If few do, reporters can still record each status change and submit its report the regular way, so reporting goes on. Epic 30's *Output*, 30.V1 and case 30.1 now say so. Case 30.7 is new. Epic 31's *Output* changed to match. Case 30.3 already said a refused time of incident in one go notifies no one, but the product does notify today.
+
+**We ship**
+- When the reporter records status changes and submits their reports in one go, the product sends the product team no failure notification. This holds whatever the failure, including a refused time of incident in the future and a report that fails to save.
+- Submitting one draft, submitting several drafts at once and correcting a report still notify the product team of a failure and when it happened, as today.
+- The reporter sees the same refusal or error as today, in one go and everywhere else. A time of incident in the future is still refused in all three ways of reporting.
+- No field is added to, removed from or renamed in the published dataset.
+
+**Out of scope**
+- Telling a refused time of incident apart from a fault: nothing, because it needs a first step that slows every report in one go.
+- A new alert on the activity dashboard: nothing, because it already shows each command's activity (see Epic 31).
+
+**Test cases**
+Copied from Epic 30. The epic owns them, so make any change there first.
+
+**30.1 · Success**
+- **Given** Every required report field filled in for System 1 of Unit A
+- **When** The reporter submits its draft on its own, or submits it with System 2's draft at once (one case each), and saving a report fails
+- **Then** The product team is notified that a submission failed, and when
+
+**30.3 · Failure**
+- **Given** The time of incident is later than now
+- **When** The reporter records a status change on its own, or records it and submits its report in one go (one case each), and it is refused (see cases 10.2 and 28.10)
+- **Then** The product team is not notified
+
+**30.7 · Failure**
+- **Given** Every required report field filled in for System 1 and System 2 of Unit A, and a time of incident in the past
+- **When** The reporter records both and submits their reports in one go, and saving a report fails
+- **Then** The product team is not notified
+
+**Done when**
+- An automated test for each case of 30.1, 30.3 and 30.7, citing its ID, fails against a stub and passes against the product. Epic 28's case 28.10, *in one go refused with a time of incident in the future*, still passes.
+- In Secret production, on the test squad, a reporter records two reportables and submits their reports in one go with a time of incident in the future. They are refused, and the product team gets no notification.
 
 ---
 
@@ -1344,98 +1476,6 @@ Copied from Epic 26. The epic owns them, so make any change there first.
 
 ---
 
-## Item 85 — See my submitted reports' values under the right names
-
-**Epic** Epic 5 — Look back at what was reported, and Epic 12 — See every version of a report · **Kind** Delivery · **For** unit reporter · **Covers** 5.7, 12.6 · **Blocked by** nothing
-
-**As a** unit reporter, **I want** each value of a submitted report shown under the right name, the same in my unit's history and in the report's versions, **so that** at handover I can read why a reportable is at its status, and who changed and submitted it. I don't have to work out which label means what.
-
-**Context**
-A unit's history lists every submitted report as its latest version (see Epic 5). Selecting a report lists its versions (see Epic 12). In the history, the status reason shows under a label named *Status Changed Due To*. The user who changed the status shows under *Status Reason*. Drafts show both correctly. So does the published dataset, which names the user *status changed by*, so watch officers who read it in their own products see the right values. Only what the history shows is wrong: what was saved and published is unchanged. The two views also give the same values different names:
-
-- **Status reason** · History today: Status Changed Due To · Versions today: Status Reason · Both after this slice: Status Reason
-- **User who changed the status** · History today: Status Reason · Versions today: Updated By, on the status change · Both after this slice: Status Changed By
-- **Latest version's submitter** · History today: Report Submitted By · Versions today: Created By · Both after this slice: Submitted By
-- **Latest version's submission time** · History today: Current As Of · Versions today: Updated At · Both after this slice: Updated At
-- **Status the report reported** · History today: Reported Status · Versions today: Reported Status · Both after this slice: Status
-
-Every other label already matches: Classification, Name, Time of Incident, Mission Impact, Actions Taken, Threat Determination and Originally Submitted At. The status change shown with a report's versions keeps its own *Status*, so the report's status takes the same name. The two stay separate values. Each shows with the report or the status change it belongs to. This is because a status change and a reported status change are not the same thing. Recording a status change drafts a report but reports nothing. Only submitting the report publishes it to subscribers. The status change's *Updated At*, the time it was last updated, also keeps its name. Its *Notes* and *Change Type* show only there. This slice fixes the swap, renames the labels, and adds cases 5.7 and 12.6, so the suite catches a swap or a mismatched name.
-
-**We ship**
-- In a unit's history, each submitted report shows its status reason under *Status Reason*. It shows the user who recorded its status change under *Status Changed By*. Both match what the published dataset holds for them.
-- In the history and in a report's versions, the report's status shows under *Status*, renamed from *Reported Status*.
-- In the history, the latest version's submitter shows under *Submitted By*, renamed from *Report Submitted By*. Its submission time shows under *Updated At*, renamed from *Current As Of*.
-- In a report's versions, each version's submitter shows under *Submitted By*, renamed from *Created By*.
-- In the status change shown with a report's versions, the user who recorded it shows under *Status Changed By*, renamed from *Updated By*. The status change keeps the label *Status* for its own status. That status shows with the status change, apart from the report's status, because recording a status change doesn't report it.
-- Every report already submitted shows correctly once the fix ships, because the saved values were never swapped. No report, version or published field changes.
-- Drafts and what is published are not changed.
-- Built with Warp Core's low-code tools.
-
-**Out of scope**
-- Drafts and the published dataset: nothing, because they already show the status reason and status changed by correctly.
-
-**Test cases**
-Copied from Epic 5 and Epic 12. The epics own them, so make any change there first.
-
-**5.7 · Success**
-- **Given** User 1 recorded a status change of System 1 of Unit A. User 2 submitted its report with a status reason, and User 3 later corrected it
-- **When** The reporter opens Unit A's history
-- **Then** The status reason shows under *Status Reason* and User 1 under *Status Changed By*, the same as in the published dataset. User 3 shows under *Submitted By*, the correction's submission time under *Updated At*, and User 2's under *Originally Submitted At*. The report's status shows under *Status*. No label reads *Status Changed Due To*, *Current As Of*, *Report Submitted By* or *Reported Status*
-
-**12.6 · Success**
-- **Given** User 2 submitted a report in Unit A's history, and User 3 later corrected it
-- **When** The reporter selects it
-- **Then** The correction shows User 3 under *Submitted By* and the first version shows User 2, each with its own submission time under *Updated At*. The report shows its status under *Status*, and the status change shows its own status, also under *Status*, and the user who recorded it under *Status Changed By*. No label reads *Created By*, *Updated By* or *Reported Status*
-
-**Done when**
-- An automated test citing case 5.7 and one citing case 12.6 each fail against today's views and pass once the fix ships. Cases 5.1 to 5.6 and 12.1 to 12.5 still pass.
-- In Secret production, a reporter opens their unit's history. They see the status reason under *Status Reason* and the user who changed the status under *Status Changed By*. These match what a watch officer reads for the same report. The history and a report's versions use the names in the list above. A report's versions show the report's *Status* with the report, apart from its status change's own *Status*.
-
----
-
-## Item 107 — Get real submission faults noticed, without false alarms from reporting in one go
-
-**Epic** Epic 30 — Get a failed submission fixed without reporting it · **Kind** Delivery · **For** unit reporter · **Covers** 30.1, 30.3, 30.7 · **Blocked by** nothing
-
-**As a** unit reporter, **I want** the product team's failure notifications to hold only real faults, **so that** a fault that stops my report is noticed and fixed, not lost among false alarms.
-
-**Context**
-A reporter can record several status changes and submit their reports in one go (see Epic 28, *Report an incident's status changes together*). The product checks the time of incident only once the whole form is sent, and refuses one in the future. In one go, the status change and its report go in one submission. So today, each time the product refuses a time of incident in the future, it notifies the product team that a submission failed, though nothing failed. These false alarms make a real fault harder to see. To tell a refusal apart from a fault, the product would need a first step that checks the time of incident before the rest of the form. That was rejected, because the extra step slows every report in one go. So the product stops notifying any failure in one go. Instead, the activity dashboard catches a real fault (see Epic 31, *Keep reports reaching my command's network*). If many reports go in one go, a fault in it shows there as a drop in activity. If few do, reporters can still record each status change and submit its report the regular way, so reporting goes on. Epic 30's *Output*, 30.V1 and case 30.1 now say so. Case 30.7 is new. Epic 31's *Output* changed to match. Case 30.3 already said a refused time of incident in one go notifies no one, but the product does notify today.
-
-**We ship**
-- When the reporter records status changes and submits their reports in one go, the product sends the product team no failure notification. This holds whatever the failure, including a refused time of incident in the future and a report that fails to save.
-- Submitting one draft, submitting several drafts at once and correcting a report still notify the product team of a failure and when it happened, as today.
-- The reporter sees the same refusal or error as today, in one go and everywhere else. A time of incident in the future is still refused in all three ways of reporting.
-- No field is added to, removed from or renamed in the published dataset.
-
-**Out of scope**
-- Telling a refused time of incident apart from a fault: nothing, because it needs a first step that slows every report in one go.
-- A new alert on the activity dashboard: nothing, because it already shows each command's activity (see Epic 31).
-
-**Test cases**
-Copied from Epic 30. The epic owns them, so make any change there first.
-
-**30.1 · Success**
-- **Given** Every required report field filled in for System 1 of Unit A
-- **When** The reporter submits its draft on its own, or submits it with System 2's draft at once (one case each), and saving a report fails
-- **Then** The product team is notified that a submission failed, and when
-
-**30.3 · Failure**
-- **Given** The time of incident is later than now
-- **When** The reporter records a status change on its own, or records it and submits its report in one go (one case each), and it is refused (see cases 10.2 and 28.10)
-- **Then** The product team is not notified
-
-**30.7 · Failure**
-- **Given** Every required report field filled in for System 1 and System 2 of Unit A, and a time of incident in the past
-- **When** The reporter records both and submits their reports in one go, and saving a report fails
-- **Then** The product team is not notified
-
-**Done when**
-- An automated test for each case of 30.1, 30.3 and 30.7, citing its ID, fails against a stub and passes against the product. Epic 28's case 28.10, *in one go refused with a time of incident in the future*, still passes.
-- In Secret production, on the test squad, a reporter records two reportables and submits their reports in one go with a time of incident in the future. They are refused, and the product team gets no notification.
-
----
-
 ## Item 77 — Get changes to reporting sooner, from one path through each workflow
 
 **Epic** Epic 10 — Record a status change • Epic 7 — Hold a status change until it's confirmed • Epic 1 — Report once, reach every subscriber • Epic 8 — Correct a report I got wrong • Epic 28 — Report an incident's status changes together • Epic 6 — Change only the units I have permission for • Epic 9 — Show each reportable only to people cleared for it • Epic 30 — Get a failed submission fixed without reporting it · **Kind** Upkeep · **For** unit reporter · **Covers** no new case: every test case of Epics 10, 7, 1, 8, 28, 6, 9 and 30 still passes, unchanged · **Blocked by** Item 107
@@ -1558,7 +1598,7 @@ Copied from Epic 43. The epic owns them, so make any change there first.
 **Context**
 The product's data is part way through moving units from a legacy squadron type, [FS] Squadron, to a new one, [FS2] Squadron. The units already in the product have both. A joining unit is added only as an [FS2] Squadron. Item 91, *Spike and guide: get my unit's page generated from the template*, changes Create Function to take an [FS2] Squadron. Create Function is the one action a joining unit needs, because joining units' reportables are entered only as Functions. The engineers found other parts that still read the legacy type. These are the Create System, Create Mission, Create Subsystem and Create Component actions, and the resource management pages. On those pages, the product team picks a unit and manages its reportables. The pages pick, sort and link a unit's reportables through [FS] Squadron, so a joining unit doesn't appear in them. The product team can still change a joining unit's reportables by running the actions directly in Foundry, as Item 91's guide says. But each change takes hand steps that the other units don't need, and the gap grows with every unit that joins. A team taking over would inherit both types.
 
-Reporters never see either type. A joining unit reaches its reporters without this slice, so this slice moves no unit into the product. It is worth doing only if it puts no risk on reaching more units, or on the units already reporting. So it works in two halves. The first half adds. It moves each part that reads [FS] Squadron to [FS2] Squadron, beside what is already there, so nothing a reporter or a joining unit uses changes. The second half removes. It retires the legacy links and the legacy type, and this touches the data that the units already in the product report through. Work stops at any part whose change could touch what reporters report through, or how a unit joins. The product owner then decides that part's order against Epic 32, *Get the status of every operational unit presented to or retained by my command*, before it goes ahead. Whoever on the team has room for it does this work alongside the work to reach more units.
+Reporters aren't meant to see either type. But changing mode opens a window about [FS2] Squadron that a reporter can't close. Item 108, *Change between training and operations mode, without a window I can't close*, fixes that. A joining unit reaches its reporters without this slice, so this slice moves no unit into the product. It is worth doing only if it adds no risk to reaching more units or to the units already reporting. So it works in two halves. The first half adds. It moves each part that reads [FS] Squadron to [FS2] Squadron, beside what is already there. So nothing that a reporter or a joining unit uses changes. The second half removes. It retires the legacy links and the legacy type. This touches the data that the units already in the product report through. Work stops at any part whose change could touch what reporters report through, or how a unit joins. Before that part goes ahead, the product owner decides its order against Epic 32, *Get the status of every operational unit presented to or retained by my command*. Whoever on the team has room for it does this work alongside the work to reach more units.
 
 **We ship**
 - An inventory of every part that reads [FS] Squadron, starting from the list of legacy dependencies that Item 91 records. For each action, page, function and pipeline, it shows whether the part is migrated, kept for now or retired. It also shows whether changing the part touches anything a reporter uses or how a unit joins. The product owner sees the inventory before anything in it changes.

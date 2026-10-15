@@ -575,19 +575,22 @@ to unblock other work, and to ask first only what a slice can't answer.
   another epic to go live. Judge it as if everyone who needs access to Warp
   Core Secret has it.
 - **Score.** (Stake × Odds) ÷ Effort, to two decimal places.
-- Build in the roadmap's order. In the item priority list, first comes a fix
-  to a delivered epic that moves a part of spec.md's *Vision*. Then come the
-  delivery items and probes for roadmap epics, in the order of the epic
-  priority list, so what we build is what the roadmap ranks next. An item on
-  two epics sits with the higher-ranked one. Last comes every other delivery
-  or upkeep item on a delivered epic, such as a fix that moves no part of the
-  vision.
+- Fix defects first, then build in the roadmap's order. In the item
+  priority list, first comes every defect: a delivery item that makes the
+  product do what a delivered epic in spec.md already says, or stop doing
+  something wrong that users meet, whatever part of the vision it moves,
+  because users already rely on what it breaks. Its *Context* says it is a
+  defect, who found it and when. Then come the delivery items and probes
+  for roadmap epics, in the order of the epic priority list, so what we
+  build is what the roadmap ranks next. An item on two epics sits with the
+  higher-ranked one. Last comes every other delivery or upkeep item on a
+  delivered epic.
 - Ask in the order of what the answers are worth. The discovery priority
   list ranks discovery items on any epic by score. A discovery item's stake
   already counts what its answer could save or change, so it isn't held
   behind its epic's rank, and a cheap question about a part of the vision
   isn't buried behind the hard epic it might lead to.
-- Within each epic, and within the last group and the discovery priority
+- Within the defects, each epic, the last group and the discovery priority
   list, sort by score, highest first. Ties go to a probe, then an item that
   blocks another, then the item that can delete its epic, then the higher
   stake, then the lower effort. No item comes before one in the same list it
