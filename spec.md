@@ -91,7 +91,7 @@ Each epic has these parts:
 - **Warp Core Top Secret.** The Palantir Foundry platform on the TOP SECRET network, where the published dataset arrives through the diode.
 - **Maven.** The joint force's instance of Palantir's platform, used across the combatant commands. It has one instance on SIPR, Maven Secret, and one on the TOP SECRET network, Maven Top Secret. The published dataset, its published reportables and its published reports alike, reaches Maven Secret with no work from developers, so a field added to it reaches Maven Secret too, and the latest reports of that sync put it at about 5 seconds. Subscribers such as CSpOC build products there. Nobody has yet checked whether the published dataset reaches Maven Top Secret (see Epic 32, *Get the status of every operational unit presented to or retained by my command*, in backlog.md).
 - **Private dataset.** The product's internal dataset in Warp Core Secret. Every version of a report submitted in operations mode is saved here first. Subscribers never see it.
-- **Published dataset.** The external-facing dataset of status reports in Warp Core Secret that subscribers consume. The product publishes each version of a report into it from the private dataset, so that changes inside the product don't affect subscribers. In operations mode, saving a version and publishing it are one step on SIPR, so a version is never saved without being published: if publishing fails, the submission fails (see Epic 30, *Get a failed submission fixed without reporting it*). Subscribers build on its fields, so the product team doesn't remove, rename or change the type of one, and adds a new field instead. It keeps every version, with the latest version of each report marked, so subscribers see the latest and can still use earlier ones. Units publish to it once, and never address a report to a particular command. It can go anywhere Warp Core data can go. It has two parts: the published reports, every version of every report, and the published reportables, each reportable with its current status, kept up to date as reports arrive. Only the published reports hold report fields, the text reporters type.
+- **Published dataset.** The external-facing dataset of status reports in Warp Core Secret that subscribers consume. The product publishes each version of a report into it from the private dataset, so that changes inside the product don't affect subscribers. In operations mode, saving a version and publishing it are one step on SIPR, so a version is never saved without being published: if publishing fails, the submission fails (see Epic 30, *Get a failed submission fixed without reporting it*). Subscribers build on its fields, so the product team doesn't remove, rename or change the type of one, and adds a new field instead. For the same reason, it adds no value to a field that holds one of a fixed set, because a subscriber's app that expects only the values it knows could break on a new one. The published reports' report state is one of four values: initial, submitted, submitted quick report and dismissed. It keeps every version, with the latest version of each report marked, so subscribers see the latest and can still use earlier ones. Units publish to it once, and never address a report to a particular command. It can go anywhere Warp Core data can go. It has two parts: the published reports, every version of every report, and the published reportables, each reportable with its current status, kept up to date as reports arrive. Only the published reports hold report fields, the text reporters type.
 - **Operations mode.** The mode in which the product is used for real reporting. What a reporter records and submits in it is saved in the private dataset and published to the published dataset. Everything this spec says about reporting describes operations mode, unless it names training mode.
 - **Training mode.** The mode in which reporters train on the product before using it for real reporting, so they learn how it works. Nothing recorded or submitted in it is published, so it never reaches a command or other subscriber. It is kept in the training dataset, apart from the private and published datasets, and it persists there, so several reporters can train at the same time and each sees what the others recorded (see Epic 42, *Train on the product before I report for real*).
 - **Unit page.** The page in the product for one unit. Every change to a unit's data is made on its page and scoped to that unit.
@@ -410,6 +410,11 @@ Tested by a discovery item in discovery.md: Item 6 (Problem is real). We keep It
 - **Given** A draft for a status change of System 1 to FMC, with every required report field but the ETRO filled in
 - **When** The reporter submits
 - **Then** The report is published with the ETRO empty
+
+**1.8 · Success**
+- **Given** Unit A has submitted one draft, submitted several drafts at once, recorded and submitted several status changes in one go, and corrected a published report (one case each)
+- **When** A subscriber reads the published reports
+- **Then** Each version's report state is initial, submitted, submitted quick report or dismissed, and no other value
 
 ---
 
@@ -1234,10 +1239,11 @@ Tested by discovery items: none. Epic 31 was in use before its problem was measu
 Before a change reached reporters, the product team tested the main reporting workflows by hand. That took hours for every change. So each fix or new feature reached reporters hours later than it could have, and reached watch officers later too, through the reporters' reports. The product team confirmed this by doing the testing.
 
 **Output**
-- End-to-end tests run on the copy of the product on NIPR, using placeholder data. They check the most important workflows the way a reporter would use them: recording one status change, which makes its draft (see Epic 10, *Record a status change*), submitting one draft (see Epic 1, *Report once, reach every subscriber*), recording several status changes at once, submitting several drafts at once, recording several status changes and submitting their reports in one go (see Epic 28, *Report an incident's status changes together*), and correcting a published report (see Epic 8, *Correct a report I got wrong*).
+- End-to-end tests run on the copy of the product on NIPR, using placeholder data. They check the most important workflows the way a reporter would use them. They record one status change, which makes its draft (see Epic 10, *Record a status change*). They submit one draft (see Epic 1, *Report once, reach every subscriber*). They record several status changes at once, submit several drafts at once, and record several status changes and submit their reports in one go (see Epic 28, *Report an incident's status changes together*). They also correct a published report (see Epic 8, *Correct a report I got wrong*).
+- After those workflows, the tests open the OPSCAP dashboard on the NIPR copy and check its list of reports, the way a reader would. A draft not yet submitted is not listed. Each submitted report is listed once, at its latest version. The tests also check that the report state of every published report is one of its four values (see *Published dataset* in the glossary).
 - The tests do not cover other workflows, such as dismissing a draft, invalidating a report, and the checks on unit permission and classification.
 - They run on a government-furnished Windows machine, so the team taking over the product can run them without Rise8's machines (see A46, *the team taking over can run the end-to-end tests*).
-- They do not run in Warp Core Secret, where the product runs. So they do not catch a change that breaks a workflow only there. Item 59, *Can the end-to-end tests run in Warp Core Secret?*, in discovery.md, covers whether they can run there (see A45, *end-to-end tests can run in Warp Core Secret*).
+- They do not run in Warp Core Secret, where the product runs. So they miss a change that breaks a workflow only there. Item 59, *Can the end-to-end tests run in Warp Core Secret?*, in discovery.md, covers whether they can run there (see A45, *end-to-end tests can run in Warp Core Secret*).
 
 **User outcome**
 The reporter gets each fix and new feature sooner after the product team makes it. It does not wait for hours of manual testing.
@@ -1287,3 +1293,18 @@ Tested by discovery items in discovery.md: Item 59, *Can the end-to-end tests ru
 - **Given** Unit A on NIPR has no drafts and no published reports
 - **When** The product team runs the end-to-end tests
 - **Then** They make, from placeholder data, the status changes, drafts and reports each workflow needs, and pass
+
+**34.6 · Empty**
+- **Given** Unit A on NIPR has a status change recorded and its draft not yet submitted, and no published reports
+- **When** The product team runs the end-to-end tests
+- **Then** They open the OPSCAP dashboard on the NIPR copy, find no report from Unit A in its list, and pass
+
+**34.7 · Success**
+- **Given** A change on the copy of the product on NIPR that leaves the OPSCAP dashboard's list of reports working
+- **When** The product team runs the end-to-end tests
+- **Then** A draft they submit is listed once on the dashboard. After they correct it twice, it is listed once, at its third version (case 8.11). Every report state they publish is one of the four
+
+**34.8 · Failure**
+- **Given** A change that drops a corrected report from the OPSCAP dashboard's list, or that publishes a report state other than the four (one case each)
+- **When** The product team runs the end-to-end tests
+- **Then** They fail and name what broke, and the change does not reach reporters until it is fixed
