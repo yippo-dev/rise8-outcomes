@@ -828,7 +828,7 @@ A unit's reportables do not all have the same classification. Suppose the produc
 
 **Output**
 - Each reportable has a predefined classification, and its status changes have the same one. The reporter cannot change either.
-- Each report has its own classification. The reporter sets it as one of the report fields. It may be lower than its reportable's classification (see Epic 29, *Warn me before I classify a report lower than its reportable*).
+- Each report has its own classification. The reporter sets it as one of the report fields. It may be lower than its reportable's classification (see Epic 29, *Default my report's classification to its reportable's*, in backlog.md).
 - The product shows a reportable, its status changes and its drafts only to users allowed to see the reportable's classification. It shows each report only to users allowed to see the report's classification. Both rules apply on unit pages, in the history and in the published dataset.
 
 **User outcome**

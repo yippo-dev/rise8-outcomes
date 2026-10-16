@@ -106,11 +106,11 @@ We fix defects first, then build in the roadmap's order. A defect is an item tha
 - **Odds 1.** Epic 27's confidence is 50%.
 - **Effort 5.** It waits for Item 63 to be live for the sample period. Then the counts come from the product's data. Removing the flag is a small low-code change.
 
-**Item 64 — Be warned before I classify a report lower than its reportable** · Score 3.00
-- **Epic** Epic 29 — Warn me before I classify a report lower than its reportable · **Kind** Probe · **Blocked by** nothing
-- **Stake 2.** The whole of Epic 29, which is deleted if no report was classified lower by mistake. Tests Problem is real.
+**Item 64 — Have my report's classification start at its reportable's** · Score 3.00
+- **Epic** Epic 29 — Default my report's classification to its reportable's · **Kind** Probe · **Blocked by** nothing
+- **Stake 2.** The whole of Epic 29. Epic 29 is deleted if no report was classified lower by mistake. Tests Problem is real.
 - **Odds 3.** Nobody knows why a report would be classified lower on purpose.
-- **Effort 2.** A warning on the draft built with low-code tools, and counts from the published dataset before and after it goes live.
+- **Effort 2.** A default on the draft's report classification, built with low-code tools. Plus counts from the published dataset before and after it goes live.
 
 **Item 73 — Be told how to fix a locked draft field** · Score 3.00
 - **Epic** Epic 18 — Show me how to fix a wrong status change on a draft · **Kind** Probe · **Blocked by** nothing
@@ -993,73 +993,71 @@ Copied from Epic 27. The epic owns them, so a change is made there first.
 
 ---
 
-## Item 64 — Be warned before I classify a report lower than its reportable
+## Item 64 — Have my report's classification start at its reportable's
 
-**Epic** Epic 29 — Warn me before I classify a report lower than its reportable · **Kind** Probe · **For** unit reporter · **Covers** 29.1–29.6 · **Blocked by** nothing · **Tests** Problem is real
+**Epic** Epic 29 — Default my report's classification to its reportable's · **Kind** Probe · **For** unit reporter · **Covers** 29.1–29.6 · **Blocked by** nothing · **Tests** Problem is real
 
-**As a** unit reporter, **I want** to be warned when I set a report's classification lower than its reportable's, **so that** I don't hide its status change from subscribers by mistake.
+**As a** unit reporter, **I want** each report's classification to start at its reportable's, **so that** I don't hide its status change from subscribers by mistake.
 
 **Context**
-A status change has its reportable's classification. The reporter sets the report's own classification as one of the report fields. The report's classification may be lower than its reportable's. Then a subscriber allowed to see only the report's classification sees the report fields but not the status change (see the glossary's *Classification*). Nothing warns the reporter today. The published dataset holds the classification of each report and of its status change. So we can count the reports classified lower before and after this slice (case 29.2 asserts it). This slice builds the whole of Epic 29 as a probe. Nobody has named a reason to classify a report lower on purpose. A warning the reporter may override shows whether they mean it. It costs less than asking about each report, and we can take it down again. This slice replaces Item 45, *Why would a report be classified lower than its reportable?*
+A status change has its reportable's classification. The reporter sets the report's own classification as one of the report fields, and today it starts empty. The report's classification may be lower than its reportable's. Then a subscriber allowed to see only the report's classification sees the report fields but not the status change (see the glossary's *Classification*). The published dataset holds the classification of each report and of its status change. So we can count the reports classified lower before and after this slice (case 29.2 asserts it). This slice builds the whole of Epic 29 as a probe. Nobody has named a reason to classify a report lower on purpose. A default the reporter can change shows whether they mean it. It costs less than asking about each report, and we can take it down again. This slice replaces Item 45, *Why would a report be classified lower than its reportable?*
 
 **We ship**
-- When the reporter sets a report classification lower than its reportable's, the draft shows a warning. It says subscribers allowed to see only that classification will see the report text but not the status change. At the reportable's classification or higher, the draft shows no warning.
-- When several drafts are submitted together with one classification (see Epic 28, *Report an incident's status changes together*), the warning names each draft whose reportable is classified higher.
-- If the reporter raises the report classification to the reportable's, the warning goes away. The draft keeps its other report fields.
-- The reporter may still submit. The report is published with its own classification, and its status change keeps its reportable's.
-- If the reportable's classification cannot be loaded, the draft says it could not check the classification. It never shows the classification as safe.
+- When a status change drafts a report, the report's classification starts at its reportable's classification.
+- When the reporter fills in the report fields once for several reportables (see Epic 28, *Report an incident's status changes together*), the report classification starts at their classification if they all share one. If they don't, it starts empty, and the reporter sets it as today.
+- The reporter can still change the report's classification, including to one lower than its reportable's. A classification they have set is kept and never reset to the default. The report is published with its own classification, and its status change keeps its reportable's.
+- If the reportable's classification cannot be loaded, the report classification starts empty and the draft says it could not load it. It never starts at any other classification.
 - We build it with Warp Core's low-code tools only, so the product team can keep it working after handoff.
 
 **Out of scope**
-- Refusing a report classified lower than its reportable: only if 29.V1, *reports classified lower after launch*, finds reporters still do it by mistake, and the product owner asks for Epic 9, *Show each reportable only to people cleared for it*, to refuse it.
-- Warning when a report is classified higher than its reportable: only if Epic 33's 33.V2, *2 NWS's reports that still carry the NOFORN caveat*, finds reporters keep the caveat (see A44, *reporters drop the NOFORN caveat on 2 NWS's reports*).
+- Warning the reporter who sets a report classification lower than its reportable's: only if 29.V1, *reports classified lower after launch*, finds reporters still do it by mistake, and the product owner asks for it.
+- Refusing a report classified lower than its reportable: only if 29.V1 finds reporters still do it by mistake, and the product owner asks for Epic 9, *Show each reportable only to people cleared for it*, to refuse it.
 
 **Test cases**
 Copied from Epic 29. The epic owns them, so make any change there first.
 
 **29.1 · Success**
-- **Given** A draft for System 3
-- **When** The reporter sets a report classification lower than System 3's
-- **Then** The draft warns that subscribers allowed to see only that classification will see the report text but not the status change
+- **Given** System 3 of Unit A
+- **When** The reporter records a status change of System 3, which drafts its report
+- **Then** The draft's report classification is already set to System 3's
 
 **29.2 · Success**
-- **Given** A draft for System 3 shows the warning
-- **When** The reporter submits anyway
+- **Given** A draft for System 3 with the report classification at System 3's
+- **When** The reporter changes the report classification to one lower than System 3's and submits
 - **Then** The report is published with its own classification, and its status change keeps System 3's
 
 **29.3 · Failure**
 - **Given** System 3's classification cannot be loaded
-- **When** The reporter sets a report classification
-- **Then** The draft says the classification could not be checked. It does not show the classification as safe
+- **When** The reporter opens the draft's report fields
+- **Then** The report classification starts empty, and the draft says it could not load System 3's classification. It never starts at any other classification
 
 **29.4 · Empty**
-- **Given** A draft for System 3
-- **When** The reporter sets a report classification the same as or higher than System 3's
-- **Then** No warning is shown
+- **Given** The reporter has selected drafts for System 1 and System 3, and they have different classifications
+- **When** They open the report fields to fill them in once
+- **Then** The report classification starts empty
 
 **29.5 · In progress**
-- **Given** The reporter has selected drafts for System 1 and System 3, and System 3 is classified higher than System 1
-- **When** They set one report classification at System 1's
-- **Then** The warning names System 3's draft only
+- **Given** The reporter has selected drafts for System 1 and System 2, and they share one classification
+- **When** They open the report fields to fill them in once
+- **Then** The report classification is already set to that classification
 
 **29.6 · Reverted**
-- **Given** A draft for System 3 shows the warning
-- **When** The reporter raises the report classification to System 3's
-- **Then** The warning goes away, and the draft keeps its other report fields
+- **Given** The reporter has changed the report classification of System 3's draft to one lower than System 3's
+- **When** They change it back to System 3's
+- **Then** The report classification is System 3's, and the draft keeps its other report fields
 
 **We believe** no reporter means to classify a report lower than its reportable. So each report classified lower was a mistake. Each one left subscribers allowed to see only the report's classification with the report text but not the status change.
 
-**To find out** before it goes live, we count the published reports classified lower than their reportable in the product's data over the sample period. We ask the reporters who submitted them whether they meant it and why. We ask the product owner whether the governing reporting instruction ever calls for it. Once it is live, we count the same over the sample period. We ask the reporter of each one submitted despite the warning whether they meant it.
+**To find out** before it goes live, we count the published reports classified lower than their reportable in the product's data over the sample period. We ask the reporters who submitted them whether they meant it and why. We ask the product owner whether the governing reporting instruction ever calls for it. Once it is live, we count the same over the sample period. For each one whose classification was changed from the default, we ask its reporter whether they meant it.
 
 **We'll know** when some were submitted before it went live, none was meant, and fewer are submitted after. The count before it went live is the baseline for 29.V1, the epic's *Outcome reached* case.
 
-**If not** if none was submitted before it went live, or every one was meant, take the warning down, delete Epic 29, and put the reason in Epic 9.
+**If not** if none was submitted before it went live, or every one was meant, take the default down, delete Epic 29, and put the reason in Epic 9.
 
 **Done when**
 - Each case above has an automated test that cites its ID. The test fails against a stub and passes against the product.
-- In the running product, a draft with a report classification lower than its reportable's shows the warning, and the reporter can still submit it.
+- In the running product, a new draft's report classification starts at its reportable's, and the reporter can still change it and submit.
 - We count the baseline from the product's data before it goes live.
-
 ---
 
 ## Item 73 — Be told how to fix a locked draft field
@@ -1726,10 +1724,10 @@ Leadership is exploring handing the product to another team. That team would cha
 - **Confidence 50%.** The product owner confirms that old drafts sink under newer ones in a list that can be collapsed. The product's data shows most drafts don't wait. How many do wait, and whether they wait because they are buried, is only our belief. That stays true until Item 63, *See my stale drafts above the list*, a probe, shows them to reporters and counts what happens. Whether commands needed them sooner is 27.V3, once the probe has its list of late reports.
 - **Complexity 1.** An oldest-first view of stale drafts and a count on the unit page, with no notifications, shown only to a feature flag's group. Warp Core's low-code tools give this without code, and it can be taken down again. That makes it a cheap test of the problem.
 
-**Epic 29 — Warn me before I classify a report lower than its reportable** · Score 1.00
+**Epic 29 — Default my report's classification to its reportable's** · Score 1.00
 - **Value 2.** The vision's *reach every unit*, a little. A subscriber allowed to see only a report's classification gets its text but not its status change. It affects only reports classified lower than their reportable, and we believe these are rare mistakes.
-- **Confidence 50%.** Nobody knows why a report would be classified lower on purpose. Item 64, *Be warned before I classify a report lower than its reportable*, a probe, ships the warning. It counts those reports before and after the warning.
-- **Complexity 1.** One comparison of two classifications on the draft, and a warning. Both fit within Warp Core's low-code tools and can be taken down again.
+- **Confidence 50%.** Nobody knows why a report would be classified lower on purpose. Item 64, *Have my report's classification start at its reportable's*, a probe, ships the default. It counts those reports before and after the default.
+- **Complexity 1.** A default value for the draft's report classification, taken from its reportable, and a check that the selected reportables share one. Both fit within Warp Core's low-code tools and can be taken down again.
 
 **Epic 21 — Say why I invalidated a report** · Score 1.00
 - **Value 2.** The vision's *up to date and accurate*, a little. A subscriber who sees a report marked invalid can't tell why, or which status is right. It serves only reporters who invalidate a report, which should be rare. It saves them calls from subscribers. Addresses A25, *invalidating needs no reason*, and A55, *a field added on SECRET reaches TOP SECRET*.
@@ -2216,18 +2214,18 @@ Unless a case says otherwise, the user is in the feature flag's group.
 
 ---
 
-## Epic 29 — Warn me before I classify a report lower than its reportable
+## Epic 29 — Default my report's classification to its reportable's
 
-**As a** unit reporter, **I want** to be warned when I set a report's classification lower than its reportable's, **so that** I don't hide its status change from subscribers by mistake.
+**As a** unit reporter, **I want** each report's classification to start at its reportable's, **so that** I don't hide its status change from subscribers by mistake.
 
 **Problem**
-A report may be classified lower than its reportable (see Epic 9, *Show each reportable only to people cleared for it*). A subscriber allowed to see only the report's classification then sees the report text but not the published status change. So they read why something changed without knowing which reportable changed or its new status. Nobody has named a reason to do this on purpose, so we believe reporters do it by mistake. We haven't confirmed this with users.
+A report may be classified lower than its reportable (see Epic 9, *Show each reportable only to people cleared for it*). Then a subscriber allowed to see only the report's classification sees the report text but not the published status change. So they read why something changed, but not which reportable changed or its new status. Today the reporter sets the report's classification from scratch every time. Nobody has named a reason to classify a report lower on purpose. So we believe reporters do it by mistake, but we haven't confirmed this with users.
 
 **Output**
-- When the reporter sets a report classification lower than its reportable's, the draft shows a warning. It says subscribers allowed to see only that classification will see the report text but not the status change.
-- The warning also shows when the reporter submits several drafts together with one classification (see Epic 28, *Report an incident's status changes together*). It names each draft whose reportable is classified higher.
-- The reporter may still submit.
-- Each published report keeps its own classification and its status change's classification, so we can count the reports classified lower than their reportable.
+- When a status change drafts a report, the report's classification starts at its reportable's classification.
+- The reporter may fill in the report fields once for several reportables (see Epic 28, *Report an incident's status changes together*). If those reportables all share one classification, the report classification starts at it. If they don't, it starts empty, and the reporter sets it as today.
+- The reporter may still change the report's classification, even to one lower than its reportable's. Once they set a classification, it is kept and never reset to the default.
+- Each published report keeps its own classification and its status change's classification. So we can count the reports classified lower than their reportable.
 
 **User outcome**
 The reporter classifies a report lower than its reportable only when they mean to.
@@ -2238,44 +2236,44 @@ Subscribers get each report with its status change, instead of text about a repo
 **Validation signal**
 
 **29.V1 · Outcome reached**
-- **Given** The baseline from Item 64, *Be warned before I classify a report lower than its reportable*: the published reports classified lower than their reportable, from the product's data before it went live
+- **Given** The baseline from Item 64, *Have my report's classification start at its reportable's*: the published reports classified lower than their reportable, from the product's data before it went live
 - **When** After launch, over the sample period, we count the published reports classified lower than their reportable. We ask the reporter of each one whether they meant it
 - **Then** Fewer than the baseline, and each one was meant
-- **If not** Ask reporters why they submitted anyway, and ask the product owner whether Epic 9 should block it instead
+- **If not** Ask reporters why they changed the default. Ask the product owner whether the draft should warn them, or whether Epic 9 should block it instead
 
 Item 64 tests this in backlog.md. It is a probe that ships the output and takes the baseline (Problem is real).
 
 **Test cases**
 
 **29.1 · Success**
-- **Given** A draft for System 3
-- **When** The reporter sets a report classification lower than System 3's
-- **Then** The draft warns that subscribers allowed to see only that classification will see the report text but not the status change
+- **Given** System 3 of Unit A
+- **When** The reporter records a status change of System 3, which drafts its report
+- **Then** The draft's report classification is already set to System 3's
 
 **29.2 · Success**
-- **Given** A draft for System 3 shows the warning
-- **When** The reporter submits anyway
+- **Given** A draft for System 3 with the report classification at System 3's
+- **When** The reporter changes the report classification to one lower than System 3's and submits
 - **Then** The report is published with its own classification, and its status change keeps System 3's
 
 **29.3 · Failure**
 - **Given** System 3's classification cannot be loaded
-- **When** The reporter sets a report classification
-- **Then** The draft says the classification could not be checked. It does not show the classification as safe
+- **When** The reporter opens the draft's report fields
+- **Then** The report classification starts empty, and the draft says it could not load System 3's classification. It never starts at any other classification
 
 **29.4 · Empty**
-- **Given** A draft for System 3
-- **When** The reporter sets a report classification the same as or higher than System 3's
-- **Then** No warning is shown
+- **Given** The reporter has selected drafts for System 1 and System 3, and they have different classifications
+- **When** They open the report fields to fill them in once
+- **Then** The report classification starts empty
 
 **29.5 · In progress**
-- **Given** The reporter has selected drafts for System 1 and System 3, and System 3 is classified higher than System 1
-- **When** They set one report classification at System 1's
-- **Then** The warning names System 3's draft only
+- **Given** The reporter has selected drafts for System 1 and System 2, and they share one classification
+- **When** They open the report fields to fill them in once
+- **Then** The report classification is already set to that classification
 
 **29.6 · Reverted**
-- **Given** A draft for System 3 shows the warning
-- **When** The reporter raises the report classification to System 3's
-- **Then** The warning goes away, and the draft keeps its other report fields
+- **Given** The reporter has changed the report classification of System 3's draft to one lower than System 3's
+- **When** They change it back to System 3's
+- **Then** The report classification is System 3's, and the draft keeps its other report fields
 
 ---
 
@@ -2427,7 +2425,7 @@ Allied stakeholders act on the same reports as every other subscriber, so 2 NWS 
 - **Given** 2 NWS's reports published since the change, from the product's data (see case 33.1)
 - **When** Over the sample period, we count those whose report classification still carries the NOFORN caveat
 - **Then** None does. Close A44 as confirmed
-- **If not** Close A44 as disproved. Ask the product owner whether Epic 29, *Warn me before I classify a report lower than its reportable*, should also warn when a report is classified higher than its reportable
+- **If not** Close A44 as disproved. Ask the product owner whether to start Epic 29, *Default my report's classification to its reportable's*, sooner, because its default would start 2 NWS's new reports at their reportable's classification
 
 Tested by discovery items: none. Item 57, *Does the order release what the two units reported before it?*, is done. Its answer: the order covers every status change, including earlier ones, and leaves reports as they are. This epic has no *Problem is real* item. Allied stakeholders could not see 10 SOPS's or 2 NWS's reportables or status changes, and the order to release 2 NWS confirms the problem for it. So 33.V1 measures the outcome directly, without a baseline.
 
