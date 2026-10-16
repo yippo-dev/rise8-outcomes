@@ -12,7 +12,7 @@ This is the vision we propose, and we'd like to agree it with S9LA's leadership.
 
 The things that matter most to the vision this week. The detail is under *Progress in detail* below.
 
-- **We know which units join, and in what order.** 19 operational units publish through the product today. 15 more are to join: first MD3's four electronic warfare squadrons, 4, 5, 16 and 23 EWS, which report to their component field command; then 3 and 5 SOPS, presented to NSDC; then the cyber and ISR squadrons, once we know which command retains each. We recommend that 13 other units don't publish, because they have nothing to report, report through another unit, or may no longer exist.
+- **We know which units join, and in what order.** 19 operational units publish through the product today. 16 more are to join, in three phases: first MD3's electronic warfare squadrons that report directly to their component field command, 4, 5, 16 and 76 EWS, with 23 EWS once we confirm it reports directly too; then 3 and 5 SOPS, presented to NSDC, which work in a special access program; then the cyber and ISR squadrons, which are kept for internal operations rather than presented to a command. We recommend that 13 other units don't publish, because they have nothing to report, report through another unit, or may no longer exist.
 - **We found a fault that can undo a reporter's fix.** Reporters often fix a wrong status by sending the right one for the same moment. About 600 reports have been sent that way. But when they do, the product can keep showing the wrong status to every reader.
 - **CSpOC told us how it uses units' status, and what it still lacks.** CSpOC built its own status board from our data. Its floor reads it, and a status the unit types itself carries more detail than the phone call did. But CSpOC approves maintenance on what is coming up, as well as on current status. Our data doesn't hold upcoming maintenance, so its operators still key it in by hand. Our data also doesn't say where each site is, so CSpOC can't put a status on its map.
 
@@ -21,12 +21,13 @@ The things that matter most to the vision this week. The detail is under *Progre
 Our main plans for next week. The rest is under *Plans in detail* below.
 
 - **Generate a joining unit's page from data.** This tests whether a new unit can join without an engineer building its page, so the 15 units can join within quarters. It moves *reach every unit*.
-- **Show the first electronic warfare squadron a demo of its page.** We'll bring it to the first meeting, so the unit can settle what it reports in one meeting instead of several. It moves *reach every unit*.
+- **Show the first electronic warfare squadron a demo of its page.** We'll ask each squadron for its job aids and reporting requirements before we meet, so we can bring a working page to the first meeting and the unit can settle what it reports in one meeting instead of several. If a squadron can't send them in advance, the first meeting becomes a working session where we build its page together. It moves *reach every unit*.
 
 - **Fix that fault, then let reporters mark a wrong report as wrong.** Fixing the fault comes first. Marking a wrong report as wrong is the only way to take out a report sent for the wrong system or the wrong time. It moves *up to date and accurate*.
 
 ## Helps
 
+- **Decide whether to invest in bringing 3 and 5 SOPS in.** They work in a special access program, which nobody on the team has access to. If the investment is agreed, we'll need help getting that access.
 - **Tell us which command retains each cyber and ISR squadron.** Without this, we can't tell which commands need their status, or plan when they join.
 - **Confirm that 13 units don't need to publish.** The reasons are under *Progress in detail* below.
 
@@ -38,9 +39,9 @@ Our main plans for next week. The rest is under *Plans in detail* below.
 
 We went through every CFC operational unit and recorded, for each, which command it is presented to or retained by, whether it publishes today, and what it reports. Cobra Dane, which has its own page in the product, is now counted under 13 SWS, so the product reaches 19 units rather than the 20 we reported before.
 
-- **First: MD3's electronic warfare squadrons.** 4, 5, 16 and 23 EWS report to their component field command, which gets their status second-hand today.
-- **Next: 3 and 5 SOPS.** Both are presented to NSDC, which already reads the units that publish.
-- **Then: the cyber and ISR squadrons.** 62, 64, 65, 66, 68, 69 and 645 CYS and 72, 73 and 76 ISRS. We don't yet know which command retains each, so they join last.
+- **First: MD3's electronic warfare squadrons.** 4, 5, 16 and 76 EWS report directly to their component field command, which gets their status second-hand today. We were told 23 EWS doesn't report directly to its command, so we're checking before it joins. With a squadron's job aids and reporting requirements in hand before we meet, we estimate we could add every unit on the secret network in about two weeks.
+- **Next: 3 and 5 SOPS.** Both are presented to NSDC, which already reads the units that publish. They work in a special access program, so they can join only if leadership agrees to the investment and the team gets access to it. We'll discuss it with Lt Col Glandon.
+- **Then: the cyber and ISR squadrons.** 62, 64, 65, 66, 68, 69 and 645 CYS and 72, 73 and 76 ISRS. They are kept for internal operations rather than presented to a command for its decisions, so they join last. We don't yet know which command retains each.
 - **Not publishing.** We recommend these 13 units don't publish. 2 STS, 4 STS, 31 STS, 37 TIS, 3 SCS, 31 CDS, 74 ISRS and 75 ISRS have nothing to report. 21 and 23 SOPS report through 22 SOPS, which already publishes. 3, 8 and 9 CTS may no longer exist, and we're checking.
 
 We'll still find out, for each system a unit has, whether the unit reports it to its command or only monitors it.
