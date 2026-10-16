@@ -108,7 +108,7 @@ We fix defects first, then build in the roadmap's order. A defect is an item tha
 
 **Item 64 — Have my report's classification start at its reportable's** · Score 3.00
 - **Epic** Epic 29 — Default my report's classification to its reportable's · **Kind** Probe · **Blocked by** nothing
-- **Stake 2.** The whole of Epic 29. Epic 29 is deleted if no report was classified lower by mistake. Tests Problem is real.
+- **Stake 2.** The whole of Epic 29. Epic 29 is deleted if no report was classified lower by mistake. Tests Problem is real and A77, *a unit's reportables share one classification*.
 - **Odds 3.** Nobody knows why a report would be classified lower on purpose.
 - **Effort 2.** A default on the draft's report classification, built with low-code tools. Plus counts from the published dataset before and after it goes live.
 
@@ -995,7 +995,7 @@ Copied from Epic 27. The epic owns them, so a change is made there first.
 
 ## Item 64 — Have my report's classification start at its reportable's
 
-**Epic** Epic 29 — Default my report's classification to its reportable's · **Kind** Probe · **For** unit reporter · **Covers** 29.1–29.6 · **Blocked by** nothing · **Tests** Problem is real
+**Epic** Epic 29 — Default my report's classification to its reportable's · **Kind** Probe · **For** unit reporter · **Covers** 29.1–29.6 · **Blocked by** nothing · **Tests** Problem is real, A77
 
 **As a** unit reporter, **I want** each report's classification to start at its reportable's, **so that** I don't hide its status change from subscribers by mistake.
 
@@ -1048,11 +1048,11 @@ Copied from Epic 29. The epic owns them, so make any change there first.
 
 **We believe** no reporter means to classify a report lower than its reportable. So each report classified lower was a mistake. Each one left subscribers allowed to see only the report's classification with the report text but not the status change.
 
-**To find out** before it goes live, we count the published reports classified lower than their reportable in the product's data over the sample period. We ask the reporters who submitted them whether they meant it and why. We ask the product owner whether the governing reporting instruction ever calls for it. Once it is live, we count the same over the sample period. For each one whose classification was changed from the default, we ask its reporter whether they meant it.
+**To find out** before it goes live, we count the published reports classified lower than their reportable in the product's data over the sample period. We ask the reporters who submitted them whether they meant it and why. We ask the product owner whether the governing reporting instruction ever calls for it. Once it is live, we count the same over the sample period. For each one whose classification was changed from the default, we ask its reporter whether they meant it. Before it goes live, we also check in the product's data that every reportable on each unit's page has the same classification and dissemination control (A77, *a unit's reportables share one classification*). For units not yet in the product, we check cfc-unit-reach-map.tsv as each one joins.
 
-**We'll know** when some were submitted before it went live, none was meant, and fewer are submitted after. The count before it went live is the baseline for 29.V1, the epic's *Outcome reached* case.
+**We'll know** when some were submitted before it went live, none was meant, and fewer are submitted after. The count before it went live is the baseline for 29.V1, the epic's *Outcome reached* case. A77 is confirmed if every unit's reportables share one classification and dissemination control.
 
-**If not** if none was submitted before it went live, or every one was meant, take the default down, delete Epic 29, and put the reason in Epic 9.
+**If not** if none was submitted before it went live, or every one was meant, take the default down, delete Epic 29, and put the reason in Epic 9. If some unit's reportables differ, close A77 as disproved. Also ask the product owner what the report classification should start at when they are reported together.
 
 **Done when**
 - Each case above has an automated test that cites its ID. The test fails against a stub and passes against the product.
@@ -1725,9 +1725,9 @@ Leadership is exploring handing the product to another team. That team would cha
 - **Complexity 1.** An oldest-first view of stale drafts and a count on the unit page, with no notifications, shown only to a feature flag's group. Warp Core's low-code tools give this without code, and it can be taken down again. That makes it a cheap test of the problem.
 
 **Epic 29 — Default my report's classification to its reportable's** · Score 1.00
-- **Value 2.** The vision's *reach every unit*, a little. A subscriber allowed to see only a report's classification gets its text but not its status change. It affects only reports classified lower than their reportable, and we believe these are rare mistakes.
+- **Value 2.** The vision's *reach every unit*, a little. A subscriber allowed to see only a report's classification gets its text but not its status change. It affects only reports classified lower than their reportable. We believe these are rare mistakes. Addresses A77, *a unit's reportables share one classification*.
 - **Confidence 50%.** Nobody knows why a report would be classified lower on purpose. Item 64, *Have my report's classification start at its reportable's*, a probe, ships the default. It counts those reports before and after the default.
-- **Complexity 1.** A default value for the draft's report classification, taken from its reportable, and a check that the selected reportables share one. Both fit within Warp Core's low-code tools and can be taken down again.
+- **Complexity 1.** The draft's report classification defaults to its reportable's, and a check tests whether the selected reportables share one classification. Both fit within Warp Core's low-code tools and can be taken down again.
 
 **Epic 21 — Say why I invalidated a report** · Score 1.00
 - **Value 2.** The vision's *up to date and accurate*, a little. A subscriber who sees a report marked invalid can't tell why, or which status is right. It serves only reporters who invalidate a report, which should be rare. It saves them calls from subscribers. Addresses A25, *invalidating needs no reason*, and A55, *a field added on SECRET reaches TOP SECRET*.
@@ -2241,7 +2241,7 @@ Subscribers get each report with its status change, instead of text about a repo
 - **Then** Fewer than the baseline, and each one was meant
 - **If not** Ask reporters why they changed the default. Ask the product owner whether the draft should warn them, or whether Epic 9 should block it instead
 
-Item 64 tests this in backlog.md. It is a probe that ships the output and takes the baseline (Problem is real).
+Item 64 tests this in backlog.md. It is a probe that ships the output and takes the baseline (Problem is real). It also checks A77, *a unit's reportables share one classification*. The default for reporting several reportables together relies on A77.
 
 **Test cases**
 
@@ -3309,6 +3309,12 @@ We group open assumptions under spec.md's themes, plus one extra theme for roadm
 - **Assumption.** Once 2 NWS's reportables are classified SECRET with the REL TO FVEY caveat, their reporters also classify each report SECRET with the REL TO FVEY caveat.
 - **Risk.** Reporters keep classifying reports with the NOFORN caveat. Allied stakeholders then see each status change without its status reason, mission impact, actions taken or ETRO.
 - **Addressed by.** Epic 33, *See 2 NWS's status now it is released to allies* (33.V2)
+
+**A77 · A unit's reportables share one classification** · Priority 4
+- **Opened** 2026-10-16 · **Severity** 2 · **Uncertainty** 2
+- **Assumption.** Every reportable on a unit's page has the same classification and dissemination control. cfc-unit-reach-map.tsv shows this for each unit already in the product. But nobody has checked it against the product's data or for the units still to join.
+- **Risk.** A reporter may fill in the report fields once for reportables with different classifications. When they do, the report classification starts empty, as it does today. So the reporter can still classify some of those reports lower than their reportable by mistake.
+- **Addressed by.** Item 64, *Have my report's classification start at its reportable's* (Epic 29)
 
 **A9 · Refusing changes during an identity outage is acceptable** · Priority 2
 - **Opened** 2026-09-25 · **Severity** 2 · **Uncertainty** 1
