@@ -398,6 +398,13 @@ hold the rest. Helps in detail lists the smaller recommendations for
 leadership to confirm when they have time, so every decision is still
 listed but only the few that matter most ask for their time now.
 
+Keep the open report up to date as we go. A commit that finishes, starts,
+stops or finds something the report would say updates the report in the
+same commit, so it is ready to send at any time. *Progress in detail*
+opens with what happened to each of the last report's plans: done, under
+way, carried over or stopped, and why. Never send a report with an empty
+part. If we need nothing, *Helps* says so.
+
 ## Writing rules
 
 - **Keep the house rules here.** A document's opening says what it is, who
@@ -641,7 +648,7 @@ to unblock other work, and to ask first only what a slice can't answer.
 7. **Update the README** only when something a person types or sees changes,
    and run every command you put in it.
 8. **Clean up every document before committing**: spec.md,
-   cfc-unit-reach-map.tsv, backlog.md, discovery.md, archive/, README.md, this file, and the tests'
+   cfc-unit-reach-map.tsv, backlog.md, discovery.md, the open report in reports/, archive/, README.md, this file, and the tests'
    names, docstrings and comments. Archived rows are history: fix a broken
    link in them, but never rewrite their result.
    - Grep all of them for the terms the change touched, and fix every sentence
