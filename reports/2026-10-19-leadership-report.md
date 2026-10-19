@@ -21,8 +21,8 @@ The things that matter most to the vision this week. The detail is under *Progre
 Our main plans for next week. The rest is under *Plans in detail* below.
 
 - **Generate a joining unit's page from data.** This tests whether a new unit can join without an engineer building its page, so the 17 units still to join can do so within quarters. It moves *reach every unit*.
-- **Show the first electronic warfare squadron a demo of its page.** We'll ask each squadron for its job aids and reporting requirements before we meet, so we can bring a working page to the first meeting and the unit can settle what it reports in one meeting instead of several. If a squadron can't send them in advance, the first meeting becomes a working session where we build its page together. It moves *reach every unit*.
-- **Fix that fault, then let reporters mark a wrong report as wrong.** Fixing the fault comes first. Marking a wrong report as wrong is the only way to take out a report sent for the wrong system or the wrong time. It moves *up to date and accurate*.
+- **Show six units their oldest waiting drafts first.** At these units, reports lose most of their time while drafts wait to be sent. We'll measure week by week whether their reports go in sooner. It moves *up to date and accurate*.
+- **Fix the labels on a unit's report history.** Reporters told us some values show under the wrong name, such as the reason for a status under the name of who changed it. What was saved and what readers receive are correct. Only the history page is wrong. It moves *up to date and accurate*.
 
 ## Helps
 
@@ -59,7 +59,7 @@ We'll still find out, for each system a unit has, whether the unit reports it to
 
 A reporter can't change the status in a report once it's sent, so to fix a wrong status they send another report for the same system and the same moment. The product's data holds about 600 reports that share their system and moment with another, so reporters do this often. We found that the product doesn't always show the status the reporter recorded last. A reporter marked a system fully capable, then partly capable at the same moment, and sent both. Every reader still saw fully capable. We don't yet know what rule the product follows, so finding it is the first step of the fix. We recommend that the status the reporter recorded last always wins.
 
-There is also no way yet to mark a sent report as wrong. A report sent for the wrong system, or for a moment later than the real one, can't be fixed at all, and a wrong report stays in the record looking as valid as its fix. How often reporters fix mistakes makes this more important than we thought, so we recommend building it as soon as that fault is fixed. A report marked wrong will carry a new field in the data every reader receives. Readers' own products will need to leave those reports out, so we'll tell each reader's development team about the field before it goes live. Our own status dashboard will leave them out too.
+There is also no way yet to mark a sent report as wrong. A report sent for the wrong system, or for a moment later than the real one, can't be fixed at all, and a wrong report stays in the record looking as valid as its fix. How often reporters fix mistakes makes this more important than we thought, so we recommend building it straight after that fault is fixed. A report marked wrong will carry a new field in the data every reader receives. Readers' own products will need to leave those reports out, so we'll tell each reader's development team about the field before it goes live. Our own status dashboard will leave them out too.
 
 ### What CSpOC needs from units' status
 
@@ -83,17 +83,14 @@ We released 2 NWS's status to our Five Eyes partners on 8 October. Since then we
 
 ### Where reports lose time
 
-We looked at how long reports take to reach the commands at six units: 11 SWS, the two 5 SWS detachments, 4 SOPS, 18 SDS and 15 SPSS Det 1. At all six, most of the time passes after the status is recorded and before the report is sent, while the draft waits on the unit's page. New drafts are listed first, so an old one sinks out of sight. We plan to show these six units their oldest waiting drafts at the top of the page, and measure week by week whether their reports go in sooner, before we show it to every unit. Two of the six already report quickly, so we'll also see whether it helps a unit that is already quick.
+We looked at how long reports take to reach the commands at six units: 11 SWS, the two 5 SWS detachments, 4 SOPS, 18 SDS and 15 SPSS Det 1. At all six, most of the time passes after the status is recorded and before the report is sent, while the draft waits on the unit's page. New drafts are listed first, so an old one sinks out of sight. We're now building a view that shows these six units their oldest waiting drafts at the top of the page. We'll measure week by week whether their reports go in sooner, before we show it to every unit. Two of the six already report quickly, so we'll also see whether it helps a unit that is already quick.
 
 ## Plans in detail
 
-After the plans above, in this order. Faults come first, because reporters already rely on what they break.
-
-- **Fix the labels on a unit's report history.** Reporters told us some values show under the wrong name, such as the reason for a status under the name of who changed it. What was saved and what readers receive are correct. Only the history page is wrong.
-- **Fix the training and operations mode switch**, so a reporter is never stuck in one mode.
-- **Stop the false alarms**, so our team is told only when a report really fails.
-- **Once marking a report as wrong is live, take marked reports off our status dashboard.**
-- **Then, as units join:** each unit reports its real status through the product after its demo, and its status shows on our dashboard. Separately, we'll check that every report reaches Maven on the TOP SECRET network beside each unit's status.
+- **Simplify the code behind reporting.** Each way of sending a report takes its own path through the code today, so every change must be made and tested several times, and can break a path nobody checked. One path through each step makes changes quicker and safer. Readers will see no difference. It moves *adaptable*.
+- **Next, once a generated page works: show the first electronic warfare squadron a demo of its page.** We'll ask each squadron for its job aids and reporting requirements before we meet, so we can bring a working page to the first meeting and the unit can settle what it reports in one meeting instead of several. If a squadron can't send them in advance, the first meeting becomes a working session where we build its page together.
+- **Then the faults found this period**, in this order: the fault that can undo a reporter's fix, then letting reporters mark a wrong report as wrong; the training and operations mode switch; and the false alarms in our failure alerts.
+- **After that, as units join:** each unit reports its real status through the product after its demo, and its status shows on our dashboard. Separately, we'll check that every report reaches Maven on the TOP SECRET network beside each unit's status.
 
 ## Helps in detail
 
