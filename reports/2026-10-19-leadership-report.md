@@ -1,6 +1,6 @@
 # OPSCAP / SYSCAP Status Reporting — Leadership Report
 
-**Period:** 13–19 October 2026 · **Status:** DRAFT · **From:** Rise8 product team
+**Period:** 13–19 October 2026 · **Status:** Ready to send · **From:** Rise8 product team
 
 ---
 
@@ -12,7 +12,7 @@ This is the vision we propose, and we'd like to agree it with S9LA's leadership.
 
 The things that matter most to the vision this week. The detail is under *Progress in detail* below.
 
-- **We know which units join, and in what order.** 19 operational units publish through the product today. 16 more are to join, in three phases: first MD3's electronic warfare squadrons that report directly to their component field command, 4, 5, 16 and 76 EWS, with 23 EWS once we confirm it reports directly too; then 3 and 5 SOPS, presented to NSDC, which work in a special access program; then the cyber and ISR squadrons, which are kept for internal operations rather than presented to a command. We recommend that 13 other units don't publish, because they have nothing to report, report through another unit, or may no longer exist.
+- **We know which units join, and in what order.** 19 operational units publish through the product today. 17 more are to join, in three phases: first MD3's electronic warfare squadrons that report directly to their component field command, 4, 5, 16 and 76 EWS, with 23 EWS once we confirm it reports directly too; then 3 and 5 SOPS, presented to NSDC, which work in a special access program; then the cyber and ISR squadrons, which are kept for internal operations rather than presented to a command. We recommend that 13 other units don't publish, because they have nothing to report, report through another unit, or may no longer exist.
 - **We found a fault that can undo a reporter's fix.** Reporters often fix a wrong status by sending the right one for the same moment. About 600 reports have been sent that way. But when they do, the product can keep showing the wrong status to every reader.
 - **CSpOC told us how it uses units' status, and what it still lacks.** CSpOC built its own status board from our data. Its floor reads it, and a status the unit types itself carries more detail than the phone call did. But CSpOC approves maintenance on what is coming up, as well as on current status. Our data doesn't hold upcoming maintenance, so its operators still key it in by hand. Our data also doesn't say where each site is, so CSpOC can't put a status on its map.
 
@@ -20,9 +20,8 @@ The things that matter most to the vision this week. The detail is under *Progre
 
 Our main plans for next week. The rest is under *Plans in detail* below.
 
-- **Generate a joining unit's page from data.** This tests whether a new unit can join without an engineer building its page, so the 15 units can join within quarters. It moves *reach every unit*.
+- **Generate a joining unit's page from data.** This tests whether a new unit can join without an engineer building its page, so the 17 units still to join can do so within quarters. It moves *reach every unit*.
 - **Show the first electronic warfare squadron a demo of its page.** We'll ask each squadron for its job aids and reporting requirements before we meet, so we can bring a working page to the first meeting and the unit can settle what it reports in one meeting instead of several. If a squadron can't send them in advance, the first meeting becomes a working session where we build its page together. It moves *reach every unit*.
-
 - **Fix that fault, then let reporters mark a wrong report as wrong.** Fixing the fault comes first. Marking a wrong report as wrong is the only way to take out a report sent for the wrong system or the wrong time. It moves *up to date and accurate*.
 
 ## Helps
@@ -66,7 +65,25 @@ On 14 October we met CSpOC's combat development team lead, who builds CSpOC's ow
 
 We released 2 NWS's status to our Five Eyes partners on 8 October. Since then we've confirmed that the activity dashboard still shows normal activity, that 2 NWS's status changes and reports carry the right markings, and that allied operators can read them. What remains is small, and we recommend it waits behind the work above. We'll check that our test unit is marked the same way as 2 NWS, so we can reproduce any problem an ally has, and confirm that 10 SOPS is still hidden from allies, as ordered.
 
+### Two more faults found, and one stopped before it reached anyone
+
+- **A reporter can get stuck in training or operations mode.** On 15 October we found that changing mode opens a window the reporter can't close, so they stay in the mode they were in. A reporter stuck in training mode can't report for real, and one stuck in operations mode can't train.
+- **Our alerts for failed reports include false alarms.** When a reporter sends several status changes in one go with a time that hasn't happened yet, the product rightly refuses it, but it also tells our team that a report failed. These false alarms make a real failure harder to spot.
+- **A change in progress would have dropped corrected reports from our status dashboard.** While simplifying the code behind reporting, we checked the dashboard by hand on the unclassified copy of the product and found that a corrected report fell off its list. Nothing was released. We're adding the dashboard to our automated tests so a change like this is stopped before it reaches readers.
+
+### Where reports lose time
+
+We looked at how long reports take to reach the commands at six units: 11 SWS, the two 5 SWS detachments, 4 SOPS, 18 SDS and 15 SPSS Det 1. At all six, most of the time passes after the status is recorded and before the report is sent, while the draft waits on the unit's page. New drafts are listed first, so an old one sinks out of sight. We plan to show these six units their oldest waiting drafts at the top of the page, and measure week by week whether their reports go in sooner, before we show it to every unit. Two of the six already report quickly, so we'll also see whether it helps a unit that is already quick.
+
 ## Plans in detail
+
+After the plans above, in this order. Faults come first, because reporters already rely on what they break.
+
+- **Fix the labels on a unit's report history.** Reporters told us some values show under the wrong name, such as the reason for a status under the name of who changed it. What was saved and what readers receive are correct. Only the history page is wrong.
+- **Fix the training and operations mode switch**, so a reporter is never stuck in one mode.
+- **Stop the false alarms**, so our team is told only when a report really fails.
+- **Once marking a report as wrong is live, take marked reports off our status dashboard.**
+- **Then, as units join:** each unit reports its real status through the product after its demo, and its status shows on our dashboard. Separately, we'll check that every report reaches Maven on the TOP SECRET network beside each unit's status.
 
 ## Helps in detail
 
@@ -76,3 +93,4 @@ Smaller recommendations to confirm when you have time. The reasons are under *Pr
 - **Confirm that marking a wrong report as wrong comes as soon as that fault is fixed.**
 - **Confirm that we don't connect the other systems CSpOC keys status into**, such as those other commands own, until their owners agree to it.
 - **Confirm that CSpOC, not us, builds checks of units' status against its special instructions**, on our data.
+- **Confirm that the rest of the 2 NWS release work waits behind the work above**: checking our test unit is marked the same way, and that 10 SOPS stays hidden from allies.
