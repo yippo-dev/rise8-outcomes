@@ -36,12 +36,14 @@ Our main plans for next week. The rest is under *Plans in detail* below.
 
 ### What happened to last week's plans
 
-Last week's report went out without its plans listed at the top. These are the plans it described in its detail.
+Last week's report went out without its plans listed at the top. These are the plans we were working to.
 
 - **Asking CSpOC how it reaches the detail it needs.** Done. We met CSpOC's combat development team lead on 14 October. What we learned is under *What CSpOC needs from units' status* below.
 - **Helping CSpOC build its own view.** Done. CSpOC had already built it from our data, without our help. It lacks two things only we could publish, and we'll find out whether to add them.
 - **Finding out why the slowest units record changes late.** Under way. A first look at six units shows that most of the time passes while drafts wait to be sent, not before the change is recorded. More is under *Where reports lose time* below. We haven't asked reporters yet.
-- **Trying a joining unit's page generated from data.** Carried over. We first settled which units join and in what order, so we know which unit goes first. It is this week's first plan.
+- **Settling which units join first, and what they report.** Done. The order is under *Which units join, and in what order* below.
+- **Trying a joining unit's page generated from data.** Carried over, because we settled the order first. It is this week's first plan.
+- **Bringing the first new unit on with a generated page.** Not started. It waits until a generated page works.
 - **Checking that every report reaches Maven on the TOP SECRET network.** Not started. It waits until the fault that can undo a reporter's fix is fixed, because we don't want to carry the wrong status to another network.
 
 ### Which units join, and in what order
