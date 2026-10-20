@@ -27,7 +27,6 @@ Our main plans for next week. The rest is under *Plans in detail* below.
 ## Helps
 
 - **Decide whether to invest in bringing 3 and 5 SOPS in.** They work in a special access program, which nobody on the team has access to. If the investment is agreed, we'll need help getting one or more of four engineers, who already hold TS/SCI clearances, read in to it.
-- **Tell us which command retains each cyber and ISR squadron.** Without this, we can't tell which commands need their status, or plan when they join.
 - **Confirm that 13 units don't need to publish.** The reasons are under *Progress in detail* below.
 
 ---
@@ -52,7 +51,7 @@ We went through every CFC operational unit and recorded, for each, which command
 
 - **MD3's electronic warfare squadrons.** 4, 5, 16 and 76 EWS report directly to their component field command, which gets their status second-hand today. We were told 23 EWS doesn't report directly to its command, so we're checking before it joins. We estimate about two months, from November.
 - **3 and 5 SOPS.** Both are presented to NSDC, which already reads the units that publish. They work in a special access program, so they can join only if leadership agrees to the investment and the team gets access to it. We'll discuss it with Lt Col Glandon. They would report on the TOP SECRET network, where our data already arrives but the rest of the product doesn't run yet. We estimate about four months, from November, if the investment is agreed and the read-ins come through in time.
-- **The cyber and ISR squadrons.** 62, 64, 65, 68, 69 and 645 CYS, 66 COS and 72, 73 and 76 ISRS. They are kept for internal operations rather than presented to a command for its decisions, so they are lowest in priority. We don't yet know which command retains each. We estimate about two months, from November.
+- **The cyber and ISR squadrons.** 62, 64, 65, 68, 69 and 645 CYS, 66 COS and 72, 73 and 76 ISRS. They are kept for internal operations rather than presented to a command for its decisions, so they are lowest in priority. CFC retains them. We estimate about two months, from November.
 - **Not publishing.** We recommend these 13 units don't publish. 2 STS, 4 STS, 31 STS, 37 TIS, 3 SCS, 31 CDS, 74 ISRS and 75 ISRS have nothing to report. 21 and 23 SOPS report through 22 SOPS, which already publishes. 3, 8 and 9 CTS may no longer exist, and we're checking.
 
 We'll still find out, for each system a unit has, whether the unit reports it to its command or only monitors it.

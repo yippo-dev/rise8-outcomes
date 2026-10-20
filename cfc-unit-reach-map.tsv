@@ -675,19 +675,19 @@ NA	NA	MD3	3 CTS	NA		NA					CHECK: Does this even exist?
 NA	NA	MD4	3 SCS	NA		NA					No reportables
 NA	NA	MD4	4 STS	NA		NA					No reportables
 2	NSDC	MD9	5 SOPS	N							Special access program (SAP) unit. Joins only once leadership agrees to the investment and the product team has SAP access (Item 112)
-3	Retained?	MD4	64 CYS	N							Retained for internal operations, not presented to a command
-3	Retained?	MD6	65 CYS	N							Retained for internal operations, not presented to a command
-3	Retained?	MD6	66 COS	N							Retained for internal operations, not presented to a command
-3	Retained?	MD6	68 CYS	N							Retained for internal operations, not presented to a command
-3	Retained?	MD6	69 CYS	N							Retained for internal operations, not presented to a command
-3	Retained?	MD6	645 CYS	N							Retained for internal operations, not presented to a command
-3	Retained?	DEL7	72 ISRS	N							Retained for internal operations, not presented to a command
+3	CFC	MD4	64 CYS	N							Retained for internal operations, not presented to a command
+3	CFC	MD6	65 CYS	N							Retained for internal operations, not presented to a command
+3	CFC	MD6	66 COS	N							Retained for internal operations, not presented to a command
+3	CFC	MD6	68 CYS	N							Retained for internal operations, not presented to a command
+3	CFC	MD6	69 CYS	N							Retained for internal operations, not presented to a command
+3	CFC	MD6	645 CYS	N							Retained for internal operations, not presented to a command
+3	CFC	DEL7	72 ISRS	N							Retained for internal operations, not presented to a command
 NA	NA	DEL7	74 ISRS	NA		NA					No reportables
 NA	NA	DEL7	75 ISRS	NA		NA					No reportables
-3	Retained?	DEL7	73 ISRS	N							Retained for internal operations, not presented to a command
+3	CFC	DEL7	73 ISRS	N							Retained for internal operations, not presented to a command
 NA	NA	MD8	8 CTS	NA		NA					CHECK: Does this even exist?
-3	Retained?	DEL7	76 ISRS	N							Retained for internal operations, not presented to a command
-3	Retained?	MD2	62 CYS	N							Retained for internal operations, not presented to a command
+3	CFC	DEL7	76 ISRS	N							Retained for internal operations, not presented to a command
+3	CFC	MD2	62 CYS	N							Retained for internal operations, not presented to a command
 NA	NA	MD9	9 CTS	NA		NA					CHECK: Does this even exist?
 NA	NA	MD31	21 SOPS	NA							Report through 22SOPS
 NA	NA	MD31	23 SOPS	NA							Report through 22SOPS
