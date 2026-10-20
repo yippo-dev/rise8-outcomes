@@ -26,7 +26,7 @@ Our main plans for next week. The rest is under *Plans in detail* below.
 
 ## Helps
 
-- **Decide whether to invest in bringing 3 and 5 SOPS in.** They work in a special access program, which nobody on the team has access to. If the investment is agreed, we'll need help getting that access.
+- **Decide whether to invest in bringing 3 and 5 SOPS in.** They work in a special access program, which nobody on the team has access to. If the investment is agreed, we'll need help getting four of our engineers, who already hold TS/SCI clearances, read in to it.
 - **Tell us which command retains each cyber and ISR squadron.** Without this, we can't tell which commands need their status, or plan when they join.
 - **Confirm that 13 units don't need to publish.** The reasons are under *Progress in detail* below.
 
@@ -48,11 +48,11 @@ Last week's report went out without its plans listed at the top. These are the p
 
 ### Which units join, and in what order
 
-We went through every CFC operational unit and recorded, for each, which command it is presented to or retained by, whether it publishes today, and what it reports. Cobra Dane, which has its own page in the product, is now counted under 13 SWS, so the product reaches 19 units rather than the 20 we reported before.
+We went through every CFC operational unit and recorded, for each, which command it is presented to or retained by, whether it publishes today, and what it reports. Cobra Dane, which has its own page in the product, is now counted under 13 SWS, so the product reaches 19 units rather than the 20 we reported before. We estimate the 17 units still to join can all publish by the end of June 2027, one phase after another. Building a unit's page now takes less than a day, because the units want their systems as tiles in their own order and the page is made from a template. Most of each phase goes on gathering requirements, training reporters and the meetings with each unit.
 
-- **First: MD3's electronic warfare squadrons.** 4, 5, 16 and 76 EWS report directly to their component field command, which gets their status second-hand today. We were told 23 EWS doesn't report directly to its command, so we're checking before it joins. With a squadron's job aids and reporting requirements in hand before we meet, we estimate we could add every unit on the secret network in about two weeks.
-- **Next: 3 and 5 SOPS.** Both are presented to NSDC, which already reads the units that publish. They work in a special access program, so they can join only if leadership agrees to the investment and the team gets access to it. We'll discuss it with Lt Col Glandon.
-- **Then: the cyber and ISR squadrons.** 62, 64, 65, 68, 69 and 645 CYS, 66 COS and 72, 73 and 76 ISRS. They are kept for internal operations rather than presented to a command for its decisions, so they join last. We don't yet know which command retains each.
+- **First: MD3's electronic warfare squadrons.** 4, 5, 16 and 76 EWS report directly to their component field command, which gets their status second-hand today. We were told 23 EWS doesn't report directly to its command, so we're checking before it joins. We estimate about two months, from November.
+- **Next: 3 and 5 SOPS.** Both are presented to NSDC, which already reads the units that publish. They work in a special access program, so they can join only if leadership agrees to the investment and the team gets access to it. We'll discuss it with Lt Col Glandon. They would report on the TOP SECRET network, where our data already arrives but the rest of the product doesn't run yet. We estimate about four months, from January.
+- **Then: the cyber and ISR squadrons.** 62, 64, 65, 68, 69 and 645 CYS, 66 COS and 72, 73 and 76 ISRS. They are kept for internal operations rather than presented to a command for its decisions, so they join last. We don't yet know which command retains each. We estimate about two months, from May.
 - **Not publishing.** We recommend these 13 units don't publish. 2 STS, 4 STS, 31 STS, 37 TIS, 3 SCS, 31 CDS, 74 ISRS and 75 ISRS have nothing to report. 21 and 23 SOPS report through 22 SOPS, which already publishes. 3, 8 and 9 CTS may no longer exist, and we're checking.
 
 We'll still find out, for each system a unit has, whether the unit reports it to its command or only monitors it.
