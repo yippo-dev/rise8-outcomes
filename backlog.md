@@ -178,10 +178,16 @@ We fix defects first, then build in the roadmap's order. A defect is an item tha
 - **Odds 3.** On 15 October 2026 the refactor of Item 77 dropped a corrected report from the dashboard and added a fifth report state. The product team caught both only by hand.
 - **Effort 2.** Three end-to-end checks of the dashboard on the NIPR copy, and one automated test of the report state.
 
+**Item 114 — Get a change to reporting tried as my kind of unit on Secret staging before it reaches me** · Score 4.50
+- **Epic** Epic 6 — Change only the units I have permission for; Epic 9 — Show each reportable only to people cleared for it · **Kind** Upkeep · **Blocked by** nothing
+- **Stake 3.** It changes nothing a reporter sees. But it lets Item 77, *Get changes to reporting sooner, from one path through each workflow*, be tried on real units' pages before release. It covers four cases the test squad can't: a user holding several units, a unit with about 200 reportables, 10 SOPS's NOFORN caveat and an allied reader. Every report passes through the workflows Item 77 changes.
+- **Odds 3.** On 15 October 2026 the product team found two faults in Item 77's refactor only by hand. Earlier, manual testing alone caught a path the product team had missed. The test squad can't reproduce any of the four cases.
+- **Effort 2.** Four groups on Secret staging, one question to the platform owners about Role 4's view, and their confirmation that staging reaches no real command.
+
 **Item 77 — Get changes to reporting sooner, from one path through each workflow** · Score 4.00
-- **Epic** Epic 10 — Record a status change; Epic 7 — Hold a status change until it's confirmed; Epic 1 — Report once, reach every subscriber; Epic 8 — Correct a report I got wrong; Epic 28 — Report an incident's status changes together; Epic 6 — Change only the units I have permission for; Epic 9 — Show each reportable only to people cleared for it; Epic 30 — Get a failed submission fixed without reporting it · **Kind** Upkeep · **Blocked by** Item 107, Item 109
+- **Epic** Epic 10 — Record a status change; Epic 7 — Hold a status change until it's confirmed; Epic 1 — Report once, reach every subscriber; Epic 8 — Correct a report I got wrong; Epic 28 — Report an incident's status changes together; Epic 6 — Change only the units I have permission for; Epic 9 — Show each reportable only to people cleared for it; Epic 30 — Get a failed submission fixed without reporting it · **Kind** Upkeep · **Blocked by** Item 107, Item 109, Item 114
 - **Stake 4.** Every report passes through three workflows: recording a status change, submitting a report and correcting one. So every improvement to reporting reaches reporters sooner and is less likely to stop them reporting. Whoever keeps the code after handoff also has one path to learn for each workflow instead of several (see A36, *every part built with code has an owner after handoff*).
-- **Odds 3.** The product team's records show that the branching slows changes and breaks them. Changes went back to development because they worked for only some of the 7 paths. One path was missed while hardening the code, and only manual testing caught it. So the change had to go through development, testing and release again.
+- **Odds 3.** The product team's records show that the branching slows changes and breaks them. Changes went back to development because they worked for only some of the 7 paths. The product team missed one path while hardening the code, and only manual testing caught it. So the change had to go through development, testing and release again.
 - **Effort 3.** Three workflows, one at a time, each checked against the full suite and the end-to-end tests.
 
 **Item 101 — Get asked about the status emails I draft** · Score 3.00
@@ -1586,14 +1592,50 @@ Copied from Epics 1 and 34. The epics own them, so make any change there first.
 
 ---
 
+## Item 114 — Get a change to reporting tried as my kind of unit on Secret staging before it reaches me
+
+**Epic** Epic 6 — Change only the units I have permission for • Epic 9 — Show each reportable only to people cleared for it · **Kind** Upkeep · **For** unit reporter · **Covers** no new case: every test case of Epics 6 and 9 still passes, unchanged · **Blocked by** nothing
+
+**As a** unit reporter, **I want** each change to reporting tried on Secret staging by testers with my kind of unit permission and clearance, **so that** a change that breaks reporting for a unit like mine is caught before it reaches me.
+
+**Context**
+Secret staging has the same reportables and unit pages as Secret production. So a change can be tried there on every real unit's page without submitting a real report. But staging's roles and groups are separate from production's, so unit permission granted on staging gives none in production. Today the product team checks a change in Secret production only on the test squad (see *Test squad* in the spec.md glossary). The test squad is one unit, and its reportables are released to allies. So the product team can't try four things there. The first is a user who holds unit permission for several units through one group. The second is a unit with about 200 reportables and seven sets of status levels. The third is 10 SOPS, the only unit whose reportables carry the NOFORN caveat. The fourth is reading as an allied stakeholder. Item 77, *Get changes to reporting sooner, from one path through each workflow*, merges the code paths that these four combinations take. On 15 October 2026 the product team found two faults in that refactor, and only by hand. This item sets up four roles on Secret staging, one for each combination. Any four members of the product team with access to SIPR can take them, and they can swap roles. Item 77 lists the checks each role runs.
+
+**We ship**
+- Role 1, detachment commander: one group on Secret staging holds unit permission for 5 SWS Det 1 to Det 4 and for 15 SPSS's three pages: 15 SPSS, Det 1 and Det 2. Its tester is allowed to see SECRET with the NOFORN caveat.
+- Role 2, high-volume reporter: a group on Secret staging holds unit permission for 2 SWS. Its tester is allowed to see SECRET with the NOFORN caveat.
+- Role 3, NOFORN reporter: a group on Secret staging holds unit permission for 10 SOPS. Its tester is allowed to see SECRET with the NOFORN caveat.
+- Role 4, allied reporter and reader: a group on Secret staging holds unit permission for Fylingdales and 2 NWS. On staging, its tester sees only SECRET with the REL TO FVEY caveat.
+- Each group holds unit permission for its units and no others. A tester takes a role when the product team adds them to its group. A tester holds one role at a time. Swapping roles changes only group membership on staging. No permission in Secret production changes.
+- For Role 4, the platform owners either withhold the NOFORN marking from its tester on staging, or give them a staging account that sees only SECRET with the REL TO FVEY caveat. If they can do neither, Role 4's tester reports with their own account. Role 4's reading checks then become a check that 10 SOPS's records on staging still carry the NOFORN caveat, and the item's result says so.
+- Before anyone tests, the product team confirms with the platform owners that nothing on staging reaches a real command or subscriber. No subscriber reads staging's published dataset. Status emails (see Epic 43, *Send my report by email without retyping it*) go nowhere real. Failure notifications (see Epic 30, *Get a failed submission fixed without reporting it*) reach only the product team. Anything that would reach someone real is switched off on staging first.
+- The groups are set up with the shared identity service's own tools. Nothing in the product's code or screens changes.
+
+**Out of scope**
+- The checks each role runs: Item 77, under its *Done when*.
+- Roles in Secret production: nothing. The product team keeps testing there only on the test squad.
+- Running the role checks automatically: nothing for now. The end-to-end tests of Epic 34, *Get changes to the product without waiting on manual testing*, run on the copy of the product on NIPR.
+
+**Test cases**
+None of its own. Every test case of Epics 6 and 9 still passes, unchanged.
+
+**Done when**
+- Each role's group exists on Secret staging and holds unit permission for its units and no others. A tester in each role sees change controls on each of their units' pages. On one unit outside their role, the page is read-only.
+- Role 4's tester opens 10 SOPS's page and reads staging's published dataset and OPSCAP dashboard. They see no reportable or status change of 10 SOPS. If the platform owners couldn't set up Role 4's view, the item's result says why.
+- The platform owners have confirmed that nothing on staging reaches a real command or subscriber.
+- No group or permission in Secret production has changed.
+- The item's result names each role's group and how a tester joins it.
+
+---
+
 ## Item 77 — Get changes to reporting sooner, from one path through each workflow
 
-**Epic** Epic 10 — Record a status change • Epic 7 — Hold a status change until it's confirmed • Epic 1 — Report once, reach every subscriber • Epic 8 — Correct a report I got wrong • Epic 28 — Report an incident's status changes together • Epic 6 — Change only the units I have permission for • Epic 9 — Show each reportable only to people cleared for it • Epic 30 — Get a failed submission fixed without reporting it · **Kind** Upkeep · **For** unit reporter · **Covers** no new case: every test case of Epics 10, 7, 1, 8, 28, 6, 9, 30 and 34 still passes, unchanged · **Blocked by** Item 107, Item 109
+**Epic** Epic 10 — Record a status change • Epic 7 — Hold a status change until it's confirmed • Epic 1 — Report once, reach every subscriber • Epic 8 — Correct a report I got wrong • Epic 28 — Report an incident's status changes together • Epic 6 — Change only the units I have permission for • Epic 9 — Show each reportable only to people cleared for it • Epic 30 — Get a failed submission fixed without reporting it · **Kind** Upkeep · **For** unit reporter · **Covers** no new case: every test case of Epics 10, 7, 1, 8, 28, 6, 9, 30 and 34 still passes, unchanged · **Blocked by** Item 107, Item 109, Item 114
 
 **As a** unit reporter, **I want** recording a status change, submitting a report and correcting one each to run through one path in the product's code, whatever the reportable, however I submit and whatever I'm allowed to change and see, **so that** fixes and new features reach me sooner and a release doesn't stop me reporting.
 
 **Context**
-The code behind the three reporting workflows chooses a path based on four things. These are the kind of reportable, how the report is submitted, the user's unit permission (see Epic 6) and the classifications the user is allowed to see (see Epic 9). A report can be submitted as one draft, as several drafts at once, or as several status changes recorded and submitted in one go (see Epic 28). The product team counts 7 conditional branches that choose a path through the workflows: 5 in recording a status change, 1 in submitting a report and 1 in correcting one. Each path has to be changed and tested on its own. So a change to a workflow is slow to make. It can also break a combination of reportable, submission and user that nobody tried. Both have happened. Changes went back from testing to development because they worked for only some of the 7 paths. Also, while hardening the code, the product team missed a path that only manual testing caught. So the change went through development, testing and release again. In 2026 a release of notifications to the Space Base Delta 2 Command Post stopped the reporters in its group from reporting for 7 days. This happened because nobody knew the release had broken submitting (see Item 76, *How often would a feature flag have kept a bad change from every reporter?*, in archive/done-items.md). The failure notifications of Epic 30 and the end-to-end tests of Epic 34, *Get changes to the product without waiting on manual testing*, now catch such a fault sooner. This item makes such a fault less likely, because it leaves one path in each workflow. It changes how the product is built, not what it does. On 15 October 2026, with the work in progress, a corrected report dropped off the OPSCAP dashboard's list of reports on the copy of the product on NIPR. The refactor tracks new states on a report's versions, and the dashboard doesn't handle all of them. No test case guarded the list. Epic 8's case 8.11, *the OPSCAP dashboard lists a corrected report once, at its latest version*, now guards it. The product team also learned that the refactor would change the shape of the published dataset. The published reports' report state has four values: initial, submitted, submitted quick report and dismissed (see *Published dataset* in the spec.md glossary). The refactor adds a fifth, submitted update. Submitted update is better, because it would let subscribers tell when a report has been updated. But subscribers' apps are built on the four values. So an app that expects only those could break when a fifth appears. So this item keeps the report state to its four values, and submitted update stays inside the product. We may publish it later, so readers can see updated reports. We would do so only with their full awareness, and safely for the mission. That means subscribers know of the change, the product team has a way to release it without breaking their views, and subscribers have a path to move to it. No automated test checks the OPSCAP dashboard. So the product team caught both faults only by creating and correcting reports by hand, then checking the dashboard. Item 109, *Get a change that breaks the OPSCAP dashboard's list stopped before it reaches me*, adds those tests before this refactor goes on. This item leaves out releasing a change to a few users first, because the product team recommends against feature flags for now. After handoff, whoever owns the code keeps it (see A36, *every part built with code has an owner after handoff*).
+The code behind the three reporting workflows chooses a path based on four things. These are the kind of reportable, how the report is submitted, the user's unit permission (see Epic 6) and the classifications the user is allowed to see (see Epic 9). A report can be submitted as one draft, as several drafts at once, or as several status changes recorded and submitted in one go (see Epic 28). The product team counts 7 conditional branches that choose a path through the workflows: 5 in recording a status change, 1 in submitting a report and 1 in correcting one. Each path has to be changed and tested on its own. So a change to a workflow is slow to make. It can also break a combination of reportable, submission and user that nobody tried. Both have happened. Changes went back from testing to development because they worked for only some of the 7 paths. Also, while hardening the code, the product team missed a path that only manual testing caught. So the change went through development, testing and release again. In 2026 a release of notifications to the Space Base Delta 2 Command Post stopped the reporters in its group from reporting for 7 days. This happened because nobody knew the release had broken submitting (see Item 76, *How often would a feature flag have kept a bad change from every reporter?*, in archive/done-items.md). The failure notifications of Epic 30 and the end-to-end tests of Epic 34, *Get changes to the product without waiting on manual testing*, now catch such a fault sooner. This item makes such a fault less likely, because it leaves one path in each workflow. It changes how the product is built, not what it does. On 15 October 2026, while the work was in progress, a corrected report dropped off the OPSCAP dashboard's list of reports on the copy of the product on NIPR. The refactor tracks new states on a report's versions, and the dashboard doesn't handle all of them. No test case guarded the list. Epic 8's case 8.11, *the OPSCAP dashboard lists a corrected report once, at its latest version*, now guards it. The product team also learned that the refactor would change the shape of the published dataset. The published reports' report state has four values: initial, submitted, submitted quick report and dismissed (see *Published dataset* in the spec.md glossary). The refactor adds a fifth, submitted update. Submitted update is better, because it would let subscribers tell when a report has been updated. But subscribers' apps are built on the four values. So an app that expects only those four could break when a fifth appears. For that reason, this item keeps the report state to its four values. Submitted update stays inside the product. We may publish it later, so readers can see updated reports. We would do so only with their full awareness, and safely for the mission. That means subscribers know of the change, the product team has a way to release it without breaking their views, and subscribers have a path to move to it. No automated test checks the OPSCAP dashboard. So the product team caught both faults only by creating and correcting reports by hand, then checking the dashboard. Item 109, *Get a change that breaks the OPSCAP dashboard's list stopped before it reaches me*, adds those tests before this refactor goes on. Neither those tests nor the test squad try the refactor on real units' pages, as a user who holds several units, as a reporter at 10 SOPS or as an allied reader. Item 114, *Get a change to reporting tried as my kind of unit on Secret staging before it reaches me*, sets up four roles on Secret staging for that. This item's *Done when* lists the checks each role runs. This item leaves out releasing a change to a few users first, because the product team recommends against feature flags for now. After handoff, whoever owns the code keeps it (see A36, *every part built with code has an owner after handoff*).
 
 **We ship**
 - One path in the code for each of the three workflows: recording a status change, submitting a report and correcting one. Each workflow has one conditional branch that chooses a path, so 3 in all, instead of 7.
@@ -1663,7 +1705,114 @@ None of its own. These cases guard each path. They pass unchanged before and aft
 - An automated test cites Epic 8's case 8.11. It passes against the product before the refactor. This shows that production lists each report at its latest version today. On the NIPR copy, a report the product team corrects twice shows once, at its latest version, on the OPSCAP dashboard. The team checks this before promoting any workflow to Warp Core Secret, then on both Warp Core networks after promotion.
 - The item's result names the states the refactor added and where they are kept.
 - Cases 1.8 and 34.6 to 34.8 pass before and after each workflow's commit, so every published report state is one of the four. If submitted update reaches the published dataset, the workflow isn't promoted.
+- On Secret staging, four testers take the roles of Item 114, one each, and run the role checks below. They run them once before the first workflow's new path reaches staging. That run is the baseline. They run them again after each workflow's path reaches staging, before it is promoted to Secret production. Each run takes the same steps on the same reportables. The product team compares the reports each run publishes with the baseline's. Every field and classification must match, except the submission time and who submitted. A difference, a failed check or a report state outside the four stops the workflow's promotion.
 - No problem from the feedback tool or failure notification traces back to the change.
+
+**Role checks on Secret staging**
+Each check names the cases it re-runs. A tester runs every check of their role, in order. Role 4 runs R4.3 after Role 3 has run R3.4.
+
+**Role 1 · Detachment commander.** One group holds unit permission for 5 SWS Det 1 to Det 4 and for 15 SPSS, Det 1 and Det 2.
+
+**R1.1 · Submit on one detachment and leave another's draft** (6.1, 7.1, 1.1, 1.4)
+- **Given** The tester holds Role 1, and no draft is waiting on 5 SWS Det 1 or Det 3
+- **When** They record a status change to NMC, with a time of incident in the past, on one reportable of Det 1 and one of Det 3. Then they submit only Det 1's draft, with every required report field filled in
+- **Then** Det 1's report is published once and recorded with the tester and the time. Det 3's draft stays on Det 3's page, unpublished. Det 2 and Det 4 show no new draft
+
+**R1.2 · Submit several drafts on one detachment** (28.1, 28.2, 1.8)
+- **Given** The tester holds Role 1
+- **When** On 15 SPSS Det 1 they select two reportables, choose NMC and one time of incident in the past, and record. Then they select both drafts, fill in every required report field once, and submit
+- **Then** Each report is published once, on its own, with the same report field values. Nothing is published for 15 SPSS or Det 2. Each report state is one of the four
+
+**R1.3 · Refused on a unit outside the group** (6.3)
+- **Given** The tester holds Role 1
+- **When** They open 2 SWS's page and 10 SOPS's page
+- **Then** Neither page offers change controls. Both pages can still be read, and their data is unchanged
+
+**R1.4 · Permission removed with a draft open** (6.6)
+- **Given** The tester has recorded a status change on 5 SWS Det 2 and has its draft open
+- **When** The product team removes them from Role 1's group, and they submit
+- **Then** The submission is refused. The draft is kept and nothing is published. The product team then adds the tester back to the group
+
+**Role 2 · High-volume reporter.** One group holds unit permission for 2 SWS.
+
+**R2.1 · Record and submit many reportables in one go** (28.8, 1.8)
+- **Given** Ten reportables of 2 SWS at FMC that allow NMC, from at least three of its sets of status levels
+- **When** The tester selects all ten, chooses NMC and one time of incident in the past, fills in every required report field once, and records and submits in one go
+- **Then** Ten status changes are recorded, each with its own reportable's classification. Each of the ten reports is published once, on its own, with the same status, time of incident and report field values. No draft is left, and each report state is one of the four
+
+**R2.2 · Each reportable offers only its own status levels** (10.4)
+- **Given** 2 SWS has a reportable that allows only Prime and Backup, one that allows FMC, PMC and Standby, and one that allows Warm Backup
+- **When** The tester selects each in turn and chooses its status
+- **Then** Each offers only the levels it allows, and no other
+
+**R2.3 · Two reportables that share a name** (10.1, 10.4)
+- **Given** 2 SWS has two reportables named OPSCAP 6, with different status levels
+- **When** The tester selects one of them, records a status change, and then opens the other
+- **Then** The status change is recorded on the one selected, with its classification, and offers only its levels. The other is unchanged
+
+**R2.4 · Several drafts blocked by one empty field** (28.1, 28.7, 28.2)
+- **Given** The tester has recorded status changes on five reportables of 2 SWS at once, so each has its own draft
+- **When** They select all five, leave the status reason empty, and submit. Then they fill in the status reason and submit again
+- **Then** The first submission is blocked, the status reason is named and none of the five is published. The second publishes each of the five once, on its own
+
+**R2.5 · A time of incident in the future refused** (10.2, 28.3)
+- **Given** The time of incident is later than now
+- **When** The tester records a status change on one reportable of 2 SWS, then on ten at once
+- **Then** Each time, recording is refused with a message that the time of incident cannot be in the future. No draft is made
+
+**R2.6 · A report corrected twice** (8.1, 8.11, 1.8)
+- **Given** One of the reports R2.1 published
+- **When** The tester corrects its mission impact and submits, then corrects it again and submits
+- **Then** Three versions are published, and the earlier two are kept. The OPSCAP dashboard on Secret staging lists the report once, at its third version. Each version's report state is one of the four
+
+**Role 3 · NOFORN reporter.** One group holds unit permission for 10 SOPS.
+
+**R3.1 · A status change takes the NOFORN caveat** (10.1, 7.1)
+- **Given** A reportable of 10 SOPS's ground segment for Det A, at FMC and classified SECRET with the NOFORN caveat
+- **When** The tester records a status change to NMC with a time of incident in the past
+- **Then** The status change is recorded as SECRET with the NOFORN caveat. A draft holds it, and nothing is published
+
+**R3.2 · A reportable with its own status levels** (10.4)
+- **Given** A reportable of 10 SOPS that allows Hot Backup and Prime for Operations
+- **When** The tester selects it and chooses its status
+- **Then** Only the levels it allows are offered
+
+**R3.3 · A required field missing, then FMC without an ETRO** (1.3, 1.7)
+- **Given** R3.1's draft, and a draft for a status change of another 10 SOPS reportable to FMC
+- **When** The tester submits R3.1's draft without a mission impact. Then they submit the FMC draft with every required report field but the ETRO
+- **Then** The first is blocked, the mission impact is named, and nothing is published. The second is published with the ETRO empty
+
+**R3.4 · A report classified lower than its reportable** (9.3)
+- **Given** R3.1's draft
+- **When** The tester fills in every required report field, classifies the report SECRET with the REL TO FVEY caveat, and submits
+- **Then** The report is published, classified SECRET with the REL TO FVEY caveat, and its status change keeps the NOFORN caveat
+
+**R3.5 · A correction can't change what was reported** (8.7, 8.2)
+- **Given** The tester is correcting R3.4's report
+- **When** They try to change its reportable, status and time of incident. Then they clear the status reason and submit
+- **Then** None of the three can be edited. The submission is blocked, the status reason is named, and no new version is published
+
+**Role 4 · Allied reporter and reader.** One group holds unit permission for Fylingdales and 2 NWS. On staging, the tester sees only SECRET with the REL TO FVEY caveat.
+
+**R4.1 · Report an allied unit** (6.1, 1.1)
+- **Given** The tester holds Role 4
+- **When** They record a status change to NMC on a reportable of Fylingdales, with a time of incident in the past, and submit it with every required report field filled in
+- **Then** The report is published once, and recorded with the tester and the time
+
+**R4.2 · 2 NWS's own status levels** (10.4)
+- **Given** 2 NWS's reportables, some of which allow levels other than FMC, PMC and NMC
+- **When** The tester selects several in turn and chooses their status
+- **Then** Each offers only the levels it allows
+
+**R4.3 · 10 SOPS stays hidden** (9.2, 9.3)
+- **Given** Role 3 has run R3.1 and R3.4
+- **When** The tester opens 10 SOPS's page and its history, reads staging's published dataset, and opens the OPSCAP dashboard on Secret staging
+- **Then** They see no reportable or status change of 10 SOPS. They see R3.4's report fields, but not its reportable or status change. They see the reports Roles 1, 2 and 4 published
+
+**R4.4 · Refused on a unit outside the group** (6.3)
+- **Given** The tester holds Role 4
+- **When** They open 2 SWS's page
+- **Then** The page offers no change controls. It can still be read, and its data is unchanged
 
 ---
 
