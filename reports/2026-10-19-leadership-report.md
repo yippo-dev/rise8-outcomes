@@ -26,7 +26,7 @@ Our main plans for next week. The rest is under *Plans in detail* below.
 
 ## Helps
 
-- **Decide whether to invest in bringing 3 and 5 SOPS in.** They work in a special access program, which nobody on the team has access to. If the investment is agreed, we'll need help getting four of our engineers, who already hold TS/SCI clearances, read in to it.
+- **Decide whether to invest in bringing 3 and 5 SOPS in.** They work in a special access program, which nobody on the team has access to. If the investment is agreed, we'll need help getting one or more of four engineers, who already hold TS/SCI clearances, read in to it.
 - **Tell us which command retains each cyber and ISR squadron.** Without this, we can't tell which commands need their status, or plan when they join.
 - **Confirm that 13 units don't need to publish.** The reasons are under *Progress in detail* below.
 

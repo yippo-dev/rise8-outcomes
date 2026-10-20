@@ -278,7 +278,7 @@ We ask questions in the order of what their answers are worth, by score, highest
 
 **We believe** 3 and 5 SOPS, which are presented to NSDC, can publish their status through the product, as the other units do (see A76). But they work in a special access program (SAP), and nobody on the product team has access to it. So they join after MD3's units, and only if leadership agrees to invest in getting that access.
 
-**To find out** before either unit is added, we discuss the investment with Lt Col Glandon. If the investment is agreed, we find out what the product team needs to get SAP access. The product team expects that four of its engineers, who already hold TS/SCI clearances, will need to be read in. We also find out whether the units' status may sit in the product and the published dataset. Until then, nothing from either unit goes on the NIPR copy or into the product.
+**To find out** before either unit is added, we discuss the investment with Lt Col Glandon. If the investment is agreed, we find out what the product team needs to get SAP access. The product team expects that one or more of four engineers, who already hold TS/SCI clearances, will need to be read in. We also find out whether the units' status may sit in the product and the published dataset. Until then, nothing from either unit goes on the NIPR copy or into the product.
 
 **We'll know** when the investment is agreed, the product team has SAP access, and the units' status may sit in the product. Then close A76 as confirmed. The units join after MD3's units, as Item 90, *See each new unit's status on the OPSCAP dashboard*, adds them.
 
