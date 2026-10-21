@@ -643,7 +643,8 @@ Discovery items in discovery.md test this: Item 60, *What is left when submittin
 Some stakeholders still want a unit's status by email, as a situation, cause, action, impact and ETRO. Typing this out repeats what the submitted report already says. The reporter has to do it while still working the incident. A retyped email can also disagree with the report that subscribers read in the published dataset. We believe this, but haven't confirmed it with users.
 
 **Output**
-- On a submitted report in its unit's history (see Epic 5, *Look back at what was reported*), the reporter chooses to draft an email. The product opens a status email in Notepad, so the reporter can copy it into their own email. The product sends and publishes nothing.
+- The reporter opens the unit's history in the *Reported* tab (see Epic 5, *Look back at what was reported*), selects a submitted report and chooses *Draft Email*. The product opens a status email in a new Notepad, so the reporter can copy it into their own email. The product sends and publishes nothing.
+- The Notepad is saved in the reporter's personal project and shared with no one, so only the reporter can see the status email.
 - The status email uses the report's latest version, in these lines:
 
 ```
@@ -724,6 +725,11 @@ Tested by discovery items: none. Epic 43 was in use before anyone measured its p
 - **Given** Unit A published a report of System 1 at FMC, so it has no ETRO
 - **When** The reporter drafts an email from it
 - **Then** The status email has no ETRO line. It ends with the impact
+
+**43.10 · Success**
+- **Given** User 1, a reporter of Unit A, has drafted an email from a report of System 1
+- **When** User 2, another reporter of Unit A, looks for the status email
+- **Then** User 2 can't open it, because it is in User 1's personal project and shared with no one
 
 ---
 
@@ -964,7 +970,8 @@ Every published report, and every version of it, is kept, so what was reported a
 At shift handover, what the unit has reported lives in the outgoing reporter's inbox, chat and memory. The incoming reporter has to ask them or search for it. So they may report a change again, or not know a reportable's reported status. We believe this, but haven't confirmed it with users.
 
 **Output**
-- A history for each unit that lists every report, newest submission first. Each report shows its latest version, with its reportable, status, time of incident, report fields, reporter and submission time. The history names each value the same way a report's versions do (see Epic 12, *See every version of a report*). It labels the report's status *Status*, the status reason *Status Reason* and the user who changed the status *Status Changed By*. It labels the latest version's submitter *Submitted By* and that version's submission time *Updated At*. It labels the report's submission time *Originally Submitted At*.
+- On the unit page, the *Reportable Events* panel has three tabs: *Unreported* for the unit's drafts, *Reported* for its history, and *Dismissed* for its dismissed drafts (see Epic 7, *Hold a status change until it's confirmed*). The panel marks the open tab, so the reporter can tell which one they are reading.
+- The history lists every report, newest submission first. Each report shows its latest version, with its reportable, status, time of incident, report fields, reporter and submission time. The history names each value the same way a report's versions do (see Epic 12, *See every version of a report*). It labels the report's status *Status*, the status reason *Status Reason* and the user who changed the status *Status Changed By*. It labels the latest version's submitter *Submitted By* and that version's submission time *Updated At*. It labels the report's submission time *Originally Submitted At*.
 - An invalidated report stays in the list, marked invalid (see Epic 11, *Invalidate a report whose status change was wrong*, in backlog.md).
 - Selecting a report shows every version of it (see Epic 12, *See every version of a report*).
 
@@ -1020,6 +1027,11 @@ Tested by discovery items: none. Epic 5 was in use before anyone measured its pr
 - **Given** User 1 recorded a status change of System 1 of Unit A. User 2 submitted its report with a status reason, and User 3 later corrected it
 - **When** The reporter opens Unit A's history
 - **Then** The status reason shows under *Status Reason* and User 1 under *Status Changed By*, the same as in the published dataset. User 3 shows under *Submitted By*, the correction's submission time under *Updated At*, and User 2's under *Originally Submitted At*. The report's status shows under *Status*. No label reads *Status Changed Due To*, *Current As Of*, *Report Submitted By* or *Reported Status*
+
+**5.8 · Success**
+- **Given** The reporter has Unit A's page open
+- **When** They open the *Unreported*, *Reported* and *Dismissed* tabs in turn
+- **Then** Each time, the tab they opened is marked as open and the other two are not
 
 ---
 

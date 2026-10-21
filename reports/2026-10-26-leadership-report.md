@@ -13,7 +13,7 @@ This is the vision we propose, and we'd like to agree it with S9LA's leadership.
 The things that matter most to the vision this week. The detail is under *Progress in detail* below.
 
 - **We found a fault in dismissing a draft.** A reporter who dismisses a draft can ask for the system's status on their page to go back to what it was. When another draft for the same system is still waiting, the page goes back to the last status sent, not to the change still waiting. So the page can show a status nobody recorded last. Readers see nothing wrong, because nothing is sent. But where a unit's rules work out a status from its systems' statuses, that status may come out wrong too. We haven't checked that yet.
-- **We're checking our manual test checklist against how we describe the product.** The checklist has about 50 checks the team runs by hand before each release. We found 21 places where it and our description differ. We're settling them one at a time, testing in the product where nobody is sure. Four are settled so far: three about dismissing drafts, and one about the email drafted from a report. Two need a fix: the fault above, and a small one in the email.
+- **We're checking our manual test checklist against how we describe the product.** The checklist has about 50 checks the team runs by hand before each release. We found 21 places where it and our description differ. We're settling them one at a time, testing in the product where nobody is sure. Five are settled so far: three about dismissing drafts, and two about the email drafted from a report. Three need a fix: the fault above, a small one in the email, and one on a unit's page.
 - **We're adding a way to check our failure alerts before each release.** Today nothing can make a report fail on purpose in the live product. So a change that silenced the alerts would go unnoticed until a real report failed and a reporter had to tell us. A switch on our test unit will make its reports fail while it is on, and touch no other unit.
 
 ## Plans
@@ -60,6 +60,8 @@ Before each release, the team still runs about 50 checks by hand, some of them 1
 
 The fourth is the email a reporter can draft from a sent report, for a stakeholder who still wants status by email. The product adds a line for the reporter's threat determination when they gave one, which we hadn't described, so we've described it now. Testing it, we found that a report at full capability, which has no estimated return time, gives an email ending "ETRO: undefined". We'll fix it so the line is left out, as the threat determination line already is when empty.
 
+The fifth is where that email opens. The reporter drafts it from the tab of sent reports on their unit's page. It opens in a note in the reporter's own workspace, shared with no one, so nobody else can read it. While checking this, we found that the page doesn't show which of its three tabs is open: unsent drafts, sent reports or dismissed drafts. So a reporter could take a draft for a report already sent. We'll fix it so the open tab is marked.
+
 The size of the checklist also shows how much testing is still done by hand. Our automated tests cover the main ways of recording, sending and correcting a report, but not dismissing drafts, permissions, classification markings, the training mode, or the status a unit's rules work out. We'll come back with a recommendation on which of those to automate.
 
 ### Checking our failure alerts before each release
@@ -72,7 +74,7 @@ A reporter from one of our Five Eyes partners can see only what is released to t
 
 ## Plans in detail
 
-- **Next: the faults found so far**, in this order: the fault that can undo a reporter's fix; checking permission on every change; the training and operations mode switch; the false alarms in our failure alerts; the stray line in the drafted email; then the fault in dismissing a draft. After those comes letting reporters mark a wrong report as wrong, because it relies on both the first fault and the dismissing fault being fixed.
+- **Next: the faults found so far**, in this order: the fault that can undo a reporter's fix; checking permission on every change; the training and operations mode switch; the false alarms in our failure alerts; the stray line in the drafted email; marking which tab is open on a unit's page; then the fault in dismissing a draft. After those comes letting reporters mark a wrong report as wrong, because it relies on both the first fault and the dismissing fault being fixed.
 - **Simplifying the code behind reporting**, once its four checks are in place. It moves *adaptable*.
 - **Showing the first electronic warfare squadron a demo of its page**, once a generated page works.
 - **Settling the rest of the checklist differences**, one at a time.

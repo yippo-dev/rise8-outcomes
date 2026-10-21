@@ -58,6 +58,12 @@ We fix defects first, then build in the roadmap's order. A defect is an item tha
 - **Odds 3.** Yi Liu reproduced it in the product on 21 October 2026. Epic 43 now says the line is left out at FMC.
 - **Effort 1.** Leave out one line of the status email when the report has no ETRO, using low-code tools. Add one automated test.
 
+**Item 120 — See which tab of my unit's reports I'm reading** · Score 6.00
+- **Epic** Epic 5 — Look back at what was reported · **Kind** Delivery · **Blocked by** nothing
+- **Stake 2.** The vision's *up to date and accurate*. The *Reportable Events* panel marks none of its *Unreported*, *Reported* and *Dismissed* tabs as open. So a reporter can't use the tabs to tell drafts from submitted or dismissed reports. They may mistake a draft for a report already sent. Nothing wrong is published.
+- **Odds 3.** Yi Liu saw it in the product on 21 October 2026. Epic 5 now says the panel marks the open tab.
+- **Effort 1.** Mark the open tab, using low-code tools. Add one automated test.
+
 **Item 118 — Get the right working status back when I dismiss a draft with a revert** · Score 4.50
 - **Epic** Epic 7 — Hold a status change until it's confirmed · **Kind** Delivery · **Blocked by** nothing
 - **Stake 3.** The vision's *up to date and accurate*. When another draft for the same reportable is waiting, a revert sets the working status to the reported status. So the unit page shows a status that nobody recorded last. A job aid counts the working status, so a reportable that depends on it may get the wrong calculated status (see Epic 44, *See the status my job aid gives a reportable*). Reporters repair it by hand: they record the right status and dismiss it without a revert. Nothing wrong is published.
@@ -467,6 +473,37 @@ Copied from Epic 43. The epic owns them, so make any change there first.
 **Done when**
 - An automated test for case 43.9, citing its ID, fails against a stub and passes against the product. Cases 43.1 to 43.8 still pass.
 - On the test squad in Secret production, a reporter drafts a status email from a report at FMC and one at NMC. The first has no ETRO line, and the second shows its ETRO.
+
+---
+
+## Item 120 — See which tab of my unit's reports I'm reading
+
+**Epic** Epic 5 — Look back at what was reported · **Kind** Delivery · **For** unit reporter · **Covers** 5.8 · **Blocked by** nothing
+
+**As a** unit reporter, **I want** the *Reportable Events* panel to mark the tab I have open, **so that** I can tell at a glance whether I'm reading drafts, submitted reports or dismissed drafts.
+
+**Context**
+This is a defect. On the unit page, the *Reportable Events* panel has three tabs: *Unreported* for the unit's drafts, *Reported* for its history, and *Dismissed* for its dismissed drafts (see Epic 5, and Epic 7, *Hold a status change until it's confirmed*). On 21 October 2026, Yi Liu compared the product team's manual regression cards with the spec. While doing this, Yi saw that the panel shows all three tabs the same way, whichever is open. Only the panel's title stands out. So the reporter can't tell which tab they are reading except from the reports in it. Epic 5 now says the panel marks the open tab. Case 5.8 is new and fails today.
+
+**We ship**
+- On every unit page, the *Reportable Events* panel marks the open tab, and only that one. The mark moves when the reporter opens another tab.
+- The tabs, their names and what each lists are unchanged.
+- We build it with Warp Core's low-code tools, because a team taking over would change it only with those tools (see A29, *the team taking over uses only low-code tools*).
+
+**Out of scope**
+- Which tab opens first when the page loads: nothing, because neither Epic 5 nor Epic 7 says.
+
+**Test cases**
+Copied from Epic 5. The epic owns them, so make any change there first.
+
+**5.8 · Success**
+- **Given** The reporter has Unit A's page open
+- **When** They open the *Unreported*, *Reported* and *Dismissed* tabs in turn
+- **Then** Each time, the tab they opened is marked as open and the other two are not
+
+**Done when**
+- An automated test for case 5.8, citing its ID, fails against a stub and passes against the product. The rest of Epic 5's cases that pass today still pass.
+- On the test squad in Secret production, a reporter opens each tab in turn and can tell which one is open.
 
 ---
 

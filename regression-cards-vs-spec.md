@@ -72,7 +72,7 @@ Each difference has what the card shows, what the spec says, what we need to kno
 - **Spec**: Epic 43 says it is offered "in its unit's history" and opens "in Notepad". The case names no title, tab or project.
 - **Need to know**: Is the *Reported* tab the same thing as the history? Does the personal project matter, for example who else can see the email?
 - **Proposed**: Align Epic 43's Output with where it is offered. Add "in the reporter's personal project" only if it changes who can see the email.
-- **Decision**:
+- **Decision** (21 Oct 2026): The *Reported* tab is the history. Its cards show the history's labels, newest submission first, and *Draft Email* acts on the selected report. The Notepad's Access panel shows no role grants and link sharing off, so only the reporter can see it. The title and the new browser tab stay out of the spec. **Done**: Epic 5's Output names the panel's three tabs, and new case 5.8 says the open tab is marked. Epic 43's Output says where *Draft Email* is and who can see the Notepad, and new case 43.10 covers this. New defect **Item 120**, *See which tab of my unit's reports I'm reading*, covers 5.8, because the panel marks no tab as open.
 
 ### D6 — The view-only banner points at the unit's administrators
 - **Card** (*Squadron Page (View Only)*): the title reads "OSIT - [Sqdrn Abb] (View Only)". A banner says "You currently do not have permission to submit OPSCAP reports for this unit. To request access, please contact the unit's OSIT administrators." Without permission, the reportable events side panel is hidden and the metric cards can't be selected.
