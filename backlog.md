@@ -181,7 +181,7 @@ We fix defects first, then build in the roadmap's order. A defect is an item tha
 **Item 109 — Get a change that breaks the OPSCAP dashboard's list stopped before it reaches me** · Score 4.50
 - **Epic** Epic 34 — Get changes to the product without waiting on manual testing; Epic 1 — Report once, reach every subscriber · **Kind** Delivery · **Blocked by** nothing
 - **Stake 3.** The vision's *up to date and accurate*. Every report reaches watch officers through the published dataset. It reaches readers such as HQ leadership through the OPSCAP dashboard. If a change drops a report from the dashboard, or adds a report state subscribers don't expect, it reaches them all unless a test stops it. It also makes Item 77, *Get changes to reporting sooner, from one path through each workflow*, safe to finish.
-- **Odds 3.** On 15 October 2026 the refactor of Item 77 dropped a corrected report from the dashboard and added a fifth report state. The product team caught both only by hand.
+- **Odds 3.** On 15 October 2026 the refactor of Item 77 dropped a corrected report from the dashboard and added a new report state. The product team caught both only by hand.
 - **Effort 2.** Three end-to-end checks of the dashboard on the NIPR copy, and one automated test of the report state.
 
 **Item 114 — Get a change to reporting tried as my kind of unit on Secret staging before it reaches me** · Score 4.50
@@ -1619,13 +1619,13 @@ Copied from Epic 26. The epic owns them, so make any change there first.
 **As a** unit reporter, **I want** each change to the product checked against the OPSCAP dashboard and the published report state before it reaches me, **so that** my reports keep reaching their readers as I submitted them.
 
 **Context**
-The end-to-end tests of Epic 34 check the main reporting workflows on the copy of the product on NIPR. They stop at the product and never open the OPSCAP dashboard. That is the product team's own dashboard on the published dataset (see *OPSCAP dashboard* in the spec.md glossary). On 15 October 2026, while Item 77, *Get changes to reporting sooner, from one path through each workflow*, was in progress, the product team created and corrected reports by hand on the NIPR copy. Then it checked the dashboard and found two faults. First, a corrected report dropped off the dashboard's list of reports. Second, the refactor gave the published reports' report state a fifth value, submitted update. The report state already had four values: initial, submitted, submitted quick report and dismissed. Subscribers' apps are built on the four values, so a fifth could break them. No automated test would have caught either fault. Epic 8's case 8.11, *the OPSCAP dashboard lists a corrected report once, at its latest version*, now guards the list in the suite. This slice adds end-to-end checks of the dashboard, starting with the empty state. It also adds a test that the report state holds only its four values. Epic 34's *Output* now says the tests check the dashboard. Cases 1.8 and 34.6 to 34.8 are new. Item 77 waits for this item.
+The end-to-end tests of Epic 34 check the main reporting workflows on the copy of the product on NIPR. They stop at the product and never open the OPSCAP dashboard. That is the product team's own dashboard on the published dataset (see *OPSCAP dashboard* in the spec.md glossary). On 15 October 2026, Item 77, *Get changes to reporting sooner, from one path through each workflow*, was in progress. That day, the product team created and corrected reports by hand on the NIPR copy. Then it checked the dashboard and found two faults. First, a corrected report dropped off the dashboard's list of reports. Second, the refactor gave the published reports' report state a new value, submitted update. The published report state already had three values: initial, submitted and submitted quick report. Subscribers' apps are built on the three values, so a new one could break them. No automated test would have caught either fault. Epic 8's case 8.11, *the OPSCAP dashboard lists a corrected report once, at its latest version*, now guards the list in the suite. This slice adds end-to-end checks of the dashboard, starting with the empty state. It also adds a test that the report state holds only its three values. Epic 34's *Output* now says the tests check the dashboard. Cases 1.8 and 34.6 to 34.8 are new. Item 77 waits for this item.
 
 **We ship**
 - After the covered workflows, the end-to-end tests open the OPSCAP dashboard on the NIPR copy and read its list of reports, the way a reader would.
 - Empty state: if a unit has a status change recorded and its draft is not yet submitted, the dashboard lists no report from that unit.
 - Once a draft is submitted, the dashboard lists it once. Once it is corrected twice, the dashboard lists it once, at its third version.
-- Every published report's report state is initial, submitted, submitted quick report or dismissed. An automated test in the suite checks this for each way of submitting and for a correction. The end-to-end tests check it on the NIPR copy.
+- Every published report's report state is initial, submitted or submitted quick report. An automated test in the suite checks this for each way of submitting and for a correction. The end-to-end tests check it on the NIPR copy.
 - If any check fails, the run fails and names what broke. The change does not reach reporters until it is fixed.
 - The tests use placeholder data and run on a government-furnished Windows machine, as the other end-to-end tests do (see A46, *the team taking over can run the end-to-end tests*).
 - No change to what any user sees, records, is refused or is notified of. No change to the dashboard or the published dataset.
@@ -1642,7 +1642,7 @@ Copied from Epics 1 and 34. The epics own them, so make any change there first.
 **1.8 · Success**
 - **Given** Unit A has submitted one draft, submitted several drafts at once, recorded and submitted several status changes in one go, and corrected a published report (one case each)
 - **When** A subscriber reads the published reports
-- **Then** Each version's report state is initial, submitted, submitted quick report or dismissed, and no other value
+- **Then** Each version's report state is initial, submitted or submitted quick report, and no other value
 
 **34.6 · Empty**
 - **Given** Unit A on NIPR has a status change recorded and its draft not yet submitted, and no published reports
@@ -1652,16 +1652,16 @@ Copied from Epics 1 and 34. The epics own them, so make any change there first.
 **34.7 · Success**
 - **Given** A change on the copy of the product on NIPR that leaves the OPSCAP dashboard's list of reports working
 - **When** The product team runs the end-to-end tests
-- **Then** A draft they submit is listed once on the dashboard. After they correct it twice, it is listed once, at its third version (case 8.11). Every report state they publish is one of the four
+- **Then** A draft they submit is listed once on the dashboard. After they correct it twice, it is listed once, at its third version (case 8.11). Every report state they publish is one of the three
 
 **34.8 · Failure**
-- **Given** A change that drops a corrected report from the OPSCAP dashboard's list, or that publishes a report state other than the four (one case each)
+- **Given** A change that drops a corrected report from the OPSCAP dashboard's list, or that publishes a report state other than the three (one case each)
 - **When** The product team runs the end-to-end tests
 - **Then** They fail and name what broke, and the change does not reach reporters until it is fixed
 
 **Done when**
 - An automated test cites case 1.8. The end-to-end tests cite cases 34.6 to 34.8. Each fails against a stub that returns a wrong answer and passes against the product before Item 77's refactor. Cases 34.1 to 34.5 still pass.
-- The end-to-end tests fail when run against the refactor as it stood on 15 October 2026. They name both faults: the dropped corrected report and the fifth report state.
+- The end-to-end tests fail when run against the refactor as it stood on 15 October 2026. They name both faults: the dropped corrected report and the new report state.
 - They run and pass on a government-furnished Windows machine.
 
 ---
@@ -1709,14 +1709,14 @@ None of its own. Every test case of Epics 6 and 9 still passes, unchanged.
 **As a** unit reporter, **I want** recording a status change, submitting a report and correcting one each to run through one path in the product's code, whatever the reportable, however I submit and whatever I'm allowed to change and see, **so that** fixes and new features reach me sooner and a release doesn't stop me reporting.
 
 **Context**
-The code behind the three reporting workflows chooses a path based on four things. These are the kind of reportable, how the report is submitted, the user's unit permission (see Epic 6) and the classifications the user is allowed to see (see Epic 9). A report can be submitted as one draft, as several drafts at once, or as several status changes recorded and submitted in one go (see Epic 28). The product team counts 7 conditional branches that choose a path through the workflows: 5 in recording a status change, 1 in submitting a report and 1 in correcting one. Each path has to be changed and tested on its own. So a change to a workflow is slow to make. It can also break a combination of reportable, submission and user that nobody tried. Both have happened. Changes went back from testing to development because they worked for only some of the 7 paths. Also, while hardening the code, the product team missed a path that only manual testing caught. So the change went through development, testing and release again. In 2026 a release of notifications to the Space Base Delta 2 Command Post stopped the reporters in its group from reporting for 7 days. This happened because nobody knew the release had broken submitting (see Item 76, *How often would a feature flag have kept a bad change from every reporter?*, in archive/done-items.md). The failure notifications of Epic 30 and the end-to-end tests of Epic 34, *Get changes to the product without waiting on manual testing*, now catch such a fault sooner. This item makes such a fault less likely, because it leaves one path in each workflow. It changes how the product is built, not what it does. On 15 October 2026, while the work was in progress, a corrected report dropped off the OPSCAP dashboard's list of reports on the copy of the product on NIPR. The refactor tracks new states on a report's versions, and the dashboard doesn't handle all of them. No test case guarded the list. Epic 8's case 8.11, *the OPSCAP dashboard lists a corrected report once, at its latest version*, now guards it. The product team also learned that the refactor would change the shape of the published dataset. The published reports' report state has four values: initial, submitted, submitted quick report and dismissed (see *Published dataset* in the spec.md glossary). The refactor adds a fifth, submitted update. Submitted update is better, because it would let subscribers tell when a report has been updated. But subscribers' apps are built on the four values. So an app that expects only those four could break when a fifth appears. For that reason, this item keeps the report state to its four values. Submitted update stays inside the product. We may publish it later, so readers can see updated reports. We would do so only with their full awareness, and safely for the mission. That means subscribers know of the change, the product team has a way to release it without breaking their views, and subscribers have a path to move to it. No automated test checks the OPSCAP dashboard. So the product team caught both faults only by creating and correcting reports by hand, then checking the dashboard. Item 109, *Get a change that breaks the OPSCAP dashboard's list stopped before it reaches me*, adds those tests before this refactor goes on. Neither those tests nor the test squad try the refactor on real units' pages, as a user who holds several units, as a reporter at 10 SOPS or as an allied reader. Item 114, *Get a change to reporting tried as my kind of unit on Secret staging before it reaches me*, sets up four roles on Secret staging for that. This item's *Done when* lists the checks each role runs. This item leaves out releasing a change to a few users first, because the product team recommends against feature flags for now. After handoff, whoever owns the code keeps it (see A36, *every part built with code has an owner after handoff*).
+The code behind the three reporting workflows chooses a path based on four things. These are the kind of reportable, how the report is submitted, the user's unit permission (see Epic 6) and the classifications the user is allowed to see (see Epic 9). A report can be submitted as one draft, as several drafts at once, or as several status changes recorded and submitted in one go (see Epic 28). The product team counts 7 conditional branches that choose a path through the workflows: 5 in recording a status change, 1 in submitting a report and 1 in correcting one. Each path has to be changed and tested on its own. So a change to a workflow is slow to make. It can also break a combination of reportable, submission and user that nobody tried. Both have happened. Changes went back from testing to development because they worked for only some of the 7 paths. Also, while hardening the code, the product team missed a path that only manual testing caught. So the change went through development, testing and release again. In 2026 a release of notifications to the Space Base Delta 2 Command Post stopped the reporters in its group from reporting for 7 days. This happened because nobody knew the release had broken submitting (see Item 76, *How often would a feature flag have kept a bad change from every reporter?*, in archive/done-items.md). The failure notifications of Epic 30 and the end-to-end tests of Epic 34, *Get changes to the product without waiting on manual testing*, now catch such a fault sooner. This item makes such a fault less likely, because it leaves one path in each workflow. It changes how the product is built, not what it does. On 15 October 2026, while the work was in progress, a corrected report dropped off the OPSCAP dashboard's list of reports on the copy of the product on NIPR. The refactor tracks new states on a report's versions, and the dashboard doesn't handle all of them. No test case guarded the list. Epic 8's case 8.11, *the OPSCAP dashboard lists a corrected report once, at its latest version*, now guards it. The product team also learned that the refactor would change the shape of the published dataset. The published reports' report state has three values: initial, submitted and submitted quick report (see *Published dataset* in the spec.md glossary). The refactor adds a new one, submitted update. Submitted update is better, because it would let subscribers tell when a report has been updated. But subscribers' apps are built on the three values. So an app that expects only those three could break when a new one appears. For that reason, this item keeps the report state to its three values. Submitted update stays inside the product. We may publish it later, so readers can see updated reports. We would do so only with their full awareness, and safely for the mission. That means subscribers know of the change, the product team has a way to release it without breaking their views, and subscribers have a path to move to it. No automated test checks the OPSCAP dashboard. So the product team caught both faults only by creating and correcting reports by hand, then checking the dashboard. Item 109, *Get a change that breaks the OPSCAP dashboard's list stopped before it reaches me*, adds those tests before this refactor goes on. Neither those tests nor the test squad try the refactor on real units' pages, as a user who holds several units, as a reporter at 10 SOPS or as an allied reader. Item 114, *Get a change to reporting tried as my kind of unit on Secret staging before it reaches me*, sets up four roles on Secret staging for that. This item's *Done when* lists the checks each role runs. This item leaves out releasing a change to a few users first, because the product team recommends against feature flags for now. After handoff, whoever owns the code keeps it (see A36, *every part built with code has an owner after handoff*).
 
 **We ship**
 - One path in the code for each of the three workflows: recording a status change, submitting a report and correcting one. Each workflow has one conditional branch that chooses a path, so 3 in all, instead of 7.
 - Every reportable, OPSCAP or SYSCAP, goes through the same path. Recording several status changes, submitting several drafts at once, and recording and submitting in one go don't get paths of their own. They use the same paths as recording and submitting one.
 - On each path, the product applies the unit permission check (see Epic 6) once. It also applies, once, the classification each status change takes from its reportable (see Epic 9). Both work the same way for every reportable and every way of submitting. These stay as today: what is refused, the record of who made each change and when, and the notification of a failed submission (see Epic 30).
 - No change to what any user sees, records, is refused or is notified of. No field of the published dataset changes or gains a value.
-- The published reports' report state keeps its four values: initial, submitted, submitted quick report and dismissed. Each version is published with the value it would get before the refactor. Submitted update stays in the private dataset and is never published.
+- The published reports' report state keeps its three values: initial, submitted and submitted quick report. Each version is published with the value it would get before the refactor. Submitted update and a dismissed draft both stay in the private dataset and are never published.
 - The OPSCAP dashboard's list of reports keeps showing each published report once, at its latest version, whatever state the refactor gives its versions (see 8.11). If the dashboard has to change for that, the product team changes it with Warp Core's low-code tools, on Warp Core Secret and Warp Core Top Secret.
 - The work stays in the code where the three workflows are built today. It adds no other part built with code, so the team taking over has no more to keep.
 - Each workflow goes in its own commit. The commit names the workflow and the epics whose test cases it re-ran.
@@ -1753,7 +1753,7 @@ None of its own. These cases guard each path. They pass unchanged before and aft
 - 9.2, *hidden from a user not allowed to see its reportable's classification*
 - 9.3, *report fields shown without the status change to a user allowed only the report's classification*
 - 30.1, *the product team notified of a failed submission, on its own or with other drafts*
-- 1.8, *every published report state is one of its four values*
+- 1.8, *every published report state is one of its three values*
 
 **Correcting a report**
 - 8.1, *a correction publishes a new version and keeps the earlier one*
@@ -1770,7 +1770,7 @@ None of its own. These cases guard each path. They pass unchanged before and aft
 - 34.1, *the end-to-end tests pass for each covered workflow*
 - 34.6, *the end-to-end tests find no unsubmitted draft on the OPSCAP dashboard*
 - 34.7, *the end-to-end tests find each submitted report on the OPSCAP dashboard once, at its latest version*
-- 34.8, *the end-to-end tests fail on a dropped report or a fifth report state*
+- 34.8, *the end-to-end tests fail on a dropped report or a new report state*
 
 **Done when**
 - The product team counts the conditional branches that choose a path through the three workflows, the same way it counted the 7. It finds 1 in each, 3 in all.
@@ -1778,7 +1778,7 @@ None of its own. These cases guard each path. They pass unchanged before and aft
 - In Secret production, the product team records a status change, submits a report and corrects it on the test squad. It submits each way once, and each behaves as before.
 - An automated test cites Epic 8's case 8.11. It passes against the product before the refactor. This shows that production lists each report at its latest version today. On the NIPR copy, a report the product team corrects twice shows once, at its latest version, on the OPSCAP dashboard. The team checks this before promoting any workflow to Warp Core Secret, then on both Warp Core networks after promotion.
 - The item's result names the states the refactor added and where they are kept.
-- Cases 1.8 and 34.6 to 34.8 pass before and after each workflow's commit, so every published report state is one of the four. If submitted update reaches the published dataset, the workflow isn't promoted.
+- Cases 1.8 and 34.6 to 34.8 pass before and after each workflow's commit, so every published report state is one of the three. If submitted update reaches the published dataset, the workflow isn't promoted.
 - On Secret staging, four testers take the roles of Item 114, one each, and run the role checks below. They run them once before the first workflow's new path reaches staging. That run is the baseline. They run them again after each workflow's path reaches staging, before it is promoted to Secret production. Each run takes the same steps on the same reportables. The product team compares the reports each run publishes with the baseline's. Every field and classification must match, except the submission time and who submitted. A difference, a failed check or a report state outside the four stops the workflow's promotion.
 - No problem from the feedback tool or failure notification traces back to the change.
 
@@ -1795,7 +1795,7 @@ Each check names the cases it re-runs. A tester runs every check of their role, 
 **R1.2 · Submit several drafts on one detachment** (28.1, 28.2, 1.8)
 - **Given** The tester holds Role 1
 - **When** On 15 SPSS Det 1 they select two reportables, choose NMC and one time of incident in the past, and record. Then they select both drafts, fill in every required report field once, and submit
-- **Then** Each report is published once, on its own, with the same report field values. Nothing is published for 15 SPSS or Det 2. Each report state is one of the four
+- **Then** Each report is published once, on its own, with the same report field values. Nothing is published for 15 SPSS or Det 2. Each report state is one of the three
 
 **R1.3 · Refused on a unit outside the group** (6.3)
 - **Given** The tester holds Role 1
@@ -1812,7 +1812,7 @@ Each check names the cases it re-runs. A tester runs every check of their role, 
 **R2.1 · Record and submit many reportables in one go** (28.8, 1.8)
 - **Given** Ten reportables of 2 SWS at FMC that allow NMC, from at least three of its sets of status levels
 - **When** The tester selects all ten, chooses NMC and one time of incident in the past, fills in every required report field once, and records and submits in one go
-- **Then** Ten status changes are recorded, each with its own reportable's classification. Each of the ten reports is published once, on its own, with the same status, time of incident and report field values. No draft is left, and each report state is one of the four
+- **Then** Ten status changes are recorded, each with its own reportable's classification. Each of the ten reports is published once, on its own, with the same status, time of incident and report field values. No draft is left, and each report state is one of the three
 
 **R2.2 · Each reportable offers only its own status levels** (10.4)
 - **Given** 2 SWS has a reportable that allows only Prime and Backup, one that allows FMC, PMC and Standby, and one that allows Warm Backup
@@ -1837,7 +1837,7 @@ Each check names the cases it re-runs. A tester runs every check of their role, 
 **R2.6 · A report corrected twice** (8.1, 8.11, 1.8)
 - **Given** One of the reports R2.1 published
 - **When** The tester corrects its mission impact and submits, then corrects it again and submits
-- **Then** Three versions are published, and the earlier two are kept. The OPSCAP dashboard on Secret staging lists the report once, at its third version. Each version's report state is one of the four
+- **Then** Three versions are published, and the earlier two are kept. The OPSCAP dashboard on Secret staging lists the report once, at its third version. Each version's report state is one of the three
 
 **Role 3 · NOFORN reporter.** One group holds unit permission for 10 SOPS.
 

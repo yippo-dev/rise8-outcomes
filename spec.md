@@ -72,7 +72,7 @@ Each epic has these parts:
 - **Status report.** One status change as the unit reports it. Its reportable, status and time of incident come from the status change and cannot be edited. The reporter adds the report fields, and every required one is needed to submit. The flow is status change, then draft, then submission: recording a status change drafts a report, and submitting the report publishes its first version. The one exception is recording several status changes and submitting their reports in one go, which never makes a draft (see Epic 28, *Report an incident's status changes together*). A report has one or more versions, and subscribers see its latest version.
 - **Report fields.** What the reporter adds to a status report. Five are required: the status reason (why the reportable is at its status), the mission impact (how that affects the unit's mission), the actions taken (what the unit has done about it), the ETRO, and the report's classification. The ETRO is required only when the status is not FMC. At FMC the field isn't shown, so the report has no ETRO. Any other report field is optional and may be left empty.
 - **ETRO.** Estimated time to return operational: when the unit expects the capability to be restored.
-- **Draft.** A status report that has not been submitted: it has no submission values, such as who submitted it and when. It is never published, so subscribers never see it. It is the shell of a report, and it has no revisions: the reporter cannot save a change to it, only submit or dismiss it. Submitting it saves its first version, and later revisions of the report are versions. Dismissing is a soft delete: the draft stays in the private dataset as it was, marked dismissed, because government data is not deleted, but it is never shown or published.
+- **Draft.** A status report that has not been submitted: it has no submission values, such as who submitted it and when. It is never published, so subscribers never see it. It is the shell of a report, and it has no revisions: the reporter cannot save a change to it, only submit or dismiss it. Submitting it saves its first version, and later revisions of the report are versions. Dismissing is a soft delete: the draft stays in the private dataset as it was, marked dismissed, because government data is not deleted. It is never published, so watch officers and other subscribers never see it. The unit's reporters see it on the unit page's Dismissed tab.
 - **Waiting period.** For certain reportables, the time the governing reporting instruction makes a unit wait after a status change before it may submit its report. Its length differs by reportable. The product does not enforce it, because reports are submitted long after it ends.
 - **Stale draft.** A draft that has waited unsubmitted for longer than the time the product owner sets.
 - **Timing standard.** How soon after an incident a unit must report a status change to the command that has tactical control of it. It varies by reportable. The strictest is about 5 minutes, and some units' standards allow as long as 30 minutes. It applies only to that command, not to other subscribers. The unit meets it by calling the command. A report in the published dataset also counts as reported to the command, but not for the timing standard.
@@ -92,7 +92,7 @@ Each epic has these parts:
 - **Warp Core Top Secret.** The Palantir Foundry platform on the TOP SECRET network, where the published dataset arrives through the diode.
 - **Maven.** The joint force's instance of Palantir's platform, used across the combatant commands. It has one instance on SIPR, Maven Secret, and one on the TOP SECRET network, Maven Top Secret. The published dataset, its published reportables and its published reports alike, reaches Maven Secret with no work from developers, so a field added to it reaches Maven Secret too, and the latest reports of that sync put it at about 5 seconds. Subscribers such as CSpOC build products there. Nobody has yet checked whether the published dataset reaches Maven Top Secret (see Epic 32, *Get the status of every operational unit presented to or retained by my command*, in backlog.md).
 - **Private dataset.** The product's internal dataset in Warp Core Secret. Every version of a report submitted in operations mode is saved here first. Subscribers never see it.
-- **Published dataset.** The external-facing dataset of status reports in Warp Core Secret that subscribers consume. The product publishes each version of a report into it from the private dataset, so that changes inside the product don't affect subscribers. In operations mode, saving a version and publishing it are one step on SIPR, so a version is never saved without being published: if publishing fails, the submission fails (see Epic 30, *Get a failed submission fixed without reporting it*). Subscribers build on its fields, so the product team doesn't remove, rename or change the type of one, and adds a new field instead. For the same reason, it adds no value to a field that holds one of a fixed set, because a subscriber's app that expects only the values it knows could break on a new one. The published reports' report state is one of four values: initial, submitted, submitted quick report and dismissed. It keeps every version, with the latest version of each report marked, so subscribers see the latest and can still use earlier ones. Units publish to it once, and never address a report to a particular command. It can go anywhere Warp Core data can go. It has two parts: the published reports, every version of every report, and the published reportables, each reportable with its current status, kept up to date as reports arrive. Only the published reports hold report fields, the text reporters type.
+- **Published dataset.** The external-facing dataset of status reports in Warp Core Secret that subscribers consume. The product publishes each version of a report into it from the private dataset, so that changes inside the product don't affect subscribers. In operations mode, saving a version and publishing it are one step on SIPR, so a version is never saved without being published: if publishing fails, the submission fails (see Epic 30, *Get a failed submission fixed without reporting it*). Subscribers build on its fields, so the product team doesn't remove, rename or change the type of one, and adds a new field instead. For the same reason, it adds no value to a field that holds one of a fixed set, because a subscriber's app that expects only the values it knows could break on a new one. The published reports' report state is one of three values: initial, submitted and submitted quick report. A dismissed draft is never published, so no published report is dismissed. It keeps every version, with the latest version of each report marked, so subscribers see the latest and can still use earlier ones. Units publish to it once, and never address a report to a particular command. It can go anywhere Warp Core data can go. It has two parts: the published reports, every version of every report, and the published reportables, each reportable with its current status, kept up to date as reports arrive. Only the published reports hold report fields, the text reporters type.
 - **Operations mode.** The mode in which the product is used for real reporting. What a reporter records and submits in it is saved in the private dataset and published to the published dataset. Everything this spec says about reporting describes operations mode, unless it names training mode.
 - **Training mode.** The mode in which reporters train on the product before using it for real reporting, so they learn how it works. Nothing recorded or submitted in it is published, so it never reaches a command or other subscriber. It is kept in the training dataset, apart from the private and published datasets, and it persists there, so several reporters can train at the same time and each sees what the others recorded (see Epic 42, *Train on the product before I report for real*).
 - **Unit page.** The page in the product for one unit. Every change to a unit's data is made on its page and scoped to that unit.
@@ -271,7 +271,8 @@ If reporters report every change the moment it happens, the commands get flooded
 - The reporter fills in the report fields while they wait.
 - The draft's reportable, status and time of incident come from the status change, and the reporter cannot edit them. To change them, the reporter dismisses the draft and records a new status change.
 - If the change turns out to be a false positive, the reporter dismisses the draft and nothing is sent.
-- Dismissing a draft is a soft delete. Government data is not deleted, so the draft stays in the private dataset as it was, marked dismissed. This lets us count the false positives stopped before publishing. A dismissed draft is never shown or published.
+- Dismissing a draft is a soft delete. Government data is not deleted, so the draft stays in the private dataset as it was, marked dismissed. This lets us count the false positives stopped before publishing. A dismissed draft is never published, so watch officers and other subscribers never see it.
+- On the unit page, a dismissed draft moves from the drafts to the Dismissed tab, most recently dismissed first. This lets the unit's reporters see what was dismissed.
 - Only a user with unit permission for the unit may submit or dismiss a draft (see Epic 6, *Change only the units I have permission for*).
 
 **User outcome**
@@ -331,7 +332,12 @@ Epic 7 is delivered, so it has no *Problem is real* item. 7.V1 measures what rep
 **7.7 · Success**
 - **Given** A draft sets System 1 of Unit A to NMC
 - **When** The reporter dismisses it
-- **Then** The draft stays in the private dataset as it was, marked dismissed. It is no longer shown on Unit A's page, and nothing is published
+- **Then** The draft stays in the private dataset as it was, marked dismissed. It moves from Unit A's drafts to its Dismissed tab, and nothing is published
+
+**7.8 · Success**
+- **Given** The reporter dismissed a draft for System 1 of Unit A, then a draft for System 2
+- **When** They open Unit A's Dismissed tab
+- **Then** Both drafts are listed, System 2's first. Neither is in the published dataset
 
 ---
 
@@ -415,7 +421,7 @@ Tested by a discovery item in discovery.md: Item 6 (Problem is real). We keep It
 **1.8 · Success**
 - **Given** Unit A has submitted one draft, submitted several drafts at once, recorded and submitted several status changes in one go, and corrected a published report (one case each)
 - **When** A subscriber reads the published reports
-- **Then** Each version's report state is initial, submitted, submitted quick report or dismissed, and no other value
+- **Then** Each version's report state is initial, submitted or submitted quick report, and no other value
 
 ---
 
@@ -1330,9 +1336,9 @@ Tested by discovery items in discovery.md: Item 59, *Can the end-to-end tests ru
 **34.7 · Success**
 - **Given** A change on the copy of the product on NIPR that leaves the OPSCAP dashboard's list of reports working
 - **When** The product team runs the end-to-end tests
-- **Then** A draft they submit is listed once on the dashboard. After they correct it twice, it is listed once, at its third version (case 8.11). Every report state they publish is one of the four
+- **Then** A draft they submit is listed once on the dashboard. After they correct it twice, it is listed once, at its third version (case 8.11). Every report state they publish is one of the three
 
 **34.8 · Failure**
-- **Given** A change that drops a corrected report from the OPSCAP dashboard's list, or that publishes a report state other than the four (one case each)
+- **Given** A change that drops a corrected report from the OPSCAP dashboard's list, or that publishes a report state other than the three (one case each)
 - **When** The product team runs the end-to-end tests
 - **Then** They fail and name what broke, and the change does not reach reporters until it is fixed
