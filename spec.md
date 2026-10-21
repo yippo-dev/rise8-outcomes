@@ -70,7 +70,7 @@ Each epic has these parts:
 - **Time of incident.** When the status actually changed. It cannot be in the future.
 - **Recording delay.** How long after its time of incident a status change is recorded in the product.
 - **Status report.** One status change as the unit reports it. Its reportable, status and time of incident come from the status change and cannot be edited. The reporter adds the report fields, and every required one is needed to submit. The flow is status change, then draft, then submission: recording a status change drafts a report, and submitting the report publishes its first version. The one exception is recording several status changes and submitting their reports in one go, which never makes a draft (see Epic 28, *Report an incident's status changes together*). A report has one or more versions, and subscribers see its latest version.
-- **Report fields.** What the reporter adds to a status report. Five are required: the status reason (why the reportable is at its status), the mission impact (how that affects the unit's mission), the actions taken (what the unit has done about it), the ETRO, and the report's classification. The ETRO is required only when the status is not FMC. At FMC it is optional. Any other report field is optional and may be left empty.
+- **Report fields.** What the reporter adds to a status report. Five are required: the status reason (why the reportable is at its status), the mission impact (how that affects the unit's mission), the actions taken (what the unit has done about it), the ETRO, and the report's classification. The ETRO is required only when the status is not FMC. At FMC the field isn't shown, so the report has no ETRO. Any other report field is optional and may be left empty.
 - **ETRO.** Estimated time to return operational: when the unit expects the capability to be restored.
 - **Draft.** A status report that has not been submitted: it has no submission values, such as who submitted it and when. It is never published, so subscribers never see it. The reporter submits or dismisses it. Dismissing is a soft delete: the draft stays in the private dataset as it was, marked dismissed, because government data is not deleted, but it is never shown or published.
 - **Waiting period.** For certain reportables, the time the governing reporting instruction makes a unit wait after a status change before it may submit its report. Its length differs by reportable. The product does not enforce it, because reports are submitted long after it ends.
@@ -343,7 +343,7 @@ Epic 7 is delivered, so it has no *Problem is real* item. 7.V1 measures what rep
 Today the reporter calls the command with tactical control of the unit to meet the timing standard. At its strictest, the standard is about 5 minutes. They may then send the same status again to that command and to each other stakeholder, such as HQ. Each copy goes in its own format, by email, chat or phone. Every copy takes them away from the incident, and the copies can disagree with each other.
 
 **Output**
-- The reporter submits a draft (see Epic 7, *Hold a status change until it's confirmed*). Every required report field must be filled in before it can be submitted. The ETRO is required only when the new status is not FMC. Optional fields may be left empty.
+- The reporter submits a draft (see Epic 7, *Hold a status change until it's confirmed*). Every required report field must be filled in before it can be submitted. The ETRO is required only when the new status is not FMC. At FMC the ETRO field isn't shown. Optional fields may be left empty.
 - On submission in operations mode, the report is saved in the private dataset, published once to the published dataset, and carried across the diode to the TOP SECRET network. The reporter never addresses it to anyone.
 - Only a user with unit permission for the unit may submit (see Epic 6, *Change only the units I have permission for*).
 
@@ -408,9 +408,9 @@ Tested by a discovery item in discovery.md: Item 6 (Problem is real). We keep It
 - **Then** The report is published with the optional field empty
 
 **1.7 · Success**
-- **Given** A draft for a status change of System 1 to FMC, with every required report field but the ETRO filled in
-- **When** The reporter submits
-- **Then** The report is published with the ETRO empty
+- **Given** A draft for a status change of System 1 to FMC, with every required report field filled in
+- **When** The reporter opens the draft, then submits it
+- **Then** No ETRO field is shown, and the report is published with the ETRO empty
 
 **1.8 · Success**
 - **Given** Unit A has submitted one draft, submitted several drafts at once, recorded and submitted several status changes in one go, and corrected a published report (one case each)

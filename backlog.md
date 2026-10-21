@@ -1746,7 +1746,7 @@ None of its own. These cases guard each path. They pass unchanged before and aft
 - 1.1, *published once with its status change and report fields*
 - 1.3, *blocked when a required report field is missing*
 - 1.4, *only the draft submitted is published*
-- 1.7, *published at FMC without an ETRO*
+- 1.7, *no ETRO field at FMC, and published without an ETRO*
 - 28.2, *several drafts submitted at once, each published on its own*
 - 28.7, *several blocked when the status reason is empty*
 - 28.9, *in one go blocked when the status reason is empty*
@@ -1852,9 +1852,9 @@ Each check names the cases it re-runs. A tester runs every check of their role, 
 - **Then** Only the levels it allows are offered
 
 **R3.3 · A required field missing, then FMC without an ETRO** (1.3, 1.7)
-- **Given** R3.1's draft, and a draft for a status change of another 10 SOPS reportable to FMC
-- **When** The tester submits R3.1's draft without a mission impact. Then they submit the FMC draft with every required report field but the ETRO
-- **Then** The first is blocked, the mission impact is named, and nothing is published. The second is published with the ETRO empty
+- **Given** R3.1's draft, and a draft of a status change to FMC on another 10 SOPS reportable
+- **When** The tester submits R3.1's draft without a mission impact. Then they open the FMC draft, fill in every required report field and submit it
+- **Then** The first is blocked, the mission impact is named, and nothing is published. The second shows no ETRO field, and is published with the ETRO empty
 
 **R3.4 · A report classified lower than its reportable** (9.3)
 - **Given** R3.1's draft
