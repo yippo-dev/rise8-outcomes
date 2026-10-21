@@ -208,6 +208,12 @@ We fix defects first, then build in the roadmap's order. A defect is an item tha
 - **Odds 3.** The product team asked for it on 8 October 2026, because without it they can't tell who uses the action.
 - **Effort 1.** One record written when the action runs and one Quiver dashboard of it, built with low-code tools. Plus two automated tests.
 
+**Item 117 — Get failure notifications checked in every full regression test, before a change reaches me** · Score 2.00
+- **Epic** Epic 30 — Get a failed submission fixed without reporting it · **Kind** Delivery · **Blocked by** nothing
+- **Stake 2.** It changes nothing a reporter sees outside the test squad. After each change, it lets the product team prove that a failed submission still reaches them. So a fault in submitting still gets fixed before reporters have to report it.
+- **Odds 2.** The product team proposed it on 21 October 2026, so that it can check case 30.1 in the running product. Item 77, *Get changes to reporting sooner, from one path through each workflow*, will soon change the workflows that hold the notification.
+- **Effort 2.** A check of the flag in the path that saves a report, only for the test squad. Plus four automated tests and a check in Secret production.
+
 **Item 100 — Get my joining unit's changes made from one squadron type** · Score 1.00
 - **Epic** Epic 23 — Keep each unit's list of systems as data, not code, and each delivered epic whose parts the inventory finds still reading [FS] Squadron · **Kind** Upkeep · **Blocked by** nothing
 - **Stake 2.** The vision's *adaptable* only: it reaches no new unit and changes nothing a reporter sees. Units sit in two squadron types. While they do, a joining unit kept only as [FS2] Squadron can't be opened in the resource management pages. So each change to it takes hand steps in Foundry, and a team taking over inherits both types.
@@ -1950,6 +1956,62 @@ Copied from Epic 43. The epic owns them, so make any change there first.
 **Done when**
 - Automated tests citing cases 43.6 and 43.7 fail against today's product and pass once the record and the dashboard ship. Cases 43.1 to 43.5 still pass.
 - In Secret production, a product team member drafts a status email from a test squad report. They find it in the record with their name, the report and the time. The test squad's counts in the dashboard each go up by one. The published dataset is unchanged.
+
+---
+
+## Item 117 — Get failure notifications checked in every full regression test, before a change reaches me
+
+**Epic** Epic 30 — Get a failed submission fixed without reporting it · **Kind** Delivery · **For** unit reporter · **Covers** 30.8, 30.9, 30.10, 30.11 · **Blocked by** nothing
+
+**As a** unit reporter, **I want** the product team to check that a failed submission still notifies them each time they test a change in full, **so that** a change that silences the notifications is caught before a real fault in my reporting goes unnoticed.
+
+**Context**
+When submitting a report fails, the product team is notified of the failure and when it happened (case 30.1, *the product team notified of a failed submission, on its own or with other drafts*). Today the product team has no way to make saving fail on purpose in the running product. So if a change stopped the notification in Secret production, no one would see it until a real fault went unreported and a reporter had to report it. Item 77, *Get changes to reporting sooner, from one path through each workflow*, is about to change the workflows that the notification is part of. This item adds a feature flag on the test squad (see *Test squad* in the spec.md glossary). While the flag is on, the test squad's reports fail to save on purpose, so the product team can check the notification during full regression testing. The flag goes all the way to Secret production, so it applies only to the test squad, and only while it is on. Every other unit keeps recording status changes and submitting reports as usual. Item 76, *How often would a feature flag have kept a bad change from every reporter?*, is in archive/done-items.md. It led the product team to recommend against using feature flags to release a change to a few users. This flag releases no change to any user. It only makes the test squad fail. Epic 30's *Output* now says so, and cases 30.8 to 30.11 are new.
+
+**We ship**
+- A feature flag on the test squad. Only the product team can turn it on or off.
+- While the flag is on, each report submitted on the test squad fails to save, whether it is submitted on its own or with other drafts at once. Nothing from it reaches the published dataset.
+- The failure takes the same path as a real one, so the product team is notified that a submission failed, and when, as case 30.1 says.
+- The flag applies only to the test squad. While it is on, every other unit's reportables can still have status changes recorded. Their reports can still be submitted, saved and published as usual. No notification is sent for them.
+- If the product cannot check whether the flag is on, the test squad's reports save as usual. This follows the rule the product team agreed for feature flags on 22 September 2026: a check that fails gives the behaviour from before, never an error.
+- During full regression testing in Secret production, the product team turns the flag on and submits test squad drafts. It checks for a notification for each, then turns the flag off. The flag is off at every other time.
+- Built with Warp Core's low-code tools wherever they allow it.
+- No field is added to, removed from or renamed in the published dataset.
+
+**Out of scope**
+- Making a correction fail on purpose, to check case 30.2, *the product team notified of a failed correction*: nothing for now.
+- Making recording and submitting in one go fail on purpose: nothing, because a failure in one go notifies no one (case 30.7, and Item 107, *Get real submission faults noticed, without false alarms from reporting in one go*).
+- Releasing a change to a few users behind a feature flag: nothing, because the product team recommends against it for now (see Item 76).
+- Running the check in the end-to-end tests: nothing, because those tests run only on the copy of the product on NIPR (see Epic 34, *Get changes to the product without waiting on manual testing*).
+
+**Test cases**
+Copied from Epic 30. The epic owns them, so make any change there first.
+
+**30.8 · Success**
+- **Given** The test squad's feature flag is on, and every required report field is filled in for System 1 of the test squad
+- **When** A member of the product team submits its draft on its own, or submits it with System 2's draft at once (one case each)
+- **Then** Saving the report fails, nothing reaches the published dataset, and the product team is notified that a submission failed, and when
+
+**30.9 · Failure**
+- **Given** The test squad's feature flag is on
+- **When** A reporter at Unit A records a status change of System 1, then submits its draft on its own, or with System 2's draft at once (one case each)
+- **Then** The status change is recorded, each report is saved and published as usual, and the product team is not notified
+
+**30.10 · Failure**
+- **Given** Every required report field is filled in for System 1 of the test squad, and the product cannot check whether the test squad's feature flag is on
+- **When** A member of the product team submits its draft
+- **Then** The report is saved and published as usual, and the product team is not notified
+
+**30.11 · Reverted**
+- **Given** The test squad's feature flag was on and has been turned off, and every required report field is filled in for System 1 of the test squad
+- **When** A member of the product team submits its draft
+- **Then** The report is saved and published as usual, and the product team is not notified
+
+**Done when**
+- An automated test for each case of 30.8 to 30.11, citing its ID, fails against a stub and passes against the product. Cases 30.1 to 30.7 still pass.
+- In Secret production, with the flag on, a member of the product team submits a test squad draft on its own, then two at once. Each fails to save, and the product team gets a notification for each, with its time. While the flag is on, the activity dashboard shows every other unit's reports arriving as usual.
+- With the flag turned off, a test squad draft is submitted and published, and no notification is sent.
+- The item's result says where the flag is and how the product team turns it on and off.
 
 ---
 

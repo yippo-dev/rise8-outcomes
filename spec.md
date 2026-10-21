@@ -1118,8 +1118,9 @@ When submitting a draft or correcting a published report fails, the report doesn
 
 **Output**
 - When submitting a report fails, the product team is notified of the failure and when it happened. This covers submitting one draft (see Epic 1, *Report once, reach every subscriber*) and submitting several drafts at once (see Epic 28, *Report an incident's status changes together*). It also covers correcting a published report (see Epic 8, *Correct a report I got wrong*).
+- A feature flag on the test squad makes saving its reports fail on purpose. This lets the product team check that the notification still works after a change (see *Test squad* in the glossary). Only the product team turns it on, during full regression testing, and it turns it off once it has checked. While the flag is on, each report submitted on the test squad fails to save, whether submitted on its own or with other drafts at once. The product team is then notified as for any failed submission. The flag is in Secret production, so it applies only to the test squad, and only while it is on. While it is on, every other unit can still record status changes and submit reports for its reportables. If the product cannot check whether the flag is on, the test squad's reports save as usual.
 - The product doesn't monitor recording a status change (see Epic 10, *Record a status change*), whether on its own or in one go with submitting its report. In one go, the product saves the status changes first and then submits their reports. So only a failure in submitting is notified. The product refuses a time of incident in the future only once the whole form is sent (case 10.2, *a time of incident in the future is refused*). Monitoring sees that refusal as a failure, so the product team would be notified of every one. To tell a refusal apart from a fault, the product would need a first step that checks the time of incident before the rest of the form. That adds a step to every status change the reporter records. It is also unclear what monitoring would add, because the activity dashboards already show the reports that arrive (see Epic 31, *Keep reports reaching my command's network*). Instead, a reporter whose status change fails tells the product team through the feedback tool (see A38, *reporters report a failed status change through the feedback tool*).
-- The product doesn't notify any failure in recording several status changes and submitting their reports in one go (see Epic 28). There, the product checks the time of incident only once the whole form is sent. So each refused time of incident in the future notified the product team of a failure, though nothing had failed. The activity dashboard catches a real fault instead (see Epic 31, *Keep reports reaching my command's network*). If many reports go in one go, a fault in it shows there as a drop in activity. If few do, reporters can still record each status change and submit its report the regular way, so reporting goes on.
+- The product doesn't notify any failure in recording several status changes and submitting their reports in one go (see Epic 28). There, the product checks the time of incident only once the whole form is sent. So each refused time of incident in the future notified the product team of a failure, though nothing had failed. Instead, the activity dashboard catches a real fault (see Epic 31, *Keep reports reaching my command's network*). If many reports go in one go, a fault there shows on the dashboard as a drop in activity. If few reports go in one go, reporters can still record each status change and submit its report the regular way, so reporting goes on.
 - The product doesn't monitor invalidating a report once it is delivered (see Epic 11, *Invalidate a report whose status change was wrong*, in backlog.md).
 - Saving a report and publishing it are one step. So a report that fails to publish fails to submit, and the product team is notified as above. If reports stop reaching the TOP SECRET network, the activity dashboard shows it (see Epic 31, *Keep reports reaching my command's network*).
 
@@ -1181,6 +1182,26 @@ Tested by discovery items: none. Epic 30 was in use before its problem was measu
 - **Given** Every required report field filled in for System 1 and System 2 of Unit A, and a time of incident in the past
 - **When** The reporter records both and submits their reports in one go, and saving a report fails
 - **Then** The product team is not notified
+
+**30.8 · Success**
+- **Given** The test squad's feature flag is on, and every required report field is filled in for System 1 of the test squad
+- **When** A member of the product team submits its draft on its own, or submits it with System 2's draft at once (one case each)
+- **Then** Saving the report fails, nothing reaches the published dataset, and the product team is notified that a submission failed, and when
+
+**30.9 · Failure**
+- **Given** The test squad's feature flag is on
+- **When** A reporter at Unit A records a status change of System 1, then submits its draft on its own, or with System 2's draft at once (one case each)
+- **Then** The status change is recorded, each report is saved and published as usual, and the product team is not notified
+
+**30.10 · Failure**
+- **Given** Every required report field is filled in for System 1 of the test squad, and the product cannot check whether the test squad's feature flag is on
+- **When** A member of the product team submits its draft
+- **Then** The report is saved and published as usual, and the product team is not notified
+
+**30.11 · Reverted**
+- **Given** The test squad's feature flag was on and has been turned off, and every required report field is filled in for System 1 of the test squad
+- **When** A member of the product team submits its draft
+- **Then** The report is saved and published as usual, and the product team is not notified
 
 ---
 
