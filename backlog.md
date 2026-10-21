@@ -369,12 +369,12 @@ Copied from Epic 6. The epic owns them, so make any change there first.
 
 ## Item 108 — Change between training and operations mode, without a window I can't close
 
-**Epic** Epic 42 — Train on the product before I report for real · **Kind** Delivery · **For** unit reporter · **Covers** 42.8 · **Blocked by** nothing
+**Epic** Epic 42 — Train on the product before I report for real · **Kind** Delivery · **For** unit reporter · **Covers** 42.8, 42.9 · **Blocked by** nothing
 
 **As a** unit reporter, **I want** to change between training mode and operations mode whenever I choose, **so that** I can train, and then report my unit's real status.
 
 **Context**
-The product has two modes (see Epic 42). In training mode, nothing a reporter records or submits is published. In operations mode, it is. The reporter changes mode themselves. On 15 October 2026 the product team found a defect. When a reporter tries to change to training mode or to operations mode, a window about [FS2] Squadron opens. The reporter can't close it or change anything in it. So the reporter stays in the mode they were in. A reporter stuck in training mode can't report for real. A reporter stuck in operations mode can't train. Nobody yet knows what opens the window. The product's data is part way through moving units from a legacy squadron type, [FS] Squadron, to a new one, [FS2] Squadron (see Item 100, *Get my joining unit's changes made from one squadron type*). So the change of mode may ask for a squadron it can't find. This slice finds the cause and fixes it. Epic 42's *Output* now says the reporter changes mode themselves. Case 42.8 is new.
+The product has two modes (see Epic 42). In training mode, nothing a reporter records or submits is published. In operations mode, it is. Any reporter changes mode themselves. First, a confirmation window names the mode they are about to enter. Its Cancel always works, so that window is not this defect. On 15 October 2026 the product team found a defect. When a reporter tries to change to training mode or to operations mode, a window about [FS2] Squadron opens. The reporter can't close it or change anything in it. So the reporter stays in the mode they were in. A reporter stuck in training mode can't report for real. A reporter stuck in operations mode can't train. Nobody knows yet what opens the window. The product's data is part way through moving units from a legacy squadron type, [FS] Squadron, to a new one, [FS2] Squadron (see Item 100, *Get my joining unit's changes made from one squadron type*). So the change of mode may ask for a squadron it can't find. This slice finds the cause and fixes it. Epic 42's *Output* now says the reporter changes mode themselves, through the confirmation window. Cases 42.8 and 42.9 are new.
 
 **We ship**
 - A reporter changes from operations mode to training mode, and back, whenever they choose. The change takes effect, and the unit page shows the mode they chose, as cases 42.4 to 42.7 already say.
@@ -391,13 +391,19 @@ Copied from Epic 42. The epic owns them, so make any change there first.
 
 **42.8 · Success**
 - **Given** A reporter on Unit A's page, in operations mode or in training mode (one case each)
-- **When** They change to the other mode, then back again
-- **Then** Each change takes effect: the product is in the mode they chose and shows Unit A's page in it. No window is left open that they can't close
+- **When** They change to the other mode and confirm, then change back and confirm
+- **Then** Each time, a confirmation window names the mode they are about to enter, and the change takes effect: the product is in the mode they chose and shows Unit A's page in it. No window is left open that they can't close
+
+**42.9 · Reverted**
+- **Given** A reporter on Unit A's page, in operations mode or in training mode (one case each)
+- **When** They start to change to the other mode, click outside the confirmation window, then choose Cancel
+- **Then** Clicking outside leaves the window open. Cancel closes it, and the product stays in the mode they were in, on Unit A's page
 
 **Done when**
-- An automated test for each case of 42.8, citing its ID, fails against a stub and passes against the product. Cases 42.1 to 42.7 still pass.
+- Each case of 42.8 and 42.9 has an automated test that cites its ID. Each test fails against a stub and passes against the product. Cases 42.1 to 42.7 still pass.
 - The item's result records what opened the window, and which units it affected.
 - In Secret production, a reporter changes from operations mode to training mode and back, on a unit kept as both squadron types and on the test squad. Each change takes effect, and no window is left open.
+- The product team's manual regression card *Switching Modes* matches cases 42.8 and 42.9. It no longer says only a crew commander can switch.
 
 ---
 

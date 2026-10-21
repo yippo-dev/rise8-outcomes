@@ -87,7 +87,7 @@ Each difference has what the card shows, what the spec says, what we need to kno
 - **Spec**: Epic 42 says "the reporter" switches, names only *training mode*, and has no confirmation step. Case 42.8 says no window is left open that the reporter can't close.
 - **Need to know**: Is switching limited to crew commanders? Is "Evaluation" a third mode or another name for training? Does the confirmation window count as one "they can't close" under 42.8, given it has Cancel?
 - **Proposed**: Update Epic 42's Output and the *Training mode* glossary entry. Add a Failure case for a user who may not switch, if there is one. Check Item 108 still matches.
-- **Decision**:
+- **Decision** (21 Oct 2026, Yi Liu): Any reporter can switch, whatever their role, so the card is wrong to say only a CC. Training / Evaluation is one mode. The confirmation window opens both ways, and Cancel always works, so it isn't the window 42.8 rules out. **Done**: the *Training mode* glossary entry names "Training / Evaluation"; Epic 42's Output adds the confirmation window; case 42.8 now confirms each change; new case 42.9 (Reverted) covers Cancel and clicking outside. Item 108 covers both and says the confirmation window is not its defect. No new delivery item, because the product already does it.
 
 ### D8 — The page shows which mode it is in
 - **Card** (*Overview Page*): a tag reads "Mode: [Mode Name]". Hovering over it says "Only data input in OPERATIONS mode will be exposed for external consumption."
@@ -139,7 +139,7 @@ No spec change. Note each in its item's *Done when* so the card is updated with 
 - **Card**: *Switching Modes*.
 - **Spec**: Item 108 fixes the defect.
 - **Proposed**: Add the card to Item 108's *Done when*, after D7 is settled.
-- **Decision**:
+- **Decision** (21 Oct 2026): **Done**. Item 108's *Done when* now says the *Switching Modes* card matches cases 42.8 and 42.9 and no longer limits switching to a CC.
 
 ---
 

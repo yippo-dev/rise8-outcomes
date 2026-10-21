@@ -95,7 +95,7 @@ Each epic has these parts:
 - **Private dataset.** The product's internal dataset in Warp Core Secret. Every version of a report submitted in operations mode is saved here first. Subscribers never see it.
 - **Published dataset.** The external-facing dataset of status reports in Warp Core Secret that subscribers consume. The product publishes each version of a report into it from the private dataset, so that changes inside the product don't affect subscribers. In operations mode, saving a version and publishing it are one step on SIPR, so a version is never saved without being published: if publishing fails, the submission fails (see Epic 30, *Get a failed submission fixed without reporting it*). Subscribers build on its fields, so the product team doesn't remove, rename or change the type of one, and adds a new field instead. For the same reason, it adds no value to a field that holds one of a fixed set, because a subscriber's app that expects only the values it knows could break on a new one. The published reports' report state is one of three values: initial, submitted and submitted quick report. A dismissed draft is never published, so no published report is dismissed. It keeps every version, with the latest version of each report marked, so subscribers see the latest and can still use earlier ones. Units publish to it once, and never address a report to a particular command. It can go anywhere Warp Core data can go. It has two parts: the published reports, every version of every report, and the published reportables, each reportable with its reported status, kept up to date as reports arrive. Only the published reports hold report fields, the text reporters type.
 - **Operations mode.** The mode in which the product is used for real reporting. What a reporter records and submits in it is saved in the private dataset and published to the published dataset. Everything this spec says about reporting describes operations mode, unless it names training mode.
-- **Training mode.** The mode in which reporters train on the product before using it for real reporting, so they learn how it works. Nothing recorded or submitted in it is published, so it never reaches a command or other subscriber. It is kept in the training dataset, apart from the private and published datasets, and it persists there, so several reporters can train at the same time and each sees what the others recorded (see Epic 42, *Train on the product before I report for real*).
+- **Training mode.** Also called evaluation mode, and shown in the product as "Training / Evaluation". The mode in which reporters train on the product before using it for real reporting, so they learn how it works. Nothing recorded or submitted in it is published, so it never reaches a command or other subscriber. It is kept in the training dataset, apart from the private and published datasets, and it persists there, so several reporters can train at the same time and each sees what the others recorded (see Epic 42, *Train on the product before I report for real*).
 - **Unit page.** The page in the product for one unit. Every change to a unit's data is made on its page and scoped to that unit.
 - **Test squad.** A unit in Secret production that is not real, open only to the product team. The product team tests on it in production and replicates problems there, without confusing real units or submitting real reports to a command. Its reportables have the same classification as every real unit's except 10 SOPS's, which are not released to allies (see Epic 33, *See 2 NWS's status now it is released to allies*, in backlog.md).
 - **Activity dashboard.** A dashboard on each network that tracks each unit's reports arriving in the published dataset, and rolls them up to the command with tactical control of the unit, over rolling windows, so the product team can see a stop in publishing (see Epic 31, *Keep reports reaching my command's network*).
@@ -139,7 +139,8 @@ A reporter who has never used the product learns it on real reports. Each report
 - In training mode, the reporter uses the product as in operations mode, to learn how it works. The product keeps what they record and submit in the training dataset, which is separate from the private and published datasets. It never publishes this to the published dataset, so no command or other subscriber receives it.
 - The training dataset persists. Several reporters can train at the same time. In training mode, each sees what the others recorded and submitted there.
 - Operations mode doesn't offer what is in the training dataset. Training mode doesn't offer what is in the private and published datasets.
-- The reporter changes between training mode and operations mode themselves, whenever they choose. Nothing the product shows during the change can stop it or stay open.
+- Any reporter changes between training mode and operations mode themselves, whenever they choose. The product calls training mode "Training / Evaluation" in its mode selector.
+- Before the change, a confirmation window names the mode they are about to enter. Confirming makes the change. Cancel closes the window and leaves them in the mode they were in. Clicking outside the window doesn't close it. Nothing else the product shows during the change can stop it or stay open.
 
 **User outcome**
 A new reporter practises recording and submitting reports in training mode before their first real report. So when they report for real, they already know how the product works.
@@ -196,8 +197,13 @@ Tested by discovery items: none. The product owner asked for training mode, and 
 
 **42.8 · Success**
 - **Given** A reporter on Unit A's page, in operations mode or in training mode (one case each)
-- **When** They change to the other mode, then back again
-- **Then** Each change takes effect: the product is in the mode they chose and shows Unit A's page in it. No window is left open that they can't close
+- **When** They change to the other mode and confirm, then change back and confirm
+- **Then** Each time, a confirmation window names the mode they are about to enter, and the change takes effect: the product is in the mode they chose and shows Unit A's page in it. No window is left open that they can't close
+
+**42.9 · Reverted**
+- **Given** A reporter on Unit A's page, in operations mode or in training mode (one case each)
+- **When** They start to change to the other mode, click outside the confirmation window, then choose Cancel
+- **Then** Clicking outside leaves the window open. Cancel closes it, and the product stays in the mode they were in, on Unit A's page
 
 ---
 
