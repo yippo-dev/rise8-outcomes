@@ -196,6 +196,12 @@ We fix defects first, then build in the roadmap's order. A defect is an item tha
 - **Odds 3.** The product team's records show that the branching slows changes and breaks them. Changes went back to development because they worked for only some of the 7 paths. The product team missed one path while hardening the code, and only manual testing caught it. So the change had to go through development, testing and release again.
 - **Effort 3.** Three workflows, one at a time, each checked against the full suite and the end-to-end tests.
 
+**Item 116 — Report an allied unit at a classification every ally cleared as I am can read** · Score 4.00
+- **Epic** Epic 9 — Show each reportable only to people cleared for it · **Kind** Delivery · **Blocked by** nothing
+- **Stake 2.** The product already does this, and a tester's check passed. The case guards this, so a change can't let an allied reporter classify a report above what other allies can read.
+- **Odds 2.** A tester proposed the case, and the product passed it. Nobody has asked for a change to what the product does.
+- **Effort 1.** One automated test.
+
 **Item 101 — Get asked about the status emails I draft** · Score 3.00
 - **Epic** Epic 43 — Send my report by email without retyping it · **Kind** Delivery · **Blocked by** nothing
 - **Stake 1.** It changes nothing a reporter sees. It records who drafts a status email and shows the product team each unit's count on a Quiver dashboard. This lets 43.V1 find the reporters to ask who still wants their status by email.
@@ -1875,6 +1881,36 @@ Each check names the cases it re-runs. A tester runs every check of their role, 
 - **Given** The tester holds Role 4
 - **When** They open 2 SWS's page
 - **Then** The page offers no UI to change data. It can still be read, and its data is unchanged
+
+---
+
+## Item 116 — Report an allied unit at a classification every ally cleared as I am can read
+
+**Epic** Epic 9 — Show each reportable only to people cleared for it · **Kind** Delivery · **For** unit reporter · **Covers** 9.8 · **Blocked by** nothing
+
+**As a** unit reporter from an allied stakeholder, **I want** my report classified no higher than I am allowed to see, **so that** every other ally cleared as I am can read it.
+
+**Context**
+A reporter cleared for REL TO FVEY only never sees a NOFORN reportable. So they can only report a reportable that is REL TO FVEY. They also can't set the report's classification above what they are allowed to see. So every report field and status field of their report is REL TO FVEY. Other allies cleared as they are can read the whole report. A tester proposed a case for this, and the product passed it. The case first said the report is published "with FVEY session metadata", which was unclear. It is now Epic 9's case 9.8. Epic 9's Output says the report's classification can be no higher than the reporter is allowed to see. This slice adds the automated test, so a later change can't break this without anyone noticing.
+
+**We ship**
+- An automated test citing case 9.8. A reporter cleared for REL TO FVEY only submits a report on a REL TO FVEY reportable. The test checks that the classifications offered go no higher than SECRET with the REL TO FVEY caveat. It also checks that another user cleared for REL TO FVEY only reads the report fields, the reportable and its status change in the published dataset.
+- No change to what the product does.
+
+**Out of scope**
+- Running the case by hand as an allied reporter on Secret staging. This is in Item 77, *Get changes to reporting sooner, from one path through each workflow*. Its Role 4 checks report an allied unit there.
+
+**Test cases**
+Copied from Epic 9. The epic owns it, so make any change there first.
+
+**9.8 · Success**
+- **Given** A reporter from an allied stakeholder is cleared for REL TO FVEY only and has unit permission for Unit A. Unit A's System 1 is SECRET with the REL TO FVEY caveat
+- **When** They record a status change of System 1, fill in every required report field and submit
+- **Then** The report's classification can be set no higher than SECRET with the REL TO FVEY caveat. The report is published, and another user cleared for REL TO FVEY only sees its report fields, System 1 and its status change
+
+**Done when**
+- An automated test cites case 9.8. It fails against a stub that offers a classification with the NOFORN caveat, and passes against the product. Cases 9.1 to 9.7 still pass.
+- In Secret production, nothing changes for reporters.
 
 ---
 

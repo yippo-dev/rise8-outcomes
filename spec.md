@@ -829,7 +829,7 @@ A unit's reportables do not all have the same classification. Suppose the produc
 
 **Output**
 - Each reportable has a predefined classification, and its status changes have the same one. The reporter cannot change either.
-- Each report has its own classification. The reporter sets it as one of the report fields. It may be lower than its reportable's classification (see Epic 29, *Default my report's classification to its reportable's*, in backlog.md).
+- Each report has its own classification. The reporter sets it as one of the report fields. It may be lower than its reportable's classification (see Epic 29, *Default my report's classification to its reportable's*, in backlog.md). It can be no higher than the reporter is allowed to see, so every user allowed to see what the reporter sees can read it.
 - The product shows a reportable, its status changes and its drafts only to users allowed to see the reportable's classification. It shows each report only to users allowed to see the report's classification. Both rules apply on unit pages, in the history and in the published dataset.
 
 **User outcome**
@@ -884,6 +884,11 @@ Epic 9 is delivered, so it has no *Problem is real* item. 9.V1 measures what rep
 - **Given** The user was allowed to see System 3's classification, and that has been removed
 - **When** They open Unit A's page again
 - **Then** System 3 and its reports are no longer shown
+
+**9.8 · Success**
+- **Given** A reporter from an allied stakeholder is cleared for REL TO FVEY only and has unit permission for Unit A. Unit A's System 1 is SECRET with the REL TO FVEY caveat
+- **When** They record a status change of System 1, fill in every required report field and submit
+- **Then** The report's classification can be set no higher than SECRET with the REL TO FVEY caveat. The report is published, and another user cleared for REL TO FVEY only sees its report fields, System 1 and its status change
 
 ---
 
