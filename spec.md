@@ -59,7 +59,7 @@ Each epic has these parts:
 - **OPSCAP.** Operational capability: a kind of reportable for a unit's ability to perform an assigned mission.
 - **SYSCAP.** System capability: a kind of reportable for the condition of a system the unit operates.
 - **Status level.** A level of capability that a reportable's status can take. The command with tactical control of the unit sets which levels each reportable allows, and may change them. Each command has its own levels, finer than FMC, PMC, NMC and Standby. The real levels, their granularity and their criteria are classified and are kept only in the product's configuration in Secret production. The reporter applies the criteria, helped for some reportables by a job aid. The product publishes a status level, never a colour: how a subscriber shows a level, in colour or otherwise, is the subscriber's to decide. This repo uses four unclassified placeholders that roughly match every command's levels, Fully Mission Capable (FMC), Partially Mission Capable (PMC), Not Mission Capable (NMC) and Standby, and each placeholder reportable allows its own set: some have no Standby, some have no PMC, and some have no NMC.
-- **Classification.** Every reportable has a predefined classification, and its status changes have the same one. It controls who may see the reportable and its status changes. A classification may carry a caveat, a dissemination control: NOFORN keeps it from allied stakeholders, and REL TO FVEY releases it to the allied stakeholders of the Five Eyes (FVEY). Data cannot be released with no caveat, because Palantir Foundry does not support the NOCAVEAT marking. A report also has its own classification, which the reporter sets as one of the report fields, and which controls who may see the report. It may be lower than its reportable's, and then a user allowed to see only the report's classification sees the report fields but not its status change.
+- **Classification.** Every reportable has a predefined classification, and its status changes have the same one. It controls who may see the reportable and its status changes. A classification may carry a caveat, a dissemination control: NOFORN keeps it from allied stakeholders, and REL TO FVEY releases it to the allied stakeholders of the Five Eyes (FVEY). Data cannot be released with no caveat, because Palantir Foundry does not support the NOCAVEAT marking. A report also has its own classification, which the reporter sets as one of the report fields, and which controls who may see the report. It may be lower than its reportable's, and then a user allowed to see only the report's classification sees the report fields but not its status change. A dismissal has its own classification too, which the reporter sets when dismissing a draft.
 
 ### Reporting a status change
 
@@ -72,7 +72,7 @@ Each epic has these parts:
 - **Status report.** One status change as the unit reports it. Its reportable, status and time of incident come from the status change and cannot be edited. The reporter adds the report fields, and every required one is needed to submit. The flow is status change, then draft, then submission: recording a status change drafts a report, and submitting the report publishes its first version. The one exception is recording several status changes and submitting their reports in one go, which never makes a draft (see Epic 28, *Report an incident's status changes together*). A report has one or more versions, and subscribers see its latest version.
 - **Report fields.** What the reporter adds to a status report. Five are required: the status reason (why the reportable is at its status), the mission impact (how that affects the unit's mission), the actions taken (what the unit has done about it), the ETRO, and the report's classification. The ETRO is required only when the status is not FMC. At FMC the field isn't shown, so the report has no ETRO. Any other report field is optional and may be left empty.
 - **ETRO.** Estimated time to return operational: when the unit expects the capability to be restored.
-- **Draft.** A status report that has not been submitted: it has no submission values, such as who submitted it and when. It is never published, so subscribers never see it. It is the shell of a report, and it has no revisions: the reporter cannot save a change to it, only submit or dismiss it. Submitting it saves its first version, and later revisions of the report are versions. Dismissing is a soft delete: the draft stays in the private dataset as it was, marked dismissed, because government data is not deleted. It is never published, so watch officers and other subscribers never see it. The unit's reporters see it on the unit page's Dismissed tab.
+- **Draft.** A status report that has not been submitted: it has no submission values, such as who submitted it and when. It is never published, so subscribers never see it. It is the shell of a report, and it has no revisions: the reporter cannot save a change to it, only submit or dismiss it. Submitting it saves its first version, and later revisions of the report are versions. Dismissing is a soft delete, with a reason the reporter gives: the draft stays in the private dataset as it was, marked dismissed, because government data is not deleted. It is never published, so watch officers and other subscribers never see it. The unit's reporters see it on the unit page's Dismissed tab.
 - **Waiting period.** For certain reportables, the time the governing reporting instruction makes a unit wait after a status change before it may submit its report. Its length differs by reportable. The product does not enforce it, because reports are submitted long after it ends.
 - **Stale draft.** A draft that has waited unsubmitted for longer than the time the product owner sets.
 - **Timing standard.** How soon after an incident a unit must report a status change to the command that has tactical control of it. It varies by reportable. The strictest is about 5 minutes, and some units' standards allow as long as 30 minutes. It applies only to that command, not to other subscribers. The unit meets it by calling the command. A report in the published dataset also counts as reported to the command, but not for the timing standard.
@@ -267,12 +267,13 @@ Tested by a discovery item in discovery.md: Item 3, *Does the time of incident m
 If reporters report every change the moment it happens, the commands get flooded with changes that turn out to be false positives. But if reporters wait too long, they risk missing the timing standard of the command with tactical control. At its strictest, that standard is about 5 minutes. The reporter has no place to hold a change while they confirm it.
 
 **Output**
-- Recording a status change (see Epic 10, *Record a status change*) drafts a report. Nothing is published until the draft is submitted (see Epic 1, *Report once, reach every subscriber*). Instead, a reporter may record several status changes and submit their reports in one go. This path never makes a draft (see Epic 28, *Report an incident's status changes together*).
+- Recording a status change (see Epic 10, *Record a status change*) drafts a report. Nothing is published until the draft is submitted (see Epic 1, *Report once, reach every subscriber*). A reporter may instead record several status changes and submit their reports in one go. This path never makes a draft (see Epic 28, *Report an incident's status changes together*).
 - The reporter fills in the report fields while they wait.
 - The draft's reportable, status and time of incident come from the status change, and the reporter cannot edit them. To change them, the reporter dismisses the draft and records a new status change.
 - If the change turns out to be a false positive, the reporter dismisses the draft and nothing is sent.
 - Dismissing a draft is a soft delete. Government data is not deleted, so the draft stays in the private dataset as it was, marked dismissed. This lets us count the false positives stopped before publishing. A dismissed draft is never published, so watch officers and other subscribers never see it.
-- On the unit page, a dismissed draft moves from the drafts to the Dismissed tab, most recently dismissed first. This lets the unit's reporters see what was dismissed.
+- To dismiss a draft, the reporter must give a dismissal reason and set the dismissal's classification. Both are required. The classification starts unmarked. It can be no higher than the reporter is allowed to see (see Epic 9, *Show each reportable only to people cleared for it*). The product records who dismissed the draft and when.
+- On the unit page, a dismissed draft moves from the drafts to the Dismissed tab, most recently dismissed first. This lets the unit's reporters see what was dismissed. Each dismissed draft shows the dismissal's *Classification*, the reportable's *Name*, and the *Status* and *Time of Incident* of its status change. It also shows the *Dismissal Reason*, *Dismissed At* and *Dismissed By*.
 - Only a user with unit permission for the unit may submit or dismiss a draft (see Epic 6, *Change only the units I have permission for*).
 
 **User outcome**
@@ -331,13 +332,23 @@ Epic 7 is delivered, so it has no *Problem is real* item. 7.V1 measures what rep
 
 **7.7 · Success**
 - **Given** A draft sets System 1 of Unit A to NMC
-- **When** The reporter dismisses it
+- **When** The reporter dismisses it with a dismissal reason and a classification
 - **Then** The draft stays in the private dataset as it was, marked dismissed. It moves from Unit A's drafts to its Dismissed tab, and nothing is published
 
 **7.8 · Success**
 - **Given** The reporter dismissed a draft for System 1 of Unit A, then a draft for System 2
 - **When** They open Unit A's Dismissed tab
-- **Then** Both drafts are listed, System 2's first. Neither is in the published dataset
+- **Then** Both drafts are listed, System 2's first. Each shows its classification, reportable, status, time of incident, dismissal reason, when it was dismissed and who dismissed it. Neither is in the published dataset
+
+**7.9 · Failure**
+- **Given** A draft for System 1 of Unit A
+- **When** The reporter dismisses it with the dismissal reason empty, or with the classification left unmarked (one case each)
+- **Then** Dismissing is refused, and the draft stays in Unit A's drafts, not on its Dismissed tab
+
+**7.10 · Failure**
+- **Given** A reporter from an allied stakeholder is cleared for REL TO FVEY only and has unit permission for Unit A. Unit A's System 1 is SECRET with the REL TO FVEY caveat, and has a draft
+- **When** They dismiss the draft
+- **Then** The dismissal's classification can be set no higher than SECRET with the REL TO FVEY caveat
 
 ---
 
