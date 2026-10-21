@@ -73,7 +73,7 @@ A reporter from one of our Five Eyes partners can see only what is released to t
 - **Next: the faults found so far**, in this order: the fault that can undo a reporter's fix; checking permission on every change; the training and operations mode switch; the false alarms in our failure alerts; then the fault in dismissing a draft. After those comes letting reporters mark a wrong report as wrong, because it relies on both the first fault and the dismissing fault being fixed.
 - **Simplifying the code behind reporting**, once its four checks are in place. It moves *adaptable*.
 - **Showing the first electronic warfare squadron a demo of its page**, once a generated page works.
-- **Settling the rest of the checklist differences**, one at a time with the product owner.
+- **Settling the rest of the checklist differences**, one at a time.
 - **Smaller work, when there's room:** the switch that checks our failure alerts, and the automated test for allied reporters' reports.
 
 ## Helps in detail
