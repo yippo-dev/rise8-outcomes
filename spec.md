@@ -63,7 +63,7 @@ Each epic has these parts:
 
 ### Reporting a status change
 
-- **Status change.** A change in one reportable's status, recorded by the unit reporter. It holds the reportable, the new status level (one the reportable allows) and the time of incident. It has the same classification as its reportable. Recording it reports nothing: it drafts a report, and the status change is reported only once that report is submitted and published to subscribers. So the product keeps a status change's own status apart from the status its report reported.
+- **Status change.** A change in one reportable's status, recorded by the unit reporter. It holds the reportable, the new status level (one the reportable allows) and the time of incident. It has the same classification as its reportable. Recording it reports nothing: it drafts a report, and the status change is reported only once that report is submitted and published to subscribers. So a reportable has two statuses: its working status, from the status changes recorded, and its reported status, from the reports submitted.
 - **Job aid.** A unit's own rules for which status level a reportable should take, given the statuses of the systems it depends on. Each system may be a reportable or not. For some units the product keeps these rules as data, only in Secret production, as it keeps status levels (see Epic 44, *See the status my job aid gives a reportable*).
 - **Calculated status.** The status level a unit's job aid gives a reportable from the latest statuses of its systems. The product shows it to the reporter, who decides what to report, because mission conditions change and the rules may be out of date. It is saved with the status change in the private dataset and never published.
 - **Status changed by.** The user who recorded a status change, as submitted by is the user who submitted a version. The published dataset shows it under this name.
@@ -79,9 +79,10 @@ Each epic has these parts:
 - **Version.** One submitted state of a report. Submitting a draft saves the first version, and each correction or invalidation saves a new one. Every version is kept in the private and published datasets, mistakes included, and stays attached to the report's status change. No version is ever changed or hidden, so operators cannot cover a mistake. The latest version is the report as subscribers see it.
 - **Submission time.** When the reporter submitted a version. A report's submission time is that of its first version, so a correction does not change it. It is also when the version was published, because submitting publishes it in the same step.
 - **Correction.** An edit to the report fields of a published report. Submitting it saves a new version. The reportable, status and time of incident cannot be corrected, because they belong to the status change. A wrong status is replaced by recording the right one with the same time of incident. A wrong one is taken out by invalidation (see Epic 11, *Invalidate a report whose status change was wrong*, in backlog.md).
-- **Invalidation.** Marking a published report as wrong because its reportable, status or time of incident is wrong. It saves a last version of the report, marked invalid. The report stays visible, but no longer counts toward current status, and it cannot be corrected or restored. The reporter then records the right status change. Not yet delivered (see Epic 11, *Invalidate a report whose status change was wrong*, in backlog.md).
-- **Current status.** A reportable's status from its valid report with the latest time of incident. A report counts by its latest version, and an invalidated report does not count. When two valid reports have the same time of incident, the one whose status change was recorded later wins, whichever was submitted first.
-- **Planned maintenance window.** A period when a unit plans maintenance on one of its reportables: its planned start, its planned end and the status level the reportable will take. A command with tactical control approves it. Recording one doesn't change the reportable's current status. Not yet delivered (see Epic 45, *See a unit's planned maintenance beside its status*, in backlog.md).
+- **Invalidation.** Marking a published report as wrong because its reportable, status or time of incident is wrong. It saves a last version of the report, marked invalid. The report stays visible, but no longer counts toward reported status or working status, and it cannot be corrected or restored. The reporter then records the right status change. Not yet delivered (see Epic 11, *Invalidate a report whose status change was wrong*, in backlog.md).
+- **Reported status.** A reportable's status from its valid report with the latest time of incident. A report counts by its latest version, and an invalidated report does not count. When two valid reports have the same time of incident, the one whose status change was recorded later wins, whichever was submitted first. It is the status subscribers see in the published reportables, and the unit page shows it as *Reported Status*.
+- **Working status.** A reportable's status from its status change with the latest time of incident, whether that status change's report is still a draft or submitted. A status change dismissed with a revert does not count (see Epic 7, *Hold a status change until it's confirmed*). When two have the same time of incident, the one recorded later wins. The unit page shows it as *Status*, and a job aid counts it (see Epic 44, *See the status my job aid gives a reportable*). It is never published. It differs from the reported status while a draft waits, or after a draft is dismissed without a revert.
+- **Planned maintenance window.** A period when a unit plans maintenance on one of its reportables: its planned start, its planned end and the status level the reportable will take. A command with tactical control approves it. Recording one doesn't change the reportable's reported status. Not yet delivered (see Epic 45, *See a unit's planned maintenance beside its status*, in backlog.md).
 - **Status email.** The text of an email that the product drafts from a submitted report, for the reporter to send to a stakeholder who still wants the unit's status by email (see Epic 43, *Send my report by email without retyping it*). It is not a draft: the product sends and publishes nothing, and the reporter copies it into their own email.
 
 ### Platform and data
@@ -92,7 +93,7 @@ Each epic has these parts:
 - **Warp Core Top Secret.** The Palantir Foundry platform on the TOP SECRET network, where the published dataset arrives through the diode.
 - **Maven.** The joint force's instance of Palantir's platform, used across the combatant commands. It has one instance on SIPR, Maven Secret, and one on the TOP SECRET network, Maven Top Secret. The published dataset, its published reportables and its published reports alike, reaches Maven Secret with no work from developers, so a field added to it reaches Maven Secret too, and the latest reports of that sync put it at about 5 seconds. Subscribers such as CSpOC build products there. Nobody has yet checked whether the published dataset reaches Maven Top Secret (see Epic 32, *Get the status of every operational unit presented to or retained by my command*, in backlog.md).
 - **Private dataset.** The product's internal dataset in Warp Core Secret. Every version of a report submitted in operations mode is saved here first. Subscribers never see it.
-- **Published dataset.** The external-facing dataset of status reports in Warp Core Secret that subscribers consume. The product publishes each version of a report into it from the private dataset, so that changes inside the product don't affect subscribers. In operations mode, saving a version and publishing it are one step on SIPR, so a version is never saved without being published: if publishing fails, the submission fails (see Epic 30, *Get a failed submission fixed without reporting it*). Subscribers build on its fields, so the product team doesn't remove, rename or change the type of one, and adds a new field instead. For the same reason, it adds no value to a field that holds one of a fixed set, because a subscriber's app that expects only the values it knows could break on a new one. The published reports' report state is one of three values: initial, submitted and submitted quick report. A dismissed draft is never published, so no published report is dismissed. It keeps every version, with the latest version of each report marked, so subscribers see the latest and can still use earlier ones. Units publish to it once, and never address a report to a particular command. It can go anywhere Warp Core data can go. It has two parts: the published reports, every version of every report, and the published reportables, each reportable with its current status, kept up to date as reports arrive. Only the published reports hold report fields, the text reporters type.
+- **Published dataset.** The external-facing dataset of status reports in Warp Core Secret that subscribers consume. The product publishes each version of a report into it from the private dataset, so that changes inside the product don't affect subscribers. In operations mode, saving a version and publishing it are one step on SIPR, so a version is never saved without being published: if publishing fails, the submission fails (see Epic 30, *Get a failed submission fixed without reporting it*). Subscribers build on its fields, so the product team doesn't remove, rename or change the type of one, and adds a new field instead. For the same reason, it adds no value to a field that holds one of a fixed set, because a subscriber's app that expects only the values it knows could break on a new one. The published reports' report state is one of three values: initial, submitted and submitted quick report. A dismissed draft is never published, so no published report is dismissed. It keeps every version, with the latest version of each report marked, so subscribers see the latest and can still use earlier ones. Units publish to it once, and never address a report to a particular command. It can go anywhere Warp Core data can go. It has two parts: the published reports, every version of every report, and the published reportables, each reportable with its reported status, kept up to date as reports arrive. Only the published reports hold report fields, the text reporters type.
 - **Operations mode.** The mode in which the product is used for real reporting. What a reporter records and submits in it is saved in the private dataset and published to the published dataset. Everything this spec says about reporting describes operations mode, unless it names training mode.
 - **Training mode.** The mode in which reporters train on the product before using it for real reporting, so they learn how it works. Nothing recorded or submitted in it is published, so it never reaches a command or other subscriber. It is kept in the training dataset, apart from the private and published datasets, and it persists there, so several reporters can train at the same time and each sees what the others recorded (see Epic 42, *Train on the product before I report for real*).
 - **Unit page.** The page in the product for one unit. Every change to a unit's data is made on its page and scoped to that unit.
@@ -160,7 +161,7 @@ Tested by discovery items: none. The product owner asked for training mode, and 
 **42.1 · Success**
 - **Given** A reporter in training mode on Unit A's page, and every required report field filled in for System 1
 - **When** They record a status change for System 1 to NMC and submit its report
-- **Then** The report is in the training dataset, with the reporter as status changed by and submitted by. It is not in the private or published dataset, and System 1's current status in the published dataset is unchanged
+- **Then** The report is in the training dataset, with the reporter as status changed by and submitted by. It is not in the private or published dataset, and System 1's reported status in the published dataset is unchanged
 
 **42.2 · Success**
 - **Given** Reporter 1 and Reporter 2 are both in training mode, and Reporter 1 has recorded a status change for System 1 of Unit A
@@ -273,6 +274,8 @@ If reporters report every change the moment it happens, the commands get flooded
 - If the change turns out to be a false positive, the reporter dismisses the draft and nothing is sent.
 - Dismissing a draft is a soft delete. Government data is not deleted, so the draft stays in the private dataset as it was, marked dismissed. This lets us count the false positives stopped before publishing. A dismissed draft is never published, so watch officers and other subscribers never see it.
 - To dismiss a draft, the reporter must give a dismissal reason and set the dismissal's classification. Both are required. The classification starts unmarked. It can be no higher than the reporter is allowed to see (see Epic 9, *Show each reportable only to people cleared for it*). The product records who dismissed the draft and when.
+- The reporter also chooses whether to revert the status. The choice is required and starts at No. With Yes, the dismissed status change no longer counts toward the reportable's working status. The working status then comes from the latest status change that remains, whether its report is a draft or submitted. With No, the dismissed status change still counts, so the working status stays the same. This lets a reporter fix a wrong working status without sending a report. They record the right status, then dismiss the draft with No. Dismissing never changes the reported status.
+- The reporter may select several drafts and dismiss them at once. The dismissal reason, the classification and the choice to revert apply to each.
 - On the unit page, a dismissed draft moves from the drafts to the Dismissed tab, most recently dismissed first. This lets the unit's reporters see what was dismissed. Each dismissed draft shows the dismissal's *Classification*, the reportable's *Name*, and the *Status* and *Time of Incident* of its status change. It also shows the *Dismissal Reason*, *Dismissed At* and *Dismissed By*.
 - Only a user with unit permission for the unit may submit or dismiss a draft (see Epic 6, *Change only the units I have permission for*).
 
@@ -349,6 +352,31 @@ Epic 7 is delivered, so it has no *Problem is real* item. 7.V1 measures what rep
 - **Given** A reporter from an allied stakeholder is cleared for REL TO FVEY only and has unit permission for Unit A. Unit A's System 1 is SECRET with the REL TO FVEY caveat, and has a draft
 - **When** They dismiss the draft
 - **Then** The dismissal's classification can be set no higher than SECRET with the REL TO FVEY caveat
+
+**7.11 · Reverted**
+- **Given** System 1 of Unit A has a reported status of FMC, and a draft sets it to NMC, so its working status is NMC
+- **When** The reporter dismisses the draft with a revert
+- **Then** System 1's working status and reported status are both FMC
+
+**7.12 · Success**
+- **Given** System 1 of Unit A has a reported status of FMC, and a draft sets it to NMC, so its working status is NMC
+- **When** The reporter dismisses the draft without a revert
+- **Then** System 1's working status stays NMC and its reported status stays FMC. Nothing is published
+
+**7.13 · Reverted**
+- **Given** System 1 of Unit A has a reported status of FMC. The reporter records a status change to NMC, then one to PMC with a later time of incident, and both drafts wait
+- **When** The reporter dismisses the NMC draft or the PMC draft with a revert (one case each)
+- **Then** System 1's working status is that of the draft still waiting: PMC, or NMC. Its reported status stays FMC
+
+**7.14 · Reverted**
+- **Given** System 1 of Unit A has a reported status of NMC, and a draft sets it to FMC
+- **When** The reporter dismisses the draft with a revert
+- **Then** System 1's working status and reported status are both NMC
+
+**7.15 · Success**
+- **Given** Unit A has drafts for System 1 and System 2
+- **When** The reporter selects both and dismisses them with one dismissal reason and one classification
+- **Then** Both drafts move to the Dismissed tab, each with that dismissal reason and classification
 
 ---
 
@@ -445,10 +473,10 @@ Today a wrong report can only be fixed with another email or call. Subscribers m
 
 **Output**
 - The reporter edits a published report directly and can correct every report field. The reporter cannot edit the reportable, status or time of incident, because they belong to the status change.
-- If the status is wrong, the reporter records the right status change with the same time of incident (see Epic 10, *Record a status change*) and submits its report. That report then gives the current status, because its status change was recorded later. This doesn't fix a wrong reportable, or a time of incident later than the real one. Epic 11, *Invalidate a report whose status change was wrong*, in backlog.md, covers invalidating the wrong report.
+- If the status is wrong, the reporter records the right status change with the same time of incident (see Epic 10, *Record a status change*) and submits its report. That report then gives the reported status, because its status change was recorded later. This doesn't fix a wrong reportable, or a time of incident later than the real one. Epic 11, *Invalidate a report whose status change was wrong*, in backlog.md, covers invalidating the wrong report.
 - Submitting the edit publishes a new version of the report (see Epic 1, *Report once, reach every subscriber*). The product keeps the earlier version, and every version stays attached to the same status change. Nothing is ever changed or hidden. So the mistake stays visible next to its fix, and operators cannot cover a mistake.
-- Each reportable's current status comes from the latest version of its report. Latest means the one with the latest time of incident. If times of incident match, it means the one whose status change was recorded latest. It doesn't matter which report was submitted first. So a fix replaces the mistake.
-- The OPSCAP dashboard's list of reports, on Warp Core Secret and Warp Core Top Secret, shows each published report once, at its latest version. So a reader there sees the correction in place of the mistake.
+- Each reportable's reported status comes from the latest version of its report. Latest means the one with the latest time of incident. If times of incident match, it means the one whose status change was recorded latest. It doesn't matter which report was submitted first. So a fix replaces the mistake.
+- On Warp Core Secret and Warp Core Top Secret, the OPSCAP dashboard's list of reports shows each published report once, at its latest version. So a reader there sees the correction instead of the mistake.
 - Only a user with unit permission for the unit may correct its reports (see Epic 6, *Change only the units I have permission for*).
 
 **User outcome**
@@ -506,13 +534,13 @@ Epic 8 is delivered, so it has no *Problem is real* item. 8.V1 measures what rep
 
 **8.9 · Success**
 - **Given** System 1's latest report is FMC. A report of NMC with an earlier time of incident is submitted after it
-- **When** The current status is worked out
-- **Then** System 1's current status stays FMC, because the FMC report has the later time of incident
+- **When** The reported status is worked out
+- **Then** System 1's reported status stays FMC, because the FMC report has the later time of incident
 
 **8.10 · Success**
 - **Given** The reporter recorded a status change of System 1 of Unit A to FMC, then a second one to PMC with the same time of incident
 - **When** They submit both reports, in the order recorded, in the reverse order, or together (one case each)
-- **Then** System 1's current status is PMC, on Unit A's page and in the published reportables. Both reports stay in the published reports
+- **Then** System 1's reported status is PMC, on Unit A's page and in the published reportables. Both reports stay in the published reports
 
 **8.11 · Success**
 - **Given** Unit A published a report for System 1, and the reporter has corrected it twice
@@ -696,9 +724,9 @@ For some units, a reportable's status depends on the statuses of several systems
 **Output**
 - For some units, the product keeps each job aid's rules as data, as it keeps status levels. It keeps them only in Secret production. When a job aid changes, the product team changes the rules with Warp Core's data tools, without changing code.
 - The reporter sets the status of a system that isn't a reportable on the unit page. The product saves this status in the private dataset and never publishes it. Every system always has a status, so the job aid always gives one.
-- A system that is a reportable counts at its latest recorded status change, even while its report is still a draft.
+- A system that is a reportable counts at its working status, so a status change counts even while its report is still a draft.
 - When the reporter records a status change of a reportable with a job aid, the product shows its calculated status beside the status choice. The reporter chooses any status the reportable allows (see Epic 10, *Record a status change*).
-- The product saves the calculated status with the status change in the private dataset. This means statuses that differ from it can be counted. Only the status the reporter chose is published.
+- The product saves the calculated status with the status change in the private dataset, so statuses that differ from it can be counted. Only the status the reporter chose is published.
 - Only a user with unit permission for the unit may set a system's status (see Epic 6, *Change only the units I have permission for*).
 
 **User outcome**
@@ -1250,7 +1278,7 @@ A fault that stops reports reaching a network is fixed before watch officers act
 
 Tested by discovery items: none. Epic 31 was in use before its problem was measured, so 31.V1 measures directly, without a baseline.
 
-31.V1 confirmed once: the Warp Core Top Secret dashboard showed that the published reports had stopped arriving there. The cause was a hidden character in a report's fields that could not cross the diode. They were down for 2 months, until the product team filtered the character out. The published reportables hold no text that reporters type, so they kept arriving. NSDC is the only command reading the published dataset there. It reads only the published reportables and their current status, so its unit status stayed up to date.
+31.V1 confirmed once: the Warp Core Top Secret dashboard showed that the published reports had stopped arriving there. The cause was a hidden character in a report's fields that could not cross the diode. The published reports were down for 2 months, until the product team filtered the character out. The published reportables hold no text that reporters type, so they kept arriving. NSDC is the only command that reads the published dataset there. It reads only the published reportables and their reported status, so its unit status stayed up to date.
 
 **Test cases**
 

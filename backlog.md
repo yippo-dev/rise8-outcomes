@@ -52,11 +52,17 @@ We fix defects first, then build in the roadmap's order. A defect is an item tha
 - **Odds 3.** Reporting in one go refuses any time of incident in the future. Each time it does, the product team gets a failure notification, even though nothing failed.
 - **Effort 1.** Remove the failure notification from one way of submitting, and add three automated tests.
 
+**Item 118 — Get the right working status back when I dismiss a draft with a revert** · Score 4.50
+- **Epic** Epic 7 — Hold a status change until it's confirmed · **Kind** Delivery · **Blocked by** nothing
+- **Stake 3.** The vision's *up to date and accurate*. When another draft for the same reportable is waiting, a revert sets the working status to the reported status. So the unit page shows a status that nobody recorded last. A job aid counts the working status, so a reportable that depends on it may get the wrong calculated status (see Epic 44, *See the status my job aid gives a reportable*). Reporters repair it by hand: they record the right status and dismiss it without a revert. Nothing wrong is published.
+- **Odds 3.** Yi Liu reproduced it in the product on 21 October 2026 by dismissing either of two waiting drafts. The product's own warning on the revert choice says there may be discrepancies.
+- **Effort 2.** Find the rule the revert follows today. Change it to take the latest status change that is left. Then test both orders on the NIPR copy and the test squad.
+
 **Item 103 — Invalidate a report whose status change was wrong** · Score 2.67
-- **Epic** Epic 11 — Invalidate a report whose status change was wrong · **Kind** Delivery · **Blocked by** Item 102
+- **Epic** Epic 11 — Invalidate a report whose status change was wrong · **Kind** Delivery · **Blocked by** Item 102, Item 118
 - **Stake 4.** The whole of Epic 11.
 - **Odds 2.** Epic 11's confidence is 80%.
-- **Effort 3.** We build an Action, with a confirmation, that saves and publishes a version marked invalid. Current status skips an invalidated report, on the unit page and in the published reportables. Then the mark shows in the unit's history and versions. Then we tell subscribers' development teams about the new field before release. Last, we check that the new field crosses to Warp Core Top Secret.
+- **Effort 3.** We build an Action, with a confirmation, that saves and publishes a version marked invalid. Reported status skips an invalidated report, on the unit page and in the published reportables. Then the mark shows in the unit's history and versions. Then we tell subscribers' development teams about the new field before release. Last, we check that the new field crosses to Warp Core Top Secret.
 
 **Item 105 — See only valid reports on the OPSCAP dashboard** · Score 2.00
 - **Epic** Epic 11 — Invalidate a report whose status change was wrong · **Kind** Delivery · **Blocked by** Item 103
@@ -275,19 +281,19 @@ Copied from Epic 5 and Epic 12. The epics own them, so make any change there fir
 
 **Epic** Epic 8 — Correct a report I got wrong · **Kind** Delivery · **For** unit reporter · **Covers** 8.10 · **Blocked by** nothing
 
-**As a** unit reporter, **I want** the status change I recorded last to give the current status when two share a time of incident, **so that** I can fix a wrong status by recording the right one.
+**As a** unit reporter, **I want** the status change I recorded last to give the reported status when two share a time of incident, **so that** I can fix a wrong status by recording the right one.
 
 **Context**
-A report's status can't be corrected, because it belongs to its status change (see Epic 8). Invalidating a wrong report isn't delivered yet (see Epic 11, *Invalidate a report whose status change was wrong*). So a reporter fixes a wrong status by recording the right one with the same time of incident and submitting its report. In October 2026, about 600 reports in the product's data shared their reportable and time of incident with another report. So reporters do this often. The spec said that between two valid reports with the same time of incident, the later submission gives the current status. Then, by 13 October 2026, the product team found a defect. A reporter recorded a status change of a reportable to FMC, then one to PMC with the same time of incident, and submitted both reports. The reportable's current status was FMC, not PMC. Nobody yet knows what rule the product follows. This slice finds that rule. It then makes the status change recorded later give the current status, whichever report was submitted first. The spec.md glossary's *Current status* now says so. Item 103, *Invalidate a report whose status change was wrong*, builds invalidation.
+A report's status can't be corrected, because it belongs to its status change (see Epic 8). Invalidating a wrong report isn't delivered yet (see Epic 11, *Invalidate a report whose status change was wrong*). So a reporter fixes a wrong status by recording the right one with the same time of incident and submitting its report. In October 2026, about 600 reports in the product's data shared their reportable and time of incident with another report. So reporters do this often. The spec said that between two valid reports with the same time of incident, the later submission gives the reported status. But by 13 October 2026, the product team had found a defect. A reporter recorded a status change of a reportable to FMC, then one to PMC with the same time of incident, and submitted both reports. The reportable's reported status was FMC, not PMC. Nobody yet knows what rule the product follows. This slice finds that rule. It then makes the status change recorded later give the reported status, whichever report was submitted first. The spec.md glossary's *Reported status* now says so. Item 103, *Invalidate a report whose status change was wrong*, builds invalidation.
 
 **We ship**
-- Wherever the product works out a reportable's current status, on the unit page and in the published reportables, the valid report with the latest time of incident gives it. If two share the same time of incident, the report whose status change was recorded later gives it, whichever was submitted first. A report still counts by its latest version.
+- Wherever the product works out a reportable's reported status, on the unit page and in the published reportables, the valid report with the latest time of incident gives it. If two share the same time of incident, the report whose status change was recorded later gives it, whichever was submitted first. A report still counts by its latest version.
 - The product works out the published reportables again from every report already published. So a reportable that shows the earlier-recorded status takes the later one. No report or version changes.
 - No field is added to, removed from or renamed in the published dataset.
-- The change is made in whichever part works out current status today. If that part is code rather than Warp Core's low-code tools, the item's result says so. This matters because a team taking over would change it only with those tools (see A29, *the team taking over uses only low-code tools*).
+- The change goes in whichever part works out reported status today. If that part is code rather than Warp Core's low-code tools, the item's result says so. This matters because a team taking over would change it only with those tools (see A29, *the team taking over uses only low-code tools*).
 
 **Out of scope**
-- Taking a wrong report out of the current status, or marking it wrong: Item 103.
+- Taking a wrong report out of the reported status, or marking it wrong: Item 103.
 - A wrong reportable, or a time of incident later than the real one: Item 103, because recording again can't fix them.
 
 **Test cases**
@@ -296,11 +302,11 @@ Copied from Epic 8. The epic owns them, so make any change there first.
 **8.10 · Success**
 - **Given** The reporter recorded a status change of System 1 of Unit A to FMC, then a second one to PMC with the same time of incident
 - **When** They submit both reports, in the order recorded, in the reverse order, or together (one case each)
-- **Then** System 1's current status is PMC, on Unit A's page and in the published reportables. Both reports stay in the published reports
+- **Then** System 1's reported status is PMC, on Unit A's page and in the published reportables. Both reports stay in the published reports
 
 **Done when**
 - An automated test for each of 8.10's three cases, citing its ID, fails against a stub and passes against the product. Epic 8's case 8.9, *a report with an earlier time of incident doesn't replace a later one*, still passes.
-- The item's result records the rule the product followed before. It also records how many reportables' current status the new rule changes, counted before release.
+- The item's result records the rule the product followed before. It also records how many reportables' reported status the new rule changes, counted before release.
 - In Secret production, on the test squad, a reporter records a status change of a reportable to FMC, then one to PMC with the same time of incident. They submit the PMC report first. The unit page and the published reportables show PMC.
 
 ---
@@ -426,14 +432,49 @@ Copied from Epic 30. The epic owns them, so make any change there first.
 
 ---
 
+## Item 118 — Get the right working status back when I dismiss a draft with a revert
+
+**Epic** Epic 7 — Hold a status change until it's confirmed · **Kind** Delivery · **For** unit reporter · **Covers** 7.13 · **Blocked by** nothing
+
+**As a** unit reporter, **I want** a dismissal with a revert to leave my reportable at the status of the draft still waiting, **so that** the unit page and my job aid show the status I actually recorded.
+
+**Context**
+This is a defect. When a reporter dismisses a draft, they choose whether to revert the status (see Epic 7). With a revert, the dismissed status change should stop counting toward the reportable's working status. The working status should then come from the latest status change left. On 21 October 2026, Yi Liu tested this in the product while comparing the product team's manual regression cards with the spec. With one draft waiting, a revert works. With two, it doesn't. The reporter recorded NMC, then PMC with a later time of incident. Dismissing the NMC draft with a revert left the working status at FMC, the reported status, not PMC. Dismissing the PMC draft instead also left it at FMC, not NMC. So the revert sets the working status to the reported status and ignores any draft still waiting. The product warns of this beside the choice: "If multiple status changes happen on the same object, there may be discrepancies." A job aid counts the working status (see Epic 44, *See the status my job aid gives a reportable*). So a reportable that depends on it may get the wrong calculated status. Nobody has checked that yet. To repair the working status, reporters record the right status and dismiss it without a revert. Epic 7 now says what the revert does, and the glossary defines *Working status*. Cases 7.11, 7.12, 7.14 and 7.15 already pass. Case 7.13 is new and fails today. Item 103, *Invalidate a report whose status change was wrong*, uses the same rule when a report is invalidated.
+
+**We ship**
+- When a reporter dismisses a draft with a revert, its status change no longer counts toward the reportable's working status. The working status comes from the status change left with the latest time of incident, whether its report is a draft or submitted. On a tie, the one recorded later wins.
+- This holds whichever draft is dismissed, and when several drafts are dismissed at once.
+- A dismissal without a revert, and the reported status, work as they do today.
+- Nothing is published. No field is added to, removed from or renamed in the published dataset.
+- We build it with Warp Core's low-code tools where the cause allows. If the fix needs code, the item's result says so. This is because a team taking over would change it only with those tools (see A29, *the team taking over uses only low-code tools*).
+
+**Out of scope**
+- Taking an invalidated report's status change out of the working status: Item 103.
+- The wording of the warning beside the revert choice: nothing, because neither Epic 7 nor the glossary describes it.
+
+**Test cases**
+Copied from Epic 7. The epic owns them, so make any change there first.
+
+**7.13 · Reverted**
+- **Given** System 1 of Unit A has a reported status of FMC. The reporter records a status change to NMC, then one to PMC with a later time of incident, and both drafts wait
+- **When** The reporter dismisses the NMC draft or the PMC draft with a revert (one case each)
+- **Then** System 1's working status is that of the draft still waiting: PMC, or NMC. Its reported status stays FMC
+
+**Done when**
+- An automated test for each case of 7.13, citing its ID, fails against a stub and passes against the product. Cases 7.7 to 7.12, 7.14 and 7.15 still pass.
+- The item's result records the rule the revert followed before the fix.
+- On the test squad in Secret production, a reporter repeats Yi Liu's test in both orders. Each time, the working status is that of the draft still waiting. If a reportable with a job aid depends on the one tested, its calculated status follows.
+
+---
+
 ## Item 103 — Invalidate a report whose status change was wrong
 
-**Epic** Epic 11 — Invalidate a report whose status change was wrong · **Kind** Delivery · **For** unit reporter · **Covers** 11.1–11.7, 11.9 and 11.10; Epic 5's case 5.6, *an invalidated report stays in the history, marked invalid*; and Epic 12's case 12.2, *the invalidation is listed as the latest version* · **Blocked by** Item 102, *See the status I recorded last as current, when two share a time of incident*
+**Epic** Epic 11 — Invalidate a report whose status change was wrong · **Kind** Delivery · **For** unit reporter · **Covers** 11.1–11.7 and 11.9–11.11; Epic 5's case 5.6, *an invalidated report stays in the history, marked invalid*; and Epic 12's case 12.2, *the invalidation is listed as the latest version* · **Blocked by** Item 102, *See the status I recorded last as current, when two share a time of incident*, and Item 118, *Get the right working status back when I dismiss a draft with a revert*
 
 **As a** unit reporter, **I want** to invalidate a published report whose reportable, status or time of incident is wrong, **so that** subscribers stop acting on a status that was never true.
 
 **Context**
-spec.md described invalidation as delivered, but the product has never had it. Today a reporter fixes a wrong status by recording the right one with the same time of incident. Item 102 makes the current status come from that report. But the wrong report still reads as valid in the published reports. A reporter can't fix a wrong reportable at all. Nor can they fix a time of incident that is later than the real one. Epics 5 and 12 in spec.md already say how an invalidated report shows in the unit's history and versions. So this slice builds those too. Epic 6, *Change only the units I have permission for*, doesn't cover invalidating, because it describes what is built. Instead, Epic 11's cases 11.9 and 11.10 say who may invalidate a report. This slice builds all of Epic 11 except the OPSCAP dashboard. Item 105, *See only valid reports on the OPSCAP dashboard*, makes that dashboard leave out invalidated reports. Giving a reason for invalidating is Epic 21, *Say why I invalidated a report*.
+spec.md described invalidation as delivered, but the product has never had it. Today a reporter fixes a wrong status by recording the right one with the same time of incident. Item 102 makes the reported status come from that report. But the wrong report still reads as valid in the published reports. A reporter can't fix a wrong reportable at all. Nor can they fix a time of incident that is later than the real one. Epics 5 and 12 in spec.md already say how an invalidated report shows in the unit's history and versions. So this slice builds those too. Epic 6, *Change only the units I have permission for*, doesn't cover invalidating, because it describes what is built. Instead, Epic 11's cases 11.9 and 11.10 say who may invalidate a report. This slice builds all of Epic 11 except the OPSCAP dashboard. Item 105, *See only valid reports on the OPSCAP dashboard*, makes that dashboard leave out invalidated reports. Giving a reason for invalidating is Epic 21, *Say why I invalidated a report*.
 
 **We ship**
 - On the unit page, each published report offers an option to invalidate it. Only a user with unit permission for the unit gets this option. The product checks that permission with the shared identity service, as it does for every change (see Epic 6, *Change only the units I have permission for*). The product refuses an invalidation sent without that permission.
@@ -441,7 +482,8 @@ spec.md described invalidation as delivered, but the product has never had it. T
 - Invalidating saves a last version of the report, marked invalid, in the private dataset. In the same step, it publishes that version to the published dataset, as happens with every version (see Epic 1, *Report once, reach every subscriber*). Every earlier version stays unchanged. The invalid version is a version like any other, so it keeps the report's classification (see Epic 9, *Show each reportable only to people cleared for it*).
 - The mark is a new field on the published reports. Subscribers may build on it, so once released it is never removed or renamed.
 - Before the field is released to Secret production, the product team tells the development team of each subscriber that reads the published reports about it. The team gives the field's name and says it marks the last version of an invalidated report. This lets their products leave invalidated reports out. The product owner names the subscribers.
-- An invalidated report no longer counts toward current status, on the unit page and in the published reportables. The reportable's current status comes from its remaining valid reports, by the rule Item 102 fixes. If none are left, it has no current status.
+- An invalidated report no longer counts toward reported status, on the unit page and in the published reportables. The reportable's reported status comes from its remaining valid reports, by the rule Item 102 fixes. If none are left, it has no reported status.
+- The invalidated report's status change no longer counts toward the reportable's working status, so the working status comes from the latest status change left. This is the same rule that Item 118, *Get the right working status back when I dismiss a draft with a revert*, fixes for a dismissal.
 - An invalidated report offers no correction and no second invalidation. It can't be restored.
 - The unit's history keeps an invalidated report listed, marked invalid (see Epic 5, *Look back at what was reported*). Its versions list the invalidation first, as the latest version (see Epic 12, *See every version of a report*).
 - Built with Warp Core's low-code tools: an Action saves the invalid version.
@@ -459,22 +501,22 @@ Copied from Epics 11, 5 and 12. The epics own these cases, so make any change th
 **11.1 · Success**
 - **Given** Unit A published System 1 at NMC, but it was System 2 that changed. System 1's previous report was FMC
 - **When** The reporter invalidates the System 1 report, then records and submits a status change of System 2 to NMC
-- **Then** System 1's current status is FMC again and System 2's is NMC. The invalidated report stays visible, marked invalid
+- **Then** System 1's reported status is FMC again and System 2's is NMC. The invalidated report stays visible, marked invalid
 
 **11.2 · Success**
 - **Given** Unit A published System 1 at NMC with a time of incident later than the real one
 - **When** The reporter invalidates it, then records and submits a status change of System 1 to NMC with the right time of incident
-- **Then** System 1's current status comes from the new report, although its time of incident is earlier than the invalidated one's
+- **Then** System 1's reported status comes from the new report, although its time of incident is earlier than the invalidated one's
 
 **11.3 · Success**
 - **Given** Unit A published System 1 at NMC, but it was really at PMC
 - **When** The reporter invalidates it, then records and submits a status change of System 1 to PMC with the same time of incident
-- **Then** System 1's current status is PMC. The NMC report stays visible, marked invalid
+- **Then** System 1's reported status is PMC. The NMC report stays visible, marked invalid
 
 **11.4 · Reverted**
 - **Given** The reporter has chosen to invalidate a report but not confirmed
 - **When** They cancel
-- **Then** Nothing is saved or published, and the report still counts toward current status
+- **Then** Nothing is saved or published, and the report still counts toward reported status
 
 **11.5 · Failure**
 - **Given** A report has been invalidated
@@ -483,13 +525,13 @@ Copied from Epics 11, 5 and 12. The epics own these cases, so make any change th
 
 **11.6 · Empty**
 - **Given** System 1's only report has been invalidated
-- **When** Its current status is worked out
-- **Then** System 1 has no current status, and nothing shows the invalidated status as current
+- **When** Its reported status is worked out
+- **Then** System 1 has no reported status, and nothing shows the invalidated status as current
 
 **11.7 · In progress**
 - **Given** The reporter has invalidated a report but not yet submitted the right status change
 - **When** A subscriber reads the published dataset
-- **Then** They see the report marked invalid, and the reportable's current status from its remaining valid reports
+- **Then** They see the report marked invalid, and the reportable's reported status from its remaining valid reports
 
 **5.6 · Success**
 - **Given** A reporter has invalidated one of Unit A's reports
@@ -509,12 +551,17 @@ Copied from Epics 11, 5 and 12. The epics own these cases, so make any change th
 **11.10 · Failure**
 - **Given** The user has unit permission for Unit A only, and Unit B has a published report
 - **When** They open Unit B's page, then send an invalidation of that report anyway, without the page's UI
-- **Then** Unit B's page offers no option to invalidate. The product checks unit permission when the invalidation is made and refuses it. The report is unchanged and still counts toward current status
+- **Then** Unit B's page offers no option to invalidate. The product checks unit permission when the invalidation is made and refuses it. The report is unchanged and still counts toward reported status
+
+**11.11 · Success**
+- **Given** Unit A published System 1 at FMC, then at NMC, so its working status and reported status are both NMC
+- **When** The reporter invalidates the NMC report
+- **Then** System 1's working status and reported status are both FMC
 
 **Done when**
 - Each case above has an automated test that cites its ID. Each test fails against a stub and passes against the product.
 - Before release, the product team counts the reports that were replaced by a later report for the same reportable and time of incident. The team counts over a period as long as the sample period. That count is 11.V1's baseline.
-- In Secret production, on the test squad, a reporter invalidates a report. The report shows as marked invalid in the unit's history, in its versions and in the published reports. The reportable's current status comes from its remaining valid reports.
+- In Secret production, on the test squad, a reporter invalidates a report. The report shows as marked invalid in the unit's history, in its versions and in the published reports. The reportable's reported status comes from its remaining valid reports.
 - The invalid version arrives in Warp Core Top Secret with its mark. The published reportables keep arriving there. The item's result records this for A55, *a field added on SECRET reaches TOP SECRET*.
 - Before release, each subscriber the product owner named confirms its development team has been told about the field. The item's result records who was told and when.
 
@@ -527,11 +574,11 @@ Copied from Epics 11, 5 and 12. The epics own these cases, so make any change th
 **As a** watch officer reading the OPSCAP dashboard, **I want** it to leave out every invalidated report, **so that** I never act on a status that was never true.
 
 **Context**
-The OPSCAP dashboard is the product team's own dashboard on the published dataset. It is on Warp Core Secret and Warp Core Top Secret (see *OPSCAP dashboard* in the spec.md glossary). It shows every unit that publishes, and some subscribers' products link to it. Item 103 builds invalidation. It publishes a last version of a wrong report, marked invalid by a new field on the published reports. Current status in the published reportables skips that report. The dashboard does not know about that field yet. So wherever it shows reports, it would still show an invalidated one as valid. This slice uses the new field to make the dashboard leave out every invalidated report. Nobody has yet checked which dashboard tabs show reports and which read only the published reportables. So the first step is to find them. The field reaches Warp Core Top Secret only if A55, *a field added on SECRET reaches TOP SECRET*, holds. Item 103 checks whether it holds.
+The OPSCAP dashboard is the product team's own dashboard on the published dataset. It is on Warp Core Secret and Warp Core Top Secret (see *OPSCAP dashboard* in the spec.md glossary). It shows every unit that publishes, and some subscribers' products link to it. Item 103 builds invalidation. It publishes a last version of a wrong report, and a new field on the published reports marks that version invalid. Reported status in the published reportables skips that report. The dashboard does not know about that field yet. So wherever it shows reports, it would still show an invalidated one as valid. This slice uses the new field so the dashboard leaves out every invalidated report. Nobody has yet checked which dashboard tabs show reports and which read only the published reportables. So the first step is to find them. The field reaches Warp Core Top Secret only if A55, *a field added on SECRET reaches TOP SECRET*, holds. Item 103 checks whether it holds.
 
 **We ship**
 - On every tab and subtab of the OPSCAP dashboard, on Warp Core Secret and Warp Core Top Secret, an invalidated report is not shown. Every report shown is a valid one.
-- Each reportable's status on the dashboard is its current status, from its remaining valid reports, as in the published reportables.
+- The dashboard shows each reportable at its reported status. That status comes from its remaining valid reports, as in the published reportables.
 - Built with Warp Core's low-code tools, by filtering on the field Item 103 adds. Nothing about the dashboard's tabs, subtabs or addresses changes (see Epic 40, *Open the OPSCAP dashboard at the tab I need*).
 
 **Out of scope**
@@ -549,7 +596,7 @@ Copied from Epic 11. The epic owns them, so make any change there first.
 
 **Done when**
 - Each case above has an automated test that cites its ID. Each test fails against a stub and passes against the product.
-- In Secret production, on the test squad, a reporter invalidates a report. On Warp Core Secret and on Warp Core Top Secret, no tab or subtab of the OPSCAP dashboard shows it, and each reportable shows its current status.
+- In Secret production, on the test squad, a reporter invalidates a report. On Warp Core Secret and on Warp Core Top Secret, no tab or subtab of the OPSCAP dashboard shows it, and each reportable shows its reported status.
 - Epic 8 has a sentence saying the dashboard's list shows each published report at its latest version. That sentence now leaves out an invalidated report. Epic 8's case 8.11, *the OPSCAP dashboard lists a corrected report once, at its latest version*, still passes.
 
 ---
@@ -733,7 +780,7 @@ None of its own. Epic 1's case 1.1 asserts that each report the unit submits app
 
 **Epic** Epic 32 — Get the status of every operational unit presented to or retained by my command · **Kind** Delivery · **For** watch officer · **Covers** 32.1–32.5, 32.13 · **Blocked by** Item 96
 
-**As a** watch officer, **I want** each operational unit presented to or retained by my command to show at its current status on the OPSCAP dashboard, from the published dataset, **so that** I read its status there instead of calling the unit.
+**As a** watch officer, **I want** each operational unit presented to or retained by my command to show at its reported status on the OPSCAP dashboard, from the published dataset, **so that** I read its status there instead of calling the unit.
 
 **Context**
 Today the OPSCAP dashboard shows only the units that already publish. So a watch officer gets every other unit's status second-hand. The product team runs the dashboard on Warp Core Secret and Warp Core Top Secret. It serves readers who need CFC's units' status and nothing more, and it reads the published dataset. This slice adds to the dashboard the operational units that don't publish yet, after the first. Each unit publishes, and its status shows on the dashboard beside the units already there. Commands such as CSpOC and NSDC need more than CFC's status to decide. So they build their own products on the published dataset. MD3's component commands build theirs on Maven, but the dashboard isn't on Maven. That is because each instance of the platform would need its own install, and every change would be made by hand in each (see *What subscribers build* in spec.md, and A72, *readers who need only CFC's status read it on the OPSCAP dashboard*). Their reports reach Maven Secret with no work from developers. Item 89, *Read every report on Maven Top Secret, beside each unit's status*, gets them to Maven Top Secret.
@@ -741,11 +788,11 @@ Today the OPSCAP dashboard shows only the units that already publish. So a watch
 To publish, a unit must be in the product. Item 91, *Spike and guide: get my unit's page generated from the template*, keeps a joining unit as data with a page generated from it. Item 91 also writes the guide that this slice follows to create each unit's page. Item 96, *Report my unit's real status through the product*, makes the first joining unit usable that way in Secret production. This slice adds the next units the same way, to see whether the approach scales. It adds a whole unit as data, with the command that has tactical control of it and its reporters' permissions. It also retires a unit that stops reporting. Before it is added, each unit settles its reportables and reporters in a demonstration of its page on the NIPR copy of the product. Item 98, *See a demo of my unit's page and settle it in our first meeting*, does this for the first unit. The unit is then added with what it settled there. Units join in the order that Item 56, *Which operational units, and which of their statuses, does each command need?*, gives. MD3's units come first: the electronic warfare units that CFC is presenting to component commands. 3 and 5 SOPS work in a special access program. So they join only once Item 112, *Should 3 and 5 SOPS join, and what would access to their special access program take?*, is done. Item 87, *Get a new reportable offered without waiting on an engineer*, moves the units already in the product into data, starting with those that have the fewest reportables.
 
 **We ship**
-- Once the unit publishes, its reportables show at their current status on the OPSCAP dashboard on Warp Core Secret and on Warp Core Top Secret, beside the units already there. Each reportable shows only to users allowed to see it (see Epic 9, *Show each reportable only to people cleared for it*). If the dashboard doesn't pick up a new unit from the published dataset on its own, the product team adds it there in the same release.
-- The product team adds a unit and its reportables as data, using Warp Core's own data tools, with no code change. The unit still reaches reporters through a release. Only the product team holds edit rights on the data. A unit added by anyone else is refused.
+- Once the unit publishes, its reportables show at their reported status on the OPSCAP dashboard on Warp Core Secret and on Warp Core Top Secret, beside the units already there. Each reportable shows only to users allowed to see it (see Epic 9, *Show each reportable only to people cleared for it*). If the dashboard doesn't pick up a new unit from the published dataset on its own, the product team adds it there in the same release.
+- The product team adds a unit and its reportables as data, with Warp Core's own data tools. This needs no code change. The unit still reaches reporters through a release. Only the product team can edit the data. A unit that anyone else adds is refused.
 - The same data records the command with tactical control of the unit. The activity dashboard reads this to show the unit's activity under that command (see Epic 31, *Keep reports reaching my command's network*). This includes the first unit's command, which Item 96 recorded the way commands are recorded today. The tests use placeholder commands.
-- The unit's reporters report from its unit page. The page is generated from the unit's data if Item 91 shows a page can be (see A65, *a unit's page can be generated from its data*). If it can't, the product team builds the page, as unit pages are built today.
-- The unit's reporters get unit permission from the shared identity service, as every reporter does. A user without it sees the unit's page read-only, with how to request it (see Epic 6, *Change only the units I have permission for*).
+- The unit's reporters report from its unit page. If Item 91 shows that a page can be generated from the unit's data, the page is generated that way (see A65, *a unit's page can be generated from its data*). If it can't, the product team builds the page, as unit pages are built today.
+- The unit's reporters get unit permission from the shared identity service, as every reporter does. A user without it sees the unit's page as read-only, and is told how to request it (see Epic 6, *Change only the units I have permission for*).
 - A unit added with no reportables lists none, and no status change can be recorded for it.
 - A retired unit is no longer offered for new status changes. Its reports stay in its history and in the published dataset.
 - It is built with Warp Core's low-code tools.
@@ -874,7 +921,7 @@ Copied from Epic 23. The epic owns them, so a change is made there first.
 
 **Epic** Epic 32 — Get the status of every operational unit presented to or retained by my command · **Kind** Delivery · **For** watch officer · **Covers** 32.6–32.12 · **Blocked by** Item 102, *See the status I recorded last as current, when two share a time of incident*
 
-**As a** watch officer at a component command that works on the TOP SECRET network, **I want** every published report, with its report fields and earlier versions, to reach Maven Top Secret beside each reportable's current status, **so that** my command's products there can use the unit's own report to show why a unit's reportable is down, when it will be back and what is being done.
+**As a** watch officer at a component command that works on the TOP SECRET network, **I want** every published report, with its report fields and earlier versions, to reach Maven Top Secret beside each reportable's reported status, **so that** my command's products there can use the unit's own report to show why a unit's reportable is down, when it will be back and what is being done.
 
 **Context**
 Maven is the joint force's instance of the platform. The component commands that MD3's units are presented to build their products there. Maven has one instance on SIPR, Maven Secret, and one on the TOP SECRET network, Maven Top Secret. The published dataset, including both its published reportables and its published reports, already reaches Maven Secret with no work from developers. The latest reports of that sync put it at about 5 seconds. Nobody has checked whether it reaches Maven Top Secret. The published dataset already crosses the diode to Warp Core Top Secret. So Maven Top Secret could take it from there, as Maven Secret takes it from Warp Core Secret. Some of MD3's component commands may read unit status on Maven Top Secret, but none has said so yet (see A71, *MD3's component commands read on Maven Top Secret*, which Item 56, *Which operational units, and which of their statuses, does each command need?*, asks). Maven and Warp Core are both Palantir Foundry. So each report's classification controls who sees it on Maven, as it does on Warp Core Secret. This means the slice is mostly a check. On Maven Secret, the product team confirms what already arrives against the cases. On Maven Top Secret, the team checks whether the published dataset arrives, and connects it only if it doesn't. Item 90, *See each new unit's status on the OPSCAP dashboard*, adds the units. Item 83, *Where does the component command learn why a unit is down?*, takes up where the component command learns this today, before Epic 32 launches.
@@ -906,7 +953,7 @@ Copied from Epic 32. The epic owns them, so make any change there first.
 **32.8 · Success**
 - **Given** Unit A published two reports for System 1 with the same time of incident, and the second one's status change was recorded later
 - **When** A subscriber on Maven Secret or Maven Top Secret (one case each) reads the published dataset
-- **Then** Both reports are there, and System 1's current status comes from the one recorded later
+- **Then** Both reports are there, and System 1's reported status comes from the one recorded later
 
 **32.9 · Failure**
 - **Given** A user on Maven Secret or Maven Top Secret (one case each) is not allowed to see System 3's classification, and System 3's reports have its classification
@@ -921,7 +968,7 @@ Copied from Epic 32. The epic owns them, so make any change there first.
 **32.11 · In progress**
 - **Given** Unit A has a draft for System 2 waiting
 - **When** A subscriber on Maven Secret or Maven Top Secret (one case each) reads the published dataset
-- **Then** Nothing of the draft is there, and System 2's current status comes from its last published report
+- **Then** Nothing of the draft is there, and System 2's reported status comes from its last published report
 
 **32.12 · Empty**
 - **Given** Unit B has never reported
@@ -1362,9 +1409,9 @@ Copied from Epic 26. The epic owns them, so make any change there first.
 Rise8 built the product and knows which Warp Core resource lies behind each part of a unit page. The team taking over did not build it. It changes the product only with Warp Core's low-code tools (see A29, *the team taking over uses only low-code tools*). So it has to find the cause of each problem without asking Rise8. This slice writes the map. Item 66 covers the triage guide and escalation list: *Find the fix for a reported problem from its notification*. Item 67 covers the team's access: *Give the team taking over the access it needs*. Items 68 and 69 cover the handover period: *Get each problem fixed with Rise8 during the handover period* and *Get a missing reportable added from the triage guide after handoff*.
 
 **We ship**
-- A map of the product, written with Warp Core's own tools and kept in Warp Core Secret next to the product. So the product team can keep it up to date after handoff without code.
-- An entry for everything a reporter sees on a unit page, such as its reportables and their current status, its drafts, its history and the feedback tool. Each entry names the Warp Core resource behind it, such as a dataset, pipeline, form or page. It also says what that resource does.
-- Each entry is kept as a record, so a test can check that nothing on a unit page lacks one.
+- A map of the product, written with Warp Core's own tools and kept in Warp Core Secret next to the product. This lets the product team keep it up to date after handoff without code.
+- An entry for everything a reporter sees on a unit page, such as its reportables and their reported status, its drafts, its history and the feedback tool. Each entry names the Warp Core resource behind it, such as a dataset, pipeline, form or page. It also says what that resource does.
+- Each entry is kept as a record, so a test can check that everything on a unit page has one.
 - The map describes resources, not status data, so it holds no reportable's status.
 
 **Out of scope**
@@ -2066,7 +2113,7 @@ Leadership is exploring handing the product to another team. That team would cha
 **Epic 11 — Invalidate a report whose status change was wrong** · Score 1.60
 - **Value 4.** The vision's *up to date and accurate*. A report may name the wrong reportable, or give a time of incident later than the real one. Either way, every subscriber is left on a status that was never true, and nothing in the product removes it. A reporter can replace a wrong status by recording the right one with the same time of incident (see Item 102, *See the status I recorded last as current, when two share a time of incident*). But the wrong report still reads as valid in the published reports. It serves every reporter who makes a mistake, and the product's data shows mistakes are common. Addresses A55, *a field added on SECRET reaches TOP SECRET*.
 - **Confidence 80%.** In October 2026 the product's data held about 600 reports that shared their reportable and time of incident with another report. The product team reads these as reporters fixing a mistake. This is usage data, not yet confirmed with reporters, and it shows wrong statuses. Nobody knows how often the reportable or time of incident is wrong. spec.md described this epic as delivered, but the product has never had it.
-- **Complexity 2.** The product saves and publishes a last version, marked invalid, like any other version. Current status skips it. Both use parts the product already has. But the mark is a new field on the published reports. It can't be undone once subscribers build on it, so their development teams are told before it is released. It must cross the diode to Warp Core Top Secret (see A55). The OPSCAP dashboard then filters on it.
+- **Complexity 2.** The product saves and publishes a last version, marked invalid, like any other version. Reported status skips it. Both use parts the product already has. But the mark is a new field on the published reports. It can't be undone once subscribers build on it, so their development teams are told before it is released. It must cross the diode to Warp Core Top Secret (see A55). The OPSCAP dashboard then filters on it.
 
 **Epic 23 — Keep each unit's list of systems as data, not code** · Score 1.25
 - **Value 5.** The vision's *reach every unit*, and *adaptable*. Keeping units and reportables as data lets the roughly 15 operational units that don't publish yet join without an engineer for each. They join through Epic 32, *Get the status of every operational unit presented to or retained by my command*. Mission Delta 3's (MD3's) units come first, so they are its first real test. A unit's reportables also change less than once a quarter, usually as a batch when it moves to a new command's tactical control. Today each change needs an engineer, because what a unit reports is partly in code. Once they are data, a change still goes out in a release. But it needs no engineer, whoever maintains the product, Rise8 included (see the options brief). Addresses A29, *the team taking over uses only low-code tools*, A63, *every data change can be made with the platform's own tools*, and A65, *a unit's page can be generated from its data*.
@@ -2099,12 +2146,12 @@ Leadership is exploring handing the product to another team. That team would cha
 - **Complexity 1.** Guidance and a warning on top of the dismiss and record actions that Epics 7 and 10, *Hold a status change until it's confirmed* and *Record a status change*, already give.
 
 **Epic 33 — See 2 NWS's status now it is released to allies** · Score 1.00
-- **Value 1.** Scored on what is left, which moves no part of the vision directly. Releasing 2 NWS moved the vision's *reach every unit* and *mission relevant*, and it is done. What is left makes the test squad match 2 NWS and checks that 10 SOPS stays hidden. Allied stakeholders read the published dataset. The reportables of 10 SOPS and 2 NWS carried the NOFORN caveat. So for those units, allied stakeholders saw only the text of the reports each reporter released. They did not see the reportable, its status level or the time of incident. An order now releases 2 NWS to allies, including every status change. So allies see the current status of each of its reportables at once. It reaches only 2 NWS, because 10 SOPS keeps the NOFORN caveat. 2 NWS's reports keep the classification each reporter gave them. Addresses A44, *reporters drop the NOFORN caveat on 2 NWS's reports*.
+- **Value 1.** Scored on what is left, which moves no part of the vision directly. Releasing 2 NWS moved the vision's *reach every unit* and *mission relevant*, and it is done. What is left makes the test squad match 2 NWS and checks that 10 SOPS stays hidden. Allied stakeholders read the published dataset. The reportables of 10 SOPS and 2 NWS carried the NOFORN caveat. So for those units, allied stakeholders saw only the text of the reports each reporter released. They did not see the reportable, its status level or the time of incident. An order now releases 2 NWS to allies, including every status change. So allies see the reported status of each of its reportables at once. It reaches only 2 NWS, because 10 SOPS keeps the NOFORN caveat. 2 NWS's reports keep the classification each reporter gave them. Addresses A44, *reporters drop the NOFORN caveat on 2 NWS's reports*.
 - **Confidence 100%.** Allied stakeholders could not see 10 SOPS's or 2 NWS's reportables or status changes. The order names only 2 NWS. The product owner says it covers every status change 2 NWS has recorded. Warp Core markings are known to hide and show them. The product team has already released other units the same way, with the REL TO FVEY caveat, because they cannot be released with no caveat. 2 NWS confirmed in October 2026 that it is safe to release.
 - **Complexity 1.** Only the data changes. There is no new feature and no change to the product's code or screens. A custom Action, one of Warp Core's low-code tools, re-classifies the reportables of 2 NWS and the test squad, and their status changes. The product team ran it on Secret staging, then in Secret production on 8 October 2026. That released 2 NWS. What is left is the test squad and the check on 10 SOPS, in Item 104, *Get an ally's problem with a unit's status replicated on the test squad, with 10 SOPS still hidden*. Once Epic 23, *Keep each unit's list of systems as data, not code*, is delivered, a later order needs no custom Action. The product team can make it with Warp Core's own tools. Or someone the product owner names can make it through the form from Epic 38, *Add my unit's reportables without the product team*.
 
 **Epic 45 — See a unit's planned maintenance beside its status** · Score 0.60
-- **Value 3.** The vision's *mission relevant*. A command with tactical control approves and deconflicts units' planned maintenance. It decides on three things: each unit's current status, the maintenance coming up and its own special instructions. The published dataset holds only the first. On 14 October 2026 CSpOC's combat development team lead called the schedule the biggest piece missing from it. A component command's operations cell asked for maintenance windows on 30 September 2026. It serves the watch officers of every command that approves maintenance, each time a unit plans some. Addresses A75, *a unit will record its planned maintenance once, in the product*, and A55, *a field added on SECRET reaches TOP SECRET*.
+- **Value 3.** The vision's *mission relevant*. A command with tactical control approves and deconflicts units' planned maintenance. It decides on three things: each unit's reported status, the maintenance coming up and its own special instructions. The published dataset holds only the first. On 14 October 2026 CSpOC's combat development team lead called the schedule the biggest piece missing from it. A component command's operations cell asked for maintenance windows on 30 September 2026. It serves the watch officers of every command that approves maintenance, each time a unit plans some. Addresses A75, *a unit will record its planned maintenance once, in the product*, and A55, *a field added on SECRET reaches TOP SECRET*.
 - **Confidence 80%.** Two commands asked for it, and CSpOC described how it keys the schedule in by hand today. But nobody has asked units where their schedule comes from, or whether they would record it once in the product (see A75 and Item 110, *Where does a unit's planned maintenance come from, and would the unit publish it once?*).
 - **Complexity 4.** A new kind of record that reporters submit, change and cancel. Every version is published as a new part of the published dataset. Subscribers will build on it, so it can't be taken back. It must also cross the diode to Warp Core Top Secret (see A55). Units already schedule maintenance in their own tools, and CSpOC keeps its copy in another tool. So the epic may mean taking the schedule from those tools rather than from a form. We don't know those tools yet.
 
@@ -2165,16 +2212,17 @@ Leadership is exploring handing the product to another team. That team would cha
 **As a** unit reporter, **I want** to invalidate a published report whose reportable, status or time of incident is wrong, **so that** subscribers stop acting on a status that was never true.
 
 **Problem**
-A report's reportable, status and time of incident come from its status change. They cannot be corrected (see Epic 8, *Correct a report I got wrong*). Recording a new status change alone doesn't remove the wrong one. A report against the wrong reportable leaves that reportable at the wrong status. A report with a time of incident later than the real one stays current, because it has the latest time of incident. A report of the right status at the same time of incident replaces a wrong status as current status (see Epic 8's case 8.10, *the status change recorded later gives the current status*). But anyone reading the published reports still sees the wrong report as valid. They see two statuses for the same moment and can't tell which is wrong. Subscribers keep acting on the wrong status, so the reporter has to message them to ignore it. In October 2026 the product's data held about 600 reports that shared their reportable and time of incident with another report. The product team reads these as reporters fixing a mistake by recording the status again, so mistakes are common. Nobody has asked reporters yet, and the data shows wrong statuses. Nobody knows how often the reportable or time of incident is wrong.
+A report's reportable, status and time of incident come from its status change. Reporters cannot correct them (see Epic 8, *Correct a report I got wrong*). Recording a new status change alone doesn't remove the wrong one. A report against the wrong reportable leaves that reportable at the wrong status. A report with a time of incident later than the real one stays current, because it has the latest time of incident. A report of the right status at the same time of incident replaces a wrong status as reported status (see Epic 8's case 8.10, *the status change recorded later gives the reported status*). But anyone reading the published reports still sees the wrong report as valid. They see two statuses for the same moment and can't tell which is wrong. Subscribers keep acting on the wrong status, so the reporter has to message them to ignore it. In October 2026 the product's data held about 600 reports that shared their reportable and time of incident with another report. The product team reads these as reporters recording the status again to fix a mistake, so mistakes are common. Nobody has asked reporters yet. The data shows wrong statuses, but nobody knows how often the reportable or time of incident is wrong.
 
 **Output**
 - On the unit page, the reporter invalidates a published report and confirms before it takes effect.
-- Invalidating saves a last version of the report, marked invalid, and publishes it (see Epic 1, *Report once, reach every subscriber*). Every earlier version is kept, so the mistake stays visible.
-- An invalidated report no longer counts toward current status. The reportable's current status comes from its remaining valid reports.
-- An invalidated report cannot be corrected or restored.
+- Invalidating saves and publishes a last version of the report, marked invalid (see Epic 1, *Report once, reach every subscriber*). Every earlier version is kept, so the mistake stays visible.
+- An invalidated report no longer counts toward reported status. The reportable's reported status comes from its remaining valid reports.
+- The invalidated report's status change also stops counting toward the reportable's working status, as when a draft is dismissed with a revert (see Epic 7, *Hold a status change until it's confirmed*, in spec.md).
+- No one can correct or restore an invalidated report.
 - The reporter then records the right status change (see Epic 10, *Record a status change*) and submits its report.
 - Only a user with unit permission for the unit may invalidate its reports (see Epic 6, *Change only the units I have permission for*).
-- The mark is a new field on the published reports. Before the field is released, the product team tells the development team of each subscriber that reads the published reports about it. Their products can then leave invalidated reports out (see *What subscribers build*, in spec.md).
+- The mark is a new field on the published reports. Before the field is released, the product team tells the development team of each subscriber that reads the published reports about the field. Their products can then leave invalidated reports out (see *What subscribers build*, in spec.md).
 - The OPSCAP dashboard leaves out every invalidated report, on Warp Core Secret and Warp Core Top Secret.
 
 **User outcome**
@@ -2198,22 +2246,22 @@ Epic 11 has no discovery item, because the product's data already shows the prob
 **11.1 · Success**
 - **Given** Unit A published System 1 at NMC, but it was System 2 that changed. System 1's previous report was FMC
 - **When** The reporter invalidates the System 1 report, then records and submits a status change of System 2 to NMC
-- **Then** System 1's current status is FMC again and System 2's is NMC. The invalidated report stays visible, marked invalid
+- **Then** System 1's reported status is FMC again and System 2's is NMC. The invalidated report stays visible, marked invalid
 
 **11.2 · Success**
 - **Given** Unit A published System 1 at NMC with a time of incident later than the real one
 - **When** The reporter invalidates it, then records and submits a status change of System 1 to NMC with the right time of incident
-- **Then** System 1's current status comes from the new report, although its time of incident is earlier than the invalidated one's
+- **Then** System 1's reported status comes from the new report, although its time of incident is earlier than the invalidated one's
 
 **11.3 · Success**
 - **Given** Unit A published System 1 at NMC, but it was really at PMC
 - **When** The reporter invalidates it, then records and submits a status change of System 1 to PMC with the same time of incident
-- **Then** System 1's current status is PMC. The NMC report stays visible, marked invalid
+- **Then** System 1's reported status is PMC. The NMC report stays visible, marked invalid
 
 **11.4 · Reverted**
 - **Given** The reporter has chosen to invalidate a report but not confirmed
 - **When** They cancel
-- **Then** Nothing is saved or published, and the report still counts toward current status
+- **Then** Nothing is saved or published, and the report still counts toward reported status
 
 **11.5 · Failure**
 - **Given** A report has been invalidated
@@ -2222,13 +2270,13 @@ Epic 11 has no discovery item, because the product's data already shows the prob
 
 **11.6 · Empty**
 - **Given** System 1's only report has been invalidated
-- **When** Its current status is worked out
-- **Then** System 1 has no current status, and nothing shows the invalidated status as current
+- **When** Its reported status is worked out
+- **Then** System 1 has no reported status, and nothing shows the invalidated status as current
 
 **11.7 · In progress**
 - **Given** The reporter has invalidated a report but not yet submitted the right status change
 - **When** A subscriber reads the published dataset
-- **Then** They see the report marked invalid, and the reportable's current status from its remaining valid reports
+- **Then** They see the report marked invalid, and the reportable's reported status from its remaining valid reports
 
 **11.8 · Success**
 - **Given** Unit A published System 1 at FMC, then at NMC, and the NMC report has been invalidated
@@ -2243,7 +2291,12 @@ Epic 11 has no discovery item, because the product's data already shows the prob
 **11.10 · Failure**
 - **Given** The user has unit permission for Unit A only, and Unit B has a published report
 - **When** They open Unit B's page, then send an invalidation of that report anyway, without the page's UI
-- **Then** Unit B's page offers no option to invalidate. The product checks unit permission when the invalidation is made and refuses it. The report is unchanged and still counts toward current status
+- **Then** Unit B's page offers no option to invalidate. The product checks unit permission when the invalidation is made and refuses it. The report is unchanged and still counts toward reported status
+
+**11.11 · Success**
+- **Given** Unit A published System 1 at FMC, then at NMC, so its working status and reported status are both NMC
+- **When** The reporter invalidates the NMC report
+- **Then** System 1's working status and reported status are both FMC
 
 ---
 
@@ -2451,7 +2504,7 @@ Discovery items in discovery.md test this epic: Item 56 (Problem is real, A71, A
 **32.8 · Success**
 - **Given** Unit A published two reports for System 1 with the same time of incident, and the second one's status change was recorded later
 - **When** A subscriber on Maven Secret or Maven Top Secret (one case each) reads the published dataset
-- **Then** Both reports are there, and System 1's current status comes from the one recorded later
+- **Then** Both reports are there, and System 1's reported status comes from the one recorded later
 
 **32.9 · Failure**
 - **Given** A user on Maven Secret or Maven Top Secret (one case each) is not allowed to see System 3's classification, and System 3's reports have its classification
@@ -2466,7 +2519,7 @@ Discovery items in discovery.md test this epic: Item 56 (Problem is real, A71, A
 **32.11 · In progress**
 - **Given** Unit A has a draft for System 2 waiting
 - **When** A subscriber on Maven Secret or Maven Top Secret (one case each) reads the published dataset
-- **Then** Nothing of the draft is there, and System 2's current status comes from its last published report
+- **Then** Nothing of the draft is there, and System 2's reported status comes from its last published report
 
 **32.12 · Empty**
 - **Given** Unit B has never reported
@@ -2499,7 +2552,7 @@ Once the reporter has called the command with tactical control, the timing stand
 The reporter submits or dismisses each draft soon after the call, instead of letting old drafts pile up under newer ones.
 
 **Impact**
-The published dataset shows each unit's current status. So stakeholders other than the command with tactical control can rely on it instead of asking the unit.
+The published dataset shows each unit's reported status. So stakeholders other than the command with tactical control can rely on it instead of asking the unit.
 
 **Validation signal**
 
@@ -2716,12 +2769,12 @@ A discovery item in discovery.md tests this epic: Item 26 (Problem is real). A25
 **21.3 · In progress**
 - **Given** The reporter has typed a reason but not confirmed
 - **When** A subscriber reads the published dataset
-- **Then** The report still counts toward current status, and no reason is shown
+- **Then** The report still counts toward reported status, and no reason is shown
 
 **21.4 · Reverted**
 - **Given** The reporter has typed a reason
 - **When** They cancel
-- **Then** Nothing is saved or published, and the report still counts toward current status
+- **Then** Nothing is saved or published, and the report still counts toward reported status
 
 **21.5 · Empty**
 - **Given** A report has never been invalidated
@@ -2851,7 +2904,7 @@ Tested by discovery items: none. Item 57, *Does the order release what the two u
 **33.6 · Success**
 - **Given** Unit A's System 1 has status changes whose reports were published before the change, classified SECRET with the NOFORN caveat
 - **When** The product team changes System 1 to SECRET with the REL TO FVEY caveat
-- **Then** Every earlier status change of System 1 takes the new classification, so a user from an allied stakeholder sees System 1's current status. Each report keeps its own classification and every version is unchanged, so they do not see those reports' fields
+- **Then** Every earlier status change of System 1 takes the new classification, so a user from an allied stakeholder sees System 1's reported status. Each report keeps its own classification and every version is unchanged, so they do not see those reports' fields
 
 **33.7 · Success**
 - **Given** The test squad's System 9 is classified SECRET with the NOFORN caveat, and Unit A's System 1 has been changed to SECRET with the REL TO FVEY caveat
@@ -2872,20 +2925,20 @@ Tested by discovery items: none. Item 57, *Does the order release what the two u
 
 ## Epic 45 — See a unit's planned maintenance beside its status
 
-**As a** watch officer at a command such as CSpOC, **I want** each unit's planned maintenance windows in the published dataset, beside its current status, **so that** I approve and deconflict maintenance from the unit's own record instead of a schedule my command keys in by hand.
+**As a** watch officer at a command such as CSpOC, **I want** each unit's planned maintenance windows in the published dataset, beside its reported status, **so that** I approve and deconflict maintenance from the unit's own record instead of a schedule my command keys in by hand.
 
 **Problem**
-A command with tactical control approves and deconflicts its units' planned maintenance. It bases each decision on the unit's current status, its upcoming maintenance and the command's own special instructions. These instructions say which sites may be down at the same time. The published dataset holds only current status. At CSpOC, planned maintenance is kept only in BLUESTAT. CSpOC's operators key it in by hand from the units' calls. So OPS 360, CSpOC's own view, joins the published status with BLUESTAT's schedule. Its developer has to decide which one to show when they differ. When its sources disagree, the watch officer calls the unit to learn which is true. CSpOC's combat development team lead told us this on 14 October 2026. A component command's operations cell asked for maintenance windows on 30 September 2026. We don't know where units' planned maintenance comes from today. We also don't know whether units would record it once in the product (see Item 110, *Where does a unit's planned maintenance come from, and would the unit publish it once?*, in discovery.md).
+A command with tactical control approves and deconflicts its units' planned maintenance. It bases each decision on the unit's reported status, its upcoming maintenance and the command's own special instructions. These instructions say which sites may be down at the same time. The published dataset holds only reported status. At CSpOC, planned maintenance is kept only in BLUESTAT. CSpOC's operators key it in by hand from the units' calls. So OPS 360, CSpOC's own view, joins the published status with BLUESTAT's schedule. Its developer has to decide which one to show when they differ. When its sources disagree, the watch officer calls the unit to learn which is true. CSpOC's combat development team lead told us this on 14 October 2026. A component command's operations cell asked for maintenance windows on 30 September 2026. We don't know where units' planned maintenance comes from today. We also don't know whether units would record it once in the product (see Item 110, *Where does a unit's planned maintenance come from, and would the unit publish it once?*, in discovery.md).
 
 **Output**
 - A reporter with unit permission records a planned maintenance window for one of the unit's reportables, and submits it. Submitting publishes it to the published dataset, beside the published reports and reportables (see A55, *a field added on SECRET reaches TOP SECRET*).
 - The reporter may change or cancel a window that hasn't ended. Each change is published as a new version. A cancelled window stays on record, marked cancelled, and every version is kept.
-- A window doesn't change the reportable's current status. When the maintenance starts, the reporter records the status change as they do today.
+- A window doesn't change the reportable's reported status. When the maintenance starts, the reporter records the status change as they do today.
 - A window has its reportable's classification. A user sees it only if they are allowed to see that classification (see Epic 9, *Show each reportable only to people cleared for it*, in spec.md).
 - It is built with Warp Core's low-code tools.
 
 **User outcome**
-The watch officer reads a unit's planned maintenance from the published dataset in their own products, beside its current status, instead of from a schedule their command keys in by hand.
+The watch officer reads a unit's planned maintenance from the published dataset in their own products, beside its reported status, instead of from a schedule their command keys in by hand.
 
 **Impact**
 Commands deconflict maintenance on the schedule the unit itself keeps. So their decisions rest on first-hand data, and their operators stop keying it in.
@@ -2905,7 +2958,7 @@ Tested by a discovery item in discovery.md: Item 110 (Problem is real, A75). A55
 **45.1 · Success**
 - **Given** System 1 of Unit A allows FMC, PMC and NMC, and is FMC
 - **When** The reporter records a planned maintenance window for System 1 from Day 2 at 0900 to Day 2 at 1300, at PMC, and submits it
-- **Then** The window is published with Unit A, System 1, its start, its end and PMC, and System 1's current status is still FMC
+- **Then** The window is published with Unit A, System 1, its start, its end and PMC, and System 1's reported status is still FMC
 
 **45.2 · Failure**
 - **Given** A window for System 1 whose end is before its start, or whose status level System 1 doesn't allow
@@ -2915,7 +2968,7 @@ Tested by a discovery item in discovery.md: Item 110 (Problem is real, A75). A55
 **45.3 · Empty**
 - **Given** Unit B has no planned maintenance windows
 - **When** A subscriber reads the published dataset
-- **Then** No window is there for Unit B, and its reportables' current status is as before
+- **Then** No window is there for Unit B, and its reportables' reported status is as before
 
 **45.4 · In progress**
 - **Given** The reporter has recorded a window for System 1 but not submitted it
@@ -3046,7 +3099,7 @@ CSpOC thinks of its forces by site and platform. Units give their site's name wh
 - The product team sets them as data, with Warp Core's own tools (see Epic 23, *Keep each unit's list of systems as data, not code*).
 
 **User outcome**
-The watch officer sees each reportable's current status at its place on their command's own map, beside their other sources. They no longer match units to sites in their head.
+The watch officer sees each reportable's reported status at its place on their command's own map, beside their other sources. They no longer match units to sites in their head.
 
 **Impact**
 Commands see a gap in coverage as a place on the map, so they judge its mission impact sooner.
@@ -3066,7 +3119,7 @@ Tested by a discovery item in discovery.md: Item 111 (Problem is real). A55 wait
 **46.1 · Success**
 - **Given** System 1 of Unit A has the site name Site 1 and a latitude and longitude
 - **When** A subscriber reads the published reportables
-- **Then** System 1 carries Site 1 and its latitude and longitude, beside its current status
+- **Then** System 1 carries Site 1 and its latitude and longitude, beside its reported status
 
 **46.2 · Failure**
 - **Given** The product team enters a latitude outside −90 to 90, or a longitude outside −180 to 180, for System 1
@@ -3086,7 +3139,7 @@ Tested by a discovery item in discovery.md: Item 111 (Problem is real). A55 wait
 **46.5 · Reverted**
 - **Given** System 1 carries a location
 - **When** The product team clears it and releases the change
-- **Then** System 1's location fields are empty, and its site name and current status are unchanged
+- **Then** System 1's location fields are empty, and its site name and reported status are unchanged
 
 **46.6 · Failure**
 - **Given** A user is not allowed to see System 3's classification
@@ -3285,7 +3338,7 @@ Tested by a discovery item in discovery.md: Item 44, *Why are reports submitted 
 **20.4 · Reverted**
 - **Given** A draft from System 1 is waiting, and the change was a false positive
 - **When** The reporter dismisses it
-- **Then** Nothing is published, and System 1's current status is unchanged
+- **Then** Nothing is published, and System 1's reported status is unchanged
 
 **20.5 · Empty**
 - **Given** System 2 does not report its own status
@@ -3641,8 +3694,8 @@ We group open assumptions under spec.md's themes, plus one extra theme for roadm
 
 **A61 · Commands need the current status, not the time of incident** · Priority 9
 - **Opened** 2026-09-30 · **Severity** 3 · **Uncertainty** 3
-- **Assumption.** The command with tactical control is the subscriber that matters most. It uses each unit's current status to plan, task and brief, not the exact time it changed. So a time of incident that is late or wrong costs it nothing.
-- **Risk.** Commands or other subscribers use the time of incident itself, such as to tell how long a system has been down. So a time of incident given as the moment the reporter typed it misleads them.
+- **Assumption.** The command with tactical control is the subscriber that matters most. It uses each unit's reported status to plan, task and brief, not the exact time the status changed. So a late or wrong time of incident costs it nothing.
+- **Risk.** Commands or other subscribers use the time of incident itself, such as to tell how long a system has been down. So if the reporter gives the moment they typed it as the time of incident, it misleads them.
 - **Addressed by.** Item 3, *Does the time of incident matter to the commands and other subscribers?* (Epic 10)
 
 **A74 · Quick units gain from the stale-draft view** · Priority 6
@@ -3696,7 +3749,7 @@ We group open assumptions under spec.md's themes, plus one extra theme for roadm
 **A55 · A field added on SECRET reaches TOP SECRET** · Priority 3
 - **Opened** 2026-09-29 · **Severity** 1 · **Uncertainty** 3
 - **Assumption.** The published dataset in Warp Core Secret may gain a field that its copy in Warp Core Top Secret doesn't have yet. When that happens, reports keep crossing the diode and arrive there with the new field. This holds whichever network gets the change first.
-- **Risk.** The transfer fails, or drops the field, until Warp Core Top Secret has the change. So watch officers on the TOP SECRET network stop getting reports, or get them without the field. The order of deployment then has to be managed. No command relies on the published reports there today. NSDC is the only command reading the published dataset there. It reads only the published reportables and their current status. When the reports stopped arriving there, the reportables and their status kept arriving, so NSDC kept its unit status. But a field added to the published reportables would put NSDC's unit status at risk. A command that comes to rely on the published reports there would lose them. The product may also take on a customer that works on the TOP SECRET network, but this is not confirmed (see A71, *MD3's component commands read on Maven Top Secret*). Raise the severity if it is.
+- **Risk.** The transfer fails, or drops the field, until Warp Core Top Secret has the change. So watch officers on the TOP SECRET network stop getting reports, or get them without the field. The order of deployment then has to be managed. Today no command relies on the published reports there. NSDC is the only command that reads the published dataset there, and it reads only the published reportables and their reported status. When the reports stopped arriving there, the reportables and their status kept arriving, so NSDC kept its unit status. But a field added to the published reportables would put NSDC's unit status at risk. A command that comes to rely on the published reports there would lose them. The product may also take on a customer that works on the TOP SECRET network, but this is not confirmed (see A71, *MD3's component commands read on Maven Top Secret*). If it is confirmed, raise the severity.
 - **Addressed by.** Item 103, *Invalidate a report whose status change was wrong* (Epic 11); Epic 21, *Say why I invalidated a report* (when its delivery starts); Epic 19, *Link a status change to the change that caused it* (when its delivery starts); Epic 37, *See which part of a system is broken* (when its delivery starts); Epic 45, *See a unit's planned maintenance beside its status* (when its delivery starts); Epic 46, *See where each system is, by the name my command gives it* (when its delivery starts)
 
 ## Who may change and see a unit's data
