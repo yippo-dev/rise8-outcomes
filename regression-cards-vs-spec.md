@@ -60,7 +60,12 @@ Each difference has what the card shows, what the spec says, what we need to kno
 - **Spec**: Epic 43's format has no Threat Determination line.
 - **Need to know**: Is the line left out when the field is empty?
 - **Proposed**: Add the line to Epic 43's format and case 43.1, with a case for an empty Threat Determination. Check the code does what the card says.
-- **Decision**:
+- **Test** (21 Oct 2026, test squad): status emails drafted from three reports of one reportable.
+  - E1 · NMC, Threat Determination filled: the line reads `Threat Determination: <text>`, right after the classification line.
+  - E2 · NMC, Threat Determination empty: no Threat Determination line.
+  - E3 · FMC: the email ends with `ETRO: undefined`. A defect.
+- **Decision** (21 Oct 2026): The product is right about Threat Determination, so the spec follows it. At FMC the ETRO line is left out, by the same rule. **Done**: Threat Determination named as an optional field in the *Report fields* glossary entry; Epic 43's format and its rule for both lines; case 43.1; new cases 43.8 (no threat determination) and 43.9 (no ETRO at FMC). New defect **Item 119**, *Get a status email with no ETRO line when my report is at FMC*, covers 43.9.
+- **For D10**: the report form also has *Projected Fix Actions*, which no card or the spec names, and no email line showed it. The ETRO field is a dropdown that offers *Unknown*, so ETRO isn't only a time.
 
 ### D5 — Where and how the status email opens
 - **Card** (*Draft Email*): offered from the *Reported* tab of the reports panel. It opens a new Notepad, titled "New Notepad {Timestamp}", in a new browser tab, in the reporter's personal project.

@@ -70,7 +70,7 @@ Each epic has these parts:
 - **Time of incident.** When the status actually changed. It cannot be in the future.
 - **Recording delay.** How long after its time of incident a status change is recorded in the product.
 - **Status report.** One status change as the unit reports it. Its reportable, status and time of incident come from the status change and cannot be edited. The reporter adds the report fields, and every required one is needed to submit. The flow is status change, then draft, then submission: recording a status change drafts a report, and submitting the report publishes its first version. The one exception is recording several status changes and submitting their reports in one go, which never makes a draft (see Epic 28, *Report an incident's status changes together*). A report has one or more versions, and subscribers see its latest version.
-- **Report fields.** What the reporter adds to a status report. Five are required: the status reason (why the reportable is at its status), the mission impact (how that affects the unit's mission), the actions taken (what the unit has done about it), the ETRO, and the report's classification. The ETRO is required only when the status is not FMC. At FMC the field isn't shown, so the report has no ETRO. Any other report field is optional and may be left empty.
+- **Report fields.** What the reporter adds to a status report. Five are required: the status reason (why the reportable is at its status), the mission impact (how that affects the unit's mission), the actions taken (what the unit has done about it), the ETRO, and the report's classification. The ETRO is required only when the status is not FMC. At FMC the field isn't shown, so the report has no ETRO. Any other report field is optional and may be left empty. One of these is the threat determination.
 - **ETRO.** Estimated time to return operational: when the unit expects the capability to be restored.
 - **Draft.** A status report that has not been submitted: it has no submission values, such as who submitted it and when. It is never published, so subscribers never see it. It is the shell of a report, and it has no revisions: the reporter cannot save a change to it, only submit or dismiss it. Submitting it saves its first version, and later revisions of the report are versions. Dismissing is a soft delete, with a reason the reporter gives: the draft stays in the private dataset as it was, marked dismissed, because government data is not deleted. It is never published, so watch officers and other subscribers never see it. The unit's reporters see it on the unit page's Dismissed tab.
 - **Waiting period.** For certain reportables, the time the governing reporting instruction makes a unit wait after a status change before it may submit its report. Its length differs by reportable. The product does not enforce it, because reports are submitted long after it ends.
@@ -648,12 +648,15 @@ Some stakeholders still want a unit's status by email, as a situation, cause, ac
 
 ```
 OVERALL REPORT CLASSIFICATION: (<the report's classification>)
+Threat Determination: <threat determination>
 Situation: <reportable> <status> at <the latest version's submission time>
 Cause: <status reason>
 Action: <actions taken>
 Impact: <mission impact>
 ETRO: <ETRO>
 ```
+
+- The Threat Determination line appears only when the report has a threat determination. The ETRO line appears only when the report has an ETRO, so never at FMC.
 
 - Each time is in UTC to the millisecond, such as 2026-09-25T21:57:02.301+00:00.
 - Each time a reporter drafts a status email, the product records who drafted it, from which report, and when. This lets the product team find the reporters who use it and ask them about it. The record is never published.
@@ -678,9 +681,9 @@ Tested by discovery items: none. Epic 43 was in use before anyone measured its p
 **Test cases**
 
 **43.1 · Success**
-- **Given** Unit A published a report of System 1 at NMC, classified CUI, with a status reason, mission impact, actions taken and ETRO
+- **Given** Unit A published a report of System 1 at NMC, classified CUI, with a status reason, mission impact, actions taken, threat determination and ETRO
 - **When** The reporter drafts an email from it
-- **Then** Notepad opens with the status email: the report's classification in brackets, System 1 at NMC at the report's submission time, then the status reason as the cause, the actions taken as the action, the mission impact as the impact, and the ETRO, each time in UTC to the millisecond
+- **Then** Notepad opens with the status email: the report's classification in brackets, then the threat determination, then System 1 at NMC at the report's submission time, then the status reason as the cause, the actions taken as the action, the mission impact as the impact, and the ETRO, each time in UTC to the millisecond
 
 **43.2 · Success**
 - **Given** A report of System 1 of Unit A has been corrected
@@ -711,6 +714,16 @@ Tested by discovery items: none. Epic 43 was in use before anyone measured its p
 - **Given** Reporters of Unit A drafted 2 status emails 10 days ago and 1 status email 40 days ago, and nobody in Unit B has drafted one
 - **When** The product team opens the status email dashboard
 - **Then** It shows Unit A with 2 in the last 30 days and 3 in total, and doesn't list Unit B
+
+**43.8 · Empty**
+- **Given** Unit A published a report of System 1 at NMC with its threat determination left empty
+- **When** The reporter drafts an email from it
+- **Then** The status email has no Threat Determination line. The classification line is followed by the situation
+
+**43.9 · Empty**
+- **Given** Unit A published a report of System 1 at FMC, so it has no ETRO
+- **When** The reporter drafts an email from it
+- **Then** The status email has no ETRO line. It ends with the impact
 
 ---
 

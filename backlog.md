@@ -52,6 +52,12 @@ We fix defects first, then build in the roadmap's order. A defect is an item tha
 - **Odds 3.** Reporting in one go refuses any time of incident in the future. Each time it does, the product team gets a failure notification, even though nothing failed.
 - **Effort 1.** Remove the failure notification from one way of submitting, and add three automated tests.
 
+**Item 119 — Get a status email with no ETRO line when my report is at FMC** · Score 6.00
+- **Epic** Epic 43 — Send my report by email without retyping it · **Kind** Delivery · **Blocked by** nothing
+- **Stake 2.** The vision's *up to date and accurate*. When a report is at FMC, its status email ends with "ETRO: undefined". The reporter has to delete the line. Otherwise the stakeholder reads a meaningless ETRO in an email meant to match the published report. Nothing wrong is published.
+- **Odds 3.** Yi Liu reproduced it in the product on 21 October 2026. Epic 43 now says the line is left out at FMC.
+- **Effort 1.** Leave out one line of the status email when the report has no ETRO, using low-code tools. Add one automated test.
+
 **Item 118 — Get the right working status back when I dismiss a draft with a revert** · Score 4.50
 - **Epic** Epic 7 — Hold a status change until it's confirmed · **Kind** Delivery · **Blocked by** nothing
 - **Stake 3.** The vision's *up to date and accurate*. When another draft for the same reportable is waiting, a revert sets the working status to the reported status. So the unit page shows a status that nobody recorded last. A job aid counts the working status, so a reportable that depends on it may get the wrong calculated status (see Epic 44, *See the status my job aid gives a reportable*). Reporters repair it by hand: they record the right status and dismiss it without a revert. Nothing wrong is published.
@@ -429,6 +435,38 @@ Copied from Epic 30. The epic owns them, so make any change there first.
 **Done when**
 - An automated test for each case of 30.1, 30.3 and 30.7, citing its ID, fails against a stub and passes against the product. Epic 28's case 28.10, *in one go refused with a time of incident in the future*, still passes.
 - In Secret production, on the test squad, a reporter records two reportables and submits their reports in one go with a time of incident in the future. They are refused, and the product team gets no notification.
+
+---
+
+## Item 119 — Get a status email with no ETRO line when my report is at FMC
+
+**Epic** Epic 43 — Send my report by email without retyping it · **Kind** Delivery · **For** unit reporter · **Covers** 43.9 · **Blocked by** nothing
+
+**As a** unit reporter, **I want** the status email drafted from a report at FMC to leave out the ETRO line, **so that** I can send it as drafted, without deleting a line that means nothing.
+
+**Context**
+This is a defect. A reporter drafts a status email from a submitted report, and the product opens it in Notepad (see Epic 43). A report at FMC has no ETRO, because the field isn't shown (see Epic 1's case 1.7, *no ETRO field at FMC*). On 21 October 2026, Yi Liu compared the product team's manual regression cards with the spec. While doing this, Yi drafted status emails from three reports on the test squad. The email from the report at FMC ended with "ETRO: undefined". That is the product's empty value, shown as text. The two emails from reports at NMC were right. The status email already leaves out the Threat Determination line when the report has none. The ETRO line now follows the same rule. Epic 43 says so. Case 43.9 is new and fails today. Cases 43.1 to 43.8 already pass.
+
+**We ship**
+- When the report has no ETRO, its status email has no ETRO line. Every other line is unchanged.
+- When the report has an ETRO, including one the reporter chose as unknown, the ETRO line shows it as today.
+- Nothing is published or sent, as today.
+- We build it with Warp Core's low-code tools, because a team taking over would change it only with those tools (see A29, *the team taking over uses only low-code tools*).
+
+**Out of scope**
+- We do nothing yet about what the ETRO field holds or about the ETRO Time field, because the spec doesn't describe them. The product team is settling this with the regression cards.
+
+**Test cases**
+Copied from Epic 43. The epic owns them, so make any change there first.
+
+**43.9 · Empty**
+- **Given** Unit A published a report of System 1 at FMC, so it has no ETRO
+- **When** The reporter drafts an email from it
+- **Then** The status email has no ETRO line. It ends with the impact
+
+**Done when**
+- An automated test for case 43.9, citing its ID, fails against a stub and passes against the product. Cases 43.1 to 43.8 still pass.
+- On the test squad in Secret production, a reporter drafts a status email from a report at FMC and one at NMC. The first has no ETRO line, and the second shows its ETRO.
 
 ---
 
