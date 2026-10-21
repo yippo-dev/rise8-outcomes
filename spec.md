@@ -110,6 +110,7 @@ Each epic has these parts:
 - **Product team.** The team that builds and runs the product. It is Rise8 today. Leadership is exploring handing the product to another team, which would change it only with Warp Core's low-code tools (see A29, *the team taking over uses only low-code tools*). That is likely but not decided, and no date is set, so the product is built as if it will be handed over.
 - **Shared identity service.** The identity service, run outside this product and shared with other products, that says which units a user may change. Each product that uses it defines the permissions it needs, and grants them to groups of users. This product's are two: unit permission, and a permission to manage a group's membership, which decides who holds the group's unit permissions. The product checks only unit permission. The service's spec is not in this repo.
 - **Unit permission.** A user's permission to change one unit's data on its unit page: recording status changes, setting the status of a system that isn't a reportable (see Epic 44, *See the status my job aid gives a reportable*), dismissing and submitting drafts, correcting published reports and, once it is delivered, invalidating them (see Epic 11, *Invalidate a report whose status change was wrong*, in backlog.md). The shared identity service grants it to groups of users, unit by unit, and a group need not match one unit: one group may hold it for several. A user has it for every unit a group they belong to holds it for, so they may have it for several units, or for none. Reading a unit's data needs no unit permission.
+- **Unit administrator.** A member of a unit, usually a government civilian or a military member, who holds the permission to manage the membership of the unit's group in the shared identity service. They give the unit's members unit permission by adding them to the group in the service's self-service portal. A user without unit permission asks them for it.
 
 ### Validation
 
@@ -817,11 +818,11 @@ Unit permission decides who may change a unit's data. Classification decides who
 If anyone who can see a unit's status could also change it, subscribers could not trust that a report came from someone allowed to make it. Some people act for several units and need to change each of them, while others act for none. We believe subscribers need this trust, but haven't confirmed it with users.
 
 **Output**
-- On each unit page, the product asks the shared identity service whether the user has unit permission. It uses the answer to decide whether to offer the UI to change data. The product keeps no permissions of its own.
-- On a unit page where the user lacks unit permission, the data is read-only and the product does not offer the UI to change data.
-- Each time a user makes a change, the product asks the identity service again before it saves anything. This covers recording a status change, dismissing a draft, submitting a report and correcting a published report. The product refuses any change the user has no unit permission for. It does this even when the change reaches the product without the unit page offering the UI to change data.
+- On each unit page, the product asks the shared identity service whether the user has unit permission. The answer decides whether the product offers the UI to change data. The product keeps no permissions of its own.
+- On a unit page where the user lacks unit permission, the data is read-only and the product does not offer the UI to change data. The page's title ends "(View Only)". A banner tells the user they may not change this unit's data, and that its unit administrators can give them unit permission. A page where the user has unit permission shows neither the title ending nor the banner.
+- Each time a user makes a change, the product asks the identity service again before it saves anything. This covers recording a status change, dismissing a draft, submitting a report and correcting a published report. The product refuses any change the user has no unit permission for. It refuses the change even when it reaches the product without the unit page offering the UI to change data.
 - If the identity service cannot be reached, the product refuses every change. Users can still read the data.
-- The product records each allowed change with the user who made it and when they made it. It also records each change refused because the identity service could not be reached, with its unit, user and time.
+- The product records each allowed change with who made it and when. It also records each change refused because the identity service could not be reached, with its unit, user and time.
 
 **User outcome**
 Users act for each of their units without asking someone else to do it. On other units' pages they read the data and cannot change it by mistake.
@@ -855,17 +856,17 @@ Epic 6 is delivered, so it has no *Problem is real* item. 6.V1 measures what use
 **6.2 · Success**
 - **Given** The user has unit permission for Units A and B
 - **When** They open each unit's page
-- **Then** Both pages offer the UI to change data
+- **Then** Both pages offer the UI to change data. Neither page's title ends "(View Only)", and neither shows the view-only banner
 
 **6.3 · Failure**
 - **Given** The user has unit permission for Unit A only
 - **When** They open Unit B's page, then send each change to Unit B's data anyway, without the page's UI (one case each)
-- **Then** Unit B's page offers no UI to change data. The product checks unit permission when each change is made and refuses it. Unit B's data is unchanged but still readable
+- **Then** Unit B's page offers no UI to change data. Its title ends "(View Only)", and its banner says they may not change Unit B's data and that Unit B's unit administrators can give them unit permission. The product checks unit permission when each change is made and refuses it. Unit B's data is unchanged but still readable
 
 **6.4 · Empty**
 - **Given** The user has no unit permission for any unit
 - **When** They open any unit page
-- **Then** The page is read-only and says they have no unit permissions and how to request them from the identity service
+- **Then** The page is read-only and offers no UI to change data. Its title ends "(View Only)", and its banner says they may not change the unit's data and that its unit administrators can give them unit permission
 
 **6.5 · Failure**
 - **Given** The identity service cannot be reached
@@ -880,7 +881,7 @@ Epic 6 is delivered, so it has no *Problem is real* item. 6.V1 measures what use
 **6.7 · Reverted**
 - **Given** The user had unit permission for Unit A, and it has been removed
 - **When** They open Unit A's page again
-- **Then** The page is read-only and offers no UI to change data
+- **Then** The page is read-only and offers no UI to change data. Its title ends "(View Only)", and its banner says they may not change Unit A's data and that Unit A's unit administrators can give them unit permission
 
 ---
 

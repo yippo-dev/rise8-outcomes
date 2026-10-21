@@ -352,7 +352,7 @@ Copied from Epic 6. The epic owns them, so make any change there first.
 **6.3 · Failure**
 - **Given** The user has unit permission for Unit A only
 - **When** They open Unit B's page, then send each change to Unit B's data anyway, without the page's UI (one case each)
-- **Then** Unit B's page offers no UI to change data. The product checks unit permission when each change is made and refuses it. Unit B's data is unchanged but still readable
+- **Then** Unit B's page offers no UI to change data. Its title ends "(View Only)", and its banner says they may not change Unit B's data and that Unit B's unit administrators can give them unit permission. The product checks unit permission when each change is made and refuses it. Unit B's data is unchanged but still readable
 
 **6.6 · In progress**
 - **Given** The user's unit permission for Unit A is removed while they have a draft open on Unit A's page
@@ -360,7 +360,7 @@ Copied from Epic 6. The epic owns them, so make any change there first.
 - **Then** The submission is refused. The draft is kept and nothing is published
 
 **Done when**
-- Each change in 6.3 has an automated test that cites its ID. The test sends the change for Unit B as a user permitted only for Unit A. Each test fails against today's product and passes once the check ships. Cases 6.1, 6.2, 6.4, 6.5 and 6.7 still pass.
+- Each change in 6.3 has an automated test that cites its ID. The test sends the change for Unit B as a user permitted only for Unit A. Each test fails against today's product and passes once the check ships. The view-only title and banner in 6.3 already pass today. Cases 6.1, 6.2, 6.4, 6.5 and 6.7 still pass.
 - An automated test citing case 6.6 removes the user's unit permission for Unit A while their draft is open, then submits. It fails against today's product and passes once the check ships.
 - On Secret staging, a tester without unit permission for the test squad sends each of the four changes to the test squad's data without using its unit page. The product refuses each one, and the test squad's data is unchanged. A tester with unit permission makes each change, and the product allows it. Then the product team removes that tester's unit permission while they have a draft open, and the product refuses their submission.
 - In Secret production, on the test squad, a reporter records, submits and corrects a report, and each behaves as before.
@@ -867,7 +867,7 @@ To publish, a unit must be in the product. Item 91, *Spike and guide: get my uni
 - The product team adds a unit and its reportables as data, with Warp Core's own data tools. This needs no code change. The unit still reaches reporters through a release. Only the product team can edit the data. A unit that anyone else adds is refused.
 - The same data records the command with tactical control of the unit. The activity dashboard reads this to show the unit's activity under that command (see Epic 31, *Keep reports reaching my command's network*). This includes the first unit's command, which Item 96 recorded the way commands are recorded today. The tests use placeholder commands.
 - The unit's reporters report from its unit page. If Item 91 shows that a page can be generated from the unit's data, the page is generated that way (see A65, *a unit's page can be generated from its data*). If it can't, the product team builds the page, as unit pages are built today.
-- The unit's reporters get unit permission from the shared identity service, as every reporter does. A user without it sees the unit's page as read-only, and is told how to request it (see Epic 6, *Change only the units I have permission for*).
+- The unit's reporters get unit permission from the shared identity service, as every reporter does. A user without it sees the unit's page as read-only, and is told to ask its unit administrators for it (see Epic 6, *Change only the units I have permission for*).
 - A unit added with no reportables lists none, and no status change can be recorded for it.
 - A retired unit is no longer offered for new status changes. Its reports stay in its history and in the published dataset.
 - It is built with Warp Core's low-code tools.
@@ -897,7 +897,7 @@ Copied from Epic 32. The epic owns them, so a change is made there first.
 **32.3 · In progress**
 - **Given** Unit C has been added, and a user has no unit permission for it yet
 - **When** They open Unit C's page
-- **Then** The page is read-only, and says they have no unit permission and how to request it from the identity service
+- **Then** The page is read-only. Its title ends "(View Only)", and its banner says they may not change Unit C's data and that Unit C's unit administrators can give them unit permission
 
 **32.4 · Empty**
 - **Given** Unit C has been added with no reportables
@@ -2554,7 +2554,7 @@ Discovery items in discovery.md test this epic: Item 56 (Problem is real, A71, A
 **32.3 · In progress**
 - **Given** Unit C has been added, and a user has no unit permission for it yet
 - **When** They open Unit C's page
-- **Then** The page is read-only, and says they have no unit permission and how to request it from the identity service
+- **Then** The page is read-only. Its title ends "(View Only)", and its banner says they may not change Unit C's data and that Unit C's unit administrators can give them unit permission
 
 **32.4 · Empty**
 - **Given** Unit C has been added with no reportables

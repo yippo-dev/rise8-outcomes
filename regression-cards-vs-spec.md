@@ -79,7 +79,8 @@ Each difference has what the card shows, what the spec says, what we need to kno
 - **Spec**: Case 6.4 says the page explains how to request permission "from the identity service", and covers only a user with no unit permission at all. Cases 6.3 and 6.7 mention no banner.
 - **Need to know**: Are "the unit's OSIT administrators" the people who manage the group's membership in the shared identity service (the [FS] Admin App)?
 - **Proposed**: Rewrite 6.4 to match the banner, and add the banner to 6.3 and 6.7, which cover a user without permission for this one unit.
-- **Decision**:
+- **Decision** (21 Oct 2026): The product is right, so the spec follows it. The unit's administrators are members of the unit, usually government civilians or military members, who grant unit permission by managing their group's members in the identity service's self-service portal. Yi Liu confirmed the banner and "(View Only)" show on every unit the user lacks permission for, including after it is removed, and on none they have it for. **Done**: new glossary entry *Unit administrator*; Epic 6's Output; cases 6.2 (no banner), 6.3, 6.4 and 6.7; the copies of 6.3 in Item 115 and of 32.3 in Epic 32 and Item 90, and Item 90's We ship. No delivery item, because the product already does it.
+- **Open**: The banner's wording could be clearer. It says "submit OPSCAP reports", though recording, dismissing and correcting are refused too, and "the unit's OSIT administrators" doesn't say who they are or that they are in the reader's own unit. A rewording would be a delivery item.
 
 ### D7 — Who can switch mode, and what the mode is called
 - **Card** (*Switching Modes*): "Given user is a CC and in OPS mode, they can select … only Training / Evaluation Mode." A confirmation window opens ("You are about to enter TRAINING mode…"). Clicking outside it doesn't close it, and Cancel returns to operations mode.

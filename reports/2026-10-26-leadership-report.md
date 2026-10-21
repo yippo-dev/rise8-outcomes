@@ -62,6 +62,8 @@ The fourth is the email a reporter can draft from a sent report, for a stakehold
 
 The fifth is where that email opens. The reporter drafts it from the tab of sent reports on their unit's page. It opens in a note in the reporter's own workspace, shared with no one, so nobody else can read it. While checking this, we found that the page doesn't show which of its three tabs is open: unsent drafts, sent reports or dismissed drafts. So a reporter could take a draft for a report already sent. We'll fix it so the open tab is marked.
 
+The sixth is what the page tells someone without permission to change a unit. The product does better than we described. It marks the page as view only and tells them to ask the unit's administrators, the members of their unit who grant access. It does this on every unit they can't change, including one whose access was removed, and not only for someone with no access at all. We've described it as the product does it.
+
 The size of the checklist also shows how much testing is still done by hand. Our automated tests cover the main ways of recording, sending and correcting a report, but not dismissing drafts, permissions, classification markings, the training mode, or the status a unit's rules work out. We'll come back with a recommendation on which of those to automate.
 
 ### Checking our failure alerts before each release
