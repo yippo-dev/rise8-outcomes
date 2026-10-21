@@ -34,6 +34,12 @@ We fix defects first, then build in the roadmap's order. A defect is an item tha
 - **Odds 3.** The product team reproduced the defect. The product's data shows how often reporters rely on this way of fixing a mistake.
 - **Effort 2.** Nobody knows what rule the product follows today, so the first step is to find it. Then we change the rule and work out the published reportables again.
 
+**Item 115 — Have every change to a unit's data refused unless I have unit permission for it** · Score 6.00
+- **Epic** Epic 6 — Change only the units I have permission for · **Kind** Delivery · **Blocked by** nothing
+- **Stake 4.** The vision's *up to date and accurate*. Today, a user offered the UI to change data can change any unit's data. This is because the product checks unit permission only to decide what the page shows. So someone without permission could change a unit's status, and every subscriber would read it as that unit's report.
+- **Odds 3.** The product team found the defect on 21 October 2026. Epic 6 already says such a change is refused.
+- **Effort 2.** Check unit permission at the point where each of five changes is made. Add an automated test for each, plus a check on Secret staging.
+
 **Item 108 — Change between training and operations mode, without a window I can't close** · Score 6.00
 - **Epic** Epic 42 — Train on the product before I report for real · **Kind** Delivery · **Blocked by** nothing
 - **Stake 4.** The vision's *up to date and accurate*, and *reach every unit*. A reporter stuck in training mode can't report for real, so their unit's published status goes out of date. A reporter stuck in operations mode can't train, so a joining unit's reporters learn on real reports that reach every subscriber.
@@ -185,7 +191,7 @@ We fix defects first, then build in the roadmap's order. A defect is an item tha
 - **Effort 2.** Four groups on Secret staging, one question to the platform owners about Role 4's view, and their confirmation that staging reaches no real command.
 
 **Item 77 — Get changes to reporting sooner, from one path through each workflow** · Score 4.00
-- **Epic** Epic 10 — Record a status change; Epic 7 — Hold a status change until it's confirmed; Epic 1 — Report once, reach every subscriber; Epic 8 — Correct a report I got wrong; Epic 28 — Report an incident's status changes together; Epic 6 — Change only the units I have permission for; Epic 9 — Show each reportable only to people cleared for it; Epic 30 — Get a failed submission fixed without reporting it · **Kind** Upkeep · **Blocked by** Item 107, Item 109, Item 114
+- **Epic** Epic 10 — Record a status change; Epic 7 — Hold a status change until it's confirmed; Epic 1 — Report once, reach every subscriber; Epic 8 — Correct a report I got wrong; Epic 28 — Report an incident's status changes together; Epic 6 — Change only the units I have permission for; Epic 9 — Show each reportable only to people cleared for it; Epic 30 — Get a failed submission fixed without reporting it · **Kind** Upkeep · **Blocked by** Item 107, Item 109, Item 114, Item 115
 - **Stake 4.** Every report passes through three workflows: recording a status change, submitting a report and correcting one. So every improvement to reporting reaches reporters sooner and is less likely to stop them reporting. Whoever keeps the code after handoff also has one path to learn for each workflow instead of several (see A36, *every part built with code has an owner after handoff*).
 - **Odds 3.** The product team's records show that the branching slows changes and breaks them. Changes went back to development because they worked for only some of the 7 paths. The product team missed one path while hardening the code, and only manual testing caught it. So the change had to go through development, testing and release again.
 - **Effort 3.** Three workflows, one at a time, each checked against the full suite and the end-to-end tests.
@@ -284,6 +290,45 @@ Copied from Epic 8. The epic owns them, so make any change there first.
 - An automated test for each of 8.10's three cases, citing its ID, fails against a stub and passes against the product. Epic 8's case 8.9, *a report with an earlier time of incident doesn't replace a later one*, still passes.
 - The item's result records the rule the product followed before. It also records how many reportables' current status the new rule changes, counted before release.
 - In Secret production, on the test squad, a reporter records a status change of a reportable to FMC, then one to PMC with the same time of incident. They submit the PMC report first. The unit page and the published reportables show PMC.
+
+---
+
+## Item 115 — Have every change to a unit's data refused unless I have unit permission for it
+
+**Epic** Epic 6 — Change only the units I have permission for · **Kind** Delivery · **For** unit reporter · **Covers** 6.3, except its invalidation case · **Blocked by** nothing
+
+**As a** unit reporter, **I want** the product to check my unit permission on every change to a unit's data, not only when it shows me the UI to change data, **so that** nobody without permission can change my unit's status, and subscribers can trust every report.
+
+**Context**
+When the product shows a unit page, it asks the shared identity service whether the user has unit permission. It uses the answer to decide whether to offer the UI to change data. But nothing checks again when the user makes the change itself. So once the product offers a user the UI to change data, it accepts any change they send, for any unit. Epic 6's case 6.3 said the product refuses a change sent anyway. The product has never done that. This is a defect, and the product team found it on 21 October 2026. It could let someone change a unit's status without permission. Then the published dataset could carry a report from someone not allowed to make it. Epic 6's Output and case 6.3 now say the product checks unit permission on each change, before it saves anything. This slice builds that check for five changes: recording a status change, changing a draft, dismissing a draft, submitting a report and correcting one. Item 103, *Invalidate a report whose status change was wrong*, builds invalidating a report with the same check. It also covers 6.3's invalidation case. Nobody has yet checked whether 6.6, *refused once unit permission is removed*, fails today for the same reason.
+
+**We ship**
+- Each time a user records a status change, changes or dismisses a draft, submits a report or corrects one, the product checks with the shared identity service. It asks whether the user has unit permission for the unit the change is for, before it saves or publishes anything.
+- If the user lacks unit permission for that unit, the product refuses the change. Nothing is saved or published, and the unit's data is unchanged but still readable.
+- The product checks the change itself. So the check holds however the change reaches the product, whether or not the unit page offered the UI to change data. The product checks submitting several drafts at once, and recording and submitting in one go, the same way (see Epic 28, *Report an incident's status changes together*).
+- As today, the unit page offers the UI to change data only to a user with unit permission.
+- The product still records an allowed change with the user and when the identity service permitted it. It still records a change refused because the identity service can't be reached, as it does today (see Epic 6's case 6.5, *refused while the identity service is unreachable*).
+- The check goes in each action that changes a unit's data. Where that action is built with Warp Core's low-code tools, the check is built with them too. Where the workflow runs through code (see Item 77, *Get changes to reporting sooner, from one path through each workflow*), the check goes in that code. The item's result says which.
+- No field of the published dataset changes.
+
+**Out of scope**
+- The check on invalidating a report: Item 103.
+- Recording each change refused for lack of unit permission: nothing, because Epic 6 doesn't ask for it.
+- One path through each workflow, with the check applied once on each: Item 77, which this item comes before.
+
+**Test cases**
+Copied from Epic 6. The epic owns it, so make any change there first. This slice covers every change except invalidating.
+
+**6.3 · Failure**
+- **Given** The user has unit permission for Unit A only
+- **When** They open Unit B's page, then send each change to Unit B's data anyway, without the page's UI (one case each)
+- **Then** Unit B's page offers no UI to change data. The product checks unit permission when each change is made and refuses it. Unit B's data is unchanged but still readable
+
+**Done when**
+- Each change in 6.3 except invalidating has an automated test that cites its ID. The test sends the change for Unit B as a user permitted only for Unit A. Each test fails against today's product and passes once the check ships. Cases 6.1, 6.2 and 6.4 to 6.7 still pass.
+- The item's result says whether 6.6 failed before the check shipped. If it did, the result says so, because this check fixes it too.
+- On Secret staging, a tester without unit permission for the test squad sends each of the five changes to the test squad's data without using its unit page. The product refuses each one, and the test squad's data is unchanged. A tester with unit permission makes each change, and the product allows it.
+- In Secret production, on the test squad, a reporter records, submits and corrects a report, and each behaves as before.
 
 ---
 
@@ -445,9 +490,9 @@ Copied from Epics 11, 5, 12 and 6. The epics own these cases, so make any change
 - **Then** The action is allowed, and recorded with the user and when the identity service permitted it
 
 **6.3 · Failure**
-- **Given** The user has unit permission for Unit A only and is on Unit B's page
-- **When** They try each change (one case each)
-- **Then** The change controls are not offered, a change sent anyway is refused, and Unit B's data is unchanged but still readable
+- **Given** The user has unit permission for Unit A only
+- **When** They open Unit B's page, then send each change to Unit B's data anyway, without the page's UI (one case each)
+- **Then** Unit B's page offers no UI to change data. The product checks unit permission when each change is made and refuses it. Unit B's data is unchanged but still readable
 
 **Done when**
 - Each case above has an automated test that cites its ID. Each test fails against a stub and passes against the product.
@@ -1142,7 +1187,7 @@ Recording a status change drafts a report (see Epic 7, *Hold a status change unt
 - Before the reporter dismisses from the guidance, the product warns them that report fields they already filled in won't carry over to the new status change.
 - Closing the guidance leaves the draft unchanged. Editing only report fields shows no guidance.
 - Each time the guidance is shown, the product records it with its unit and time. It also records whether the reporter then dismissed the draft.
-- The product offers no guidance or change controls to a user without unit permission for the unit (see Epic 6, *Change only the units I have permission for*).
+- A user without unit permission for the unit sees no guidance or UI to change data (see Epic 6, *Change only the units I have permission for*).
 - It is built with Warp Core's low-code tools only, so the product team can keep it working after handoff.
 
 **Out of scope**
@@ -1169,7 +1214,7 @@ Copied from Epic 18. The epic owns them, so make any change there first.
 **18.4 · Failure**
 - **Given** The user has no unit permission for Unit A
 - **When** They view one of Unit A's drafts
-- **Then** No guidance or change controls are offered (see Epic 6, *Change only the units I have permission for*)
+- **Then** No guidance or UI to change data is offered (see Epic 6, *Change only the units I have permission for*)
 
 **18.5 · Empty**
 - **Given** The reporter changes only report fields on the draft
@@ -1632,7 +1677,7 @@ Secret staging has the same reportables and unit pages as Secret production. So 
 None of its own. Every test case of Epics 6 and 9 still passes, unchanged.
 
 **Done when**
-- Each role's group exists on Secret staging and holds unit permission for its units and no others. A tester in each role sees change controls on each of their units' pages. On one unit outside their role, the page is read-only.
+- Each role's group exists on Secret staging and holds unit permission for its units and no others. A tester in each role sees the UI to change data on each of their units' pages. On one unit outside their role, the page is read-only.
 - Role 4's tester opens 10 SOPS's page and reads staging's published dataset and OPSCAP dashboard. They see no reportable or status change of 10 SOPS. If the platform owners couldn't set up Role 4's view, the item's result says why.
 - The platform owners have confirmed that nothing on staging reaches a real command or subscriber.
 - No group or permission in Secret production has changed.
@@ -1642,7 +1687,7 @@ None of its own. Every test case of Epics 6 and 9 still passes, unchanged.
 
 ## Item 77 — Get changes to reporting sooner, from one path through each workflow
 
-**Epic** Epic 10 — Record a status change • Epic 7 — Hold a status change until it's confirmed • Epic 1 — Report once, reach every subscriber • Epic 8 — Correct a report I got wrong • Epic 28 — Report an incident's status changes together • Epic 6 — Change only the units I have permission for • Epic 9 — Show each reportable only to people cleared for it • Epic 30 — Get a failed submission fixed without reporting it · **Kind** Upkeep · **For** unit reporter · **Covers** no new case: every test case of Epics 10, 7, 1, 8, 28, 6, 9, 30 and 34 still passes, unchanged · **Blocked by** Item 107, Item 109, Item 114
+**Epic** Epic 10 — Record a status change • Epic 7 — Hold a status change until it's confirmed • Epic 1 — Report once, reach every subscriber • Epic 8 — Correct a report I got wrong • Epic 28 — Report an incident's status changes together • Epic 6 — Change only the units I have permission for • Epic 9 — Show each reportable only to people cleared for it • Epic 30 — Get a failed submission fixed without reporting it · **Kind** Upkeep · **For** unit reporter · **Covers** no new case: every test case of Epics 10, 7, 1, 8, 28, 6, 9, 30 and 34 still passes, unchanged · **Blocked by** Item 107, Item 109, Item 114, Item 115
 
 **As a** unit reporter, **I want** recording a status change, submitting a report and correcting one each to run through one path in the product's code, whatever the reportable, however I submit and whatever I'm allowed to change and see, **so that** fixes and new features reach me sooner and a release doesn't stop me reporting.
 
@@ -1738,7 +1783,7 @@ Each check names the cases it re-runs. A tester runs every check of their role, 
 **R1.3 · Refused on a unit outside the group** (6.3)
 - **Given** The tester holds Role 1
 - **When** They open 2 SWS's page and 10 SOPS's page
-- **Then** Neither page offers change controls. Both pages can still be read, and their data is unchanged
+- **Then** Neither page offers the UI to change data. Both pages can still be read, and their data is unchanged
 
 **R1.4 · Permission removed with a draft open** (6.6)
 - **Given** The tester has recorded a status change on 5 SWS Det 2 and has its draft open
@@ -1824,7 +1869,7 @@ Each check names the cases it re-runs. A tester runs every check of their role, 
 **R4.4 · Refused on a unit outside the group** (6.3)
 - **Given** The tester holds Role 4
 - **When** They open 2 SWS's page
-- **Then** The page offers no change controls. It can still be read, and its data is unchanged
+- **Then** The page offers no UI to change data. It can still be read, and its data is unchanged
 
 ---
 
@@ -2620,7 +2665,7 @@ Tested in backlog.md by Item 73, a probe that ships the output and takes the bas
 **18.4 · Failure**
 - **Given** The user has no unit permission for Unit A
 - **When** They view one of Unit A's drafts
-- **Then** No guidance or change controls are offered (see Epic 6, *Change only the units I have permission for*)
+- **Then** No guidance or UI to change data is offered (see Epic 6, *Change only the units I have permission for*)
 
 **18.5 · Empty**
 - **Given** The reporter changes only report fields on the draft

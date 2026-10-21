@@ -753,8 +753,9 @@ Unit permission decides who may change a unit's data. Classification decides who
 If anyone who can see a unit's status could also change it, subscribers could not trust that a report came from someone allowed to make it. Some people act for several units and need to change each of them, while others act for none. We believe subscribers need this trust, but haven't confirmed it with users.
 
 **Output**
-- On each unit page, the product asks the shared identity service whether the user has unit permission. It asks before the user can record a status change, change or dismiss a draft, submit a report, or correct or invalidate a published report. The product keeps no permissions of its own.
-- On a unit page where the user lacks unit permission, the data is read-only and the product does not offer the change controls.
+- On each unit page, the product asks the shared identity service whether the user has unit permission. It uses the answer to decide whether to offer the UI to change data. The product keeps no permissions of its own.
+- On a unit page where the user lacks unit permission, the data is read-only and the product does not offer the UI to change data.
+- Each time a change is made, the product asks the identity service again before it saves anything. This covers recording a status change, changing or dismissing a draft, submitting a report, and correcting or invalidating a published report. The product refuses any change the user has no unit permission for. It refuses it even when the change reaches the product without the unit page offering the UI to change data.
 - If the identity service cannot be reached, the product refuses every change. Users can still read the data.
 - The product records each allowed change with the user who made it and when the identity service permitted it. It also records each change refused because the identity service could not be reached, with its unit, user and time.
 
@@ -790,12 +791,12 @@ Epic 6 is delivered, so it has no *Problem is real* item. 6.V1 measures what use
 **6.2 · Success**
 - **Given** The user has unit permission for Units A and B
 - **When** They open each unit's page
-- **Then** Both pages offer the change controls
+- **Then** Both pages offer the UI to change data
 
 **6.3 · Failure**
-- **Given** The user has unit permission for Unit A only and is on Unit B's page
-- **When** They try each change (one case each)
-- **Then** The change controls are not offered, a change sent anyway is refused, and Unit B's data is unchanged but still readable
+- **Given** The user has unit permission for Unit A only
+- **When** They open Unit B's page, then send each change to Unit B's data anyway, without the page's UI (one case each)
+- **Then** Unit B's page offers no UI to change data. The product checks unit permission when each change is made and refuses it. Unit B's data is unchanged but still readable
 
 **6.4 · Empty**
 - **Given** The user has no unit permission for any unit
@@ -815,7 +816,7 @@ Epic 6 is delivered, so it has no *Problem is real* item. 6.V1 measures what use
 **6.7 · Reverted**
 - **Given** The user had unit permission for Unit A, and it has been removed
 - **When** They open Unit A's page again
-- **Then** The page is read-only and offers no change controls
+- **Then** The page is read-only and offers no UI to change data
 
 ---
 
