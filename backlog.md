@@ -307,19 +307,19 @@ Copied from Epic 8. The epic owns them, so make any change there first.
 
 ## Item 115 — Have every change to a unit's data refused unless I have unit permission for it
 
-**Epic** Epic 6 — Change only the units I have permission for · **Kind** Delivery · **For** unit reporter · **Covers** 6.3, except its invalidation case; 6.6 · **Blocked by** nothing
+**Epic** Epic 6 — Change only the units I have permission for · **Kind** Delivery · **For** unit reporter · **Covers** 6.3; 6.6 · **Blocked by** nothing
 
 **As a** unit reporter, **I want** the product to check my unit permission on every change to a unit's data, not only when it shows me the UI to change data, **so that** nobody without permission can change my unit's status, and subscribers can trust every report.
 
 **Context**
-When the product shows a unit page, it asks the shared identity service whether the user has unit permission. It uses the answer to decide whether to offer the UI to change data. But nothing checks again when the user makes the change itself. So once the product offers a user the UI to change data, it accepts any change they send, for any unit. Epic 6's case 6.3 said the product refuses a change sent anyway. The product has never done that. This is a defect, and the product team found it on 21 October 2026. It could let someone change a unit's status without permission. The published dataset could then carry a report from someone not allowed to make it. Epic 6's Output and case 6.3 now say the product checks unit permission on each change, before it saves anything. This slice builds that check for five changes: recording a status change, changing a draft, dismissing a draft, submitting a report and correcting one. Item 103, *Invalidate a report whose status change was wrong*, builds invalidating a report with the same check. It also covers 6.3's invalidation case. Case 6.6, *refused once unit permission is removed*, fails today for the same reason. If a user's unit permission is removed while they have a draft open, they keep the UI to change data, so the product accepts their submission. The check on each change fixes this too.
+When the product shows a unit page, it asks the shared identity service whether the user has unit permission. It uses the answer to decide whether to offer the UI to change data. But nothing checks again when the user makes the change itself. So once the product offers a user the UI to change data, it accepts any change they send, for any unit. Epic 6's case 6.3 said the product refuses a change sent anyway. The product has never done that. This is a defect, and the product team found it on 21 October 2026. It could let someone change a unit's status without permission. The published dataset could then carry a report from someone not allowed to make it. Epic 6's Output and case 6.3 now say the product checks unit permission on each change, before it saves anything. This slice builds that check for the four changes: recording a status change, dismissing a draft, submitting a report and correcting one. A draft can't be changed, only submitted or dismissed. Item 103, *Invalidate a report whose status change was wrong*, builds invalidating a report with the same check (Epic 11's cases 11.9 and 11.10). Case 6.6, *refused once unit permission is removed*, fails today for the same reason. If a user's unit permission is removed while they have a draft open, they keep the UI to change data, so the product accepts their submission. The check on each change fixes this too.
 
 **We ship**
-- Each time a user records a status change, changes or dismisses a draft, submits a report or corrects one, the product checks with the shared identity service. It asks whether the user has unit permission for the unit the change is for, before it saves or publishes anything.
+- Each time a user records a status change, dismisses a draft, submits a report or corrects one, the product checks with the shared identity service. It asks whether the user has unit permission for the unit the change is for, before it saves or publishes anything.
 - If the user lacks unit permission for that unit, the product refuses the change. Nothing is saved or published, and the unit's data is unchanged but still readable.
 - The product checks the change itself. So the check holds however the change reaches the product, whether or not the unit page offered the UI to change data. The product checks submitting several drafts at once, and recording and submitting in one go, the same way (see Epic 28, *Report an incident's status changes together*).
 - As today, the unit page offers the UI to change data only to a user with unit permission.
-- The product still records an allowed change with the user and when the identity service permitted it. It still records a change refused because the identity service can't be reached, as it does today (see Epic 6's case 6.5, *refused while the identity service is unreachable*).
+- The product still records an allowed change with the user who made it and when they made it. It still records a change refused because the identity service can't be reached, as it does today (see Epic 6's case 6.5, *refused while the identity service is unreachable*).
 - The check goes in each action that changes a unit's data. Where that action is built with Warp Core's low-code tools, the check is built with them too. Where the workflow runs through code (see Item 77, *Get changes to reporting sooner, from one path through each workflow*), the check goes in that code. The item's result says which.
 - No field of the published dataset changes.
 
@@ -329,7 +329,7 @@ When the product shows a unit page, it asks the shared identity service whether 
 - One path through each workflow, with the check applied once on each: Item 77, which this item comes before.
 
 **Test cases**
-Copied from Epic 6. The epic owns them, so make any change there first. From 6.3, this slice covers every change except invalidating.
+Copied from Epic 6. The epic owns them, so make any change there first.
 
 **6.3 · Failure**
 - **Given** The user has unit permission for Unit A only
@@ -342,9 +342,9 @@ Copied from Epic 6. The epic owns them, so make any change there first. From 6.3
 - **Then** The submission is refused. The draft is kept and nothing is published
 
 **Done when**
-- Each change in 6.3 except invalidating has an automated test that cites its ID. The test sends the change for Unit B as a user permitted only for Unit A. Each test fails against today's product and passes once the check ships. Cases 6.1, 6.2, 6.4, 6.5 and 6.7 still pass.
+- Each change in 6.3 has an automated test that cites its ID. The test sends the change for Unit B as a user permitted only for Unit A. Each test fails against today's product and passes once the check ships. Cases 6.1, 6.2, 6.4, 6.5 and 6.7 still pass.
 - An automated test citing case 6.6 removes the user's unit permission for Unit A while their draft is open, then submits. It fails against today's product and passes once the check ships.
-- On Secret staging, a tester without unit permission for the test squad sends each of the five changes to the test squad's data without using its unit page. The product refuses each one, and the test squad's data is unchanged. A tester with unit permission makes each change, and the product allows it. Then the product team removes that tester's unit permission while they have a draft open, and the product refuses their submission.
+- On Secret staging, a tester without unit permission for the test squad sends each of the four changes to the test squad's data without using its unit page. The product refuses each one, and the test squad's data is unchanged. A tester with unit permission makes each change, and the product allows it. Then the product team removes that tester's unit permission while they have a draft open, and the product refuses their submission.
 - In Secret production, on the test squad, a reporter records, submits and corrects a report, and each behaves as before.
 
 ---
@@ -428,12 +428,12 @@ Copied from Epic 30. The epic owns them, so make any change there first.
 
 ## Item 103 — Invalidate a report whose status change was wrong
 
-**Epic** Epic 11 — Invalidate a report whose status change was wrong · **Kind** Delivery · **For** unit reporter · **Covers** 11.1–11.7; Epic 5's case 5.6, *an invalidated report stays in the history, marked invalid*; Epic 12's case 12.2, *the invalidation is listed as the latest version*; and the invalidation case of Epic 6's cases 6.1 and 6.3, *a change is allowed only with unit permission* · **Blocked by** Item 102, *See the status I recorded last as current, when two share a time of incident*
+**Epic** Epic 11 — Invalidate a report whose status change was wrong · **Kind** Delivery · **For** unit reporter · **Covers** 11.1–11.7, 11.9 and 11.10; Epic 5's case 5.6, *an invalidated report stays in the history, marked invalid*; and Epic 12's case 12.2, *the invalidation is listed as the latest version* · **Blocked by** Item 102, *See the status I recorded last as current, when two share a time of incident*
 
 **As a** unit reporter, **I want** to invalidate a published report whose reportable, status or time of incident is wrong, **so that** subscribers stop acting on a status that was never true.
 
 **Context**
-spec.md described invalidation as delivered, but the product has never had it. Today a reporter fixes a wrong status by recording the right one with the same time of incident. Item 102 makes that report give the current status. But the wrong report still reads as valid in the published reports. A reporter can't fix a wrong reportable at all, or a time of incident later than the real one. Epics 5, 12 and 6 in spec.md already say how an invalidated report shows in the unit's history and versions. They also say who may invalidate one. So this slice builds those too. It builds all of Epic 11 except the OPSCAP dashboard. Item 105, *See only valid reports on the OPSCAP dashboard*, makes that dashboard leave out invalidated reports. A reason for invalidating is Epic 21, *Say why I invalidated a report*.
+spec.md described invalidation as delivered, but the product has never had it. Today a reporter fixes a wrong status by recording the right one with the same time of incident. Item 102 makes the current status come from that report. But the wrong report still reads as valid in the published reports. A reporter can't fix a wrong reportable at all. Nor can they fix a time of incident that is later than the real one. Epics 5 and 12 in spec.md already say how an invalidated report shows in the unit's history and versions. So this slice builds those too. Epic 6, *Change only the units I have permission for*, doesn't cover invalidating, because it describes what is built. Instead, Epic 11's cases 11.9 and 11.10 say who may invalidate a report. This slice builds all of Epic 11 except the OPSCAP dashboard. Item 105, *See only valid reports on the OPSCAP dashboard*, makes that dashboard leave out invalidated reports. Giving a reason for invalidating is Epic 21, *Say why I invalidated a report*.
 
 **We ship**
 - On the unit page, each published report offers an option to invalidate it. Only a user with unit permission for the unit gets this option. The product checks that permission with the shared identity service, as it does for every change (see Epic 6, *Change only the units I have permission for*). The product refuses an invalidation sent without that permission.
@@ -454,7 +454,7 @@ spec.md described invalidation as delivered, but the product has never had it. T
 - An end-to-end test of invalidating: nothing, because Epic 34, *Get changes to the product without waiting on manual testing*, doesn't cover it.
 
 **Test cases**
-Copied from Epics 11, 5, 12 and 6. The epics own these cases, so make any change there first. From 6.1 and 6.3, this slice covers only the invalidation case.
+Copied from Epics 11, 5 and 12. The epics own these cases, so make any change there first.
 
 **11.1 · Success**
 - **Given** Unit A published System 1 at NMC, but it was System 2 that changed. System 1's previous report was FMC
@@ -501,15 +501,15 @@ Copied from Epics 11, 5, 12 and 6. The epics own these cases, so make any change
 - **When** The reporter selects it
 - **Then** The invalidation is listed first, as the latest version, with every earlier version below it
 
-**6.1 · Success**
-- **Given** The user has unit permission for Unit A and is on Unit A's page
-- **When** They record a status change, change a draft, dismiss a draft, submit, correct a published report or invalidate one (one case each)
-- **Then** The action is allowed, and recorded with the user and when the identity service permitted it
+**11.9 · Success**
+- **Given** The user has unit permission for Unit A, and Unit A has a published report
+- **When** They invalidate it on Unit A's page
+- **Then** The invalidation is allowed, and recorded with the user who made it and when they made it
 
-**6.3 · Failure**
-- **Given** The user has unit permission for Unit A only
-- **When** They open Unit B's page, then send each change to Unit B's data anyway, without the page's UI (one case each)
-- **Then** Unit B's page offers no UI to change data. The product checks unit permission when each change is made and refuses it. Unit B's data is unchanged but still readable
+**11.10 · Failure**
+- **Given** The user has unit permission for Unit A only, and Unit B has a published report
+- **When** They open Unit B's page, then send an invalidation of that report anyway, without the page's UI
+- **Then** Unit B's page offers no option to invalidate. The product checks unit permission when the invalidation is made and refuses it. The report is unchanged and still counts toward current status
 
 **Done when**
 - Each case above has an automated test that cites its ID. Each test fails against a stub and passes against the product.
@@ -2234,6 +2234,16 @@ Epic 11 has no discovery item, because the product's data already shows the prob
 - **Given** Unit A published System 1 at FMC, then at NMC, and the NMC report has been invalidated
 - **When** A reader opens the OPSCAP dashboard
 - **Then** It shows System 1 at FMC, and does not show the NMC report
+
+**11.9 · Success**
+- **Given** The user has unit permission for Unit A, and Unit A has a published report
+- **When** They invalidate it on Unit A's page
+- **Then** The invalidation is allowed, and recorded with the user who made it and when they made it
+
+**11.10 · Failure**
+- **Given** The user has unit permission for Unit A only, and Unit B has a published report
+- **When** They open Unit B's page, then send an invalidation of that report anyway, without the page's UI
+- **Then** Unit B's page offers no option to invalidate. The product checks unit permission when the invalidation is made and refuses it. The report is unchanged and still counts toward current status
 
 ---
 

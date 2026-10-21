@@ -72,7 +72,7 @@ Each epic has these parts:
 - **Status report.** One status change as the unit reports it. Its reportable, status and time of incident come from the status change and cannot be edited. The reporter adds the report fields, and every required one is needed to submit. The flow is status change, then draft, then submission: recording a status change drafts a report, and submitting the report publishes its first version. The one exception is recording several status changes and submitting their reports in one go, which never makes a draft (see Epic 28, *Report an incident's status changes together*). A report has one or more versions, and subscribers see its latest version.
 - **Report fields.** What the reporter adds to a status report. Five are required: the status reason (why the reportable is at its status), the mission impact (how that affects the unit's mission), the actions taken (what the unit has done about it), the ETRO, and the report's classification. The ETRO is required only when the status is not FMC. At FMC the field isn't shown, so the report has no ETRO. Any other report field is optional and may be left empty.
 - **ETRO.** Estimated time to return operational: when the unit expects the capability to be restored.
-- **Draft.** A status report that has not been submitted: it has no submission values, such as who submitted it and when. It is never published, so subscribers never see it. The reporter submits or dismisses it. Dismissing is a soft delete: the draft stays in the private dataset as it was, marked dismissed, because government data is not deleted, but it is never shown or published.
+- **Draft.** A status report that has not been submitted: it has no submission values, such as who submitted it and when. It is never published, so subscribers never see it. It is the shell of a report, and it has no revisions: the reporter cannot save a change to it, only submit or dismiss it. Submitting it saves its first version, and later revisions of the report are versions. Dismissing is a soft delete: the draft stays in the private dataset as it was, marked dismissed, because government data is not deleted, but it is never shown or published.
 - **Waiting period.** For certain reportables, the time the governing reporting instruction makes a unit wait after a status change before it may submit its report. Its length differs by reportable. The product does not enforce it, because reports are submitted long after it ends.
 - **Stale draft.** A draft that has waited unsubmitted for longer than the time the product owner sets.
 - **Timing standard.** How soon after an incident a unit must report a status change to the command that has tactical control of it. It varies by reportable. The strictest is about 5 minutes, and some units' standards allow as long as 30 minutes. It applies only to that command, not to other subscribers. The unit meets it by calling the command. A report in the published dataset also counts as reported to the command, but not for the timing standard.
@@ -108,7 +108,7 @@ Each epic has these parts:
 - **Component command.** A Space Force command that serves a combatant command, such as SPACEFOR-NORTH, and receives forces that CFC presents to it. Once it reads the published dataset, it is a subscriber like any other.
 - **Product team.** The team that builds and runs the product. It is Rise8 today. Leadership is exploring handing the product to another team, which would change it only with Warp Core's low-code tools (see A29, *the team taking over uses only low-code tools*). That is likely but not decided, and no date is set, so the product is built as if it will be handed over.
 - **Shared identity service.** The identity service, run outside this product and shared with other products, that says which units a user may change. Each product that uses it defines the permissions it needs, and grants them to groups of users. This product's are two: unit permission, and a permission to manage a group's membership, which decides who holds the group's unit permissions. The product checks only unit permission. The service's spec is not in this repo.
-- **Unit permission.** A user's permission to change one unit's data on its unit page: recording status changes, setting the status of a system that isn't a reportable (see Epic 44, *See the status my job aid gives a reportable*), changing, dismissing and submitting drafts, and correcting and invalidating published reports. The shared identity service grants it to groups of users, unit by unit, and a group need not match one unit: one group may hold it for several. A user has it for every unit a group they belong to holds it for, so they may have it for several units, or for none. Reading a unit's data needs no unit permission.
+- **Unit permission.** A user's permission to change one unit's data on its unit page: recording status changes, setting the status of a system that isn't a reportable (see Epic 44, *See the status my job aid gives a reportable*), dismissing and submitting drafts, correcting published reports and, once it is delivered, invalidating them (see Epic 11, *Invalidate a report whose status change was wrong*, in backlog.md). The shared identity service grants it to groups of users, unit by unit, and a group need not match one unit: one group may hold it for several. A user has it for every unit a group they belong to holds it for, so they may have it for several units, or for none. Reading a unit's data needs no unit permission.
 
 ### Validation
 
@@ -267,12 +267,12 @@ Tested by a discovery item in discovery.md: Item 3, *Does the time of incident m
 If reporters report every change the moment it happens, the commands get flooded with changes that turn out to be false positives. But if reporters wait too long, they risk missing the timing standard of the command with tactical control. At its strictest, that standard is about 5 minutes. The reporter has no place to hold a change while they confirm it.
 
 **Output**
-- Recording a status change (see Epic 10, *Record a status change*) drafts a report. Nothing is published until the draft is submitted (see Epic 1, *Report once, reach every subscriber*). Instead, a reporter may record several status changes and submit their reports in one go. That way never makes a draft (see Epic 28, *Report an incident's status changes together*).
+- Recording a status change (see Epic 10, *Record a status change*) drafts a report. Nothing is published until the draft is submitted (see Epic 1, *Report once, reach every subscriber*). Instead, a reporter may record several status changes and submit their reports in one go. This path never makes a draft (see Epic 28, *Report an incident's status changes together*).
 - The reporter fills in the report fields while they wait.
 - The draft's reportable, status and time of incident come from the status change, and the reporter cannot edit them. To change them, the reporter dismisses the draft and records a new status change.
-- If the change proves to be a false positive, the reporter dismisses the draft and nothing is sent.
-- Dismissing a draft is a soft delete. Government data is not deleted, so the draft stays in the private dataset as it was, marked dismissed. This means we can count the false positives stopped before publishing. A dismissed draft is never shown or published.
-- Only a user with unit permission for the unit may change or dismiss a draft (see Epic 6, *Change only the units I have permission for*).
+- If the change turns out to be a false positive, the reporter dismisses the draft and nothing is sent.
+- Dismissing a draft is a soft delete. Government data is not deleted, so the draft stays in the private dataset as it was, marked dismissed. This lets us count the false positives stopped before publishing. A dismissed draft is never shown or published.
+- Only a user with unit permission for the unit may submit or dismiss a draft (see Epic 6, *Change only the units I have permission for*).
 
 **User outcome**
 The reporter holds each change until they have confirmed it, and submits only the ones that are real.
@@ -755,9 +755,9 @@ If anyone who can see a unit's status could also change it, subscribers could no
 **Output**
 - On each unit page, the product asks the shared identity service whether the user has unit permission. It uses the answer to decide whether to offer the UI to change data. The product keeps no permissions of its own.
 - On a unit page where the user lacks unit permission, the data is read-only and the product does not offer the UI to change data.
-- Each time a change is made, the product asks the identity service again before it saves anything. This covers recording a status change, changing or dismissing a draft, submitting a report, and correcting or invalidating a published report. The product refuses any change the user has no unit permission for. It refuses it even when the change reaches the product without the unit page offering the UI to change data.
+- Each time a user makes a change, the product asks the identity service again before it saves anything. This covers recording a status change, dismissing a draft, submitting a report and correcting a published report. The product refuses any change the user has no unit permission for. It does this even when the change reaches the product without the unit page offering the UI to change data.
 - If the identity service cannot be reached, the product refuses every change. Users can still read the data.
-- The product records each allowed change with the user who made it and when the identity service permitted it. It also records each change refused because the identity service could not be reached, with its unit, user and time.
+- The product records each allowed change with the user who made it and when they made it. It also records each change refused because the identity service could not be reached, with its unit, user and time.
 
 **User outcome**
 Users act for each of their units without asking someone else to do it. On other units' pages they read the data and cannot change it by mistake.
@@ -785,8 +785,8 @@ Epic 6 is delivered, so it has no *Problem is real* item. 6.V1 measures what use
 
 **6.1 · Success**
 - **Given** The user has unit permission for Unit A and is on Unit A's page
-- **When** They record a status change, change a draft, dismiss a draft, submit, correct a published report or invalidate one (one case each)
-- **Then** The action is allowed, and recorded with the user and when the identity service permitted it
+- **When** They record a status change, dismiss a draft, submit or correct a published report (one case each)
+- **Then** The action is allowed, and recorded with the user who made it and when they made it
 
 **6.2 · Success**
 - **Given** The user has unit permission for Units A and B
