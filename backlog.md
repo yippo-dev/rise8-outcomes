@@ -875,20 +875,21 @@ Copied from Epic 32. The epic owns them, so make any change there first.
 
 ## Item 63 — See my stale drafts above the list
 
-**Epic** Epic 27 — See the drafts I left waiting · **Kind** Probe · **For** unit reporter · **Covers** 27.1–27.9 · **Blocked by** nothing · **Tests** Problem is real
+**Epic** Epic 27 — See the drafts I left waiting · **Kind** Probe · **For** unit reporter · **Covers** 27.1–27.9, 27.13, 27.14 · **Blocked by** nothing · **Tests** Problem is real
 
-**As a** unit reporter, **I want** my unit's stale drafts shown above its list of drafts, oldest first, and counted while the list is collapsed, **so that** I submit or dismiss each one instead of losing it under newer drafts.
+**As a** unit reporter, **I want** my unit's stale drafts shown above its list of drafts, oldest first, and counted while the list is collapsed, and the list opened when I record a status change, **so that** I submit or dismiss each one instead of losing it under newer drafts.
 
 **Context**
 When someone records a status change, the product drafts a report (see Epic 7, *Hold a status change until it's confirmed*). The unit page lists drafts newest first, in a list that can be collapsed. So a draft left waiting sinks under newer ones. The product already records who recorded each status change, who submitted or dismissed each draft, and when (Epic 6's case 6.1, *each allowed change is recorded with the user and when*). So we can use the product's data to count how long each draft waited, before and after this slice. The product team checked that data for 11 SWS, 5 SWS Det 1, 4 SOPS, 5 SWS Det 3, 18 SDS and 15 SPSS Det 1. At these units, a report spends most of its time to reach the commands between the draft and its submission. 18 SDS and 15 SPSS Det 1 already submit fairly quickly in total, but most of their time is still in that step. So these six units see the view first. The two quick units show whether the view slows a unit that is already quick, or helps it too (see A74, *quick units gain from the stale-draft view*). This slice builds the whole of Epic 27 as a probe. We only believe that old drafts wait because they are buried. Showing the drafts to reporters answers this more cheaply than asking about each one. We can also take the view down again. Once this probe has its list of late reports, Epic 27's 27.V3, *the late reports are the ones commands need*, asks whether commands needed them sooner. Item 44, *Why are reports submitted days to months after the incident?*, asks why status changes are recorded late. Late recording holds up most reports. Item 44 is for Epic 20, *Get a draft from a system's own status*.
 
 **We ship**
-- A draft is stale once it has waited unsubmitted for more than 5 minutes. The product owner set this time for the glossary's *Stale draft*, because in the product's data the typical draft is submitted within about 2 minutes of its status change.
-- The unit page shows the unit's stale drafts above its list of drafts, oldest first. The list itself stays newest first, and a draft that is not yet stale is shown only in the list.
+- A draft is stale once it has waited unsubmitted for more than 30 minutes. The product owner set this time for the glossary's *Stale draft*.
+- The unit page shows the unit's stale drafts above its list of drafts, oldest first. The list itself stays newest first. A draft that is not yet stale is shown only in the list.
 - While the list is collapsed, it still shows how many stale drafts the unit has. If the unit has none, nothing is shown above the list, and the collapsed list shows no count.
+- When a user records a status change, the product drafts its report. If the list of drafts on that user's page was collapsed, it opens so they see the new draft. If they collapse it again, it stays collapsed until they record another status change.
 - A stale draft that is submitted or dismissed is no longer shown or counted as stale. Submitting and dismissing work as they do today.
 - Only drafts the user may see are shown or counted (see Epic 9, *Show each reportable only to people cleared for it*).
-- Only users in the feature flag's group see the stale drafts and the count. A feature flag shows a feature only to the users in its group. This flag's group is the [FS2] Squadron groups of 11 SWS, 5 SWS Det 1, 4 SOPS, 5 SWS Det 3, 18 SDS and 15 SPSS Det 1. Every other user sees the unit page as today.
+- Only users in the feature flag's group see the stale drafts and the count. Only they have the list opened for a new draft. A feature flag shows a feature only to the users in its group. This flag's group is the [FS2] Squadron groups of 11 SWS, 5 SWS Det 1, 4 SOPS, 5 SWS Det 3, 18 SDS and 15 SPSS Det 1. Every other user sees the unit page as today.
 - If the product cannot check a user's group, it treats the user as outside the group. So they see the unit page as today, never an error. The product team agreed this rule for feature flags on 22 September 2026.
 - It is built with Warp Core's low-code tools only, so the product team can keep it working after handoff.
 
@@ -948,6 +949,16 @@ Unless a case says otherwise, the user is in the feature flag's group.
 - **When** The reporter opens Unit A's page
 - **Then** The page shows as it does for a user outside the group, with no error
 
+**27.13 · Success**
+- **Given** Unit A's list of drafts is collapsed
+- **When** The reporter records a status change for System 1
+- **Then** The list opens and shows the new System 1 draft
+
+**27.14 · Reverted**
+- **Given** The list of drafts opened when the reporter recorded a status change for System 1
+- **When** The reporter collapses it
+- **Then** It stays collapsed, the System 1 draft is still in it, and the collapsed list still shows the stale count
+
 **We believe** reporters leave old drafts waiting because each new draft buries them under newer ones, in a list that can be collapsed, not because they mean to.
 
 **To find out** before it goes live, we use the product's data to count, for each unit, the reports submitted over the sample period after their draft became stale. We also count the drafts that are stale on the day it goes live. For each of the six units, we also read from Item 113's dashboard the typical time from draft to submission in the weeks before it goes live. That dashboard reads the product's past records, so it can come after this probe. Once it is live, we count the same over the sample period. We count it for the six units and, as a comparison, for the units outside the group. That way we don't mistake a change at every unit for the view's effect. We also ask the reporter of each draft that stays stale, or is submitted stale, why it waited.
@@ -958,7 +969,7 @@ Unless a case says otherwise, the user is in the feature flag's group.
 
 **Done when**
 - An automated test for each case above, citing its ID, fails against a stub and passes against the product.
-- In the running product, a reporter of each of the six units, in the feature flag's group, sees a stale draft above the list and the count on the collapsed list. A reporter outside the group sees the unit page as today.
+- In the running product, a reporter in the feature flag's group at each of the six units sees a stale draft above the list and the count on the collapsed list. The collapsed list also opens when they record a status change. A reporter outside the group sees the unit page as today.
 - 27.V1's and 27.V2's baselines are counted from the product's data before it goes live. 27.V4's and 27.V5's are read from Item 113's dashboard.
 
 ---
@@ -1023,8 +1034,8 @@ Success is all four of Epic 27's validation cases that measure the view, over th
 Each change is also compared with the units outside the group over the same period. That way, a change at every unit isn't mistaken for the view's effect. 27.V3, *the late reports are the ones commands need*, isn't part of success. It rescores Epic 27 and Epic 20, *Get a draft from a system's own status*, but doesn't change whether the view helps reporters.
 
 **We ship**
-- Over the sample period, the product team takes 27.V1 and 27.V2's counts from the product's data, and reads 27.V4 and 27.V5's times from Item 113's dashboard. It also asks the reporters each case names. It records each result where the case says, and closes A74.
-- If all four succeed and the product owner agrees, the feature flag is removed. Every user with unit permission then sees the unit's stale drafts and their count, as the six units' reporters do. Only drafts the user may see are shown or counted (see Epic 9, *Show each reportable only to people cleared for it*).
+- Over the sample period, the product team takes 27.V1 and 27.V2's counts from the product's data. It reads 27.V4 and 27.V5's times from Item 113's dashboard. It also asks the reporters each case names. It records each result where the case says, and closes A74.
+- If all four succeed and the product owner agrees, the feature flag is removed. As the six units' reporters do, every user with unit permission then sees the unit's stale drafts and their count, and has the list opened for a new draft. Only drafts the user may see are shown or counted (see Epic 9, *Show each reportable only to people cleared for it*).
 - The flag's group and check are removed with the flag, so no flag is left behind. 27.8 and 27.9 only hold while the flag exists, so they are deleted from Epic 27 with their tests.
 - If any of the four fails, the flag stays. Before the view reaches other units, the product team does what that case's *If not* says.
 - It is built with Warp Core's low-code tools only, so the product team can keep it working after handoff.
@@ -2320,6 +2331,7 @@ Once the reporter has called the command with tactical control, the timing stand
 **Output**
 - The unit page shows the unit's stale drafts above its list of drafts, oldest first. The list itself stays newest first.
 - While the list is collapsed, it still shows how many stale drafts the unit has.
+- When a user records a status change, the list of drafts opens on their page if it was collapsed, so they see the new draft.
 - The product shows or counts only drafts the user may see (see Epic 9, *Show each reportable only to people cleared for it*).
 - A feature flag shows it only to the users in its group. The group starts with the reporters of 11 SWS, 5 SWS Det 1, 4 SOPS, 5 SWS Det 3, 18 SDS and 15 SPSS Det 1. Reporters at other units join only once the validation cases have their counts and the product owner agrees.
 - The stale-draft dashboard sits in Quiver beside the product team's product portfolio dashboard. It shows the product team each unit's reports by week: how many were submitted, and the typical time from recording each status change to first submitting its report. It covers every week in the product's data. It shows the units in the feature flag's group apart from the rest. Only the product team can open it.
@@ -2427,6 +2439,16 @@ Unless a case says otherwise, the user is in the feature flag's group.
 - **Given** In one week, Unit A has a report first submitted 3 minutes after its status change and corrected later, a draft not yet submitted, and a dismissed draft
 - **When** The product team opens the stale-draft dashboard
 - **Then** It shows Unit A that week with 1 report and a typical time of 3 minutes. The correction, the waiting draft and the dismissed draft aren't counted
+
+**27.13 · Success**
+- **Given** Unit A's list of drafts is collapsed
+- **When** The reporter records a status change for System 1
+- **Then** The list opens and shows the new System 1 draft
+
+**27.14 · Reverted**
+- **Given** The list of drafts opened when the reporter recorded a status change for System 1
+- **When** The reporter collapses it
+- **Then** It stays collapsed, the System 1 draft is still in it, and the collapsed list still shows the stale count
 
 ---
 

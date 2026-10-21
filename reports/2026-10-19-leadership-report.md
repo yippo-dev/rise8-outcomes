@@ -84,7 +84,7 @@ We released 2 NWS's status to our Five Eyes partners on 8 October. Since then we
 
 ### Where reports lose time
 
-We looked at how long reports take to reach the commands at six units: 11 SWS, the two 5 SWS detachments, 4 SOPS, 18 SDS and 15 SPSS Det 1. At all six, most of the time passes after the status is recorded and before the report is sent, while the draft waits on the unit's page. New drafts are listed first, so an old one sinks out of sight. We're now building a view that shows these six units their oldest waiting drafts at the top of the page. We'll measure week by week whether their reports go in sooner, before we show it to every unit. Two of the six already report quickly, so we'll also see whether it helps a unit that is already quick.
+We looked at how long reports take to reach the commands at six units: 11 SWS, the two 5 SWS detachments, 4 SOPS, 18 SDS and 15 SPSS Det 1. At all six, most of the time passes after the status is recorded and before the report is sent, while the draft waits on the unit's page. New drafts are listed first, so an old one sinks out of sight. We're now building a view that shows these six units their oldest waiting drafts at the top of the page. A draft counts as waiting once it has gone unsent for 30 minutes, as our product owner set. The list of drafts also opens whenever a reporter records a change, so the new draft is in sight. We'll measure week by week whether their reports go in sooner, before we show it to every unit. Two of the six already report quickly, so we'll also see whether it helps a unit that is already quick.
 
 ## Plans in detail
 
