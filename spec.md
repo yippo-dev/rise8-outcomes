@@ -1299,8 +1299,8 @@ Tested by discovery items in discovery.md: Item 59, *Can the end-to-end tests ru
 
 **34.1 · Success**
 - **Given** A change on the copy of the product on NIPR that leaves every covered workflow working
-- **When** The product team runs the end-to-end tests
-- **Then** They pass for each covered workflow: one status change recorded, making its draft (case 10.1); one draft submitted (case 1.1); several status changes recorded at once (case 28.1); several drafts submitted at once (case 28.2); several status changes recorded and their reports submitted in one go (case 28.8); a published report corrected (case 8.1)
+- **When** The product team runs the end-to-end tests as part of checking the change, and the person who signs off the change reads the result
+- **Then** The result lists every covered workflow, with the case it checks, as run and passed: one status change recorded, making its draft (case 10.1); one draft submitted (case 1.1); several status changes recorded at once (case 28.1); several drafts submitted at once (case 28.2); several status changes recorded and their reports submitted in one go (case 28.8); a published report corrected (case 8.1). The person signing off checks that each of these is still listed and its test still runs that workflow the way a reporter would, not only that the run passed. A run that passes without one of them is not a pass
 
 **34.2 · Failure**
 - **Given** A change that stops a draft from being submitted
