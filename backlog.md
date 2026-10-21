@@ -37,7 +37,7 @@ We fix defects first, then build in the roadmap's order. A defect is an item tha
 **Item 115 — Have every change to a unit's data refused unless I have unit permission for it** · Score 6.00
 - **Epic** Epic 6 — Change only the units I have permission for · **Kind** Delivery · **Blocked by** nothing
 - **Stake 4.** The vision's *up to date and accurate*. Today, a user offered the UI to change data can change any unit's data. This is because the product checks unit permission only to decide what the page shows. So someone without permission could change a unit's status, and every subscriber would read it as that unit's report.
-- **Odds 3.** The product team found the defect on 21 October 2026. Epic 6 already says such a change is refused.
+- **Odds 3.** The product team found the defect on 21 October 2026. Epic 6 already says the product refuses such a change, including a submission made after unit permission is removed.
 - **Effort 2.** Check unit permission at the point where each of five changes is made. Add an automated test for each, plus a check on Secret staging.
 
 **Item 108 — Change between training and operations mode, without a window I can't close** · Score 6.00
@@ -295,12 +295,12 @@ Copied from Epic 8. The epic owns them, so make any change there first.
 
 ## Item 115 — Have every change to a unit's data refused unless I have unit permission for it
 
-**Epic** Epic 6 — Change only the units I have permission for · **Kind** Delivery · **For** unit reporter · **Covers** 6.3, except its invalidation case · **Blocked by** nothing
+**Epic** Epic 6 — Change only the units I have permission for · **Kind** Delivery · **For** unit reporter · **Covers** 6.3, except its invalidation case; 6.6 · **Blocked by** nothing
 
 **As a** unit reporter, **I want** the product to check my unit permission on every change to a unit's data, not only when it shows me the UI to change data, **so that** nobody without permission can change my unit's status, and subscribers can trust every report.
 
 **Context**
-When the product shows a unit page, it asks the shared identity service whether the user has unit permission. It uses the answer to decide whether to offer the UI to change data. But nothing checks again when the user makes the change itself. So once the product offers a user the UI to change data, it accepts any change they send, for any unit. Epic 6's case 6.3 said the product refuses a change sent anyway. The product has never done that. This is a defect, and the product team found it on 21 October 2026. It could let someone change a unit's status without permission. Then the published dataset could carry a report from someone not allowed to make it. Epic 6's Output and case 6.3 now say the product checks unit permission on each change, before it saves anything. This slice builds that check for five changes: recording a status change, changing a draft, dismissing a draft, submitting a report and correcting one. Item 103, *Invalidate a report whose status change was wrong*, builds invalidating a report with the same check. It also covers 6.3's invalidation case. Nobody has yet checked whether 6.6, *refused once unit permission is removed*, fails today for the same reason.
+When the product shows a unit page, it asks the shared identity service whether the user has unit permission. It uses the answer to decide whether to offer the UI to change data. But nothing checks again when the user makes the change itself. So once the product offers a user the UI to change data, it accepts any change they send, for any unit. Epic 6's case 6.3 said the product refuses a change sent anyway. The product has never done that. This is a defect, and the product team found it on 21 October 2026. It could let someone change a unit's status without permission. The published dataset could then carry a report from someone not allowed to make it. Epic 6's Output and case 6.3 now say the product checks unit permission on each change, before it saves anything. This slice builds that check for five changes: recording a status change, changing a draft, dismissing a draft, submitting a report and correcting one. Item 103, *Invalidate a report whose status change was wrong*, builds invalidating a report with the same check. It also covers 6.3's invalidation case. Case 6.6, *refused once unit permission is removed*, fails today for the same reason. If a user's unit permission is removed while they have a draft open, they keep the UI to change data, so the product accepts their submission. The check on each change fixes this too.
 
 **We ship**
 - Each time a user records a status change, changes or dismisses a draft, submits a report or corrects one, the product checks with the shared identity service. It asks whether the user has unit permission for the unit the change is for, before it saves or publishes anything.
@@ -317,17 +317,22 @@ When the product shows a unit page, it asks the shared identity service whether 
 - One path through each workflow, with the check applied once on each: Item 77, which this item comes before.
 
 **Test cases**
-Copied from Epic 6. The epic owns it, so make any change there first. This slice covers every change except invalidating.
+Copied from Epic 6. The epic owns them, so make any change there first. From 6.3, this slice covers every change except invalidating.
 
 **6.3 · Failure**
 - **Given** The user has unit permission for Unit A only
 - **When** They open Unit B's page, then send each change to Unit B's data anyway, without the page's UI (one case each)
 - **Then** Unit B's page offers no UI to change data. The product checks unit permission when each change is made and refuses it. Unit B's data is unchanged but still readable
 
+**6.6 · In progress**
+- **Given** The user's unit permission for Unit A is removed while they have a draft open on Unit A's page
+- **When** They submit
+- **Then** The submission is refused. The draft is kept and nothing is published
+
 **Done when**
-- Each change in 6.3 except invalidating has an automated test that cites its ID. The test sends the change for Unit B as a user permitted only for Unit A. Each test fails against today's product and passes once the check ships. Cases 6.1, 6.2 and 6.4 to 6.7 still pass.
-- The item's result says whether 6.6 failed before the check shipped. If it did, the result says so, because this check fixes it too.
-- On Secret staging, a tester without unit permission for the test squad sends each of the five changes to the test squad's data without using its unit page. The product refuses each one, and the test squad's data is unchanged. A tester with unit permission makes each change, and the product allows it.
+- Each change in 6.3 except invalidating has an automated test that cites its ID. The test sends the change for Unit B as a user permitted only for Unit A. Each test fails against today's product and passes once the check ships. Cases 6.1, 6.2, 6.4, 6.5 and 6.7 still pass.
+- An automated test citing case 6.6 removes the user's unit permission for Unit A while their draft is open, then submits. It fails against today's product and passes once the check ships.
+- On Secret staging, a tester without unit permission for the test squad sends each of the five changes to the test squad's data without using its unit page. The product refuses each one, and the test squad's data is unchanged. A tester with unit permission makes each change, and the product allows it. Then the product team removes that tester's unit permission while they have a draft open, and the product refuses their submission.
 - In Secret production, on the test squad, a reporter records, submits and corrects a report, and each behaves as before.
 
 ---
