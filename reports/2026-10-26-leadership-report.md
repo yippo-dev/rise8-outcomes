@@ -76,6 +76,10 @@ When a report fails to save, our team gets an alert, so we can fix the fault bef
 
 A reporter from one of our Five Eyes partners can see only what is released to them, and can't mark a report higher than that. So every ally with the same clearance can read the whole of their report. A tester proposed checking this, and the product passed. We're adding an automated test so a later change can't break it without anyone noticing.
 
+### Releasing 2 NWS to allies is finished
+
+2 NWS's status has been released to our Five Eyes partners since 8 October. The last step is done too. Our test unit is now marked the same way as 2 NWS, so we can reproduce a problem an ally has with a unit's status. 10 SOPS, which the order doesn't name, stays hidden from allies.
+
 ## Plans in detail
 
 - **Next: the faults found so far**, in this order: the fault that can undo a reporter's fix; checking permission on every change; the training and operations mode switch; the false alarms in our failure alerts; the stray line in the drafted email; marking which tab is open on a unit's page; then the fault in dismissing a draft. After those comes letting reporters mark a wrong report as wrong, because it relies on both the first fault and the dismissing fault being fixed.

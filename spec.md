@@ -97,7 +97,7 @@ Each epic has these parts:
 - **Operations mode.** The mode in which the product is used for real reporting. What a reporter records and submits in it is saved in the private dataset and published to the published dataset. Everything this spec says about reporting describes operations mode, unless it names training mode.
 - **Training mode.** Also called evaluation mode, and shown in the product as "Training / Evaluation". The mode in which reporters train on the product before using it for real reporting, so they learn how it works. Nothing recorded or submitted in it is published, so it never reaches a command or other subscriber. It is kept in the training dataset, apart from the private and published datasets, and it persists there, so several reporters can train at the same time and each sees what the others recorded (see Epic 42, *Train on the product before I report for real*).
 - **Unit page.** The page in the product for one unit. Every change to a unit's data is made on its page and scoped to that unit.
-- **Test squad.** A unit in Secret production that is not real, open only to the product team. The product team tests on it in production and replicates problems there, without confusing real units or submitting real reports to a command. Its reportables have the same classification as every real unit's except 10 SOPS's, which are not released to allies (see Epic 33, *See 2 NWS's status now it is released to allies*, in backlog.md).
+- **Test squad.** A unit in Secret production that is not real, open only to the product team. The product team tests on it in production and replicates problems there, without confusing real units or submitting real reports to a command. Its reportables have the same classification as every real unit's except 10 SOPS's, which are not released to allies (see Epic 33, *See 2 NWS's status now it is released to allies*).
 - **Activity dashboard.** A dashboard on each network that tracks each unit's reports arriving in the published dataset, and rolls them up to the command with tactical control of the unit, over rolling windows, so the product team can see a stop in publishing (see Epic 31, *Keep reports reaching my command's network*).
 - **OPSCAP dashboard.** A dashboard on the published dataset, on Warp Core Secret and on Warp Core Top Secret, that the product team built to show units' status before subscribers had products of their own. It is for readers who need CFC's units' status and nothing more, such as HQ leadership, and some subscribers' products link to it. It isn't on Maven (see *What subscribers build*). It has tabs and subtabs, and its address names the tab and subtab it shows, so a link opens it there (see Epic 40, *Open the OPSCAP dashboard at the tab I need*).
 - **Feedback tool.** The form offered on every unit page through which a reporter tells the product team about a problem with the product. They choose its "Report Issue" option and describe the problem in its details, which are required. It records the problem with the reporter and the time, but not the unit or page, and notifies the product team only in the product. The reporter cannot see what became of it, except where What's new lists its fix. Every signed-in user can send a problem, whatever groups they hold in the shared identity service. Completing it is Epic 24, *Tell the team that runs the product when something is wrong*, and showing the reporter what became of each problem is Epic 39, *Know my problem is being worked on*, both in backlog.md.
@@ -917,7 +917,7 @@ Everyone cleared for a reportable gets the full picture from one place, and no r
 - **Then** Every one is reported through the product, and none outside it
 - **If not** Ask the reporters why, and add an epic to the roadmap for it
 
-Epic 9 is delivered, so it has no *Problem is real* item. 9.V1 measures what reporters do directly. Item 31, *Do Warp Core markings hide a restricted reportable?*, is done. The answer is that they do. This is why allied stakeholders could not see 10 SOPS or 2 NWS (see Epic 33, *See 2 NWS's status now it is released to allies*, in backlog.md).
+Epic 9 is delivered, so it has no *Problem is real* item. 9.V1 measures what reporters do directly. Item 31, *Do Warp Core markings hide a restricted reportable?*, is done. It found that they do. This is why allied stakeholders could not see 10 SOPS or 2 NWS (see Epic 33, *See 2 NWS's status now it is released to allies*).
 
 **Test cases**
 
@@ -960,6 +960,89 @@ Epic 9 is delivered, so it has no *Problem is real* item. 9.V1 measures what rep
 - **Given** A reporter from an allied stakeholder is cleared for REL TO FVEY only and has unit permission for Unit A. Unit A's System 1 is SECRET with the REL TO FVEY caveat
 - **When** They record a status change of System 1, fill in every required report field and submit
 - **Then** The report's classification can be set no higher than SECRET with the REL TO FVEY caveat. The report is published, and another user cleared for REL TO FVEY only sees its report fields, System 1 and its status change
+
+---
+
+## Epic 33 — See 2 NWS's status now it is released to allies
+
+**As a** watch officer at an allied stakeholder, **I want** to see 2 NWS's status changes in the published dataset now that an order releases it to allies, **so that** I read its status in my own products like every other subscriber.
+
+**Problem**
+Every reportable of 10 SOPS and 2 NWS was classified SECRET with the NOFORN caveat. Their status changes carried the caveat too, so allied stakeholders reading the published dataset could not see them. Each report keeps the classification its reporter gave it. So where a reporter released a report, an allied stakeholder could read its fields. But they could not see which reportable had changed, its status level or the time of incident (see Epic 9, *Show each reportable only to people cleared for it*, whose case 9.3 shows a report classified lower than its reportable). An order now directs that 2 NWS be released to allies. 10 SOPS is not released and stays the only unit with the NOFORN caveat. 2 NWS cannot be released with no caveat. So the product team classifies it SECRET with the REL TO FVEY caveat. It did the same before for other units whose status changes allies could not see. The order covers every status change 2 NWS has recorded, including earlier ones. It does not cover their reports, which keep the classification each reporter gave them. Reporters cannot change a reportable's classification, so the product team has to.
+
+**Output**
+- The product team changes every reportable of 2 NWS from SECRET with the NOFORN caveat to SECRET with the REL TO FVEY caveat. This releases them to allied stakeholders. No other real unit's reportables change. 10 SOPS keeps the NOFORN caveat, and every other unit already has the REL TO FVEY caveat.
+- The change is to the data only. The product team makes it with a custom Action, one of Warp Core's low-code tools. It runs it first on Secret staging and then in Secret production. Nothing in the product's code or screens changes, so no workflow changes.
+- If the change goes wrong, the product team changes the same reportables back to SECRET with the NOFORN caveat. Their status changes take that classification with them.
+- The product team changes the test squad's reportables the same way, so the test squad matches 2 NWS. Then a problem an allied stakeholder has with a unit's status can be replicated on the test squad. Nothing else about the test squad changes, so it stays open only to the product team and allied stakeholders never see it.
+- A status change has its reportable's classification (see Epic 10, *Record a status change*). So every status change of those reportables takes the new classification, including those recorded before the change.
+- Reports are untouched. Each keeps the classification its reporter gave it, and every version is unchanged. So an ally sees an earlier report's fields only if its reporter classified it with the REL TO FVEY caveat.
+- Reporters set each new report's classification as before. An allied stakeholder sees a report's fields only when the report is classified SECRET with the REL TO FVEY caveat (see A44, *reporters drop the NOFORN caveat on 2 NWS's reports*).
+- Each published report keeps both its own classification and its status change's classification. So we can count 2 NWS's reports that still carry the NOFORN caveat.
+
+**User outcome**
+The allied watch officer reads 2 NWS's status changes in their own products from the published dataset. Before, they got report text with no reportable, status level or time of incident.
+
+**Impact**
+Allied stakeholders act on the same reports as every other subscriber, so 2 NWS publishes once to them too.
+
+**Validation signal**
+
+**33.V1 · Outcome reached**
+- **Given** Watch officers at the allied stakeholders who could not see 2 NWS's status changes, named by the product owner
+- **When** Over the sample period after the change, we ask them how they got each of 2 NWS's status changes
+- **Then** They read them in their own products from the published dataset
+- **If not** Ask them what still stops them, and change the epic
+
+**33.V2 · A44**
+- **Given** 2 NWS's reports published since the change, from the product's data (see case 33.1)
+- **When** Over the sample period, we count those whose report classification still carries the NOFORN caveat
+- **Then** None does. Close A44 as confirmed
+- **If not** Close A44 as disproved. Ask the product owner whether to start Epic 29, *Default my report's classification to its reportable's*, in backlog.md, sooner. Its default would start 2 NWS's new reports at their reportable's classification
+
+Tested by discovery items: none. Item 57, *Does the order release what the two units reported before it?*, is done. Its answer: the order covers every status change, including earlier ones, and leaves reports as they are. This epic has no *Problem is real* item. Allied stakeholders could not see 10 SOPS's or 2 NWS's reportables or status changes, and the order to release 2 NWS confirms the problem for it. So 33.V1 measures the outcome directly, without a baseline.
+
+**Test cases**
+
+**33.1 · Success**
+- **Given** Unit A's System 1 is classified SECRET with the NOFORN caveat, and the order names Unit A
+- **When** The product team changes System 1 to SECRET with the REL TO FVEY caveat, then the reporter records a status change of System 1 and submits its report classified SECRET with the REL TO FVEY caveat
+- **Then** A user from an allied stakeholder reading the published dataset sees System 1, the status change and the report fields. The report is published with its own classification and its status change's
+
+**33.3 · Failure**
+- **Given** Unit A's System 1 has been changed to SECRET with the REL TO FVEY caveat
+- **When** The reporter submits a report for System 1 classified SECRET with the NOFORN caveat, and a user from an allied stakeholder reads the published dataset
+- **Then** They see System 1 and its status change, but not the report fields
+
+**33.4 · In progress**
+- **Given** A draft for Unit A's System 1 was recorded before the change
+- **When** The product team changes System 1 to SECRET with the REL TO FVEY caveat, then the reporter submits the draft classified SECRET with the REL TO FVEY caveat
+- **Then** Its status change takes the new classification, and a user from an allied stakeholder sees it and the report fields
+
+**33.5 · Empty**
+- **Given** Unit A's System 2 has never had a status change
+- **When** The product team changes System 2 to SECRET with the REL TO FVEY caveat, and a user from an allied stakeholder reads the published dataset
+- **Then** There is no status change or report of System 2 for them to see
+
+**33.6 · Success**
+- **Given** Unit A's System 1 has status changes whose reports were published before the change, classified SECRET with the NOFORN caveat
+- **When** The product team changes System 1 to SECRET with the REL TO FVEY caveat
+- **Then** Every earlier status change of System 1 takes the new classification, so a user from an allied stakeholder sees System 1's reported status. Each report keeps its own classification and every version is unchanged, so they do not see those reports' fields
+
+**33.7 · Success**
+- **Given** The test squad's System 9 is classified SECRET with the NOFORN caveat, and Unit A's System 1 has been changed to SECRET with the REL TO FVEY caveat
+- **When** The product team changes System 9 to SECRET with the REL TO FVEY caveat
+- **Then** System 9 and its status changes have the same classification as System 1, and the test squad is still open only to the product team
+
+**33.8 · Success**
+- **Given** Unit B's System 3 is classified SECRET with the NOFORN caveat, and the order does not name Unit B
+- **When** The product team changes Unit A's reportables to SECRET with the REL TO FVEY caveat
+- **Then** System 3 and its status changes keep the NOFORN caveat, and a user from an allied stakeholder reading the published dataset sees neither System 3 nor its status changes
+
+**33.9 · Reverted**
+- **Given** Unit A's System 1 has been changed to SECRET with the REL TO FVEY caveat, and has status changes from before and after the change
+- **When** The product team changes System 1 back to SECRET with the NOFORN caveat
+- **Then** System 1 and every one of its status changes carry the NOFORN caveat again, so a user from an allied stakeholder sees neither. Each report keeps its own classification and every version is unchanged
 
 ---
 
