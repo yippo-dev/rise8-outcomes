@@ -1,6 +1,6 @@
 # OPSCAP / SYSCAP Status Reporting — Leadership Report
 
-**Period:** 20–26 October 2026 · **Status:** Open · **From:** Rise8 product team
+**Period:** 20–26 October 2026 · **Status:** Ready to send · **From:** Rise8 product team
 
 ---
 

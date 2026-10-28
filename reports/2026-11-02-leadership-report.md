@@ -1,0 +1,74 @@
+# OPSCAP / SYSCAP Status Reporting — Leadership Report
+
+**Period:** 27 October – 2 November 2026 · **Status:** Open · **From:** Rise8 product team
+
+---
+
+## Our proposed vision
+
+This is the vision we propose, and we'd like to agree it with S9LA's leadership. Every operational unit presented to or retained by a command publishes its status once, and every command, stakeholder and system that needs it reads the same report in its own products, without calling the unit. That status has to be up to date and accurate, matter enough to commands and units that they choose to use it, and keep working as units are added and the product is handed over.
+
+## Progress
+
+The things that matter most to the vision this week. The detail is under *Progress in detail* below.
+
+- **A reporter's fix to a wrong status now sticks.** Reporters fix a wrong status by recording the right one at the same time as the wrong one. Sometimes the product kept the wrong one, and every reader saw it. Since Thursday's release, the status recorded last always wins. It moves *up to date and accurate*.
+- **A unit's report history shows each value under the right name.** The reason a system was down showed under the name of who changed it, and the other way round. So an incoming reporter could read the wrong reason. Readers were never affected. Fixed in Thursday's release.
+- **Every report now takes one path through our code.** There were seven paths through recording, sending and correcting a report, and a change had to work on each. Now there are three, one for each. Nothing reporters or readers see has changed. Changes to reporting should now reach reporters sooner, with less risk of stopping them reporting. It moves *adaptable*.
+
+## Plans
+
+Our main plans for this week. The rest is under *Plans in detail* below.
+
+- **Generate a joining unit's page from data.** This tests whether a new unit can join without an engineer building its page, so the 16 units still to join can do so by February. It moves *reach every unit*.
+- **Show six units their oldest waiting drafts first.** At these units, reports lose most of their time while drafts wait to be sent. We'll measure week by week whether their reports go in sooner. It moves *up to date and accurate*.
+- **Check permission on every change to a unit's data.** Today the product checks it only when it decides what a page offers. It moves *up to date and accurate*.
+
+## Helps
+
+We asked for these before, and they are still open.
+
+- **Decide whether to invest in bringing 3 and 5 SOPS in.** They work in a special access program, which nobody on the team has access to. If the investment is agreed, we'll need help getting one or more of four engineers, who already hold TS/SCI clearances, read in to it.
+- **Confirm that 13 units don't need to publish.** The reasons are in the report for 13 to 19 October.
+
+---
+
+## Progress in detail
+
+### What happened to last week's plans
+
+- **Generating a joining unit's page from data.** Carried over into this week.
+- **Showing six units their oldest waiting drafts first.** Carried over into this week.
+- **Fixing the labels on a unit's report history.** Done, released on 29 October.
+- **Simplifying the code behind reporting.** Done, released on 29 October, ahead of three of the four checks we had planned to put in first (see below).
+- **The fault that can undo a reporter's fix.** Done, released on 29 October. It was the first of last week's faults.
+
+### A reporter's fix to a wrong status now sticks
+
+A sent report's status can't be edited, and reporters can't yet mark a report as wrong. So a reporter who sent a wrong status fixes it by recording the right one, with the same time the change happened, and sending that. In October about 600 reports in the product shared their system and time with another report, so reporters do this often. We found that the product sometimes kept the earlier, wrong status. Then every reader kept seeing it, and the reporter had no way to fix it. Since 29 October, the status recorded last wins, whichever report was sent first. The product worked out every system's status again from the reports already sent, so any system showing a wrong status now shows the right one. This also clears the way for reporters to mark a wrong report as wrong.
+
+### A unit's report history shows each value under the right name
+
+A unit's history of sent reports showed the reason for a status under the name of who changed it, and who changed it under the name of the reason. Reporters found this, and we confirmed it. The data was always right, so readers, who read the published reports, were never affected. Only the history was wrong. The history and the list of a report's versions also used different names for the same values. Since 29 October, both show each value under the right name, and the same name in both places. No saved or published report changed.
+
+### Every report now takes one path through our code
+
+Recording a status change, sending a report and correcting one each used to choose between several paths through the code, seven in all, depending on the kind of system, how the report was sent and who was sending it. A change had to be made and tested on each path. Changes came back from testing because they worked on only some paths, and once a path was missed until manual testing caught it. Since 29 October there is one path for each, three in all. Nothing reporters or readers see has changed, and the published reports keep exactly the values they had, so readers' own products are unaffected.
+
+Before release, four of our team tried the change on the SECRET test copy of the product, each as a different kind of user that our test unit can't stand in for: someone who reports for several detachments, a reporter at a unit with about 200 systems, a reporter at the one unit whose status allies may not see, and an allied reporter and reader. They took the same steps before and after the change and compared what was published. These four test users stay on the test copy for later changes.
+
+We had planned to put three other checks in place first: permission checked on every change, the false alarms gone from our failure alerts, and our status dashboard in the automated tests. We judged them useful but not needed before this release, because the four test users covered the cases we were most worried about. We recommend releasing it without them, and they are still in our plans.
+
+## Plans in detail
+
+- **Next: the faults found so far**, in this order: checking permission on every change; the training and operations mode switch; the false alarms in our failure alerts; the stray line in the drafted email; marking which tab is open on a unit's page; then the fault in dismissing a draft. After those comes letting reporters mark a wrong report as wrong, because it relies on the dismissing fault being fixed.
+- **Our status dashboard in the automated tests**, so a change that drops a report from it is stopped before release.
+- **Showing the first electronic warfare squadron a demo of its page**, once a generated page works.
+- **Settling the rest of the checklist differences**, one at a time.
+- **Smaller work, when there's room:** the switch that checks our failure alerts, and the automated test for allied reporters' reports.
+
+## Helps in detail
+
+Smaller recommendations to confirm when you have time. The reasons are under *Progress in detail*.
+
+- **Confirm that we released the simpler code behind reporting before** checking permission on every change, removing the false alarms from our failure alerts and adding our status dashboard to the automated tests.
