@@ -196,6 +196,12 @@ We fix defects first, then build in the roadmap's order. A defect is an item tha
 - **Odds 3.** The product team asked for it on 8 October 2026, because without it they can't tell who uses the action.
 - **Effort 1.** One record written when the action runs and one Quiver dashboard of it, built with low-code tools. Plus two automated tests.
 
+**Item 121 — Keep my reports crossing to the TOP SECRET network, whatever characters they hold** · Score 2.00
+- **Epic** Epic 1 — Report once, reach every subscriber; Epic 31 — Keep reports reaching my command's network · **Kind** Upkeep · **Blocked by** nothing
+- **Stake 3.** The vision's *up to date and accurate*. A character the diode couldn't carry stopped the published reports reaching the TOP SECRET network for 2 months. A filter stops only the characters already known, so a new character could stop them again.
+- **Odds 2.** The outage and the hand check in every release are on record. But no character has stopped the reports since the filter. And the platform owners may say the diode's guard blocks encoded fields (see A78, *the diode passes encoded fields*).
+- **Effort 3.** First, a question to the platform owners. Then a step that encodes on Warp Core Secret and one that decodes on Warp Core Top Secret. We try it on the test squad before every unit.
+
 **Item 117 — Get failure notifications checked in every full regression test, before a change reaches me** · Score 2.00
 - **Epic** Epic 30 — Get a failed submission fixed without reporting it · **Kind** Delivery · **Blocked by** nothing
 - **Stake 2.** It changes nothing a reporter sees outside the test squad. After each change, it lets the product team prove that a failed submission still reaches them. So a fault in submitting still gets fixed before reporters have to report it.
@@ -1703,6 +1709,43 @@ Copied from Epic 43. The epic owns them, so make any change there first.
 **Done when**
 - Automated tests citing cases 43.6 and 43.7 fail against today's product and pass once the record and the dashboard ship. Cases 43.1 to 43.5 still pass.
 - In Secret production, a product team member drafts a status email from a test squad report. They find it in the record with their name, the report and the time. The test squad's counts in the dashboard each go up by one. The published dataset is unchanged.
+
+---
+
+## Item 121 — Keep my reports crossing to the TOP SECRET network, whatever characters they hold
+
+**Epic** Epic 1 — Report once, reach every subscriber; Epic 31 — Keep reports reaching my command's network · **Kind** Upkeep · **For** watch officer · **Covers** no new case: every test case of Epic 1 and Epic 31 still passes, unchanged · **Blocked by** nothing
+
+**As a** watch officer, **I want** reports to cross the diode whatever characters a reporter types into them, **so that** my command's products never lose reports to a character the diode can't carry.
+
+**Context**
+When a report is submitted, it is published to the published dataset on Warp Core Secret and carried across the diode to the TOP SECRET network (see Epic 1, *Report once, reach every subscriber*). Some characters can't cross the diode. A hidden character in a report's fields stopped the published reports reaching Warp Core Top Secret for 2 months (see Epic 31, *Keep reports reaching my command's network*, under 31.V1). The product team fixed it by filtering that character out. Copying and pasting can add more hidden characters, so the release card *Release includes migration* checks for them by hand. But a filter stops only the characters we already know about. A new one would stop the reports again. They would stay stopped until the activity dashboard shows it and someone finds the cause.
+
+This item tries another way. The product encodes each report's text fields in Base64 in the copy carried across the diode. It decodes them on the TOP SECRET network. Base64 writes any text with only plain letters, digits and a few symbols, so every character a reporter types can cross. Subscribers on both networks read the same fields and values as today. We don't yet know whether the diode's guard lets encoded fields through. Guards that inspect content sometimes block what they can't read. The diode isn't the product's, so the platform owners decide (see A78, *the diode passes encoded fields*). So the item asks them first. It then tries the change on the test squad's reports only (see *Test squad* in the spec.md glossary). It moves every unit's reports to the change only once a test squad report has crossed and decoded to the same text. If the guard blocks encoded fields, the item stops there, and the filter and the hand check stay.
+
+**We ship**
+- Before anything is built, the product team asks the platform owners whether the diode's guard passes text fields encoded in Base64. The team records the answer. If they say no, the item stops, and its result says why.
+- On Warp Core Secret, each text field of a test squad report is encoded in Base64 in the copy carried across the diode. The published dataset on Warp Core Secret is unchanged.
+- On Warp Core Top Secret, the fields are decoded before the reports reach the published dataset there. Subscribers there read the same fields and values as before.
+- A test squad report whose text holds a hidden character must first cross and decode to the same text. Once it has, every unit's reports are encoded and decoded the same way.
+- Only then is the filter retired. The hand check is also dropped from the release card *Release includes migration* at that point.
+- Built with Warp Core's low-code tools wherever they allow it.
+- No field is added to, removed from or renamed in the published dataset on either network. No behaviour is added or removed.
+
+**Out of scope**
+- Encoding the published dataset that subscribers read on Warp Core Secret: nothing, because subscribers build on its fields.
+- Changing the diode or its guard: nothing, because the diode isn't the product's.
+- A new alert when reports stop arriving on the TOP SECRET network: nothing, because the activity dashboard there already shows it (see Epic 31).
+
+**Test cases**
+None of its own. Every test case of Epic 1 and Epic 31 still passes, unchanged.
+
+**Done when**
+- The platform owners' answer is in the item's result, and A78 is closed with it.
+- The full suite passes unchanged on the NIPR copy and in Secret production.
+- In Secret production, someone submits a test squad report whose text fields hold a hidden character. It arrives in the published dataset on Warp Core Top Secret with the same text, and the activity dashboard there shows it.
+- Once every unit's reports are encoded, the activity dashboard on Warp Core Top Secret shows each command's activity as nominal.
+- The release card *Release includes migration* no longer asks for the hand check.
 
 ---
 
@@ -3519,6 +3562,12 @@ We group open assumptions under spec.md's themes, plus one extra theme for roadm
 - **Assumption.** Once the product team has used the data tools and the guide itself, a command, or its units, will agree to keep its own units' reportables up to date in the product. None has agreed yet.
 - **Risk.** No command agrees. Then Epic 38, *Add my unit's reportables without the product team*, builds a form nobody outside the product team uses, and every change keeps waiting on the product team.
 - **Addressed by.** Item 86, *Who should keep units and their reportables up to date?* (Epic 38)
+
+**A78 · The diode passes encoded fields** · Priority 6
+- **Opened** 2026-10-28 · **Severity** 2 · **Uncertainty** 3
+- **Assumption.** The diode's guard lets a report's text fields through when they are encoded in Base64. Base64 writes any text with only plain letters, digits and a few symbols. So every character a reporter types could cross to the TOP SECRET network.
+- **Risk.** The guard blocks encoded fields because it can't inspect them. Then a character the diode can't carry can still stop reports from reaching the TOP SECRET network. The product team keeps filtering out the characters it knows about. It also keeps checking for hidden characters by hand in each release.
+- **Addressed by.** Item 121, *Keep my reports crossing to the TOP SECRET network, whatever characters they hold* (Epics 1 and 31)
 
 **A30 · The team taking over is cleared for every reportable** · Priority 4
 - **Opened** 2026-09-27 · **Severity** 2 · **Uncertainty** 2
