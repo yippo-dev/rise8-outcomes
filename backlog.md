@@ -140,7 +140,7 @@ We fix defects first, then build in the roadmap's order. A defect is an item tha
 - **Epic** Epic 26 — Get the problems I report fixed after handoff · **Kind** Delivery · **Blocked by** nothing
 - **Stake 1.** Every fix after handoff starts by finding the copy the problem is on. The list grows with each app the product team builds. But it is a small part of Epic 26, whose Value is 2 now that handoff is quarters away.
 - **Odds 2.** Epic 26's confidence is 80%.
-- **Effort 1.** One entry for each copy of each app, written with Warp Core's own tools on NIPR. Plus asking the product owner which addresses on SIPR and JWICS may go on NIPR.
+- **Effort 1.** One entry for each copy of each app, written with Warp Core's own tools on NIPR.
 
 **Item 66 — Find the fix for a reported problem from its notification** · Score 1.33
 - **Epic** Epic 26 — Get the problems I report fixed after handoff · **Kind** Delivery · **Blocked by** nothing
@@ -1284,7 +1284,7 @@ Copied from Epic 18. The epic owns them, so make any change there first.
 
 ## Item 124 — Find every copy of the product's apps from one directory
 
-**Epic** Epic 26 — Get the problems I report fixed after handoff · **Kind** Delivery · **For** unit reporter · **Covers** 26.10, 26.11 · **Blocked by** nothing
+**Epic** Epic 26 — Get the problems I report fixed after handoff · **Kind** Delivery · **For** unit reporter · **Covers** 26.10 · **Blocked by** nothing
 
 **As a** unit reporter, **I want** the team that runs the product to find every copy of each of its apps from one directory, **so that** a team that doesn't know where each copy lives can still fix the problems I report after handoff.
 
@@ -1294,7 +1294,6 @@ The product is several apps. Today they include the OPSCAP / SYSCAP INPUT TOOL a
 **We ship**
 - A directory of the product's apps, built with Warp Core's own tools and kept in Warp Core on NIPR. The product team can then keep it up to date after handoff without code.
 - An entry for each app the product team builds. Each entry links to every copy of the app and names the copy's network and environment. Each copy is kept as a record, so a test can check that none is missing.
-- An address on SIPR or JWICS goes in only once the product owner confirms it may go on NIPR. Until then, the entry names the copy and says where its address is kept, and shows no address.
 - The product team adds an entry when it builds an app or a copy, changes it when a copy moves, and removes it when a copy is retired.
 - The directory holds addresses only. It holds no status data, and no classified value.
 
@@ -1307,18 +1306,13 @@ The product is several apps. Today they include the OPSCAP / SYSCAP INPUT TOOL a
 Copied from Epic 26. The epic owns them, so make any change there first.
 
 **26.10 · Success**
-- **Given** The directory lists App 1, with copies in Dev, Staging and Prod on NIPR and on SIPR, whose addresses the product owner has confirmed may go on NIPR
+- **Given** The directory lists App 1, with copies in Dev, Staging and Prod on NIPR and on SIPR
 - **When** A member of the product team who didn't build App 1 looks in the directory for its copy in SIPR Staging
 - **Then** The directory links to that copy, and to each of App 1's other copies
 
-**26.11 · Failure**
-- **Given** App 1 has a copy on JWICS whose address the product owner hasn't confirmed may go on NIPR
-- **When** The product team adds App 1 to the directory
-- **Then** The directory names that copy and where its address is kept, and shows no address for it
-
 **Done when**
-- Each case above has an automated test that cites its ID. The test for 26.10 fails against a stub directory that is missing a copy. The test for 26.11 fails against a stub that shows an address the product owner hasn't confirmed. Both tests pass against the directory.
-- In Warp Core on NIPR, a product team member who didn't build an app uses only the directory to open each of the app's copies, or to find where a copy's address is kept.
+- An automated test for 26.10 cites its ID. It fails against a stub directory that is missing a copy, and passes against the directory.
+- In Warp Core on NIPR, a product team member who didn't build an app uses only the directory to open each of the app's copies.
 
 ---
 
@@ -2751,7 +2745,7 @@ Leadership is exploring handing the product to another team. If it does, a probl
 
 **Output**
 - A map of the product, kept in Warp Core Secret next to it. For everything a reporter sees on a unit page, it shows the Warp Core resource behind it and what that resource does.
-- A directory of the product's apps, kept in Warp Core on NIPR. It lists each app the product team builds, such as the OPSCAP / SYSCAP INPUT TOOL and the OPSCAP dashboard. For each app, it links to every copy: on each network the app runs on, and in each environment there, such as Dev, Staging and Prod. It is kept up to date as apps and copies are added, moved or retired. NIPR holds no classified data. So an address on SIPR or JWICS goes in only once the product owner confirms it may go on NIPR. Until then, the entry names the copy and says where its address is kept.
+- A directory of the product's apps, kept in Warp Core on NIPR. It lists each app the product team builds, such as the OPSCAP / SYSCAP INPUT TOOL and the OPSCAP dashboard. For each app, it links to every copy: on each network the app runs on, and in each environment there, such as Dev, Staging and Prod. It is kept up to date as apps and copies are added, moved or retired.
 - A triage guide, linked from every problem notification (see Epic 24). It covers each kind of problem reported so far in bug reports and incidents. It also covers each new kind that reporters send later. For each kind, it gives the likely cause, where to look and the fix. It is written for a reader who knows Palantir Foundry, the platform Warp Core runs on (see A64, *the team taking over knows Palantir Foundry*). Most triage needs coding experience. So where a fix needs code, the guide says so and names who to pass it to. It also lists what must never be changed. That means a submitted version and a field of the published dataset (see *Published dataset* in the spec.md glossary). It also means a reportable's classification, unless there is an order to change it (see Epic 33, *See 2 NWS's status now it is released to allies*, in spec.md).
 - An escalation list naming who fixes each thing the product team cannot: the platform owners, the owners of the shared identity service, and whoever owns each part built with code.
 - The product team's access, in place before handoff: edit rights on the product, markings for every reportable's classification (see A30, *the team taking over is cleared for every reportable*), and the problem and failed-submission notifications (see Epic 30, *Get a failed submission fixed without reporting it*, in spec.md).
@@ -2839,14 +2833,9 @@ Tested by discovery items in discovery.md: Item 43, *Does every part built with 
 - **Then** The guide says the fix needs code and names the owner of that part from the escalation list, and the problem stays open until they fix it
 
 **26.10 · Success**
-- **Given** The directory lists App 1, with copies in Dev, Staging and Prod on NIPR and on SIPR, whose addresses the product owner has confirmed may go on NIPR
+- **Given** The directory lists App 1, with copies in Dev, Staging and Prod on NIPR and on SIPR
 - **When** A member of the product team who didn't build App 1 looks in the directory for its copy in SIPR Staging
 - **Then** The directory links to that copy, and to each of App 1's other copies
-
-**26.11 · Failure**
-- **Given** App 1 has a copy on JWICS whose address the product owner hasn't confirmed may go on NIPR
-- **When** The product team adds App 1 to the directory
-- **Then** The directory names that copy and where its address is kept, and shows no address for it
 
 ---
 
