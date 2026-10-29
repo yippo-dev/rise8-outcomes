@@ -140,7 +140,7 @@ We fix defects first, then build in the roadmap's order. A defect is an item tha
 - **Epic** Epic 26 — Get the problems I report fixed after handoff · **Kind** Delivery · **Blocked by** nothing
 - **Stake 1.** Every fix after handoff starts by finding the copy the problem is on. The list grows with each app the product team builds. But it is a small part of Epic 26, whose Value is 2 now that handoff is quarters away.
 - **Odds 2.** Epic 26's confidence is 80%.
-- **Effort 1.** One entry for each copy of each app, written with Warp Core's own tools on NIPR.
+- **Effort 1.** The Notepad page and its template already exist. We fill in one row for each copy of each app, as it is today.
 
 **Item 66 — Find the fix for a reported problem from its notification** · Score 1.33
 - **Epic** Epic 26 — Get the problems I report fixed after handoff · **Kind** Delivery · **Blocked by** nothing
@@ -1289,11 +1289,14 @@ Copied from Epic 18. The epic owns them, so make any change there first.
 **As a** unit reporter, **I want** the team that runs the product to find every copy of each of its apps from one directory, **so that** a team that doesn't know where each copy lives can still fix the problems I report after handoff.
 
 **Context**
-The product is several apps. Today they include the OPSCAP / SYSCAP INPUT TOOL and the OPSCAP dashboard. They also include two apps for managing who has permission to what. FS2 Self Service is the legacy one. In it, unit operators manage their own users and who has permission to their units. FS2 Management is newer and serves admins. It has more controls for managing users and groups, and moves away from units. Behind the scenes, groups in FS2 Management map to FS2 Self Service's units, so the legacy app still works. Each app runs on one or more networks: NIPR, SIPR and JWICS. On each network it has copies in environments such as Dev, Staging and Prod. Rise8 knows where each copy lives, but nothing written down says so. A team taking over would have to ask Rise8, or search each network, before it could even open the copy a problem is on. This slice starts the directory now, so it grows with each app instead of being written at handoff. Item 65, *Find the Warp Core resource behind anything on a unit page*, maps what lies behind a unit page once the team has opened it. Item 66, *Find the fix for a reported problem from its notification*, writes the triage guide. Item 67, *Give the team taking over the access it needs*, gives the team access to each copy.
+The product is several apps. Today they include the OPSCAP / SYSCAP INPUT TOOL and the OPSCAP dashboard. They also include two apps for managing who has permission to what. FS2 Self Service is the legacy one. In it, unit operators manage their own users and who has permission to their units. FS2 Management is newer and serves admins. It has more controls for managing users and groups, and moves away from units. Behind the scenes, groups in FS2 Management map to FS2 Self Service's units, so the legacy app still works. Each app runs on one or more networks: NIPR, SIPR and JWICS. On each network it has copies in environments such as Dev, Staging and Prod. Rise8 knows where each copy lives, but nothing written down says so. A team taking over would have to ask Rise8, or search each network, before it could even open the copy that has the problem. This slice starts the directory now, so it grows with each app instead of being written at handoff. On 29 October 2026 the product team created the directory's Notepad page in Warp Core on NIPR, as a template. It has a section for each app and a row for each network and environment, but nothing is filled in yet. This slice fills it in with where each copy is today. Item 65, *Find the Warp Core resource behind anything on a unit page*, maps what lies behind a unit page once the team has opened it. Item 66, *Find the fix for a reported problem from its notification*, writes the triage guide. Item 67, *Give the team taking over the access it needs*, gives the team access to each copy.
 
 **We ship**
-- A directory of the product's apps, built with Warp Core's own tools and kept in Warp Core on NIPR. The product team can then keep it up to date after handoff without code.
-- An entry for each app the product team builds. Each entry links to every copy of the app and names the copy's network and environment. Each copy is kept as a record, so a test can check that none is missing.
+- The directory is the Notepad page *Product app directory* in Warp Core on NIPR. The product team can keep it up to date after handoff without code.
+- A section for each app the product team runs today: the OPSCAP / SYSCAP INPUT TOOL, the OPSCAP dashboard, FS2 Self Service and FS2 Management. Each section says in one line who uses the app and what job they do with it.
+- In each section, a row for each network and environment: NIPR, SIPR and JWICS, each with Dev, Staging and Prod. Each row links to the copy as it is today. Where there is no copy, the row says "None", so a reader knows it wasn't missed.
+- Each row's notes say what a maintainer needs to use that copy. For a copy that checks permissions, the notes include the FS environment it checks against today. On NIPR, that is FS Dev for Dev, FS Integration for Staging and FS Prod for Prod, until Item 123, *Keep my permissions working on each copy of the product while changes are tried*, moves them.
+- The page names its owner, the date it was last updated, and who updated it.
 - The product team adds an entry when it builds an app or a copy, changes it when a copy moves, and removes it when a copy is retired.
 - The directory holds addresses only. It holds no status data, and no classified value.
 
@@ -1301,6 +1304,7 @@ The product is several apps. Today they include the OPSCAP / SYSCAP INPUT TOOL a
 - What lies behind each part of a unit page: Item 65.
 - Access to each copy for the team taking over: Item 67.
 - Checking the directory automatically each time a copy changes: nothing in Epic 26 asks for it.
+- Changing which FS environment a copy checks: Item 123. When it makes that change, it updates the directory's notes.
 
 **Test cases**
 Copied from Epic 26. The epic owns them, so make any change there first.
@@ -1311,8 +1315,8 @@ Copied from Epic 26. The epic owns them, so make any change there first.
 - **Then** The directory links to that copy, and to each of App 1's other copies
 
 **Done when**
-- An automated test for 26.10 cites its ID. It fails against a stub directory that is missing a copy, and passes against the directory.
-- In Warp Core on NIPR, a product team member who didn't build an app uses only the directory to open each of the app's copies.
+- Every app the product team runs today has a section, and every row has a link or "None".
+- 26.10 is checked by hand, because the suite can't read a Notepad page. In Warp Core on NIPR, a product team member who didn't build an app uses only the directory to open each of the app's copies.
 
 ---
 
@@ -1741,7 +1745,8 @@ None of its own. Every test case of Epic 6 still passes, unchanged.
 
 **Done when**
 - The full suite passes unchanged on NIPR Dev against FS Integration and on NIPR Staging against FS Staging.
-- On NIPR Staging, a tester with unit permission for the test squad records a status change, dismisses a draft and submits a report. The product refuses each change from a tester without it, and the test squad's data stays unchanged.
+- The directory of the product's apps in Warp Core on NIPR (see Item 124, *Find every copy of the product's apps from one directory*) notes the new FS environment for NIPR Dev and NIPR Staging.
+- On NIPR Staging, a tester with unit permission for the test squad records a status change, dismisses a draft and submits a report. The product refuses each of these changes from a tester without that permission. The test squad's data stays unchanged.
 
 ---
 
@@ -2745,11 +2750,11 @@ Leadership is exploring handing the product to another team. If it does, a probl
 
 **Output**
 - A map of the product, kept in Warp Core Secret next to it. For everything a reporter sees on a unit page, it shows the Warp Core resource behind it and what that resource does.
-- A directory of the product's apps, kept in Warp Core on NIPR. It lists each app the product team builds, such as the OPSCAP / SYSCAP INPUT TOOL and the OPSCAP dashboard. For each app, it links to every copy: on each network the app runs on, and in each environment there, such as Dev, Staging and Prod. It is kept up to date as apps and copies are added, moved or retired.
+- A directory of the product's apps, kept as a Notepad page in Warp Core on NIPR. It lists each app the product team builds, such as the OPSCAP / SYSCAP INPUT TOOL and the OPSCAP dashboard. For each app, it says who uses it and the job they do with it. It also links to every copy of the app, on each network it runs on and in each environment there, such as Dev, Staging and Prod. For each copy, it notes what a maintainer needs to use it, such as the FS environment it checks permissions against. The directory is kept up to date as apps and copies are added, moved or retired.
 - A triage guide, linked from every problem notification (see Epic 24). It covers each kind of problem reported so far in bug reports and incidents. It also covers each new kind that reporters send later. For each kind, it gives the likely cause, where to look and the fix. It is written for a reader who knows Palantir Foundry, the platform Warp Core runs on (see A64, *the team taking over knows Palantir Foundry*). Most triage needs coding experience. So where a fix needs code, the guide says so and names who to pass it to. It also lists what must never be changed. That means a submitted version and a field of the published dataset (see *Published dataset* in the spec.md glossary). It also means a reportable's classification, unless there is an order to change it (see Epic 33, *See 2 NWS's status now it is released to allies*, in spec.md).
-- An escalation list naming who fixes each thing the product team cannot: the platform owners, the owners of the shared identity service, and whoever owns each part built with code.
+- An escalation list that names who fixes each thing the product team cannot: the platform owners, the owners of the shared identity service, and whoever owns each part built with code.
 - The product team's access, in place before handoff: edit rights on the product, markings for every reportable's classification (see A30, *the team taking over is cleared for every reportable*), and the problem and failed-submission notifications (see Epic 30, *Get a failed submission fixed without reporting it*, in spec.md).
-- A handover period in which Rise8 and the product team fix reported problems together. It lasts until the product team fixes each kind on its own. Each fix is recorded on its problem, with when it was fixed and whether the product team could have made it alone. A problem whose fix is undone shows as open again.
+- A handover period in which Rise8 and the product team fix reported problems together. It lasts until the product team fixes each kind of problem on its own. Each fix is recorded on its problem, with when it was fixed and whether the product team could have made it alone. If a fix is undone, its problem shows as open again.
 
 **User outcome**
 The reporter's problems keep getting fixed after handoff, so they keep reporting status through the product instead of going back to phone and email.
