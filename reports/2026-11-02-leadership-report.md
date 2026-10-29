@@ -38,7 +38,7 @@ We asked for these before, and they are still open.
 ### What happened to last week's plans
 
 - **Generating a joining unit's page from data.** Carried over into this week.
-- **Showing six units their oldest waiting drafts first.** Carried over into this week.
+- **Showing six units their oldest waiting drafts first.** Carried over into this week. Last week we said the list of drafts would open whenever a reporter records a change. We now recommend leaving that out, because our engineers found it would be hard to build. The waiting drafts show at the top of the page whether the list is open or not.
 - **Fixing the labels on a unit's report history.** Done, released on 29 October.
 - **Simplifying the code behind reporting.** Done, released on 29 October, ahead of three of the four checks we had planned to put in first (see below).
 - **The fault that can undo a reporter's fix.** Done, released on 29 October. It was the first of last week's faults.
@@ -72,3 +72,4 @@ We had planned to put three other checks in place first: permission checked on e
 Smaller recommendations to confirm when you have time. The reasons are under *Progress in detail*.
 
 - **Confirm that we released the simpler code behind reporting before** checking permission on every change, removing the false alarms from our failure alerts and adding our status dashboard to the automated tests.
+- **Confirm that the list of drafts need not open** whenever a reporter records a change.
