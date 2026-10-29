@@ -192,8 +192,8 @@ We fix defects first, then build in the roadmap's order. A defect is an item tha
 
 **Item 123 — Keep my permissions working on each copy of the product while changes are tried** · Score 3.00
 - **Epic** Epic 6 — Change only the units I have permission for · **Kind** Upkeep · **Blocked by** nothing
-- **Stake 2.** It changes nothing a reporter sees. But OSIT Staging checks permissions against FS Integration. It doesn't check them against FS Staging, which sits one step before FS Prod. So a change to permissions can pass in OSIT Staging and still fail in OSIT Prod. In summer 2026 an update to the shared identity service stopped several units reporting for a day or two.
-- **Odds 3.** FS Dev is unstable. It sometimes breaks the permissions that OSIT Dev checks. The product team has had to correct them each time.
+- **Stake 2.** It changes nothing a reporter sees. Engineers build and test every change on NIPR before they promote it to Warp Core Secret. But NIPR Staging checks permissions against FS Integration. It doesn't check them against FS Staging, which sits one step before FS Prod. So a change to permissions can pass in NIPR Staging and still fail in NIPR Prod.
+- **Odds 3.** FS Dev is unstable. It sometimes breaks the permissions that NIPR Dev checks. The product team has had to correct them each time.
 - **Effort 2.** Point two environments at a different FS environment. Set up the groups and permissions their testers use in that FS environment. Also run the full suite on each.
 
 **Item 101 — Get asked about the status emails I draft** · Score 3.00
@@ -208,17 +208,17 @@ We fix defects first, then build in the roadmap's order. A defect is an item tha
 - **Odds 2.** The outage and the hand check in every release are on record. But no character has stopped the reports since the filter. And the platform owners may say the diode's guard blocks encoded fields (see A78, *the diode passes encoded fields*).
 - **Effort 3.** First, a question to the platform owners. Then a step that encodes on Warp Core Secret and one that decodes on Warp Core Top Secret. We try it on the test squad before every unit.
 
-**Item 122 — Keep my unit permission when the shared identity service moves to version 2.1** · Score 2.00
-- **Epic** Epic 6 — Change only the units I have permission for · **Kind** Upkeep · **Blocked by** Item 123
-- **Stake 3.** The vision's *up to date and accurate*. The product checks every change a reporter makes against the shared identity service. In summer 2026 an update to it changed the shape of its permissions and groups, and several units could not report for a day or two.
-- **Odds 2.** Shared services runs FS and is moving it to version 2.1. We don't yet know whether version 2.1 changes the permissions and groups the product checks (see A79, *FS version 2.1 keeps the product's permissions*).
-- **Effort 3.** First, ask shared services a question. Then move each environment to version 2.1 in turn, with any groups and permissions it expects. Run the full suite and a check of each change on OSIT Staging before OSIT Prod moves.
-
 **Item 117 — Get failure notifications checked in every full regression test, before a change reaches me** · Score 2.00
 - **Epic** Epic 30 — Get a failed submission fixed without reporting it · **Kind** Delivery · **Blocked by** nothing
 - **Stake 2.** It changes nothing a reporter sees outside the test squad. After each change, it lets the product team prove that a failed submission still reaches them. So a fault in submitting still gets fixed before reporters have to report it.
 - **Odds 2.** The product team proposed it on 21 October 2026, so that it can check case 30.1 in the running product. On 29 October 2026, Item 77, *Get changes to reporting sooner, from one path through each workflow*, changed the workflows that hold the notification.
 - **Effort 2.** A check of the flag in the path that saves a report, only for the test squad. Plus four automated tests and a check in Secret production.
+
+**Item 122 — Keep my unit permission when the shared identity service moves to version 2.1** · Score 1.33
+- **Epic** Epic 6 — Change only the units I have permission for · **Kind** Upkeep · **Blocked by** Item 123
+- **Stake 2.** It changes nothing a reporter sees, because reporters work on SIPR and this item moves the product on NIPR. But engineers build and test every change on NIPR first. Every change there is checked against the shared identity service. In summer 2026 an update to that service changed the shape of its permissions and groups, and several units could not report for a day or two.
+- **Odds 2.** Shared services runs FS and is moving it to version 2.1. We don't yet know whether version 2.1 changes the permissions and groups the product checks (see A79, *FS version 2.1 keeps the product's permissions*).
+- **Effort 3.** First, ask shared services a question. Then move each environment to version 2.1 in turn, with any groups and permissions it expects. Run the full suite and a check of each change on NIPR Staging before NIPR Prod moves.
 
 **Item 100 — Get my joining unit's changes made from one squadron type** · Score 1.00
 - **Epic** Epic 23 — Keep each unit's list of systems as data, not code, and each delivered epic whose parts the inventory finds still reading [FS] Squadron · **Kind** Upkeep · **Blocked by** nothing
@@ -1692,25 +1692,26 @@ Copied from Epic 9. The epic owns it, so make any change there first.
 **As a** unit reporter, **I want** each copy of the product to check permissions against an FS environment close to its own, **so that** a change that breaks unit permission is caught before it reaches me.
 
 **Context**
-The product checks unit permission against the shared identity service on each unit page and before each change (see Epic 6, *Change only the units I have permission for*). Shared services runs this service and calls it FS. FS has four environments: FS Dev, FS Integration, FS Staging and FS Prod. The product has three: OSIT Dev, OSIT Staging and OSIT Prod. Today OSIT Dev uses FS Dev, OSIT Staging uses FS Integration and OSIT Prod uses FS Prod. FS Dev is unstable. It sometimes breaks the permissions that OSIT Dev checks. The product team can fix them, but each fix stops work on OSIT Dev. Also, OSIT Staging checks against FS Integration, which is two steps from FS Prod. So a change that passes on OSIT Staging may still fail in OSIT Prod. In the meantime, this item moves each copy one step closer to production. It comes before Item 122, *Keep my unit permission when the shared identity service moves to version 2.1*. Item 122 then tries version 2.1 on OSIT Staging against FS Staging.
+The product checks unit permission against the shared identity service on each unit page and before each change (see Epic 6, *Change only the units I have permission for*). Shared services runs this service and calls it FS. FS has four environments: FS Dev, FS Integration, FS Staging and FS Prod. On each network, the product has three environments: Dev, Staging and Prod. This item is about those on NIPR, where engineers build and test every change before they promote it to Warp Core Secret. Today NIPR Dev uses FS Dev, NIPR Staging uses FS Integration and NIPR Prod uses FS Prod. FS Dev is unstable. It sometimes breaks the permissions that NIPR Dev checks. The product team can fix them, but each fix stops work on NIPR Dev. Also, NIPR Staging checks against FS Integration, which is two steps from FS Prod. So a change that passes on NIPR Staging may still fail in NIPR Prod. In the meantime, this item moves each copy one step closer to production. It comes before Item 122, *Keep my unit permission when the shared identity service moves to version 2.1*. Item 122 then tries version 2.1 on NIPR Staging against FS Staging.
 
 **We ship**
-- OSIT Dev checks permissions against FS Integration instead of FS Dev.
-- OSIT Staging checks permissions against FS Staging instead of FS Integration.
-- OSIT Prod keeps checking against FS Prod. Nothing changes there.
-- In FS Integration and FS Staging, the product team sets up the groups and permissions that the testers on OSIT Dev and OSIT Staging use today. Each tester keeps unit permission for the same units as before the move. This includes the groups each test role holds for the test squad (see *Test squad* in the spec.md glossary).
-- Built with Warp Core's and FS's own settings. No code changes, and no behaviour is added or removed.
+- NIPR Dev checks permissions against FS Integration instead of FS Dev.
+- NIPR Staging checks permissions against FS Staging instead of FS Integration.
+- NIPR Prod keeps checking against FS Prod. Nothing changes there.
+- In FS Integration and FS Staging, the product team sets up the groups and permissions that the testers on NIPR Dev and NIPR Staging use today. Each tester keeps unit permission for the same units as before the move. This includes the groups each test role holds for the test squad (see *Test squad* in the spec.md glossary).
+- Built with Warp Core's and FS's own settings. No code changes. No behaviour is added or removed.
 
 **Out of scope**
 - Moving to FS version 2.1: Item 122.
-- Changing anything in OSIT Prod or FS Prod: nothing, because OSIT Prod already uses FS Prod.
+- Changing anything in NIPR Prod or FS Prod: nothing, because NIPR Prod already uses FS Prod.
+- Changing the product's environments on SIPR: nothing.
 
 **Test cases**
 None of its own. Every test case of Epic 6 still passes, unchanged.
 
 **Done when**
-- The full suite passes unchanged on OSIT Dev against FS Integration and on OSIT Staging against FS Staging.
-- On OSIT Staging, a tester with unit permission for the test squad records a status change, dismisses a draft and submits a report. The product refuses each change from a tester without it, and the test squad's data stays unchanged.
+- The full suite passes unchanged on NIPR Dev against FS Integration and on NIPR Staging against FS Staging.
+- On NIPR Staging, a tester with unit permission for the test squad records a status change, dismisses a draft and submits a report. The product refuses each change from a tester without it, and the test squad's data stays unchanged.
 
 ---
 
@@ -1790,37 +1791,6 @@ None of its own. Every test case of Epic 1 and Epic 31 still passes, unchanged.
 
 ---
 
-## Item 122 — Keep my unit permission when the shared identity service moves to version 2.1
-
-**Epic** Epic 6 — Change only the units I have permission for · **Kind** Upkeep · **For** unit reporter · **Covers** no new case: every test case of Epic 6 still passes, unchanged · **Blocked by** Item 123, *Keep my permissions working on each copy of the product while changes are tried*
-
-**As a** unit reporter, **I want** the product to move to version 2.1 of the shared identity service without losing my unit permission, **so that** I can keep reporting through the upgrade.
-
-**Context**
-The product asks the shared identity service whether a user has unit permission, on each unit page and before each change (see Epic 6, *Change only the units I have permission for*). Shared services runs the service and calls it FS. The product must move to FS version 2.1. In summer 2026 an earlier update to FS changed the shape of its permissions and groups. Several units could not report for a day or two, until Rise8 created the groups and permissions the new version expected. We don't yet know whether version 2.1 changes them too (see A79, *FS version 2.1 keeps the product's permissions*). So this item asks shared services first. It then tries the move on OSIT Dev and OSIT Staging before OSIT Prod. Item 123 blocks it, so that OSIT Staging tries version 2.1 against FS Staging, one step from FS Prod.
-
-**We ship**
-- Before anything changes, the product team asks shared services two things: what version 2.1 changes in the permissions and groups the product checks, and when FS Prod moves to it. The team records the answer.
-- Before each environment moves, the product team creates in FS any groups and permissions that version 2.1 expects. Each user keeps unit permission for the same units as before.
-- The product moves to version 2.1 on OSIT Dev, then OSIT Staging, then OSIT Prod. Each environment moves only after the one before it passes every check under *Done when*.
-- As today, the product keeps no permissions of its own. It refuses every change while it can't reach FS (see Epic 6).
-- The team uses Warp Core's and FS's own settings wherever they allow it. No behaviour is added or removed.
-
-**Out of scope**
-- Pointing each environment at a different FS environment: Item 123.
-- Changing who holds the product's permissions in FS: nothing, because unit administrators manage their groups' membership.
-
-**Test cases**
-None of its own. Every test case of Epic 6 still passes, unchanged.
-
-**Done when**
-- The item's result includes shared services' answer, and A79 is closed with that answer.
-- The full suite passes unchanged on OSIT Dev and OSIT Staging against version 2.1.
-- On OSIT Staging, a tester with unit permission for the test squad records a status change, dismisses a draft and submits a report. The product refuses each of these changes from a tester without that permission.
-- In OSIT Prod, on the day it moves, a reporter of each unit already in the product opens their unit page and is offered the UI to change data.
-
----
-
 ## Item 117 — Get failure notifications checked in every full regression test, before a change reaches me
 
 **Epic** Epic 30 — Get a failed submission fixed without reporting it · **Kind** Delivery · **For** unit reporter · **Covers** 30.8, 30.9, 30.10, 30.11 · **Blocked by** nothing
@@ -1874,6 +1844,38 @@ Copied from Epic 30. The epic owns them, so make any change there first.
 - In Secret production, with the flag on, a member of the product team submits a test squad draft on its own, then two at once. Each fails to save, and the product team gets a notification for each, with its time. While the flag is on, the activity dashboard shows every other unit's reports arriving as usual.
 - With the flag turned off, a test squad draft is submitted and published, and no notification is sent.
 - The item's result says where the flag is and how the product team turns it on and off.
+
+---
+
+## Item 122 — Keep my unit permission when the shared identity service moves to version 2.1
+
+**Epic** Epic 6 — Change only the units I have permission for · **Kind** Upkeep · **For** unit reporter · **Covers** no new case: every test case of Epic 6 still passes, unchanged · **Blocked by** Item 123, *Keep my permissions working on each copy of the product while changes are tried*
+
+**As a** unit reporter, **I want** the product on NIPR to move to version 2.1 of the shared identity service without testers losing unit permission, **so that** engineers keep building and testing changes before they reach me.
+
+**Context**
+On each unit page and before each change, the product asks the shared identity service whether a user has unit permission (see Epic 6, *Change only the units I have permission for*). Shared services runs the service and calls it FS. The product must move to FS version 2.1. In summer 2026 an earlier update to FS changed the shape of its permissions and groups. Several units could not report for a day or two, until Rise8 created the groups and permissions the new version expected. We don't yet know whether version 2.1 changes them too (see A79, *FS version 2.1 keeps the product's permissions*). This item moves the product on NIPR. Engineers build and test every change on NIPR before they promote it to Warp Core Secret. So this item asks shared services first. It then tries the move on NIPR Dev and NIPR Staging before NIPR Prod. Item 123 blocks this item, so that NIPR Staging tries version 2.1 against FS Staging, one step from FS Prod.
+
+**We ship**
+- Before anything changes, the product team asks shared services two things: what version 2.1 changes in the permissions and groups the product checks, and when FS Prod moves to it. The team records the answer.
+- Before each environment moves, the product team creates in FS any groups and permissions that version 2.1 expects. Each user keeps unit permission for the same units as before.
+- The product moves to version 2.1 on NIPR Dev, then NIPR Staging, then NIPR Prod. Each environment moves only after the one before it passes every check under *Done when*.
+- As today, the product keeps no permissions of its own. It refuses every change while it can't reach FS (see Epic 6).
+- The team uses Warp Core's and FS's own settings wherever they allow it. No behaviour is added or removed.
+
+**Out of scope**
+- Pointing each environment at a different FS environment: Item 123.
+- Moving the product on SIPR to version 2.1: no item yet.
+- Changing who holds the product's permissions in FS: nothing, because unit administrators manage their groups' membership.
+
+**Test cases**
+None of its own. Every test case of Epic 6 still passes, unchanged.
+
+**Done when**
+- The item's result includes shared services' answer, and A79 is closed with that answer.
+- The full suite passes unchanged on NIPR Dev and NIPR Staging against version 2.1.
+- On NIPR Staging, a tester with unit permission for the test squad records a status change, dismisses a draft and submits a report. The product refuses each of these changes from a tester without that permission.
+- On NIPR Prod, on the day it moves, the full suite passes unchanged. A tester with unit permission for the test squad is offered the UI to change data.
 
 ---
 
@@ -3490,7 +3492,7 @@ We group open assumptions under spec.md's themes, plus one extra theme for roadm
 **A79 · FS version 2.1 keeps the product's permissions** · Priority 6
 - **Opened** 2026-10-28 · **Severity** 3 · **Uncertainty** 2
 - **Assumption.** Version 2.1 of the shared identity service keeps the shape of the permissions and groups the product checks. If it does change them, shared services tells us before FS Prod moves. The product team can then create what the new version expects first.
-- **Risk.** The move changes the shape of the permissions and groups without warning, as an update did in summer 2026. Reporters then lose unit permission. Their units can't report until the product team creates the groups and permissions the new version expects.
+- **Risk.** The move changes the shape of the permissions and groups without warning, as an update did in summer 2026. Testers on NIPR then lose unit permission. Engineers can't build or test changes until the product team creates the groups and permissions the new version expects.
 - **Addressed by.** Item 122, *Keep my unit permission when the shared identity service moves to version 2.1* (Epic 6)
 
 **A77 · A unit's reportables share one classification** · Priority 4
