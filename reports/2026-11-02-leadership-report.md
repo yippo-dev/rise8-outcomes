@@ -59,9 +59,13 @@ Before release, four of our team tried the change on the SECRET test copy of the
 
 We had planned to put three other checks in place first: permission checked on every change, the false alarms gone from our failure alerts, and our status dashboard in the automated tests. We judged them useful but not needed before this release, because the four test users covered the cases we were most worried about. We recommend releasing it without them, and they are still in our plans.
 
+### An old outage notice on the page where units give access
+
+Unit administrators give their members access on a page our team runs. On 29 October we found it still shows a notice from an outage that is over. It asks administrators to send names to a contact who has left the team. So an administrator could send a request that nobody acts on, and their member couldn't report. We'll take it down from every copy of that page, on every network.
+
 ## Plans in detail
 
-- **Next: the faults found so far**, in this order: checking permission on every change; the training and operations mode switch; the false alarms in our failure alerts; the stray line in the drafted email; marking which tab is open on a unit's page; then the fault in dismissing a draft. After those comes letting reporters mark a wrong report as wrong, because it relies on the dismissing fault being fixed.
+- **Next: the faults found so far**, in this order: checking permission on every change; the training and operations mode switch; the false alarms in our failure alerts; the stray line in the drafted email; marking which tab is open on a unit's page; taking down an old outage notice; then the fault in dismissing a draft. After those comes letting reporters mark a wrong report as wrong, because it relies on the dismissing fault being fixed.
 - **Our status dashboard in the automated tests**, so a change that drops a report from it is stopped before release.
 - **Showing the first electronic warfare squadron a demo of its page**, once a generated page works.
 - **Settling the rest of the checklist differences**, one at a time.

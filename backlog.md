@@ -52,6 +52,12 @@ We fix defects first, then build in the roadmap's order. A defect is an item tha
 - **Odds 3.** Yi Liu saw it in the product on 21 October 2026. Epic 5 now says the panel marks the open tab.
 - **Effort 1.** Mark the open tab, using low-code tools. Add one automated test.
 
+**Item 125 — Get unit permission from my unit administrators, without an old outage notice sending them elsewhere** · Score 6.00
+- **Epic** Epic 6 — Change only the units I have permission for · **Kind** Delivery · **Blocked by** nothing
+- **Stake 2.** The vision's *up to date and accurate*. A unit administrator who follows the banner sends a new member's name to someone who has left the team. So the member doesn't get unit permission and can't report for their unit. Nothing wrong is published.
+- **Odds 3.** Yi Liu saw the banner on NIPR Dev on 29 October 2026. The outage it describes is over, and its contact has left the team.
+- **Effort 1.** Remove one banner from each copy of FS2 Self Service with low-code tools, then check each copy by hand.
+
 **Item 118 — Get the right working status back when I dismiss a draft with a revert** · Score 4.50
 - **Epic** Epic 7 — Hold a status change until it's confirmed · **Kind** Delivery · **Blocked by** nothing
 - **Stake 3.** The vision's *up to date and accurate*. When another draft for the same reportable is waiting, a revert sets the working status to the reported status. So the unit page shows a status that nobody recorded last. A job aid counts the working status, so a reportable that depends on it may get the wrong calculated status (see Epic 44, *See the status my job aid gives a reportable*). Reporters repair it by hand: they record the right status and dismiss it without a revert. Nothing wrong is published.
@@ -421,6 +427,33 @@ Copied from Epic 5. The epic owns them, so make any change there first.
 **Done when**
 - An automated test for case 5.8, citing its ID, fails against a stub and passes against the product. The rest of Epic 5's cases that pass today still pass.
 - On the test squad in Secret production, a reporter opens each tab in turn and can tell which one is open.
+
+---
+
+## Item 125 — Get unit permission from my unit administrators, without an old outage notice sending them elsewhere
+
+**Epic** Epic 6 — Change only the units I have permission for · **Kind** Delivery · **For** unit reporter · **Covers** no case: Epic 6 says nothing about the notice, and every test case of Epic 6 still passes, unchanged · **Blocked by** nothing
+
+**As a** unit reporter, **I want** FS2 Self Service to show my unit administrators no notice of an outage that is over, **so that** they add me to my unit's group there, rather than asking someone who has left the team.
+
+**Context**
+This is a defect. A unit administrator gives unit permission by adding a member to the unit's group in the shared identity service's self-service portal. That portal is FS2 Self Service, the legacy app the product team runs for it (see Item 124, *Find every copy of the product's apps from one directory*). On 29 October 2026, Yi Liu saw a banner at the top of FS2 Self Service on NIPR Dev. The banner says the panel is having an outage. It asks unit administrators to email or phone a named contact with the names to add to their unit. The outage is over, and the contact no longer works with the product team. So a unit administrator who reads the banner may not use the panel. Their request then goes to someone who won't act on it. Meanwhile the member can't change their unit's data. Nobody has yet checked which other copies of FS2 Self Service show the banner. This item removes it from every copy, on every network and in every environment.
+
+**We ship**
+- No copy of FS2 Self Service shows the outage banner, on NIPR, SIPR or JWICS, in Dev, Staging or Prod.
+- Nothing else on the page changes. Unit administrators add and remove members as today.
+- We remove it with Warp Core's low-code tools, because a team taking over would change it only with those tools (see A29, *the team taking over uses only low-code tools*).
+
+**Out of scope**
+- A way to post and take down notices on the product's apps: nothing asks for it.
+- Listing every copy of FS2 Self Service: Item 124.
+
+**Test cases**
+None of its own, because the spec says nothing about the banner. Every test case of Epic 6 still passes, unchanged.
+
+**Done when**
+- Every test case of Epic 6 still passes, unchanged.
+- In every copy of FS2 Self Service, on each network and in each environment, a member of the product team opens the panel and sees no outage banner. A unit administrator can still add a member to their unit's group.
 
 ---
 
