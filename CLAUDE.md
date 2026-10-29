@@ -628,6 +628,10 @@ to unblock other work, and to ask first only what a slice can't answer.
    puts a unit or reportable in the product, or changes one's group,
    classification, dissemination control or status levels, update
    cfc-unit-reach-map.tsv in the same commit, and set a new unit's phase to 0.
+   When a done item adds, moves or retires one of the product's apps or a
+   copy of one, on any network or in any environment, update the directory
+   of the product's apps in Warp Core on NIPR (see Epic 26) before the item
+   moves to archive/done-items.md, because the directory isn't in the repo.
 2. **Watch each new test fail on its own assertion**, against a stub that
    returns a wrong answer. An import error or a missing file doesn't count. A
    test that passes against the stub asserts nothing.
