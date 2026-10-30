@@ -723,6 +723,8 @@ Copied from Epic 23. The epic owns them, so a change is made there first.
 **Context**
 This is the demonstration, not real reporting. It runs on the NIPR copy with placeholder status levels and example reports. Its aim is to settle in one meeting what the unit's page must hold. Real reporting in Secret production is Item 96, *Report my unit's real status through the product*.
 
+The first unit is 4 EWS, one of MD3's units. The product team first met it remotely on 30 October 2026. It meets the unit in person on 5 or 9 November 2026. If Item 91's guide isn't ready by then, the product team uses that meeting to gather what 4 EWS's page needs. The demonstration then follows in a second meeting.
+
 About 20 of CFC's roughly 35 operational units publish through the product. The product owner wants every operational unit presented to or retained by a command to publish, starting with MD3's units. Today, joining takes several meetings. In a first meeting, the product team asks the unit what it reports. If the unit doesn't have the answer to hand, it tells the product team afterwards. The product team then builds the unit's page. A second meeting reviews the page and gathers feedback. Each step waits on the one before. So each unit sits through several meetings before its reporters can try the product. This slice gathers what the page needs before the first meeting, and makes that meeting the demonstration. The unit sees its own page on the NIPR copy of the product. The product team records and submits example status changes and reports on it while the unit watches. The product team fixes what is wrong there and then. In the same session, the team and the unit's reporters learn what takes the unit from a page it can see, to one it can report from, to one it values and chooses to use. This slice builds the first demo page by following the guide from Item 91, *Spike and guide: get my unit's page generated from the template*. It waits for Item 91 because a joining unit can't be given reportables until Item 91 changes the action that adds them. As the guide says, the product team enters what the unit tells it as Functions in one layout group, and produces the unit's page from them. What this slice learns about producing a page goes into the guide. Whatever the page can't do for the unit, the product team builds the way unit pages are built today. NIPR lacks Warp Core Secret's markings. So the NIPR copy records a reportable's dissemination control but can't fully enforce it. Item 96, *Report my unit's real status through the product*, then adds the unit in Secret production, where its reporters report real status. Item 90, *See each new unit's status on the OPSCAP dashboard*, brings each later unit through the same demonstration.
 
 **We ship**
@@ -746,7 +748,7 @@ None of its own. Epic 23's case 23.9 asserts that the unit page lists reportable
 
 **We believe** a unit can tell us, before its first meeting, what its reportables are and who its reporters are. For each reportable, that means its classification and dissemination control, status levels and order. We believe the unit can then settle these in one demonstration of its page. So it reaches its reporters with fewer meetings and less waiting than today (see A70). We think this because the product already works this way for about 20 units and the two commands they report to. Each unit's page is built from its reportables, with their classification and dissemination control. We also believe its reportables are of kinds the product already offers (see A69). And we believe units joining this way can all be added within the product owner's plan of months to quarters (see A68). The product team estimates that building a unit's page from the template takes less than a day. Most of the time goes on gathering requirements, training reporters and meetings with the unit. So MD3's units take about two months from November 2026.
 
-**To find out** the product team works with the first unit to join, from MD3's units. It records whether the unit sent its job aids and reporting requirements beforehand. It also records what the unit could and couldn't tell it before the meeting. It records the date of each step from first contact to the demonstration, and later to the unit's first report in Secret production. The published dataset records that report's submission time, as Epic 1's case 1.1 asserts. In the demonstration, the product team notes what the unit changed. It asks the unit's reporters what they could and couldn't do, and what else must be settled before they report through the product. Using its own records, it compares the number of meetings and days with those of the units it has met so far.
+**To find out** the product team works with 4 EWS, the first unit to join. It records whether the unit sent its job aids and reporting requirements beforehand. 4 EWS's reporting requirements are the special instructions (SPINS) of the component commands its crews deploy under. Each command sets its own required report fields in its SPINS. So the product team gets the current SPINS from those commands. It compares their required fields with the product's report fields. It also records what the unit could and couldn't tell it before the meeting. It records the date of each step from first contact to the demonstration, and later to the unit's first report in Secret production. The published dataset records that report's submission time, as Epic 1's case 1.1 asserts. In the demonstration, the product team notes what the unit changed. It asks the unit's reporters what they could and couldn't do. It also asks what else must be settled before they report through the product. The product team then uses its own records to compare the number of meetings and days with those of the units it has met so far.
 
 **We'll know** when the unit settles what it reports in the demonstration, with no further meeting to review its page. Its reporters must also name nothing the product can't do. Then close A70 as confirmed, and Item 90 brings every later unit through the same demonstration. If its reportables needed nothing new, close A69 as confirmed. If, at the pace this unit took, the roughly 15 units fit the product owner's plan, close A68 as confirmed.
 
@@ -1250,6 +1252,7 @@ Copied from Epic 29. The epic owns them, so make any change there first.
 - Each case above has an automated test that cites its ID. The test fails against a stub and passes against the product.
 - In the running product, a new draft's report classification starts at its reportable's, and the reporter can still change it and submit.
 - We count the baseline from the product's data before it goes live.
+
 ---
 
 ## Item 73 — Be told how to fix a locked draft field
@@ -2007,8 +2010,8 @@ Leadership is exploring handing the product to another team. That team would cha
 - **Complexity 2.** Units and reportables move from code into data, edited with Warp Core's own data tools. Epics 9 and 10, *Show each reportable only to people cleared for it* and *Record a status change*, then read that data. It is more than configuration. A unit reports from its own unit page, so a unit added as data needs a page generated from its data. A template already generates one from a list of reportables, but the product team doesn't yet know what else it needs (see A65). The form for people outside the product team is Epic 38, *Add my unit's reportables without the product team*, and it could be very hard. Restricted reportables need someone cleared for them (see A30, *the team taking over is cleared for every reportable*). Nobody knows how hard the page is. But the score stays at 2 because Item 91 is a clear stopping point. If the template can't generate a usable page, we stop there, and the units already in the product keep their pages.
 
 **Epic 32 — Get the status of every operational unit presented to or retained by my command** · Score 1.00
-- **Value 5.** The vision's *reach every unit*, then *up to date and accurate* and *mission relevant*. About 20 of CFC's roughly 35 operational units publish today. On 6 October 2026 the product owner said that every operational unit presented to or retained by a command must publish. Each unit that joins reports once, instead of to every command that asks. Its commands read its status, and why each reportable is down, from its own report. They no longer rely on second-hand status that may be late or wrong. MD3's units join first. They are the electronic warfare units CFC is presenting to component commands. The component commands read the reports on Maven, and the published dataset already reaches Maven on SIPR. On 30 September 2026 a component command told us two things. Its products show only that a unit's system is down, and it learns why second-hand. Its new operations cell updates its status page on Maven by hand from each status email. Addresses A42, *units can be onboarded without Rise8*, A58, *presented units report once their component command can read them*, A59, *a component command builds its own view of the reports*, A60, *readers know what each status level means*, A67, *reporters keep using the product they report through*, A68, *the remaining units can be added within quarters*, A69, *a new unit can report with what the product does today*, A70, *one demonstration settles what a unit reports*, A71, *MD3's component commands read on Maven Top Secret*, and A76, *3 and 5 SOPS can publish through the product*.
-- **Confidence 80%.** On 6 October 2026 the product owner confirmed that every operational unit presented to or retained by a command must publish. MD3's units are presented to component commands, and those commands get the units' status second-hand today. Two staffs at one of those commands confirmed this. How fast units can be added is still only our belief (see A68). So is whether each unit can report with what the product does today (see A69). Item 56, *Which operational units, and which of their statuses, does each command need?*, is still gathering that answer. Item 83, *Where does the component command learn why a unit is down?*, is still gathering where the component commands learn this today.
+- **Value 5.** The vision's *reach every unit*, then *up to date and accurate* and *mission relevant*. About 20 of CFC's roughly 35 operational units publish today. On 6 October 2026 the product owner said that every operational unit presented to or retained by a command must publish. Each unit that joins reports once, instead of to every command that asks. Its commands read its status, and why each reportable is down, from its own report. They no longer rely on second-hand status that may be late or wrong. MD3's units join first. They are the electronic warfare units CFC is presenting to component commands. The component commands read the reports on Maven. The published dataset already reaches Maven on SIPR. On 30 September 2026 a component command told us two things. Its products show only that a unit's system is down, and it learns why second-hand. Its new operations cell updates its status page on Maven by hand from each status email. Addresses A42, *units can be onboarded without Rise8*, A58, *presented units report once their component command can read them*, A59, *a component command builds its own view of the reports*, A60, *readers know what each status level means*, A67, *reporters keep using the product they report through*, A68, *the remaining units can be added within quarters*, A69, *a new unit can report with what the product does today*, A70, *one demonstration settles what a unit reports*, A71, *MD3's component commands read on Maven Top Secret*, A76, *3 and 5 SOPS can publish through the product*, A80, *publishing doesn't bypass a command's escalation*, and A81, *each unit has one command with tactical control*.
+- **Confidence 80%.** On 6 October 2026 the product owner confirmed that every operational unit presented to or retained by a command must publish. MD3's units are presented to component commands, and those commands get the units' status second-hand today. Two staffs at one of those commands confirmed this. How fast units can be added is still only our belief (see A68). So is whether each unit can report with what the product does today (see A69). Item 56, *Which operational units, and which of their statuses, does each command need?*, is still gathering that answer. Item 83, *Where does the component command learn why a unit is down?*, is still finding out where the component commands learn this today.
 - **Complexity 4.** About 15 units, each with its own reportables, command, reporters' permissions and page. Once Epic 23, *Keep each unit's list of systems as data, not code*, keeps units as data, adding each unit is a data change. Its page is generated from its data if Epic 23's probe shows that works (see A65, *a unit's page can be generated from its data*). If not, the product team builds the page, as it builds every unit's page today. Most of the epic rests on Epic 23, so Epic 23 comes first. Meanwhile, each unit's reportables and reporters are gathered before its first meeting. They are settled in a demonstration of its page on the copy of the product on NIPR (see Item 98, *See a demo of my unit's page and settle it in our first meeting*, and A70, *one demonstration settles what a unit reports*). The first unit's demo page is made by following the guide from Item 91, *Spike and guide: get my unit's page generated from the template*. So the first unit waits for that spike. The units already in the product move into data only after the joining units. Some units may need a kind of reportable the product doesn't offer (see A69). 3 and 5 SOPS work in a special access program that nobody on the product team has access to yet (see A76). Nobody has timed adding a unit (see A68). The published dataset already reaches Maven Secret with no work from developers. Reaching Maven Top Secret adds no field. But nobody has checked whether the dataset arrives there, or connected it if not (see Item 89, *Read every report on Maven Top Secret, beside each unit's status*). Maven and Warp Core Secret are both Palantir Foundry. So each report's classification controls who sees it on Maven, as it does on Warp Core Secret (see Epic 9, *Show each reportable only to people cleared for it*, in spec.md).
 
 **Epic 27 — See the drafts I left waiting** · Score 1.00
@@ -2046,6 +2049,11 @@ Leadership is exploring handing the product to another team. That team would cha
 - **Confidence 50%.** One developer at one command asked. We don't know whether other commands need it. We don't know whether the product should publish the site and location. They may instead already be held as shared records on Maven that the published reportables could point to. Nor do we know at what classification a location may be published (see Item 111, *Which site is each system, and is it the product's to publish where it is?*).
 - **Complexity 3.** Two fields on the published reportables. Their values are kept only in Secret production, as status levels are. The product team sets them as data, so the epic waits on Epic 23, *Keep each unit's list of systems as data, not code*. The fields can't be taken back once subscribers build on them. They must also cross the diode to Warp Core Top Secret (see A55). Where a satellite is comes from other sources, not from the unit, so the epic doesn't publish it.
 
+**Epic 37 — See which part of a system is broken** · Score 0.50
+- **Value 3.** The vision's *mission relevant*. It covers reports of SYSCAP reportables. A component command asked for it on 30 September 2026. 4 EWS is a unit joining the product. On 30 October 2026 it told us its equipment usually drives its status. It said that showing which parts are down would cut the questions its crews answer. It said this would also show which parts fail often. The status reason may already name the part. Addresses A55, *a field added on SECRET reaches TOP SECRET*.
+- **Confidence 50%.** One reader and one joining unit have asked for it. We don't know whether status reasons already name the part. We also don't know whether other readers need the part as a separate value. Nor do we know whether OPSCAP reportables need it too, since 4 EWS's mission status follows its equipment (see Item 84, *Do the published reports say what is broken and when it will be back?*).
+- **Complexity 3.** A list of parts for each SYSCAP reportable, kept only in Secret production because it may be sensitive. An optional report field, chosen from that list. And a new field in the published dataset, which subscribers may build on and which must reach TOP SECRET (see A55).
+
 **Epic 24 — Tell the team that runs the product when something is wrong** · Score 0.50
 - **Value 1.** The vision's *adaptable*, a little, which comes last. The feedback tool already lets reporters reach the product team, and they used it when submitting broke. It already records each problem with its reporter and time. What is left is recording the unit and page, which saves the product team a question. Most of the value is in problems reaching the product team at all. When submitting broke, they waited days to be seen (see A39, *the product team sees in-app notifications in time*). After handoff, which is quarters away, reporters may not know who to reach (see A32, *reporters know how to reach the product team*). It is also how faults in recording a status change reach the product team, because recording is not monitored (see Epic 30, *Get a failed submission fixed without reporting it*, in spec.md). Showing the reporter what became of a problem is its own outcome, Epic 39, *Know my problem is being worked on*. Addresses A32, A39 and A40, *the product team needs the unit and page of each problem*.
 - **Confidence 50%.** Whether the product team needs the unit and page is only our belief (see A40), and the problem after handoff is unconfirmed. Item 51, *Report a problem with the unit and page it's about*, records them as a probe and counts how often the product team uses them.
@@ -2065,11 +2073,6 @@ Leadership is exploring handing the product to another team. That team would cha
 - **Value 2.** The vision's *mission relevant*, a little. Only a subscriber who needs to see which reports share an incident, perhaps for later analyses. Subscribers haven't asked for it, and watch officers need each reportable's latest status, not the incident. Addresses A24, *a unit may have any number of reportables*, and A55, *a field added on SECRET reaches TOP SECRET*.
 - **Confidence 50%.** We don't know who would use the link, or why (see Item 17, *Does any subscriber need to see which reports share an incident?*), or whether SYSCAP reportables belong to OPSCAP ones (see A24).
 - **Complexity 3.** A link between status changes, published with each report, on a model of reportables that changes if A24 is false.
-
-**Epic 37 — See which part of a system is broken** · Score 0.33
-- **Value 2.** The vision's *mission relevant*, a little. It covers only reports of SYSCAP reportables, and one component command has asked for it. The status reason may already name the part. Addresses A55, *a field added on SECRET reaches TOP SECRET*.
-- **Confidence 50%.** Only one reader has asked for it. We don't know whether status reasons already name the part, or whether other readers need it as its own value (see Item 84, *Do the published reports say what is broken and when it will be back?*).
-- **Complexity 3.** A list of parts for each SYSCAP reportable, kept only in Secret production because it may be sensitive. An optional report field, chosen from that list. And a new field in the published dataset, which subscribers may build on and which must reach TOP SECRET (see A55).
 
 **Epic 41 — Report my unit's status on the TOP SECRET network** · Score 0.30
 - **Value 3.** The vision's *reach every unit*, but only if some units can't report what they need to on SIPR. That is only our belief (see Item 99, *Which units need to report on the TOP SECRET network, and why?*). It is held below the cap of 5 until Item 99 says how many units it reaches.
@@ -2292,6 +2295,8 @@ Tested by a discovery item in discovery.md: Item 62 (Problem is real). A65 is te
 **Problem**
 About 20 of CFC's roughly 35 operational units publish their status through the product. On 6 October 2026, the product owner told us the product must reach every operational unit that is presented to a command or retained by one. Until a unit publishes, the commands it is presented to or retained by get its status second-hand. They get it from CSpOC, other commands' reporting, other people and other commands' pages. That status may be out of date or disagree with what the unit reported. Also, every command that needs a unit's status asks the unit for it. Late or wrong status is worse than none, because commands decide on it. Mission Delta 3's (MD3's) units are CFC's electronic warfare units. They are being presented to component commands and are the first to join. Today the product team adds each unit in the product's code. That won't keep pace with about 15 units joining (see A68, *the remaining units can be added within quarters*). Joining also takes several meetings. In a first meeting, the product team asks a unit what it reports. Afterwards, the unit tells the product team what it didn't have to hand. The product team then builds the unit's page, and a second meeting reviews it (see A70, *one demonstration settles what a unit reports*). A joining unit may also need to report something the product doesn't offer yet (see A69, *a new unit can report with what the product does today*). Which units, and which of their statuses, each command needs is still being gathered.
 
+4 EWS, the first of MD3's units the product team met, told us three things on 30 October 2026. First, each component command sets the report fields it requires in its special instructions (SPINS), so the fields differ from command to command (see A69). 4 EWS's crews deploy to different areas, under different component commands (see A81, *each unit has one command with tactical control*). Second, today a crew discusses a change with an analyst at the command, by phone or chat. The analyst decides whether the change goes up to the general now, later or not at all. That friction is deliberate, so leadership doesn't read a change without its context (see A80, *publishing doesn't bypass a command's escalation*). Third, its crews will keep posting changes on Chat Surfer, a chat tool, until their commands read the published dataset. So at first, reporting through the product is an extra step for crews who are already short of time (see A58, *presented units report once their component command can read them*).
+
 The component commands build their products on Maven, the joint force's instance of the platform. The combatant commands build theirs there too. Maven has one instance on SIPR, Maven Secret, and one on the TOP SECRET network, Maven Top Secret. The component commands' products show that a unit's reportable is down, but not why. SPACEFOR-NORTH, one of the component commands, told us this on 30 September 2026. It said it would rather read the status from the source. Its staff pull unit status from many places, including chat, three times a week to brief their commander. A new operations cell with a small staff updates its status page on Maven by hand from each status email. Each command with tactical control sets its own status levels. So a reader who sees only a status level, or the colour their own products give it, may also not know what it means (see A60, *readers know what each status level means*). The published reports already hold why a reportable is at its status, what that means for the mission, what the unit is doing about it, and the ETRO. They also hold every earlier version. The whole published dataset, both its published reportables and its published reports, already reaches Maven Secret with no work from developers. By the latest reports of that sync, it takes about 5 seconds. Some of MD3's component commands may also read unit status on Maven Top Secret (see A71, *MD3's component commands read on Maven Top Secret*). Nobody has checked whether the published dataset reaches it. Where SPACEFOR-NORTH learns today why a unit is down is being gathered (see Item 83, *Where does the component command learn why a unit is down?*). MD3's units also want to know their component command can read what it needs before they report through the product (see A58, *presented units report once their component command can read them*).
 
 **Output**
@@ -2343,7 +2348,7 @@ Every command plans and tasks on each operational unit's own account of its stat
 - **Then** They find its published status at least as up to date and accurate as before, and enough to decide on
 - **If not** Ask them what is late, wrong or missing, and add an epic to the roadmap for it, or rescore the one that covers it, such as Epic 20, *Get a draft from a system's own status*
 
-Discovery items in discovery.md test this epic: Item 56 (Problem is real, A71, A72), Item 83 (Problem is real, A59, A60), Item 97, *How do reporters feel about reporting through the product?* (A67, *reporters keep using the product they report through*), and Item 112, *Should 3 and 5 SOPS join, and what would access to their special access program take?* (A76). Two probes test the rest: Item 98, *See a demo of my unit's page and settle it in our first meeting* (A70, A68, A69), and Item 96, *Report my unit's real status through the product* (A69). A probe tests A65 for Epic 23: Item 91, *Spike and guide: get my unit's page generated from the template*.
+Discovery items in discovery.md test this epic: Item 56 (Problem is real, A71, A72, A80, A81), Item 83 (Problem is real, A59, A60), Item 97, *How do reporters feel about reporting through the product?* (A67, *reporters keep using the product they report through*), and Item 112, *Should 3 and 5 SOPS join, and what would access to their special access program take?* (A76). Two probes test the rest: Item 98, *See a demo of my unit's page and settle it in our first meeting* (A70, A68, A69), and Item 96, *Report my unit's real status through the product* (A69). A probe tests A65 for Epic 23: Item 91, *Spike and guide: get my unit's page generated from the template*.
 
 **Test cases**
 
@@ -2941,6 +2946,74 @@ Tested by a discovery item in discovery.md: Item 111 (Problem is real). A55 wait
 
 ---
 
+## Epic 37 — See which part of a system is broken
+
+**As a** watch officer, **I want** each report of a SYSCAP reportable to say which of its parts is broken, as a value my command's products can show and count, **so that** I know what is broken without asking the unit.
+
+**Problem**
+A SYSCAP reportable's status says the whole system is degraded. The status reason names the broken part only if the reporter types it, in their own words. So a command's products cannot show the broken part beside the status, or count how often the same part fails. Instead, the watch officer asks the unit or CSpOC. A component command asked on 30 September 2026 to see which part is broken. 4 EWS, a unit joining the product, told us on 30 October 2026 that its equipment usually drives its status. A unit can even drop a level with everything working, because a part broke and it has no spare. 4 EWS said that showing which parts are down, and where the spares are, would cut the questions its crews answer. We don't know whether status reasons already name the part. We also don't know whether other readers need it as its own value (see Item 84, *Do the published reports say what is broken and when it will be back?*, in discovery.md).
+
+**Output**
+- A SYSCAP reportable may have a list of its parts. The list is kept in the product's configuration in Secret production, with the reportable's status levels. The list has the reportable's classification, because which part of a system is broken can be sensitive.
+- A SYSCAP reportable's draft offers an optional report field for the broken parts. The reporter can choose them only from the reportable's list. OPSCAP reportables don't offer this field.
+- The reporter fills in, submits and corrects this field like any other report field (see Epic 1, *Report once, reach every subscriber*, and Epic 8, *Correct a report I got wrong*, in spec.md). It is published with each version as a new field of the published reports (see A55, *a field added on SECRET reaches TOP SECRET*).
+- A user sees a reportable's parts only if they are allowed to see its classification (see Epic 9, *Show each reportable only to people cleared for it*, in spec.md).
+
+**User outcome**
+The watch officer reads which part of a system is broken in their command's products, instead of asking the unit or CSpOC.
+
+**Impact**
+Commands use what the unit reported to judge how long a system will be down and whether the same fault recurs.
+
+**Validation signal**
+
+**37.V1 · Outcome reached**
+- **Given** The baseline from Item 84, taken before launch. It has two parts: the share of published status reasons for SYSCAP reportables below FMC that name a part, and how often watch officers asked a unit or CSpOC which part was broken
+- **When** After launch, over the sample period, we count the reports of SYSCAP reportables below FMC that have broken parts filled in. We also ask the same watch officers again
+- **Then** More reports name the broken part than in the baseline, and watch officers ask less often
+- **If not** Ask reporters why they leave it empty, and ask the product owner whether it should be required
+
+Tested by a discovery item in discovery.md: Item 84 (Problem is real). A55 waits until its delivery starts.
+
+**Test cases**
+
+**37.1 · Success**
+- **Given** System 1 of Unit A is SYSCAP, with Part 1 and Part 2 on its list, and a draft sets it to NMC
+- **When** The reporter chooses Part 1 and submits
+- **Then** The report is published with Part 1 as its broken part
+
+**37.2 · Failure**
+- **Given** A draft for System 1
+- **When** The reporter tries to choose a part that is not on System 1's list
+- **Then** It is not offered, and a value sent anyway is refused
+
+**37.3 · Empty**
+- **Given** System 2 is SYSCAP and has no list of parts
+- **When** The reporter opens its draft
+- **Then** No broken part is offered, and the report can be submitted without one
+
+**37.4 · Success**
+- **Given** A draft for Unit A's OPSCAP reportable
+- **When** The reporter opens it
+- **Then** No broken part is offered
+
+**37.5 · In progress**
+- **Given** The reporter has chosen Part 1 on a draft for System 1 but not submitted
+- **When** A subscriber reads the published dataset
+- **Then** Nothing of the draft is there
+
+**37.6 · Reverted**
+- **Given** A published report for System 1 names Part 1, and Part 1 was not broken
+- **When** The reporter corrects the report and clears its broken parts
+- **Then** A new version is published with no broken part, and the earlier version is kept
+
+**37.7 · Failure**
+- **Given** A user is not allowed to see System 3's classification
+- **When** They read the published dataset
+- **Then** System 3's parts are not shown
+
+---
+
 ## Epic 24 — Tell the team that runs the product when something is wrong
 
 **As a** unit reporter, **I want** to tell the team that runs the product about a problem from the page where I found it, **so that** it reaches the people who can fix it without my finding out who to call.
@@ -3193,74 +3266,6 @@ Tested by a discovery item in discovery.md: Item 17 (Problem is real). A24, *a u
 - **Given** Unit A has no submitted reports
 - **When** The reporter records a status change
 - **Then** No cause is offered, and the change is recorded without one
-
----
-
-## Epic 37 — See which part of a system is broken
-
-**As a** watch officer, **I want** each report of a SYSCAP reportable to say which of its parts is broken, as a value my command's products can show and count, **so that** I know what is broken without asking the unit.
-
-**Problem**
-A SYSCAP reportable's status says the whole system is degraded. The status reason names the broken part only if the reporter types it, in their own words. So a command's products cannot show the broken part beside the status, or count how often the same part fails. Instead, the watch officer asks the unit or CSpOC. A component command asked on 30 September 2026 to see which part is broken. We don't know whether status reasons already name the part. We also don't know whether other readers need it as its own value (see Item 84, *Do the published reports say what is broken and when it will be back?*, in discovery.md).
-
-**Output**
-- A SYSCAP reportable may have a list of its parts. The list is kept in the product's configuration in Secret production, with the reportable's status levels. The list has the reportable's classification, because which part of a system is broken can be sensitive.
-- A SYSCAP reportable's draft offers an optional report field for the broken parts. The reporter can choose them only from the reportable's list. OPSCAP reportables don't offer this field.
-- The reporter fills in, submits and corrects this field like any other report field (see Epic 1, *Report once, reach every subscriber*, and Epic 8, *Correct a report I got wrong*, in spec.md). It is published with each version as a new field of the published reports (see A55, *a field added on SECRET reaches TOP SECRET*).
-- A user sees a reportable's parts only if they are allowed to see its classification (see Epic 9, *Show each reportable only to people cleared for it*, in spec.md).
-
-**User outcome**
-The watch officer reads which part of a system is broken in their command's products, instead of asking the unit or CSpOC.
-
-**Impact**
-Commands use what the unit reported to judge how long a system will be down and whether the same fault recurs.
-
-**Validation signal**
-
-**37.V1 · Outcome reached**
-- **Given** The baseline from Item 84, taken before launch. It has two parts: the share of published status reasons for SYSCAP reportables below FMC that name a part, and how often watch officers asked a unit or CSpOC which part was broken
-- **When** After launch, over the sample period, we count the reports of SYSCAP reportables below FMC that have broken parts filled in. We also ask the same watch officers again
-- **Then** More reports name the broken part than in the baseline, and watch officers ask less often
-- **If not** Ask reporters why they leave it empty, and ask the product owner whether it should be required
-
-Tested by a discovery item in discovery.md: Item 84 (Problem is real). A55 waits until its delivery starts.
-
-**Test cases**
-
-**37.1 · Success**
-- **Given** System 1 of Unit A is SYSCAP, with Part 1 and Part 2 on its list, and a draft sets it to NMC
-- **When** The reporter chooses Part 1 and submits
-- **Then** The report is published with Part 1 as its broken part
-
-**37.2 · Failure**
-- **Given** A draft for System 1
-- **When** The reporter tries to choose a part that is not on System 1's list
-- **Then** It is not offered, and a value sent anyway is refused
-
-**37.3 · Empty**
-- **Given** System 2 is SYSCAP and has no list of parts
-- **When** The reporter opens its draft
-- **Then** No broken part is offered, and the report can be submitted without one
-
-**37.4 · Success**
-- **Given** A draft for Unit A's OPSCAP reportable
-- **When** The reporter opens it
-- **Then** No broken part is offered
-
-**37.5 · In progress**
-- **Given** The reporter has chosen Part 1 on a draft for System 1 but not submitted
-- **When** A subscriber reads the published dataset
-- **Then** Nothing of the draft is there
-
-**37.6 · Reverted**
-- **Given** A published report for System 1 names Part 1, and Part 1 was not broken
-- **When** The reporter corrects the report and clears its broken parts
-- **Then** A new version is published with no broken part, and the earlier version is kept
-
-**37.7 · Failure**
-- **Given** A user is not allowed to see System 3's classification
-- **When** They read the published dataset
-- **Then** System 3's parts are not shown
 
 ---
 
@@ -3585,6 +3590,12 @@ We group open assumptions under spec.md's themes, plus one extra theme for roadm
 - **Risk.** Each unit takes longer than planned. So units wait to join, commands keep getting their status second-hand, and the product misses the reach the product owner set.
 - **Addressed by.** Item 98, *See a demo of my unit's page and settle it in our first meeting*, a probe (Epic 32)
 
+**A69 · A new unit can report with what the product does today** · Priority 9
+- **Opened** 2026-10-06 · **Severity** 3 · **Uncertainty** 3
+- **Assumption.** A unit joining the product can report its OPSCAP and SYSCAP to its commands. It can do this with the kinds of reportable, status levels and report fields the product already offers.
+- **Risk.** A unit needs something the product doesn't offer, so it can't switch. It keeps reporting the old way, and its commands keep getting its status second-hand. 4 EWS told us on 30 October 2026 that each component command sets its required report fields in its special instructions (SPINS). So one command asks for different fields than another. 4 EWS's own copies are a year old, so the current SPINS must come from the commands. Nobody has compared their fields with the product's.
+- **Addressed by.** Item 98, *See a demo of my unit's page and settle it in our first meeting*, a probe (Epic 32); Item 96, *Report my unit's real status through the product*, a probe (Epic 32)
+
 **A75 · A unit will record its planned maintenance once, in the product** · Priority 9
 - **Opened** 2026-10-15 · **Severity** 3 · **Uncertainty** 3
 - **Assumption.** A unit that plans maintenance records each window once, in the product, and no longer sends it to each command another way. Its reporters have the time to do it.
@@ -3597,10 +3608,16 @@ We group open assumptions under spec.md's themes, plus one extra theme for roadm
 - **Risk.** Leadership doesn't agree to the investment, the product team can't get the access, or the units' status can't sit in the product or the published dataset. Then the two units never publish, and NSDC keeps getting their status another way. Or working through the restrictions on the higher network takes longer than four months, so the two units publish after February 2027.
 - **Addressed by.** Item 112, *Should 3 and 5 SOPS join, and what would access to their special access program take?* (Epic 32)
 
+**A80 · Publishing doesn't bypass a command's escalation** · Priority 9
+- **Opened** 2026-10-30 · **Severity** 3 · **Uncertainty** 3
+- **Assumption.** A unit's published report reaches its command's watch officers and analysts. The command still decides when a change goes up to its leadership. So a unit can publish without losing control over who learns of a change, and when.
+- **Risk.** Leadership reads a change in the published dataset before the command's analysts have weighed it. Leadership also lacks the context the unit gives the analysts. The unit's crews then spend their time explaining the change, so the unit holds back its reports or keeps reporting the old way. 4 EWS told us on 30 October 2026 that today a crew talks a change over with an analyst at the command, by phone or chat. The analyst decides whether it goes to the general now, the next day or not at all. That friction is deliberate. 4 EWS asked for steps that each organisation sets before a change goes further, such as an analyst and then a battle director. The units already in the product haven't raised this.
+- **Addressed by.** Item 56, *Which operational units, and which of their statuses, does each command need?* (Epic 32)
+
 **A58 · Presented units report once their component command can read them** · Priority 6
 - **Opened** 2026-09-30 · **Severity** 3 · **Uncertainty** 2
 - **Assumption.** CFC presents MD3's units to component commands. These units report their status through the product once the published reports reach the component command's products with what it needs.
-- **Risk.** They keep reporting the old way, whatever the component command can read. So their status never reaches the published dataset, and the component command keeps relying on second-hand reporting. Units being presented to one component command have said they won't take up a new way of reporting until they know it meets their component command's needs.
+- **Risk.** The units keep reporting the old way, whatever the component command can read. So their status never reaches the published dataset, and the component command keeps relying on second-hand reporting. Units being presented to one component command have said they won't adopt a new way of reporting until they know it meets that command's needs. 4 EWS told us on 30 October 2026 that its crews will keep posting changes on Chat Surfer, a chat tool. They do this because it reaches the command and their partners with the context. So until its component commands read the published dataset, reporting through the product is an extra step for crews already short of time.
 - **Addressed by.** Epic 32, *Get the status of every operational unit presented to or retained by my command* (32.V4)
 
 **A67 · Reporters keep using the product they report through** · Priority 6
@@ -3608,12 +3625,6 @@ We group open assumptions under spec.md's themes, plus one extra theme for roadm
 - **Assumption.** Reporters at the units that publish find the product easy enough to keep reporting through it. They don't avoid it and report by phone or email instead.
 - **Risk.** Frustrated reporters avoid the product. So the published status falls out of date and stops being worth deciding on, however many units join.
 - **Addressed by.** Item 97, *How do reporters feel about reporting through the product?* (Epic 32)
-
-**A69 · A new unit can report with what the product does today** · Priority 6
-- **Opened** 2026-10-06 · **Severity** 3 · **Uncertainty** 2
-- **Assumption.** A unit joining the product can report its OPSCAP and SYSCAP to its commands with the kinds of reportable, status levels and report fields the product already offers.
-- **Risk.** A unit needs something the product doesn't offer, so it can't switch. It keeps reporting the old way, and its commands keep getting its status second-hand.
-- **Addressed by.** Item 98, *See a demo of my unit's page and settle it in our first meeting*, a probe (Epic 32); Item 96, *Report my unit's real status through the product*, a probe (Epic 32)
 
 **A59 · A component command builds its own view of the reports** · Priority 6
 - **Opened** 2026-09-30 · **Severity** 2 · **Uncertainty** 3
@@ -3631,6 +3642,12 @@ We group open assumptions under spec.md's themes, plus one extra theme for roadm
 - **Opened** 2026-10-07 · **Severity** 2 · **Uncertainty** 3
 - **Assumption.** Some of the component commands that MD3's units are presented to read unit status on Maven Top Secret. So they need the published reportables and reports there, as well as on Maven Secret, which the published dataset already reaches.
 - **Risk.** None of them does. Then connecting the published dataset to Maven Top Secret is work nobody uses. It also adds one more network where a new field must arrive before a command builds on it (see A55, *a field added on SECRET reaches TOP SECRET*). Nobody has asked them which network they read on.
+- **Addressed by.** Item 56, *Which operational units, and which of their statuses, does each command need?* (Epic 32)
+
+**A81 · Each unit has one command with tactical control** · Priority 6
+- **Opened** 2026-10-30 · **Severity** 2 · **Uncertainty** 3
+- **Assumption.** Each operational unit is presented to or retained by one command at a time, and reports its reportables to that command. So the product records one command with tactical control for each unit. The activity dashboard rolls the unit's activity up to that command.
+- **Risk.** A unit's crews deploy under several commands at once. Then its activity rolls up to only one of them, and the same unit must meet several commands' required report fields (see A69, *a new unit can report with what the product does today*). 4 EWS told us on 30 October 2026 that it is a large unit, and its crews deploy to different areas under different component commands.
 - **Addressed by.** Item 56, *Which operational units, and which of their statuses, does each command need?* (Epic 32)
 
 **A72 · Readers who need only CFC's status read it on the OPSCAP dashboard** · Priority 4

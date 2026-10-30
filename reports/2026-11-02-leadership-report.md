@@ -15,6 +15,7 @@ The things that matter most to the vision this week. The detail is under *Progre
 - **A reporter's fix to a wrong status now sticks.** Reporters fix a wrong status by recording the right one at the same time as the wrong one. Sometimes the product kept the wrong one, and every reader saw it. Since Thursday's release, the status recorded last always wins. It moves *up to date and accurate*.
 - **A unit's report history shows each value under the right name.** The reason a system was down showed under the name of who changed it, and the other way round. So an incoming reporter could read the wrong reason. Readers were never affected. Fixed in Thursday's release.
 - **Every report now takes one path through our code.** There were seven paths through recording, sending and correcting a report, and a change had to work on each. Now there are three, one for each. Nothing reporters or readers see has changed. Changes to reporting should now reach reporters sooner, with less risk of stopping them reporting. It moves *adaptable*.
+- **4 EWS, the first electronic warfare squadron to join, told us what could stop it switching.** Each component command asks for different details in a report. Commands deliberately control when a change reaches their general. And crews will keep posting on chat until their commands read our data. We are taking these into the squadron's first working session. It moves *reach every unit*.
 
 ## Plans
 
@@ -63,11 +64,22 @@ We had planned to put three other checks in place first: permission checked on e
 
 Unit administrators give their members access on a page our team runs. On 29 October we found it still shows a notice from an outage that is over. It asks administrators to send names to a contact who has left the team. So an administrator could send a request that nobody acts on, and their member couldn't report. We'll take it down from every copy of that page, on every network.
 
+### What 4 EWS told us
+
+On 30 October we met two officers from 4 EWS remotely, to show them how a unit reports through the product. They liked that a crew can record a change and hold it until it is ready to send. They said that one step was golden. They also raised four things.
+
+- **Each component command asks for different report details.** The details a report must carry are set in each command's special instructions. One command asks for different details than another. The squadron's copies are a year old, so we are asking the commands for their current ones. Then we'll check whether one set of details serves them all, or whether a report must change with the command.
+- **Commands deliberately slow some changes down.** Today a crew talks a change over with an analyst at the command, by phone or chat. The analyst decides whether it goes to the general now, the next day or not at all. The squadron worries that a general could read a change before anyone has weighed it, and then the crew spends its time explaining. The units already in the product haven't raised this. We'll ask the component commands how their analysts decide today, and whether their own products keep that step once they read our data.
+- **Crews will keep posting on chat at first.** Until their commands read our data, crews will still post each change on chat. So reporting through the product is an extra step at first, for crews already short of time. The product already drafts a report as text a reporter can copy, so they needn't type it twice.
+- **Equipment drives most changes.** A squadron can lose capability with everything working, because a part broke and it has no spare. The crews said that showing which parts are down, and where the spares are, would cut the questions they answer. A component command asked for the same in September, so this idea now ranks higher. We'll ask the crews about it at the next meeting before building anything.
+
+The squadron's crews deploy under different component commands. So we'll also check whether one squadron can report to several commands at once, which our product doesn't yet allow for. We meet the squadron in person on 5 or 9 November.
+
 ## Plans in detail
 
 - **Next: the faults found so far**, in this order: checking permission on every change; the training and operations mode switch; the false alarms in our failure alerts; the stray line in the drafted email; marking which tab is open on a unit's page; taking down an old outage notice; then the fault in dismissing a draft. After those comes letting reporters mark a wrong report as wrong, because it relies on the dismissing fault being fixed.
 - **Our status dashboard in the automated tests**, so a change that drops a report from it is stopped before release.
-- **Showing the first electronic warfare squadron a demo of its page**, once a generated page works.
+- **Showing 4 EWS, the first electronic warfare squadron, a demo of its page**, once a generated page works. We meet it in person on 5 or 9 November. If the page isn't ready, that meeting gathers what it needs.
 - **Settling the rest of the checklist differences**, one at a time.
 - **Smaller work, when there's room:** the switch that checks our failure alerts, and the automated test for allied reporters' reports.
 

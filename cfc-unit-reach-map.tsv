@@ -664,7 +664,7 @@ Phase	Command	Mission Delta	CFC Unit	Publishes?	Reportable group	Entity	Reportab
 0	CSpOC	MD4	Fylingdales	Y		MWTL Fylingdales		SECRET	REL TO FVEY	FMC; PMC; NMC	
 0	CSpOC	MD4	Fylingdales	Y		SP Fylingdales		SECRET	REL TO FVEY	FMC; PMC; NMC	
 NA	NA	MD2	2 STS	NA		NA					No reportables
-1	Component field command	MD3	4 EWS	N							
+1	Component field command	MD3	4 EWS	N							Met 30 Oct 2026. Crews deploy under different component commands, each with its own required report fields in its SPINS (A69, A81). First unit to join (Item 98)
 1	Component field command	MD3	5 EWS	N							
 1	Component field command	MD3	16 EWS	N							
 1	Component field command	MD3	23 EWS	N							Doesn't report directly to its command, per Shawn. To confirm before it joins (Item 56)
