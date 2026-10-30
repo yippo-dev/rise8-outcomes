@@ -57,6 +57,8 @@ operational detail.
     await sleep(WAIT_MS);
   }
 
+  if (!rows.size) return console.error(`Captured 0 of ${total || '?'} entries. Check the panel shows text, or pick its frame in the console context dropdown.`);
+
   // Each row's aria-label is "<speaker> <h hours> <m minutes> <s seconds>",
   // and any part that is zero may be left out, as in "<speaker> 5 minutes".
   const paras = [];
