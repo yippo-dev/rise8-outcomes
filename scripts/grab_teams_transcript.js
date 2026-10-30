@@ -35,11 +35,18 @@ operational detail.
   const grab = () => list.querySelectorAll('.ms-List-cell[data-list-index]').forEach(cell => {
     const i = +cell.dataset.listIndex;
     if (rows.has(i)) return;
-    const text = cell.querySelector('[id^="text-"]')?.innerText.trim();
+    // Stream renamed the text's id from text-N to sub-entry-N in October 2026.
+    const box = cell.querySelector('[id^="sub-entry-"], [id^="text-"]');
+    if (!box) return;
+    // An event row, such as "started transcription", holds its speaker's name in the same box.
+    const event = box.querySelector('[class*="eventSpeakerName"]')?.innerText.trim()
+      || cell.querySelector('[class*="eventSpeakerName"]')?.innerText.trim();
+    let text = box.innerText.trim();
+    if (event && text.startsWith(event)) text = text.slice(event.length).trim();
     if (!text) return;
     rows.set(i, {
       label: cell.querySelector('[role="group"][aria-label]')?.getAttribute('aria-label')?.trim() || '',
-      event: cell.querySelector('[class*="eventSpeakerName"]')?.innerText.trim(),
+      event,
       text,
     });
   });
