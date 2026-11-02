@@ -46,30 +46,41 @@ We asked for these before, and they are still open.
 
 ### What we shipped
 
-We released four changes on 29 October. Each changes what reporters or readers can do or rely on.
+We released four changes on 29 October. For each one: the problem it solves, what we built, what users now do differently, how we'll know it worked, and why it matters to the mission. None of the four changed what readers' own products read from the published reports.
 
-- **Reporters can fix a wrong status, and every reader sees the fix.** A reporter who records the right status at the same time as a wrong one now replaces it, on the unit's page and in the published reports. Systems that showed a wrong status now show the right one.
-- **Incoming reporters read the right reason for a status in a unit's history.** Each value shows under its own name, and the history and the list of a report's versions use the same names.
-- **Reporters get changes to reporting sooner, with less risk of being stopped from reporting.** Recording, sending and correcting a report each take one path through our code, so a change is made and tested once, not on every path.
-- **Reporters get a change tried as their kind of unit before it reaches them.** Four test users on the SECRET test copy stand in for kinds of unit our test unit can't: a detachment commander, a unit with about 200 systems, the unit allies may not see, and allies.
+**Reporters can fix a wrong status, and every reader sees the fix**
 
-None of the four changed what readers' own products read from the published reports.
+- **Problem.** A sent report's status can't be edited, and reporters can't yet mark a report as wrong. So a reporter fixes a wrong status by recording the right one, with the same time the change happened, and sending that. In October about 600 reports in the product shared their system and time with another report, so reporters do this often. But the product sometimes kept the earlier, wrong status. Every reader kept seeing it, and the reporter had no way to fix it.
+- **What we built.** The status recorded last now wins, whichever report was sent first. The product worked out every system's status again from the reports already sent, so any system that showed a wrong status now shows the right one. No sent report changed.
+- **User outcome.** Reporters fix a wrong report in the product, instead of sending a follow-up email or making a call.
+- **How we'll know.** Over a sample period, we count the corrections reporters make in the product, and ask readers whether they still get follow-up messages correcting a report. If they do, we ask reporters why they still send them.
+- **Mission impact.** Commands get a correct picture of capability quickly, and every mistake and its fix stay on the record. It also clears the way for reporters to mark a wrong report as wrong.
 
-### A reporter's fix to a wrong status now sticks
+**Incoming reporters read the right reason for a status in a unit's history**
 
-A sent report's status can't be edited, and reporters can't yet mark a report as wrong. So a reporter who sent a wrong status fixes it by recording the right one, with the same time the change happened, and sending that. In October about 600 reports in the product shared their system and time with another report, so reporters do this often. We found that the product sometimes kept the earlier, wrong status. Then every reader kept seeing it, and the reporter had no way to fix it. Since 29 October, the status recorded last wins, whichever report was sent first. The product worked out every system's status again from the reports already sent, so any system showing a wrong status now shows the right one. This also clears the way for reporters to mark a wrong report as wrong.
+- **Problem.** A unit's history of sent reports showed the reason for a status under the name of who changed it, and who changed it under the name of the reason. The history and the list of a report's versions also used different names for the same values. So at a shift change, an incoming reporter could read the wrong reason, or have to work out which name meant what. Reporters found this, and we confirmed it. The data was always right, so readers were never affected.
+- **What we built.** Both views show each value under the right name, and the same name in both places. No saved or published report changed.
+- **User outcome.** At a shift change, the incoming reporter reads what the unit has reported, and why, from its history, instead of asking the outgoing reporter or searching email and chat. When a command asks what the unit reported, the reporter answers from the report's versions.
+- **How we'll know.** Over a sample period, we sit in on shift changes at chosen units, and ask reporters how they answered each question about what their unit reported. If they still ask a colleague or search email and chat, we ask them why.
+- **Mission impact.** Each change is reported once across shifts, so commands get neither repeats nor gaps at shift changes. Questions about what a unit reported are settled from the record.
 
-### A unit's report history shows each value under the right name
+**Reporters get changes to reporting sooner, with less risk of being stopped from reporting**
 
-A unit's history of sent reports showed the reason for a status under the name of who changed it, and who changed it under the name of the reason. Reporters found this, and we confirmed it. The data was always right, so readers, who read the published reports, were never affected. Only the history was wrong. The history and the list of a report's versions also used different names for the same values. Since 29 October, both show each value under the right name, and the same name in both places. No saved or published report changed.
+- **Problem.** Recording a status change, sending a report and correcting one each chose between several paths through our code, seven in all, depending on the kind of system, how the report was sent and who sent it. A change had to be made and tested on each path. Changes came back from testing because they worked on only some paths, and once a missed path was caught only by manual testing. This year, a release that broke sending stopped one group of reporters reporting for seven days.
+- **What we built.** One path for each, three in all. Nothing reporters or readers see changed, and the published reports keep exactly the values they had.
+- **User outcome.** Reporters get each fix and new feature sooner after we make it, and a release doesn't stop them reporting.
+- **How we'll know.** Over a sample period, we compare when each change was ready with when it reached reporters. We also look for any fault in recording, sending or correcting a report that reaches reporters, in the problems they send us and in our failure alerts.
+- **Mission impact.** Changes reach reporters sooner, and through their reports the commands. The product can keep changing safely after it is handed over, so it keeps up as units join.
 
-### Every report now takes one path through our code
+We had planned to put three other checks in place first: permission checked on every change, the false alarms gone from our failure alerts, and our status dashboard in the automated tests. We judged them useful but not needed before this release, because the four test users below covered the cases we were most worried about. We recommend releasing it without them, and they are still in our plans.
 
-Recording a status change, sending a report and correcting one each used to choose between several paths through the code, seven in all, depending on the kind of system, how the report was sent and who was sending it. A change had to be made and tested on each path. Changes came back from testing because they worked on only some paths, and once a path was missed until manual testing caught it. Since 29 October there is one path for each, three in all. Nothing reporters or readers see has changed, and the published reports keep exactly the values they had, so readers' own products are unaffected.
+**Reporters get a change tried as their kind of unit before it reaches them**
 
-Before release, four of our team tried the change on the SECRET test copy of the product, each as a different kind of user that our test unit can't stand in for: someone who reports for several detachments, a reporter at a unit with about 200 systems, a reporter at the one unit whose status allies may not see, and an allied reporter and reader. They took the same steps before and after the change and compared what was published. These four test users stay on the test copy for later changes.
-
-We had planned to put three other checks in place first: permission checked on every change, the false alarms gone from our failure alerts, and our status dashboard in the automated tests. We judged them useful but not needed before this release, because the four test users covered the cases we were most worried about. We recommend releasing it without them, and they are still in our plans.
+- **Problem.** We could try a change in the live product only on our one test unit, whose status allies may see. It can't stand in for someone who reports for several detachments, a unit with about 200 systems, the one unit whose status allies may not see, or an allied reader. On 15 October we found two faults in the simpler code above, and only by hand.
+- **What we built.** Four test users on the SECRET test copy of the product, one for each of those kinds of user, each seeing only what that user would see. Any four of our team can take them. Before release they tried the simpler code, taking the same steps before and after the change and comparing what was published. They stay for later changes.
+- **User outcome.** Reporters at units like these get changes that have already been tried as their kind of unit, so a change that breaks reporting for them is caught before it reaches them.
+- **How we'll know.** We check the problems reporters send us and our failure alerts for any fault in a change these test users tried. None of them should trace back to it.
+- **Mission impact.** Units keep reporting through each release, including allies and the unit allies may not see, so commands don't lose a unit's status to a change.
 
 ### An old outage notice on the page where units give access
 
