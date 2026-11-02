@@ -1,6 +1,6 @@
 # OPSCAP / SYSCAP Status Reporting — Leadership Report
 
-**Period:** 27 October – 2 November 2026 · **Status:** Open · **From:** Rise8 product team
+**Period:** 27 October – 2 November 2026 · **Status:** Ready to send · **From:** Rise8 product team
 
 ---
 
@@ -10,7 +10,7 @@ This is the vision we propose, and we'd like to agree it with S9LA's leadership.
 
 ## Progress
 
-The things that matter most to the vision this week. The detail is under *Progress in detail* below.
+On 29 October we released three changes that reporters and readers rely on, the first three points below. What each one lets users do, and the rest of the detail, is under *Progress in detail* below.
 
 - **A reporter's fix to a wrong status now sticks.** Reporters fix a wrong status by recording the right one at the same time as the wrong one. Sometimes the product kept the wrong one, and every reader saw it. Since Thursday's release, the status recorded last always wins. It moves *up to date and accurate*.
 - **A unit's report history shows each value under the right name.** The reason a system was down showed under the name of who changed it, and the other way round. So an incoming reporter could read the wrong reason. Readers were never affected. Fixed in Thursday's release.
@@ -44,6 +44,17 @@ We asked for these before, and they are still open.
 - **Simplifying the code behind reporting.** Done, released on 29 October, ahead of three of the four checks we had planned to put in first (see below).
 - **The fault that can undo a reporter's fix.** Done, released on 29 October. It was the first of last week's faults.
 
+### What we shipped
+
+We released four changes on 29 October. Each changes what reporters or readers can do or rely on.
+
+- **Reporters can fix a wrong status, and every reader sees the fix.** A reporter who records the right status at the same time as a wrong one now replaces it, on the unit's page and in the published reports. Systems that showed a wrong status now show the right one.
+- **Incoming reporters read the right reason for a status in a unit's history.** Each value shows under its own name, and the history and the list of a report's versions use the same names.
+- **Reporters get changes to reporting sooner, with less risk of being stopped from reporting.** Recording, sending and correcting a report each take one path through our code, so a change is made and tested once, not on every path.
+- **Reporters get a change tried as their kind of unit before it reaches them.** Four test users on the SECRET test copy stand in for kinds of unit our test unit can't: a detachment commander, a unit with about 200 systems, the unit allies may not see, and allies.
+
+None of the four changed what readers' own products read from the published reports.
+
 ### A reporter's fix to a wrong status now sticks
 
 A sent report's status can't be edited, and reporters can't yet mark a report as wrong. So a reporter who sent a wrong status fixes it by recording the right one, with the same time the change happened, and sending that. In October about 600 reports in the product shared their system and time with another report, so reporters do this often. We found that the product sometimes kept the earlier, wrong status. Then every reader kept seeing it, and the reporter had no way to fix it. Since 29 October, the status recorded last wins, whichever report was sent first. The product worked out every system's status again from the reports already sent, so any system showing a wrong status now shows the right one. This also clears the way for reporters to mark a wrong report as wrong.
@@ -74,6 +85,12 @@ On 30 October we met two officers from 4 EWS remotely, to show them how a unit r
 - **Equipment drives most changes.** A squadron can lose capability with everything working, because a part broke and it has no spare. The crews said that showing which parts are down, and where the spares are, would cut the questions they answer. A component command asked for the same in September, so this idea now ranks higher. We'll ask the crews about it at the next meeting before building anything.
 
 The squadron's crews deploy under different component commands. So we'll also check whether one squadron can report to several commands at once, which our product doesn't yet allow for. We meet the squadron in person on 5 or 9 November.
+
+### Also started this week
+
+- **Keeping reports crossing to the TOP SECRET network, whatever a reporter types.** Reports reach that network over a one-way link that some characters can't cross. Once, a hidden character pasted into a report stopped reports reaching it for two months. We now filter that character out, but a new one would stop them again. We're trying a way to carry any character across. The link isn't ours, so we're first asking its owners whether it lets the change through.
+- **Getting ready for a new version of the service that says who may report for which unit.** Shared services, who run it, plan a version 2.1. In the summer an earlier update changed how it records permissions, and several units couldn't report for a day or two. We meet shared services on 3 November to find out whether the new version changes them too.
+- **A directory of every copy of the product's apps**, on every network, so a team taking the product over can find them all. It moves *adaptable*.
 
 ## Plans in detail
 
