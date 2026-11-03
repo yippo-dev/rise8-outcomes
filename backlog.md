@@ -1016,7 +1016,7 @@ Copied from Epic 32. The epic owns them, so make any change there first.
 **As a** unit reporter, **I want** my unit's stale drafts shown above its list of drafts, oldest first, and counted while the list is collapsed, **so that** I submit or dismiss each one instead of losing it under newer drafts.
 
 **Context**
-When someone records a status change, the product drafts a report (see Epic 7, *Hold a status change until it's confirmed*). The unit page lists drafts newest first, in a list that can be collapsed. So a draft left waiting sinks under newer ones. The product already records who recorded each status change, who submitted or dismissed each draft, and when (Epic 6's case 6.1, *each allowed change is recorded with the user and when*). So we can use the product's data to count how long each draft waited, before and after this slice. The product team checked that data for 11 SWS, 5 SWS Det 1, 4 SOPS, 5 SWS Det 3, 18 SDS and 15 SPSS Det 1. At these units, a report spends most of its time to reach the commands between the draft and its submission. 18 SDS and 15 SPSS Det 1 already submit fairly quickly in total, but most of their time is still in that step. So these six units see the view first. The two quick units show whether the view slows a unit that is already quick, or helps it too (see A74, *quick units gain from the stale-draft view*). This slice builds the whole of Epic 27 as a probe. We only believe that old drafts wait because they are buried. Showing the drafts to reporters answers this more cheaply than asking about each one. We can also take the view down again. Once this probe has its list of late reports, Epic 27's 27.V3, *the late reports are the ones commands need*, asks whether commands needed them sooner. Item 44, *Why are reports submitted days to months after the incident?*, asks why status changes are recorded late. Late recording holds up most reports. Item 44 is for Epic 20, *Get a draft from a system's own status*.
+When someone records a status change, the product drafts a report (see Epic 7, *Hold a status change until it's confirmed*). The unit page lists drafts newest first, in a list that can be collapsed. So a draft left waiting sinks under newer ones. The product already records who recorded each status change, who submitted or dismissed each draft, and when (Epic 6's case 6.1, *each allowed change is recorded with the user and when*). So we can use the product's data to count how long each draft waited, before and after this slice. The product team checked that data for 11 SWS, 5 SWS Det 1, 4 SOPS, 5 SWS Det 3, 18 SDS and 15 SPSS Det 1. At these units, most of the time a report takes to reach the commands is spent between the draft and its submission. 18 SDS and 15 SPSS Det 1 already submit fairly quickly in total, but most of their time is still spent in that step. So these six units see the view first. The two quick units show whether the view slows a unit that is already quick, or helps it too (see A74, *quick units gain from the stale-draft view*). This slice builds the whole of Epic 27 as a probe. We only believe that old drafts wait because they are buried. On 3 November 2026, 5 SWS Det 1's crew said it doesn't make sense that drafts aren't sent out. So some reporters may think recording the change sent it. Showing the drafts to reporters answers this more cheaply than asking about each one. We can also take the view down again. Once this probe has its list of late reports, Epic 27's 27.V3, *the late reports are the ones commands need*, asks whether commands needed them sooner. Item 44, *Why are reports submitted days to months after the incident?*, asks why status changes are recorded late. Late recording holds up most reports. Item 44 is for Epic 20, *Get a draft from a system's own status*.
 
 **We ship**
 - A draft is stale once it has waited more than 30 minutes without being submitted. The product owner set this time for the glossary's *Stale draft*, because some units' timing standards allow as long as 30 minutes. The same time applies to every unit.
@@ -1092,7 +1092,7 @@ Unless a case says otherwise, the user is in the feature flag's group.
 
 **We'll know** when reporters submit or dismiss the stale drafts once they see them, and fewer drafts wait. That confirms the problem. The counts from before it went live are the baselines for 27.V1 and 27.V2, Epic 27's *Outcome reached* cases. The six units' times are the baseline for 27.V5, *Outcome reached*, and those of 18 SDS and 15 SPSS Det 1 for 27.V4, *quick units gain from the stale-draft view*.
 
-**If not** if few drafts were stale before it went live, take the view down and delete Epic 27. If reporters say stale drafts wait for another reason, such as report fields that aren't known until later, rewrite Epic 27 for that reason with the product owner.
+**If not** if few drafts were stale before it went live, take the view down and delete Epic 27. If reporters say stale drafts wait for another reason, such as report fields that aren't known until later, rewrite Epic 27 for that reason with the product owner. If they thought recording the change had sent the report, rewrite it to show that a draft isn't sent until it is submitted.
 
 **Done when**
 - An automated test for each case above, citing its ID, fails against a stub and passes against the product.
@@ -2001,7 +2001,7 @@ Leadership is exploring handing the product to another team. That team would cha
 
 **Epic 11 — Invalidate a report whose status change was wrong** · Score 1.60
 - **Value 4.** The vision's *up to date and accurate*. A report may name the wrong reportable, or give a time of incident later than the real one. Either way, every subscriber is left on a status that was never true, and nothing in the product removes it. A reporter can replace a wrong status by recording the right one with the same time of incident (see Epic 8's case 8.10, *the status change recorded later gives the reported status*). But the wrong report still reads as valid in the published reports. It serves every reporter who makes a mistake, and the product's data shows mistakes are common. Addresses A55, *a field added on SECRET reaches TOP SECRET*.
-- **Confidence 80%.** In October 2026 the product's data held about 600 reports that shared their reportable and time of incident with another report. The product team reads these as reporters fixing a mistake. This is usage data, not yet confirmed with reporters, and it shows wrong statuses. Nobody knows how often the reportable or time of incident is wrong. spec.md described this epic as delivered, but the product has never had it.
+- **Confidence 80%.** In October 2026 the product's data held about 600 reports that shared their reportable and time of incident with another report. The product team reads these as reporters fixing a mistake. This is usage data, and it shows wrong statuses. On 3 November 2026 5 SWS Det 1's crew told us they submit duplicate reports to replace a stale one. They also asked to cancel a report. Nobody knows how often the reportable or time of incident is wrong. spec.md described this epic as delivered, but the product has never had it.
 - **Complexity 2.** The product saves and publishes a last version, marked invalid, like any other version. Reported status skips it. Both use parts the product already has. But the mark is a new field on the published reports. It can't be undone once subscribers build on it, so their development teams are told before it is released. It must cross the diode to Warp Core Top Secret (see A55). The OPSCAP dashboard then filters on it.
 
 **Epic 23 — Keep each unit's list of systems as data, not code** · Score 1.25
@@ -2015,8 +2015,8 @@ Leadership is exploring handing the product to another team. That team would cha
 - **Complexity 4.** About 15 units, each with its own reportables, command, reporters' permissions and page. Once Epic 23, *Keep each unit's list of systems as data, not code*, keeps units as data, adding each unit is a data change. Its page is generated from its data if Epic 23's probe shows that works (see A65, *a unit's page can be generated from its data*). If not, the product team builds the page, as it builds every unit's page today. Most of the epic rests on Epic 23, so Epic 23 comes first. Meanwhile, each unit's reportables and reporters are gathered before its first meeting. They are settled in a demonstration of its page on the copy of the product on NIPR (see Item 98, *See a demo of my unit's page and settle it in our first meeting*, and A70, *one demonstration settles what a unit reports*). The first unit's demo page is made by following the guide from Item 91, *Spike and guide: get my unit's page generated from the template*. So the first unit waits for that spike. The units already in the product move into data only after the joining units. Some units may need a kind of reportable the product doesn't offer (see A69). 3 and 5 SOPS work in a special access program that nobody on the product team has access to yet (see A76). Nobody has timed adding a unit (see A68). The published dataset already reaches Maven Secret with no work from developers. Reaching Maven Top Secret adds no field. But nobody has checked whether the dataset arrives there, or connected it if not (see Item 89, *Read every report on Maven Top Secret, beside each unit's status*). Maven and Warp Core Secret are both Palantir Foundry. So each report's classification controls who sees it on Maven, as it does on Warp Core Secret (see Epic 9, *Show each reportable only to people cleared for it*, in spec.md).
 
 **Epic 27 — See the drafts I left waiting** · Score 1.00
-- **Value 2.** The vision's *up to date and accurate*, but only for the drafts that wait. In the product's data from March to July 2026, the typical draft was submitted within about 2 minutes of its status change. Nearly all the wait came before the change was recorded. This epic doesn't touch that wait (see A50, *the call comes first*, tested for Epic 20, *Get a draft from a system's own status*). But for some units, most of a report's time to the commands passes between the draft and its submission: 11 SWS, 5 SWS Det 1, 4 SOPS, 5 SWS Det 3, 18 SDS and 15 SPSS Det 1. So these units see the view first. The drafts that wait hours or days may still be reports a command needed sooner (see A53, *the late reports are the ones commands need*). Each one leaves stakeholders with an old status and a reason to ask the unit for their own copy (see A37, *stakeholders stop asking for their own copy*). Addresses A53 and A74, *quick units gain from the stale-draft view*.
-- **Confidence 50%.** The product owner confirms that old drafts sink under newer ones in a list that can be collapsed. The product's data shows most drafts don't wait. How many do wait, and whether they wait because they are buried, is only our belief. It stays our belief until Item 63, *See my stale drafts above the list*, a probe, shows them to reporters and counts what happens. 27.V3 covers whether commands needed them sooner, once the probe has its list of late reports.
+- **Value 2.** The vision's *up to date and accurate*, but only for the drafts that wait. In the product's data from March to July 2026, the typical draft was submitted within about 2 minutes of its status change. Nearly all the wait came before the change was recorded. This epic doesn't touch that wait (see A50, *the call comes first*, tested for Epic 20, *Get a draft from a system's own status*). But for some units, most of the time before a report reaches the commands passes between the draft and its submission. These units are 11 SWS, 5 SWS Det 1, 4 SOPS, 5 SWS Det 3, 18 SDS and 15 SPSS Det 1. So these units see the view first. The drafts that wait hours or days may still be reports a command needed sooner (see A53, *the late reports are the ones commands need*). Each one leaves stakeholders with an old status and a reason to ask the unit for their own copy (see A37, *stakeholders stop asking for their own copy*). Addresses A53 and A74, *quick units gain from the stale-draft view*.
+- **Confidence 50%.** The product owner confirms that old drafts sink under newer ones in a list that can be collapsed. The product's data shows most drafts don't wait. How many do wait, and whether they wait because they are buried, is only our belief. On 3 November 2026 5 SWS Det 1's crew, one of the six units, said it doesn't make sense that drafts aren't sent out. So some reporters may leave a draft because they think recording the change sent it. It stays our belief until Item 63, *See my stale drafts above the list*, a probe, shows them to reporters and counts what happens. Once the probe has its list of late reports, 27.V3 covers whether commands needed them sooner.
 - **Complexity 1.** An oldest-first view of stale drafts and a count on the unit page, with no notifications. Only a feature flag's group sees it. Warp Core's low-code tools give this without code, and it can be taken down again. That makes it a cheap test of the problem.
 
 **Epic 29 — Default my report's classification to its reportable's** · Score 1.00
@@ -2034,8 +2034,13 @@ Leadership is exploring handing the product to another team. That team would cha
 - **Confidence 50%.** Problem unconfirmed. Epic 7 is live, so Item 73, *Be told how to fix a locked draft field*, a probe, ships the guidance and counts requests for help before and after it.
 - **Complexity 1.** Guidance and a warning on top of the dismiss and record actions that Epics 7 and 10, *Hold a status change until it's confirmed* and *Record a status change*, already give.
 
+**Epic 46 — See where each system is, by the name my command gives it** · Score 0.80
+- **Value 3.** The vision's *mission relevant*. CSpOC thinks of its forces by site and platform, and units call it by site name. But the published dataset is arranged by unit, and says nothing about where a system is. So CSpOC can't put published status on its map, and its developer matches units' systems to sites by hand. On 14 October 2026 that developer asked for each system's location in the published data. On 3 November 2026 the Palantir developer who built OPS 360 for CSpOC said the same. He also supported the common operating picture of SPACECOM's J3. He renamed at least 70% of the published reportables by hand to names CSpOC's users know. He also turned site names into map points by hand. It serves the watch officers of CSpOC, of SPACECOM's J3 and of any command that reads status on a map. Addresses A55, *a field added on SECRET reaches TOP SECRET*.
+- **Confidence 80%.** Two developers who built two commands' views both match the published reportables to names and places by hand. Neither found a shared record of sites to use instead. Watch officers haven't been asked. We still don't know whether the product should publish the site and location. They may instead already be held as shared records on Maven that the published reportables could point to. Nor do we know at what classification a location may be published (see Item 111, *Which site is each system, and is it the product's to publish where it is?*).
+- **Complexity 3.** Two fields on the published reportables. Their values are kept only in Secret production, as status levels are. The product team sets them as data, so the epic waits on Epic 23, *Keep each unit's list of systems as data, not code*. The fields can't be taken back once subscribers build on them. They must also cross the diode to Warp Core Top Secret (see A55). Where a satellite is comes from other sources, not from the unit, so the epic doesn't publish it.
+
 **Epic 45 — See a unit's planned maintenance beside its status** · Score 0.60
-- **Value 3.** The vision's *mission relevant*. A command with tactical control approves and deconflicts units' planned maintenance. It decides on three things: each unit's reported status, the maintenance coming up and its own special instructions. The published dataset holds only the first. On 14 October 2026 CSpOC's combat development team lead called the schedule the biggest piece missing from it. A component command's operations cell asked for maintenance windows on 30 September 2026. It serves the watch officers of every command that approves maintenance, each time a unit plans some. Addresses A75, *a unit will record its planned maintenance once, in the product*, and A55, *a field added on SECRET reaches TOP SECRET*.
+- **Value 3.** The vision's *mission relevant*. A command with tactical control approves and deconflicts units' planned maintenance. It decides on three things: each unit's reported status, the maintenance coming up and its own special instructions. The published dataset holds only the first. On 14 October 2026 CSpOC's combat development team lead called the schedule the biggest piece missing from it. A component command's operations cell asked for maintenance windows on 30 September 2026. On 3 November 2026 5 SWS Det 1's crew raised systems going into maintenance mode as part of what it reports. It serves the watch officers of every command that approves maintenance, each time a unit plans some. Addresses A75, *a unit will record its planned maintenance once, in the product*, and A55, *a field added on SECRET reaches TOP SECRET*.
 - **Confidence 80%.** Two commands asked for it, and CSpOC described how it keys the schedule in by hand today. But nobody has asked units where their schedule comes from, or whether they would record it once in the product (see A75 and Item 110, *Where does a unit's planned maintenance come from, and would the unit publish it once?*).
 - **Complexity 4.** A new kind of record that reporters submit, change and cancel. Every version is published as a new part of the published dataset. Subscribers will build on it, so it can't be taken back. It must also cross the diode to Warp Core Top Secret (see A55). Units already schedule maintenance in their own tools, and CSpOC keeps its copy in another tool. So the epic may mean taking the schedule from those tools rather than from a form. We don't know those tools yet.
 
@@ -2044,15 +2049,15 @@ Leadership is exploring handing the product to another team. That team would cha
 - **Confidence 80%.** Leadership is exploring the handoff, and a problem of this kind has already happened. In summer 2026 an update to the shared identity service stopped several units reporting for a day or two. Reporting stopped until Rise8 created the groups and permissions it expected. A team that doesn't write code could not have done that (see A36). Whether the product team can learn to fix the rest without Rise8 is still only our belief (see A35). The product team judges that most triage needs coding experience. The map and the triage guide pay off whoever maintains the product, including Rise8 after months away (see the options brief). So the number holds even though the handoff isn't decided.
 - **Complexity 3.** No feature code, and the triage guide starts from the bug reports and incidents that have come in so far. But most triage needs coding experience. So the guide is written for a reader who knows Foundry (see A64), and it passes fixes that need code to the escalation list. Access and escalation need agreement from several owners. The length of the handover period rests on A35.
 
-**Epic 46 — See where each system is, by the name my command gives it** · Score 0.50
-- **Value 3.** The vision's *mission relevant*. CSpOC thinks of its forces by site and platform, and units call it by site name. But the published dataset is arranged by unit, and says nothing about where a system is. So CSpOC can't put published status on its map, and its developer matches units' systems to sites by hand. On 14 October 2026 that developer asked for each system's location in the published data. It serves CSpOC's watch officers, and any command that reads status on a map. Addresses A55, *a field added on SECRET reaches TOP SECRET*.
-- **Confidence 50%.** One developer at one command asked. We don't know whether other commands need it. We don't know whether the product should publish the site and location. They may instead already be held as shared records on Maven that the published reportables could point to. Nor do we know at what classification a location may be published (see Item 111, *Which site is each system, and is it the product's to publish where it is?*).
-- **Complexity 3.** Two fields on the published reportables. Their values are kept only in Secret production, as status levels are. The product team sets them as data, so the epic waits on Epic 23, *Keep each unit's list of systems as data, not code*. The fields can't be taken back once subscribers build on them. They must also cross the diode to Warp Core Top Secret (see A55). Where a satellite is comes from other sources, not from the unit, so the epic doesn't publish it.
-
 **Epic 37 — See which part of a system is broken** · Score 0.50
 - **Value 3.** The vision's *mission relevant*. It covers reports of SYSCAP reportables. A component command asked for it on 30 September 2026. 4 EWS is a unit joining the product. On 30 October 2026 it told us its equipment usually drives its status. It said that showing which parts are down would cut the questions its crews answer. It said this would also show which parts fail often. The status reason may already name the part. Addresses A55, *a field added on SECRET reaches TOP SECRET*.
 - **Confidence 50%.** One reader and one joining unit have asked for it. We don't know whether status reasons already name the part. We also don't know whether other readers need the part as a separate value. Nor do we know whether OPSCAP reportables need it too, since 4 EWS's mission status follows its equipment (see Item 84, *Do the published reports say what is broken and when it will be back?*).
 - **Complexity 3.** A list of parts for each SYSCAP reportable, kept only in Secret production because it may be sensitive. An optional report field, chosen from that list. And a new field in the published dataset, which subscribers may build on and which must reach TOP SECRET (see A55).
+
+**Epic 47 — Know what each system is and why it matters** · Score 0.50
+- **Value 3.** The vision's *mission relevant*. The published reportables give a system's name, unit and status, but not what it is or why it matters. So a watch officer who sees a system change colour on a map can't judge what the change means. On 3 November 2026 the Palantir developer who built OPS 360 for CSpOC asked for a description of each system. He had added descriptions by hand from a list a CSpOC officer sent round, and called them poor. It would serve the watch officers of every command whose view shows the published reportables, on every change. Addresses A55, *a field added on SECRET reaches TOP SECRET*.
+- **Confidence 50%.** One developer asked, and he isn't a watch officer. We don't know whether watch officers already know what each system is, or whom they ask (see Item 126, *Do watch officers need to know what each system is, and where do they learn it today?*).
+- **Complexity 3.** One field on the published reportables, kept only in Secret production because it may be sensitive. The product team sets it as data, so the epic waits on Epic 23, *Keep each unit's list of systems as data, not code*. The field can't be taken back once subscribers build on it, and it must cross the diode to Warp Core Top Secret (see A55). Each unit must help write its reportables' descriptions.
 
 **Epic 24 — Tell the team that runs the product when something is wrong** · Score 0.50
 - **Value 1.** The vision's *adaptable*, a little, which comes last. The feedback tool already lets reporters reach the product team, and they used it when submitting broke. It already records each problem with its reporter and time. What is left is recording the unit and page, which saves the product team a question. Most of the value is in problems reaching the product team at all. When submitting broke, they waited days to be seen (see A39, *the product team sees in-app notifications in time*). After handoff, which is quarters away, reporters may not know who to reach (see A32, *reporters know how to reach the product team*). It is also how faults in recording a status change reach the product team, because recording is not monitored (see Epic 30, *Get a failed submission fixed without reporting it*, in spec.md). Showing the reporter what became of a problem is its own outcome, Epic 39, *Know my problem is being worked on*. Addresses A32, A39 and A40, *the product team needs the unit and page of each problem*.
@@ -2078,6 +2083,11 @@ Leadership is exploring handing the product to another team. That team would cha
 - **Value 3.** The vision's *reach every unit*, but only if some units can't report what they need to on SIPR. That is only our belief (see Item 99, *Which units need to report on the TOP SECRET network, and why?*). It is held below the cap of 5 until Item 99 says how many units it reaches.
 - **Confidence 50%.** The product team expects the product will need to run on the TOP SECRET network, but nobody has said which units would report there, or why.
 - **Complexity 5.** The whole product, including its unit data, pages and published dataset, runs on a second network. On that network, nothing comes back down the diode. So its reports must stay apart from those that cross the diode from SIPR. It builds on Epic 23, *Keep each unit's list of systems as data, not code*, so a unit there is added as data.
+
+**Epic 48 — See that my command has my report** · Score 0.30
+- **Value 3.** The vision's *up to date and accurate*. Commands require a unit to get acknowledgement that its report was received. A call gives it at once, and the product doesn't. So reporters call first and enter the report in the product later. On 3 November 2026 5 SWS Det 1's crew told us a call is faster than the product, and it gets them acknowledgement. If the product showed the command's acknowledgement, the report could reach the published dataset as soon as the command hears of it. It is held below the cap of 4 because it helps only at units whose commands would accept an acknowledgement in their product in place of the call. Addresses A50, *the call comes first*.
+- **Confidence 50%.** One unit told us. No command has been asked whether it would accept an acknowledgement in its product instead of the call (see Item 127, *Would a command accept an acknowledgement in its product instead of the call?*).
+- **Complexity 5.** Each command's product must write its acknowledgements back to the product. That is a new way in for subscribers' developers, who aren't ours to direct. A command that reads on the TOP SECRET network can't write back across the one-way diode. And a command may have to change how it requires acknowledgement, which isn't ours to change.
 
 **Epic 38 — Add my unit's reportables without the product team** · Score 0.25
 - **Value 2.** The vision's *adaptable*, which comes last. It removes the product team as the gate on what units report, so the published dataset can grow without it. But the changes are rare. It helps only if two things happen. First, the product owner names people outside the product team to make them, which is leadership's choice between the options in the options brief. Second, a command agrees to make them, and none has yet. Addresses A62, *a safe form can be built with low-code tools*, and A73, *a command will keep its own units' reportables*.
@@ -2424,7 +2434,7 @@ Discovery items in discovery.md test this epic: Item 56 (Problem is real, A71, A
 **As a** unit reporter, **I want** the drafts I left waiting shown where I can't miss them, **so that** I submit or dismiss each one soon after I call the command, not days or months later.
 
 **Problem**
-Once the reporter has called the command with tactical control, the timing standard is met. The draft in the product has no deadline of its own (see Epic 7, *Hold a status change until it's confirmed*). The product lists drafts newest first, in a list that can be collapsed. This order helps the reporter find the one just recorded. Each new draft pushes the older ones further down. So a draft left waiting sinks out of sight, and the list keeps growing. In the product's data from March to July 2026, the typical draft was submitted within about 2 minutes of its status change. But some waited hours or days. The product team looked at 11 SWS, 5 SWS Det 1, 4 SOPS, 5 SWS Det 3, 18 SDS and 15 SPSS Det 1. At these units, most of a report's time to reach the commands passes between the draft and its submission. That is true even at 18 SDS and 15 SPSS Det 1, whose reports reach the commands fairly quickly in total. A report that waits may be one a command needed sooner (see A53, *the late reports are the ones commands need*). Meanwhile, stakeholders who read the published dataset, such as HQ, see an old status and ask the unit for their own copy. We believe reporters leave old drafts because they are buried, not on purpose. We haven't confirmed this with users.
+The timing standard is met once the reporter has called the command with tactical control. The draft in the product has no deadline of its own (see Epic 7, *Hold a status change until it's confirmed*). The product lists drafts newest first, in a list that can be collapsed. This order helps the reporter find the one just recorded. But each new draft pushes the older ones further down. So a draft left waiting sinks out of sight, and the list keeps growing. In the product's data from March to July 2026, the typical draft was submitted within about 2 minutes of its status change. But some waited hours or days. The product team looked at 11 SWS, 5 SWS Det 1, 4 SOPS, 5 SWS Det 3, 18 SDS and 15 SPSS Det 1. At these units, most of a report's time to reach the commands passes between the draft and its submission. That is true even at 18 SDS and 15 SPSS Det 1, whose reports reach the commands fairly quickly in total. A report that waits may be one a command needed sooner (see A53, *the late reports are the ones commands need*). Meanwhile, stakeholders who read the published dataset, such as HQ, see an old status and ask the unit for their own copy. We believe reporters leave old drafts because the drafts are buried, not on purpose. We haven't confirmed this with users. On 3 November 2026, the crew of 5 SWS Det 1, one of the six units, said it doesn't make sense that drafts aren't sent out. So some reporters may leave a draft because they think recording the change sent it.
 
 **Output**
 - The unit page shows the unit's stale drafts above its list of drafts, oldest first. The list itself stays newest first.
@@ -2715,6 +2725,70 @@ Tested in backlog.md by Item 73, a probe that ships the output and takes the bas
 
 ---
 
+## Epic 46 — See where each system is, by the name my command gives it
+
+**As a** watch officer at a command such as CSpOC, **I want** each published reportable to give its site or platform name and where it is on the ground, **so that** I see its status at its place on my command's own map.
+
+**Problem**
+CSpOC thinks of its forces by site and platform. Units give their site's name when they call CSpOC. But the product and the published dataset are arranged by unit. So a watch officer turns a unit and its reportable into a site in their head. CSpOC's developer built mappings by hand to join the published reportables with CSpOC's other sources. The mappings cover site names and status levels. One site has several entries across the sources CSpOC reads. The published reportables also don't say where a site is. So CSpOC can't put published status on its map. Another system CSpOC uses shows its sensors' coverage on a globe, coloured by status. That is how a watch officer sees a gap at a glance. On 14 October 2026, CSpOC's developer asked for each site's location in the published data. On 3 November 2026 the Palantir developer who built OPS 360 for CSpOC told us the same. He also supported the common operating picture of SPACECOM's J3, which reads the published dataset. He renamed at least 70% of the published reportables by hand, in his view's code, to names CSpOC's users know. He needed the full name in some places and a short one in others. A CSpOC officer had sent round a list of site names. He turned each one into a point on a map by hand. He called it "pretty painful" and "not first class". We don't know whether publishing the site and location is the product's job, or whether Maven already holds them as shared records (see Item 111, *Which site is each system, and is it the product's to publish where it is?*, in discovery.md).
+
+**Output**
+- A reportable may carry the name of its site or platform, as commands name it, in full and in short. A reportable on the ground may also carry its latitude and longitude. The product team keeps these in the product's configuration in Secret production, with the reportable's status levels, because they may be sensitive. They have the reportable's classification.
+- They are published as new fields of the published reportables (see A55, *a field added on SECRET reaches TOP SECRET*). If a reportable has none, its fields are empty.
+- A user sees them only if they are allowed to see the reportable's classification (see Epic 9, *Show each reportable only to people cleared for it*, in spec.md).
+- A satellite's location comes from other sources, not from the unit, so it isn't published. A subscriber joins it to the reportable by the site or platform name.
+- The product team sets them as data, with Warp Core's own tools (see Epic 23, *Keep each unit's list of systems as data, not code*).
+
+**User outcome**
+The watch officer sees each reportable's reported status at its place on their command's own map, beside their other sources. They no longer match units to sites in their head.
+
+**Impact**
+Commands see a gap in coverage as a place on the map, so they judge its mission impact sooner.
+
+**Validation signal**
+
+**46.V1 · Outcome reached**
+- **Given** The baseline from Item 111, taken before launch. It counts how many published reportables CSpOC's and SPACECOM J3's views match by hand to a site, a name and a place
+- **When** After launch, over the sample period, we ask how they name and place published status on their map. We ask the developers of OPS 360 and of SPACECOM J3's common operating picture, and CSpOC's watch officers
+- **Then** They place it from the published fields, with no mapping of their own for the reportables that have them
+- **If not** Ask them what stops them. If they keep their own mapping, ask the product owner whether the epic should stay
+
+Tested by a discovery item in discovery.md: Item 111 (Problem is real). A55 waits until its delivery starts.
+
+**Test cases**
+
+**46.1 · Success**
+- **Given** System 1 of Unit A has the site name Site 1, in full and in short, and a latitude and longitude
+- **When** A subscriber reads the published reportables
+- **Then** System 1 carries both of Site 1's names and its latitude and longitude, beside its reported status
+
+**46.2 · Failure**
+- **Given** The product team enters a latitude outside −90 to 90, or a longitude outside −180 to 180, for System 1
+- **When** They save it
+- **Then** It is refused, and System 1's published location is unchanged
+
+**46.3 · Empty**
+- **Given** System 2 has no site name or location
+- **When** A subscriber reads the published reportables
+- **Then** System 2's site and location fields are empty, and nothing is filled in for them
+
+**46.4 · In progress**
+- **Given** The product team has changed System 1's location in Secret staging, and not yet released it
+- **When** A subscriber reads the published reportables in Secret production
+- **Then** System 1 carries its earlier location
+
+**46.5 · Reverted**
+- **Given** System 1 carries a location
+- **When** The product team clears it and releases the change
+- **Then** System 1's location fields are empty, and its site name and reported status are unchanged
+
+**46.6 · Failure**
+- **Given** A user is not allowed to see System 3's classification
+- **When** They read the published reportables
+- **Then** System 3's site and location are not shown
+
+---
+
 ## Epic 45 — See a unit's planned maintenance beside its status
 
 **As a** watch officer at a command such as CSpOC, **I want** each unit's planned maintenance windows in the published dataset, beside its reported status, **so that** I approve and deconflict maintenance from the unit's own record instead of a schedule my command keys in by hand.
@@ -2882,70 +2956,6 @@ Tested by discovery items in discovery.md: Item 43, *Does every part built with 
 
 ---
 
-## Epic 46 — See where each system is, by the name my command gives it
-
-**As a** watch officer at a command such as CSpOC, **I want** each published reportable to give its site or platform name and where it is on the ground, **so that** I see its status at its place on my command's own map.
-
-**Problem**
-CSpOC thinks of its forces by site and platform. Units give their site's name when they call CSpOC. But the product and the published dataset are arranged by unit. So a watch officer turns a unit and its reportable into a site in their head. CSpOC's developer built mappings by hand to join the published reportables with CSpOC's other sources. The mappings cover site names and status levels. One site has several entries across the sources CSpOC reads. The published reportables also don't say where a site is. So CSpOC can't put published status on its map. Another system CSpOC uses shows its sensors' coverage on a globe, coloured by status. That is how a watch officer sees a gap at a glance. On 14 October 2026, CSpOC's developer asked for each site's location in the published data. We don't know whether publishing the site and location is the product's job, or whether Maven already holds them as shared records (see Item 111, *Which site is each system, and is it the product's to publish where it is?*, in discovery.md).
-
-**Output**
-- A reportable may carry the name of its site or platform, as commands name it. A reportable on the ground may also carry its latitude and longitude. The product team keeps these in the product's configuration in Secret production, with the reportable's status levels, because they may be sensitive. They have the reportable's classification.
-- They are published as new fields of the published reportables (see A55, *a field added on SECRET reaches TOP SECRET*). If a reportable has none, its fields are empty.
-- A user sees them only if they are allowed to see the reportable's classification (see Epic 9, *Show each reportable only to people cleared for it*, in spec.md).
-- A satellite's location comes from other sources, not from the unit, so it isn't published. A subscriber joins it to the reportable by the site or platform name.
-- The product team sets them as data, with Warp Core's own tools (see Epic 23, *Keep each unit's list of systems as data, not code*).
-
-**User outcome**
-The watch officer sees each reportable's reported status at its place on their command's own map, beside their other sources. They no longer match units to sites in their head.
-
-**Impact**
-Commands see a gap in coverage as a place on the map, so they judge its mission impact sooner.
-
-**Validation signal**
-
-**46.V1 · Outcome reached**
-- **Given** The baseline from Item 111, taken before launch: how many published reportables CSpOC's view matches by hand to a site and a place
-- **When** After launch, over the sample period, we ask OPS 360's developer and CSpOC's watch officers how they place published status on their map
-- **Then** They place it from the published fields, with no mapping of their own for the reportables that have them
-- **If not** Ask them what stops them. If they keep their own mapping, ask the product owner whether the epic should stay
-
-Tested by a discovery item in discovery.md: Item 111 (Problem is real). A55 waits until its delivery starts.
-
-**Test cases**
-
-**46.1 · Success**
-- **Given** System 1 of Unit A has the site name Site 1 and a latitude and longitude
-- **When** A subscriber reads the published reportables
-- **Then** System 1 carries Site 1 and its latitude and longitude, beside its reported status
-
-**46.2 · Failure**
-- **Given** The product team enters a latitude outside −90 to 90, or a longitude outside −180 to 180, for System 1
-- **When** They save it
-- **Then** It is refused, and System 1's published location is unchanged
-
-**46.3 · Empty**
-- **Given** System 2 has no site name or location
-- **When** A subscriber reads the published reportables
-- **Then** System 2's site and location fields are empty, and nothing is filled in for them
-
-**46.4 · In progress**
-- **Given** The product team has changed System 1's location in Secret staging, and not yet released it
-- **When** A subscriber reads the published reportables in Secret production
-- **Then** System 1 carries its earlier location
-
-**46.5 · Reverted**
-- **Given** System 1 carries a location
-- **When** The product team clears it and releases the change
-- **Then** System 1's location fields are empty, and its site name and reported status are unchanged
-
-**46.6 · Failure**
-- **Given** A user is not allowed to see System 3's classification
-- **When** They read the published reportables
-- **Then** System 3's site and location are not shown
-
----
-
 ## Epic 37 — See which part of a system is broken
 
 **As a** watch officer, **I want** each report of a SYSCAP reportable to say which of its parts is broken, as a value my command's products can show and count, **so that** I know what is broken without asking the unit.
@@ -3011,6 +3021,64 @@ Tested by a discovery item in discovery.md: Item 84 (Problem is real). A55 waits
 - **Given** A user is not allowed to see System 3's classification
 - **When** They read the published dataset
 - **Then** System 3's parts are not shown
+
+---
+
+## Epic 47 — Know what each system is and why it matters
+
+**As a** watch officer at a command such as CSpOC, **I want** each published reportable to say what it is and why it matters, **so that** I can judge what a change in its status means for the mission.
+
+**Problem**
+The published reportables give each system's name, its unit and its reported status. They say nothing about what the system is or what it supports. So when a system on a command's map changes colour, the people reading it can't tell what it is or why the change matters. The developers who build commands' views on the published dataset aren't domain experts either. On 3 November 2026 the Palantir developer who built OPS 360 for CSpOC told us he added descriptions by hand. He also supported the common operating picture of SPACECOM's J3, which reads the published dataset. He took the descriptions from a list that a CSpOC officer had sent round. He said the list "wasn't great" and is little used. He asked for each system to come with what it is: "What does it represent? Who cares about it? What's attached to it?" We believe watch officers need this to judge a change's mission impact. We haven't confirmed this with watch officers.
+
+**Output**
+- A reportable may carry a short description, written with its unit: what it is and the mission it supports. The description may be sensitive, so the product team keeps it in the product's configuration in Secret production, with the reportable's status levels. It has the reportable's classification.
+- It is published as a new field of the published reportables (see A55, *a field added on SECRET reaches TOP SECRET*). If a reportable has no description, the field is empty.
+- A user sees it only if they are allowed to see the reportable's classification (see Epic 9, *Show each reportable only to people cleared for it*, in spec.md).
+- The product team sets it as data, with Warp Core's own tools (see Epic 23, *Keep each unit's list of systems as data, not code*). Letting units write it themselves is part of Epic 38, *Add my unit's reportables without the product team*.
+
+**User outcome**
+The watch officer reads what a system is and why it matters beside its status. They no longer ask someone what it is, or rely on a description their developer added by hand.
+
+**Impact**
+Commands judge a change's mission impact sooner. Every command's view describes a system the same way, in its unit's words.
+
+**Validation signal**
+
+**47.V1 · Outcome reached**
+- **Given** The baseline from Item 126, taken before launch: which published reportables CSpOC's and SPACECOM J3's views describe by hand, and how often their watch officers ask what a system is
+- **When** After launch, over the sample period, we ask those views' developers where their descriptions come from. We ask their watch officers how often they still ask
+- **Then** The views show the published description and add none of their own for the reportables that have one. Watch officers ask less often than the baseline
+- **If not** Ask them what the published description lacks. If they keep their own, ask the product owner whether the epic should stay
+
+Tested by a discovery item in discovery.md: Item 126 (Problem is real). A55 waits until its delivery starts.
+
+**Test cases**
+
+**47.1 · Success**
+- **Given** System 1 of Unit A has a description
+- **When** A subscriber reads the published reportables
+- **Then** System 1 carries its description, beside its reported status
+
+**47.2 · Failure**
+- **Given** A user is not allowed to see System 3's classification
+- **When** They read the published reportables
+- **Then** System 3's description is not shown
+
+**47.3 · Empty**
+- **Given** System 2 has no description
+- **When** A subscriber reads the published reportables
+- **Then** System 2's description field is empty, and nothing is filled in for it
+
+**47.4 · In progress**
+- **Given** The product team has changed System 1's description in Secret staging, and not yet released it
+- **When** A subscriber reads the published reportables in Secret production
+- **Then** System 1 carries its earlier description
+
+**47.5 · Reverted**
+- **Given** System 1 carries a description
+- **When** The product team clears it and releases the change
+- **Then** System 1's description field is empty, and its name and reported status are unchanged
 
 ---
 
@@ -3322,6 +3390,65 @@ Tested by a discovery item in discovery.md: Item 99 (Problem is real).
 
 ---
 
+## Epic 48 — See that my command has my report
+
+**As a** unit reporter, **I want** to see when the command with tactical control has acknowledged my published report, **so that** I can report through the product without also calling to get the acknowledgement.
+
+**Problem**
+A command needs to know of a change in a unit's status within its timing standard. It also requires the unit to get acknowledgement that its report was received. A phone call gives both at once. The product gives the reporter no sign that anyone has read a published report. Commands acknowledge reports in their own products, if at all, and the reporter never sees that. On 3 November 2026, 5 SWS Det 1's crew told us it is "faster to send a phone call than write in OSIT, and you can also get acknowledgement." They report to MWC by phone and Chat Surfer, a chat tool. They report to CSpOC by phone, Chat Surfer and the product. So they call first and enter the report in the product later (see A50, *the call comes first*). We believe reporters would report through the product first if it told them the command had the report. We haven't confirmed this. We also haven't confirmed that any command would accept an acknowledgement in its product in place of the call.
+
+**Output**
+- A subscriber's product can record that it acknowledged a published report, with who acknowledged it and when. It records the acknowledgement against the version of the report it read.
+- On the report in the product, the reporter sees each command that has acknowledged it, and when. If no command has acknowledged a report, the report says so.
+- Only a user who may see the report sees its acknowledgements (see Epic 9, *Show each reportable only to people cleared for it*, in spec.md).
+- A draft can't be acknowledged, because no subscriber sees it.
+- The product records each acknowledgement. So the time from submitting a report to its acknowledgement can be counted from the product's data.
+
+**User outcome**
+The reporter submits the report in the product and waits for the command's acknowledgement there. The reporter no longer calls first and enters the report afterwards.
+
+**Impact**
+Each change reaches the published dataset as soon as it is reported, not after the call. So every subscriber reads it as soon as the command with tactical control does.
+
+**Validation signal**
+
+**48.V1 · Outcome reached**
+- **Given** The baseline from Item 127, taken before launch: how units get acknowledgement of a report today, and how long after the call their reports reach the product
+- **When** After launch, over the sample period, we use the product's data to count the reports acknowledged and the time from each report to its acknowledgement (see case 48.1). We ask reporters at the units whose commands acknowledge in their products whether they still call first
+- **Then** Reporters at those units submit the report before or without the call, and their reports reach the product sooner than the baseline
+- **If not** Ask reporters why they still call. If the command still requires the call, ask the product owner whether the epic should stay
+
+Tested by a discovery item in discovery.md: Item 127 (Problem is real).
+
+**Test cases**
+
+**48.1 · Success**
+- **Given** Unit A's report for System 1 is published, and Command 1's product acknowledges it
+- **When** Unit A's reporter opens the report
+- **Then** It shows Command 1's acknowledgement, with who acknowledged it and when, and the acknowledgement is recorded in the product's data
+
+**48.2 · Failure**
+- **Given** Command 1's product tries to acknowledge a report that is not published
+- **When** It sends the acknowledgement
+- **Then** It is refused, and nothing is shown on any report
+
+**48.3 · Empty**
+- **Given** Unit A's report for System 1 is published, and no command has acknowledged it
+- **When** Unit A's reporter opens the report
+- **Then** It says no command has acknowledged it
+
+**48.4 · In progress**
+- **Given** Unit A has a draft for System 1 that is not yet submitted
+- **When** Unit A's reporter opens the draft
+- **Then** It shows no acknowledgement, and no subscriber can acknowledge it
+
+**48.5 · Failure**
+- **Given** Command 1 has acknowledged Unit A's report for System 3, and a user with unit permission for Unit A is not allowed to see System 3's classification
+- **When** They look at Unit A's reports
+- **Then** Neither the report nor its acknowledgement is shown
+
+---
+
 ## Epic 38 — Add my unit's reportables without the product team
 
 **As a** unit reporter, **I want** a person the product owner names at my command or unit to use a form in the product to add a reportable my unit gains, or change the status levels it allows, **so that** it is in the product as soon as it exists, without waiting on the product team.
@@ -3547,8 +3674,8 @@ We group open assumptions under spec.md's themes, plus one extra theme for roadm
 **A55 · A field added on SECRET reaches TOP SECRET** · Priority 3
 - **Opened** 2026-09-29 · **Severity** 1 · **Uncertainty** 3
 - **Assumption.** The published dataset in Warp Core Secret may gain a field that its copy in Warp Core Top Secret doesn't have yet. When that happens, reports keep crossing the diode and arrive there with the new field. This holds whichever network gets the change first.
-- **Risk.** The transfer fails, or drops the field, until Warp Core Top Secret has the change. So watch officers on the TOP SECRET network stop getting reports, or get them without the field. The order of deployment then has to be managed. Today no command relies on the published reports there. NSDC is the only command that reads the published dataset there, and it reads only the published reportables and their reported status. When the reports stopped arriving there, the reportables and their status kept arriving, so NSDC kept its unit status. But a field added to the published reportables would put NSDC's unit status at risk. A command that comes to rely on the published reports there would lose them. The product may also take on a customer that works on the TOP SECRET network, but this is not confirmed (see A71, *MD3's component commands read on Maven Top Secret*). If it is confirmed, raise the severity.
-- **Addressed by.** Item 103, *Invalidate a report whose status change was wrong* (Epic 11); Epic 21, *Say why I invalidated a report* (when its delivery starts); Epic 19, *Link a status change to the change that caused it* (when its delivery starts); Epic 37, *See which part of a system is broken* (when its delivery starts); Epic 45, *See a unit's planned maintenance beside its status* (when its delivery starts); Epic 46, *See where each system is, by the name my command gives it* (when its delivery starts)
+- **Risk.** The transfer fails, or drops the field, until Warp Core Top Secret has the change. So watch officers on the TOP SECRET network stop getting reports, or get them without the field. The order of deployment then has to be managed. Today no command relies on the published reports there. NSDC is the only command that reads the published dataset there. It reads only the published reportables and their reported status. When the reports stopped arriving there, the reportables and their status kept arriving, so NSDC kept its unit status. But a field added to the published reportables would put NSDC's unit status at risk. A command that comes to rely on the published reports there would lose them. The product may also take on a customer that works on the TOP SECRET network, but this is not confirmed (see A71, *MD3's component commands read on Maven Top Secret*). If it is confirmed, raise the severity.
+- **Addressed by.** Item 103, *Invalidate a report whose status change was wrong* (Epic 11); Epic 21, *Say why I invalidated a report* (when its delivery starts); Epic 19, *Link a status change to the change that caused it* (when its delivery starts); Epic 37, *See which part of a system is broken* (when its delivery starts); Epic 45, *See a unit's planned maintenance beside its status* (when its delivery starts); Epic 46, *See where each system is, by the name my command gives it* (when its delivery starts); Epic 47, *Know what each system is and why it matters* (when its delivery starts)
 
 ## Who may change and see a unit's data
 
@@ -3623,7 +3750,7 @@ We group open assumptions under spec.md's themes, plus one extra theme for roadm
 **A67 · Reporters keep using the product they report through** · Priority 6
 - **Opened** 2026-10-06 · **Severity** 3 · **Uncertainty** 2
 - **Assumption.** Reporters at the units that publish find the product easy enough to keep reporting through it. They don't avoid it and report by phone or email instead.
-- **Risk.** Frustrated reporters avoid the product. So the published status falls out of date and stops being worth deciding on, however many units join.
+- **Risk.** Frustrated reporters avoid the product. So the published status falls out of date and is no longer worth basing decisions on, however many units join. On 3 November 2026 5 SWS Det 1's crew told us a call is faster than the product. A call also gets them the acknowledgement the command requires (see Epic 48, *See that my command has my report*).
 - **Addressed by.** Item 97, *How do reporters feel about reporting through the product?* (Epic 32)
 
 **A59 · A component command builds its own view of the reports** · Priority 6

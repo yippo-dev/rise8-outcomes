@@ -48,17 +48,23 @@ We ask questions in the order of what their answers are worth, by score, highest
 - **Odds 3.** Only one reader and one joining unit have asked for the broken part. The reader's operations cell asked instead for personnel and maintenance windows. These may add epics rather than change this one. Maintenance windows are now Item 110's question.
 - **Effort 2.** A count of status reasons in the published dataset. The component command's requirements, when they arrive. Questions to watch officers at two commands, and to 4 EWS's reporters at a meeting already planned.
 
+**Item 126 — Do watch officers need to know what each system is, and where do they learn it today?** · Score 4.50
+- **Epic** Epic 47 — Know what each system is and why it matters · **Kind** Value · **Gate** Before delivery · **Blocked by** nothing
+- **Stake 3.** Epic 47 is deleted if watch officers already know what each system is, or if they don't need it in their views. Its field can't be undone once subscribers build on it, so its whole Value of 3 is at stake.
+- **Odds 3.** Only one developer has asked, and he isn't a watch officer.
+- **Effort 2.** Questions to watch officers at two commands. A look at how two views describe the reportables, alongside Item 111's working sessions.
+
+**Item 127 — Would a command accept an acknowledgement in its product instead of the call?** · Score 4.50
+- **Epic** Epic 48 — See that my command has my report · **Kind** Value · **Gate** Before delivery · **Blocked by** nothing
+- **Stake 3.** Epic 48 is deleted if reporters call first for another reason, or if no command would accept an acknowledgement in its product. Its thinnest slice is a new way in for subscribers' products, which costs far more than asking. So its whole Value of 3 is at stake.
+- **Odds 3.** One unit told us, and no command has been asked.
+- **Effort 2.** Questions to reporters at a few units, and to the watch officers of two commands.
+
 **Item 110 — Where does a unit's planned maintenance come from, and would the unit publish it once?** · Score 3.00
 - **Epic** Epic 45 — See a unit's planned maintenance beside its status · **Kind** Value · **Gate** Before delivery · **Blocked by** nothing
 - **Stake 3.** Epic 45 is deleted or rewritten if units won't record their windows once. The same happens if the schedule is better taken from a tool that already holds it. So its whole Value of 3 is at stake. Its thinnest slice adds data to the published dataset that subscribers will build on, so it can't be undone. Tests A75, *a unit will record its planned maintenance once, in the product*.
 - **Odds 3.** A75's uncertainty: CSpOC told us units schedule maintenance in their own ways, and nobody has asked them.
 - **Effort 3.** Working sessions with CSpOC's team on SIPR, which it offered, then questions to reporters at a few units.
-
-**Item 111 — Which site is each system, and is it the product's to publish where it is?** · Score 3.00
-- **Epic** Epic 46 — See where each system is, by the name my command gives it · **Kind** Value · **Gate** Before delivery · **Blocked by** nothing
-- **Stake 3.** Epic 46 is deleted if no command needs it beyond CSpOC's own mapping. It is rewritten if shared records of sites already exist on Maven, or if a location can't be published at the reportable's classification. Its fields can't be undone once subscribers build on them, so its whole Value of 3 is at stake.
-- **Odds 3.** Only one developer at one command has asked.
-- **Effort 3.** Working sessions with OPS 360's developer on SIPR, and questions to the platform owners, the product owner and a second command.
 
 **Item 86 — Who should keep units and their reportables up to date?** · Score 3.00
 - **Epic** Epic 38 — Add my unit's reportables without the product team · **Kind** Requirement · **Gate** Before delivery · **Blocked by** nothing
@@ -101,6 +107,12 @@ We ask questions in the order of what their answers are worth, by score, highest
 - **Stake 1.** Epic 28 is delivered. It gains a rule for what a failed submit in one go leaves. It also gains a delivery item if the reporter is left stuck. Tests A48, *a failed submit in one go can be retried*.
 - **Odds 3.** A48's uncertainty: nobody knows what is left today.
 - **Effort 1.** The product team forces one failed submit on the copy of the product on NIPR.
+
+**Item 111 — Which site is each system, and is it the product's to publish where it is?** · Score 2.00
+- **Epic** Epic 46 — See where each system is, by the name my command gives it · **Kind** Value · **Gate** Before delivery · **Blocked by** nothing
+- **Stake 3.** Epic 46 is deleted if no command needs it beyond its own mapping. It is rewritten if shared records of sites already exist on Maven, or if a location can't be published at the reportable's classification. Its fields can't be undone once subscribers build on them, so its whole Value of 3 is at stake.
+- **Odds 2.** Two developers built two commands' views, CSpOC's and SPACECOM J3's. Both map the published reportables by hand. Neither found a shared record of sites to point to. We still don't know whether a location may be published at its reportable's classification.
+- **Effort 3.** Working sessions with the developers on SIPR, and questions to the platform owners and the product owner.
 
 **Item 97 — How do reporters feel about reporting through the product?** · Score 2.00
 - **Epic** Epic 32 — Get the status of every operational unit presented to or retained by my command · **Kind** Value · **Gate** Anytime · **Blocked by** nothing
@@ -150,7 +162,7 @@ We ask questions in the order of what their answers are worth, by score, highest
 
 **Epic** Epic 20 — Get a draft from a system's own status • Epic 17 — See how long a draft has been waiting · **Kind** Value · **For** unit reporter · **Tests** A50, *the call comes first*, A51, *the time of incident is the real one*, and A52, *late recording is local* · **Gate** Before delivery · **Blocked by** nothing
 
-**We believe** reports reach the published dataset long after the incident because the status change is recorded late. In the product's data from March to July 2026, each unit's median recording delay was typically about 10 minutes. It was over an hour in 18 of 108 unit-months, at a few units that recur from month to month. Once a status change was recorded, the typical draft was submitted within about 2 minutes. Publishing took no measurable time. Those are medians, so they hide the reports that waited longest. We believe three things. Recording waits because the reporter first calls the command with tactical control (see A50). The time of incident that reporters give is the real one (see A51). A few units cause most of the long delays (see A52). Item 63, *See my stale drafts above the list*, covers whether drafts then wait because they are buried. It is a probe for Epic 27, *See the drafts I left waiting*.
+**We believe** reports reach the published dataset long after the incident because the status change is recorded late. In the product's data from March to July 2026, each unit's median recording delay was typically about 10 minutes. It was over an hour in 18 of 108 unit-months. Those came from a few units that recur from month to month. Once a status change was recorded, the typical draft was submitted within about 2 minutes. Publishing took no measurable time. These are medians, so they hide the reports that waited longest. We believe three things. Recording waits because the reporter first calls the command with tactical control (see A50). The time of incident that reporters give is the real one (see A51). A few units cause most of the long delays (see A52). On 3 November 2026, 5 SWS Det 1's crew described its order. It troubleshoots and reports in parallel. It reports only once an effect lasts past a time threshold. It calls first, because a call is faster than the product and gets the acknowledgement the command requires. It often sends the first report before it knows the root cause. Item 127 asks whether reporters elsewhere call first for the acknowledgement: *Would a command accept an acknowledgement in its product instead of the call?* Item 63, *See my stale drafts above the list*, covers whether drafts then wait because they are buried. It is a probe for Epic 27, *See the drafts I left waiting*.
 
 **To find out** before Epic 20's delivery starts, we take each report's recording delay from the product's data over the sample period. We count, by unit, the delays over an hour, over a day and over a week. Then we ask reporters at the units with the longest recording delays three questions. What happened between the incident and recording the change? Did they call the command first? Is the time of incident they gave the real one?
 
@@ -202,6 +214,34 @@ We ask questions in the order of what their answers are worth, by score, highest
 
 ---
 
+## Item 126 — Do watch officers need to know what each system is, and where do they learn it today?
+
+**Epic** Epic 47 — Know what each system is and why it matters · **Kind** Value · **For** watch officer · **Tests** Problem is real · **Gate** Before delivery · **Blocked by** nothing
+
+**We believe** watch officers can't tell from the published reportables what a system is or why a change in its status matters. So they ask someone, or their view shows a description its developer added by hand. On 3 November 2026 the Palantir developer who built OPS 360 for CSpOC told us he added descriptions by hand. He took them from a list that a CSpOC officer had sent round. He said it wasn't good and is little used. He isn't a watch officer, and watch officers may already know their forces well.
+
+**To find out** before Epic 47's delivery starts, alongside Item 111's working sessions, we list which published reportables the CSpOC and SPACECOM J3 views describe. We also note where each description came from. We ask watch officers at CSpOC and at SPACECOM's J3 how often they need to know what a system is or why it matters, and whom they ask. The developer named a colleague who works with CSpOC on site every day. He said she is the best judge of what CSpOC wants from the product, so we ask her too.
+
+**We'll know** when watch officers say they need it, and the views describe the reportables by hand or not at all. The reportables described by hand, and how often watch officers ask, are the baseline for 47.V1, the epic's *Outcome reached* case.
+
+**If not** if watch officers already know what each system is, or don't need it in their views, delete Epic 47.
+
+---
+
+## Item 127 — Would a command accept an acknowledgement in its product instead of the call?
+
+**Epic** Epic 48 — See that my command has my report · **Kind** Value · **For** unit reporter · **Tests** Problem is real · **Gate** Before delivery · **Blocked by** nothing
+
+**We believe** reporters call the command with tactical control before they report in the product. Part of the reason is that the call gets them the acknowledgement the command requires. On 3 November 2026, 5 SWS Det 1's crew told us a call is faster than the product and gets them acknowledgement. They report to MWC by phone and Chat Surfer. They report to CSpOC by phone, Chat Surfer and the product. We believe they would report through the product first if it showed the command's acknowledgement. We also believe a command would accept that in place of the call.
+
+**To find out** before Epic 48's delivery starts, we ask reporters at 5 SWS Det 1 and a few other units three things: why they call first, what acknowledgement they need, and how long after the call they enter the report. We ask the watch officers of MWC and CSpOC about a report published in the product and acknowledged in their own product. Would it meet their timing standard and their need for acknowledgement? We also ask whether their products already record an acknowledgement.
+
+**We'll know** when reporters say they call for the acknowledgement, and at least one command would accept an acknowledgement in its product instead of the call. Two things form the baseline for 48.V1, the epic's *Outcome reached* case: how the units get acknowledgement today, and how long after the call their reports reach the product.
+
+**If not** if reporters call first for another reason, or no command would accept an acknowledgement in its product, delete Epic 48.
+
+---
+
 ## Item 110 — Where does a unit's planned maintenance come from, and would the unit publish it once?
 
 **Epic** Epic 45 — See a unit's planned maintenance beside its status · **Kind** Value · **For** watch officer · **Tests** Problem is real, and A75, *a unit will record its planned maintenance once, in the product* · **Gate** Before delivery · **Blocked by** nothing
@@ -213,20 +253,6 @@ We ask questions in the order of what their answers are worth, by score, highest
 **We'll know** when CSpOC says it keys units' planned maintenance in by hand, and the units say they would record it once in the product. That confirms the problem and closes A75 as confirmed. The baseline for 45.V1, the epic's *Outcome reached* case, is how planned maintenance reaches each command today and how often their operators key it in. The needs of the special instructions and checklist set Epic 45's output.
 
 **If not** if units keep their schedule in a tool that could feed the published dataset, close A75 as disproved and rewrite Epic 45 to take the schedule from that tool. If units won't record it at all, close A75 as disproved and delete Epic 45. If no command needs units' planned maintenance beyond what BLUESTAT gives CSpOC, delete Epic 45.
-
----
-
-## Item 111 — Which site is each system, and is it the product's to publish where it is?
-
-**Epic** Epic 46 — See where each system is, by the name my command gives it · **Kind** Value · **For** watch officer · **Tests** Problem is real · **Gate** Before delivery · **Blocked by** nothing
-
-**We believe** CSpOC's watch officers think of their forces by site and platform. The published dataset is arranged by unit. So CSpOC's developer matches the published reportables to sites by hand, and can't put published status on CSpOC's map. On 14 October 2026 he asked for each site's location in the published data. He said one site has several entries across the sources CSpOC reads. He wondered whether that needs a shared layer or the product's own data. We believe the unit is the right source of which site each reportable is and where it is on the ground. We don't know whether Maven already holds shared records of sites that the published reportables could point to instead.
-
-**To find out** before Epic 46's delivery starts, we work with OPS 360's developer on SIPR. We list how the view matches each published reportable to a site and a place today, and which ones it maps by hand. We list the other entries on Maven that stand for the same sites. We ask the platform owners whether Maven holds an authoritative record of each site that a published reportable could point to. We ask the product owner at what classification a site's location may be published. We ask a second command, such as NSDC, whether it would put published status on a map.
-
-**We'll know** the problem is confirmed when three things are true. CSpOC maps the published reportables to sites by hand. No shared record of sites exists for them to point to. A site's location can be published at its reportable's classification. The reportables CSpOC maps by hand, and how, are the baseline for 46.V1, the epic's *Outcome reached* case.
-
-**If not** if a shared record of sites exists, rewrite Epic 46 to publish only the reference to it. If a location can't be published at the reportable's classification, rewrite Epic 46 to publish the site name alone. If no command needs it beyond CSpOC's own mapping, delete Epic 46.
 
 ---
 
@@ -365,6 +391,20 @@ The try succeeds step by step when:
 **We'll know** when the reporter can submit the reports again, or the private dataset holds no status change from the failed attempt. Close A48 as confirmed. Add what a failed submit in one go leaves to Epic 28's output and test cases.
 
 **If not** close A48 as disproved. Ask the product owner what the reporter should be left with, such as a draft for each status change. Add a delivery item to Epic 28 for it.
+
+---
+
+## Item 111 — Which site is each system, and is it the product's to publish where it is?
+
+**Epic** Epic 46 — See where each system is, by the name my command gives it · **Kind** Value · **For** watch officer · **Tests** Problem is real · **Gate** Before delivery · **Blocked by** nothing
+
+**We believe** CSpOC's watch officers think of their forces by site and platform. The published dataset is arranged by unit. So CSpOC's developer matches the published reportables to sites by hand, and can't put published status on CSpOC's map. On 14 October 2026 he asked for each site's location in the published data. He said one site has several entries across the sources CSpOC reads. He wondered whether that needs a shared layer or the product's own data. On 3 November 2026 the Palantir developer who built OPS 360 told us the same. He also supported the common operating picture of SPACECOM's J3. He renamed at least 70% of the published reportables by hand to names CSpOC's users know, in full or in short. A CSpOC officer sent round a list of site names, and he turned it into points on a map by hand. He found no shared record to use instead. We believe the unit is the right source for which site each reportable is and where it is on the ground. We don't know whether Maven already holds shared records of sites that the published reportables could point to instead.
+
+**To find out** before Epic 46's delivery starts, we work on SIPR with the developers of OPS 360 and of SPACECOM J3's common operating picture. We list how each view names and places each published reportable today, and which ones it maps by hand. We list the other entries on Maven that stand for the same sites. We ask the platform owners whether Maven holds an authoritative record of each site that a published reportable could point to. We ask the product owner what classification a site's location may be published at.
+
+**We'll know** the problem is confirmed when three things are true. CSpOC and SPACECOM's J3 map the published reportables to sites by hand. No shared record of sites exists for them to point to. A site's location can be published at its reportable's classification. Which reportables each view maps by hand, and how, form the baseline for 46.V1, the epic's *Outcome reached* case.
+
+**If not** if a shared record of sites exists, rewrite Epic 46 to publish only the reference to it. If a location can't be published at the reportable's classification, rewrite Epic 46 to publish the site name alone. If no command needs it beyond CSpOC's own mapping, delete Epic 46.
 
 ---
 
