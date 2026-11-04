@@ -16,8 +16,9 @@ It downloads transcript-<recording date>.txt and copies the text to the
 clipboard. The console should report every entry captured, such as
 "367 of 367". If it reports fewer, raise WAIT_MS and run it again.
 
-Keep transcripts out of the repo: they name real people and may hold
-operational detail.
+Save it in interviews/, named for the unit and date, such as
+4ews-transcript-2026-10-30.txt. That folder is gitignored, because
+transcripts name real people and may hold operational detail.
 */
 (async () => {
   const WAIT_MS = 300;
