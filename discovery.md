@@ -440,7 +440,7 @@ The try succeeds step by step when:
 
 **Epic** Epic 21 — Say why I invalidated a report · **Kind** Value · **For** unit reporter · **Tests** Problem is real · **Gate** Before delivery · **Blocked by** nothing
 
-**We believe** subscribers cannot tell why a report was invalidated or whether a replacement is coming. So they call the unit to ask in the middle of the incident.
+**We believe** subscribers cannot tell why a report was invalidated, or which report replaces it. So they call the unit to ask in the middle of the incident.
 
 **To find out** Once Epic 11, *Invalidate a report whose status change was wrong*, is live, we count calls and messages over the sample period. We count only those about an invalidated report, received by the unit that invalidated it.
 

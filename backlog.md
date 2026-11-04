@@ -265,7 +265,7 @@ When the product shows a unit page, it asks the shared identity service whether 
 - No field of the published dataset changes.
 
 **Out of scope**
-- The check on invalidating a report: Item 103.
+- The check on invalidating a report: Item 103 covers it. Item 128, *Invalidate a wrong report and submit its replacement in one step*, covers it when there is a replacement.
 - Recording each change refused for lack of unit permission: nothing, because Epic 6 doesn't ask for it.
 - One path through each workflow: nothing, because Item 77 built it before this item.
 
@@ -621,6 +621,8 @@ Item 103 builds invalidation on its own. After it, a reporter fixes a wrong repo
 - Starting the replacement's fields from the wrong report's: nothing, because neither the epic nor the glossary asks for it.
 - Replacing several reports at once: nothing, because Epic 11 invalidates one report at a time.
 - Leaving invalidated reports out of the OPSCAP dashboard: Item 105.
+- Notifying the product team when invalidating with a replacement fails: nothing, because Epic 30, *Get a failed submission fixed without reporting it*, doesn't monitor invalidating.
+- An end-to-end test of invalidating with a replacement: nothing, because Epic 34, *Get changes to the product without waiting on manual testing*, doesn't cover invalidating.
 
 **Test cases**
 Copied from Epic 11. The epic owns them, so make any change there first.
@@ -2708,7 +2710,7 @@ Item 64 tests this in backlog.md. It is a probe that ships the output and takes 
 **As a** unit reporter, **I want** to give a reason when I invalidate a report, **so that** subscribers know why without calling me.
 
 **Problem**
-An invalidated report shows only that it is invalid (see Epic 11, *Invalidate a report whose status change was wrong*). Subscribers cannot tell why, or whether a replacement is coming. So they may call the unit to ask in the middle of the incident. We believe this, but haven't confirmed it with users (see A25, *invalidating needs no reason*).
+An invalidated report shows only that it is invalid (see Epic 11, *Invalidate a report whose status change was wrong*). Subscribers cannot tell why. When the reporter invalidates it on its own, subscribers also cannot tell whether a replacement is coming. When the reporter invalidates it with a replacement, the replacement arrives at the same time. But nothing links the two. So subscribers may not see that the new report stands in for the invalidated one, especially when it is for another reportable. Either way, they may call the unit to ask during the incident. We believe this, but we haven't confirmed it with users (see A25, *invalidating needs no reason*).
 
 **Output**
 - Invalidating a report asks for a reason. The reporter cannot confirm the invalidation without one.
@@ -3752,8 +3754,8 @@ We group open assumptions under spec.md's themes, plus one extra theme for roadm
 
 **A25 · Invalidating needs no reason** · Priority 4
 - **Opened** 2026-09-25 · **Severity** 2 · **Uncertainty** 2
-- **Assumption.** Invalidating a report needs no reason from the reporter.
-- **Risk.** Subscribers cannot tell why a report was invalidated, or whether a replacement is coming, and keep calling the unit to ask.
+- **Assumption.** The reporter doesn't need to give a reason to invalidate a report.
+- **Risk.** Subscribers cannot tell why a report was invalidated, or which report replaces it. So they keep calling the unit to ask.
 - **Addressed by.** Epic 21, *Say why I invalidated a report* (when its delivery starts)
 
 **A52 · Late recording is local** · Priority 4
