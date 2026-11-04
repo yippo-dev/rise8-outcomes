@@ -148,6 +148,12 @@ We fix defects first, then build in the roadmap's order. A defect is an item tha
 - **Odds 3.** Only our belief.
 - **Effort 2.** Guidance on the draft built with low-code tools, and counts of requests for help before and after it goes live.
 
+**Item 130 — Read only the reports that still stand from one published output** · Score 1.50
+- **Epic** Epic 49 — Read only the reports that still stand, without my command building a filter · **Kind** Delivery · **Blocked by** Item 103
+- **Stake 3.** The whole of Epic 49.
+- **Odds 1.** Epic 49's confidence is 50%.
+- **Effort 2.** We build the current reports as a view of the published reports with low-code tools, and check their fields match. Then we check they reach Maven Secret and Warp Core Top Secret, and tell subscribers' development teams with Item 103's notice.
+
 **Item 124 — Find every copy of the product's apps from one directory** · Score 2.00
 - **Epic** Epic 26 — Get the problems I report fixed after handoff · **Kind** Delivery · **Blocked by** nothing
 - **Stake 1.** Every fix after handoff starts by finding the copy the problem is on. The list grows with each app the product team builds. But it is a small part of Epic 26, whose Value is 2 now that handoff is quarters away.
@@ -523,7 +529,7 @@ spec.md described invalidation as delivered, but the product has never had it. T
 - A reason for invalidating: Epic 21.
 - Invalidating a report and submitting its replacement in one step: Item 128.
 - Leaving invalidated reports out of the OPSCAP dashboard: Item 105.
-- Leaving them out of subscribers' own products: nothing, because their development teams do it themselves (see *What subscribers build* in spec.md).
+- Leaving them out of subscribers' own products: nothing, because their development teams do it themselves (see *What subscribers build* in spec.md). They can also point their products at the current reports that Item 130, *Read only the reports that still stand from one published output*, builds.
 - Notifying the product team when invalidating fails: nothing, because Epic 30, *Get a failed submission fixed without reporting it*, doesn't monitor it.
 - An end-to-end test of invalidating: nothing, because Epic 34, *Get changes to the product without waiting on manual testing*, doesn't cover it.
 
@@ -1385,6 +1391,88 @@ Copied from Epic 18. The epic owns them, so make any change there first.
 
 ---
 
+## Item 130 — Read only the reports that still stand from one published output
+
+**Epic** Epic 49 — Read only the reports that still stand, without my command building a filter · **Kind** Delivery · **For** watch officer · **Covers** 49.1–49.9 · **Blocked by** Item 103, *Invalidate a report whose status change was wrong*
+
+**As a** watch officer, **I want** my command's product to read only the reports that still stand, **so that** I never read an invalidated report as current.
+
+**Context**
+Today the published dataset has two parts. The published reports hold every version of every report. The published reportables hold each reportable with its reported status. Each published report's latest version is marked. Item 103 adds a field that marks an invalidated report's last version invalid. That version becomes the report's latest. So a command's product that shows each report at its latest version would show an invalidated report as current, unless its development team filters on the new field. This slice adds a third part, the current reports, so a command only has to point its product at it. Subscribers will build on this new output, so it can't be changed or removed once released. Before launch, Item 129, *Which commands' products would show an invalidated report as current?*, asks the subscribers' development teams which products need it.
+
+**We ship**
+- A new published output, the current reports. It holds each report's latest version, and only when that version is not marked invalid. Drafts and dismissed drafts are never in it, because they are never published.
+- It has exactly the published reports' fields, with the same names and types. The engineers choose whether it is its own dataset or another schema on the published dataset. Either way, a product must be able to read it in place of the published reports without remapping.
+- It changes in the same step as the published reports. When a version is published, the current reports take it in the same step. When a submission fails to publish, they don't change.
+- Each row keeps its report's classification and caveats. So the current reports show a report only to people allowed to see it in the published reports (see Epic 9, *Show each reportable only to people cleared for it*, in spec.md).
+- It reaches Maven Secret and crosses the diode to Warp Core Top Secret, beside the published reports.
+- The published reports and the published reportables don't change.
+- Before it is released, the product team tells each subscriber's development team about it, along with Item 103's notice about the invalid field. The team gives its name, says it holds each report's latest version that is not invalid, and says it has the published reports' fields. The product owner names the subscribers.
+- Built with Warp Core's low-code tools.
+
+**Out of scope**
+- The field that marks a report invalid: Item 103.
+- Invalidating with a replacement: Item 128, *Invalidate a wrong report and submit its replacement in one step*.
+- Pointing each command's product at the current reports: nothing, because their development teams do it themselves (see *What subscribers build* in spec.md).
+- Moving the OPSCAP dashboard onto the current reports: nothing, because Item 105, *See only valid reports on the OPSCAP dashboard*, filters on the invalid field instead.
+
+**Test cases**
+Copied from Epic 49. The epic owns them, so make any change there first.
+
+**49.1 · Success**
+- **Given** Unit A published report R1 of System 1 at FMC, then report R2 of System 1 at NMC, and corrected R2 once
+- **When** A subscriber reads the current reports
+- **Then** R1 is there once, at its only version, and R2 once, at its second version. No earlier version of either is there
+
+**49.2 · Success**
+- **Given** Unit A published report R1 of System 1 at FMC and report R2 at NMC, then invalidated R2
+- **When** A subscriber reads the current reports, then the published reports (one case each)
+- **Then** The current reports hold R1 and not R2. The published reports still hold both versions of R2, with the last marked invalid
+
+**49.3 · Success**
+- **Given** Unit A published report R1 of System 1 at FMC and report R2 at NMC, then invalidated R2 with a replacement, R3 at PMC (see Epic 11's case 11.12, *invalidated with a replacement in one step*)
+- **When** A subscriber reads the current reports
+- **Then** R1 and R3 are there, and R2 is not. R2 left and R3 arrived in the same step
+
+**49.4 · Success**
+- **Given** The published reports and the current reports
+- **When** Their fields are compared
+- **Then** Both have the same fields, with the same names and types
+
+**49.5 · Failure**
+- **Given** Unit A has report R1 in the current reports, and submitting a new report of System 1 fails to publish (see Epic 30, *Get a failed submission fixed without reporting it*, in spec.md)
+- **When** A subscriber reads the current reports
+- **Then** They hold R1 as before, and nothing of the failed report
+
+**49.6 · Failure**
+- **Given** A user cleared for SECRET with the REL TO FVEY caveat only, and Unit A has a current report whose classification carries the NOFORN caveat
+- **When** They read the current reports
+- **Then** The report is not shown to them, as in the published reports
+
+**49.7 · Empty**
+- **Given** Unit A's only report has been invalidated, or Unit A has never published a report (one case each)
+- **When** A subscriber reads the current reports
+- **Then** They hold nothing for Unit A
+
+**49.8 · In progress**
+- **Given** Unit A has report R1 of System 1 published, and a draft for System 1 waiting
+- **When** A subscriber reads the current reports
+- **Then** They hold R1 and nothing of the draft
+
+**49.9 · Reverted**
+- **Given** Unit A has report R2 in the current reports, and the reporter chose to invalidate it
+- **When** The reporter cancels before confirming
+- **Then** R2 is still in the current reports, at its latest version
+
+**Done when**
+- Each case above has an automated test that cites its ID. Each test fails against a stub and passes against the product.
+- In Secret production, on the test squad, a reporter invalidates a report. The current reports leave it out, and the published reports keep every version of it.
+- The current reports arrive in Maven Secret and in Warp Core Top Secret, with the same fields. The item's result records this beside A55, *a field added on SECRET reaches TOP SECRET*.
+- Before release, each subscriber the product owner named confirms that its development team has been told about the current reports. The item's result records who was told and when.
+- The glossary's *Published dataset* entry says the current reports are not yet delivered. That is no longer true, so the words are removed.
+
+---
+
 ## Item 124 — Find every copy of the product's apps from one directory
 
 **Epic** Epic 26 — Get the problems I report fixed after handoff · **Kind** Delivery · **For** unit reporter · **Covers** 26.10 · **Blocked by** nothing
@@ -2106,6 +2194,11 @@ Leadership is exploring handing the product to another team. That team would cha
 - **Confidence 80%.** Two developers who built two commands' views both match the published reportables to names and places by hand. Neither found a shared record of sites to use instead. Watch officers haven't been asked. We still don't know whether the product should publish the site and location. They may instead already be held as shared records on Maven that the published reportables could point to. Nor do we know at what classification a location may be published (see Item 111, *Which site is each system, and is it the product's to publish where it is?*).
 - **Complexity 3.** Two fields on the published reportables. Their values are kept only in Secret production, as status levels are. The product team sets them as data, so the epic waits on Epic 23, *Keep each unit's list of systems as data, not code*. The fields can't be taken back once subscribers build on them. They must also cross the diode to Warp Core Top Secret (see A55). Where a satellite is comes from other sources, not from the unit, so the epic doesn't publish it.
 
+**Epic 49 — Read only the reports that still stand, without my command building a filter** · Score 0.75
+- **Value 3.** The vision's *up to date and accurate*. Once Epic 11, *Invalidate a report whose status change was wrong*, is released, every command whose product reads the published reports shows an invalidated report as current. This lasts until that command's development team builds a filter. It serves the watch officers at each such command, each time a report is invalidated. The product's data suggests mistakes are common (see Epic 11). Addresses A82, *commands repoint without remapping*, and A55, *a field added on SECRET reaches TOP SECRET*.
+- **Confidence 50%.** Our belief. Nobody has asked which subscribers' products read the published reports, or how they pick the reports they show (see Item 129, *Which commands' products would show an invalidated report as current?*). On the TOP SECRET network, NSDC reads only the published reportables (see A55).
+- **Complexity 2.** A view of the published reports, with the same fields, built with low-code tools. But it is a new output that subscribers will build on, so it can't be changed or removed once released. It must reach Maven Secret and cross the diode to Warp Core Top Secret (see A55). It depends on Epic 11's invalid field, from Item 103, *Invalidate a report whose status change was wrong*.
+
 **Epic 45 — See a unit's planned maintenance beside its status** · Score 0.60
 - **Value 3.** The vision's *mission relevant*. A command with tactical control approves and deconflicts units' planned maintenance. It decides on three things: each unit's reported status, the maintenance coming up and its own special instructions. The published dataset holds only the first. On 14 October 2026 CSpOC's combat development team lead called the schedule the biggest piece missing from it. A component command's operations cell asked for maintenance windows on 30 September 2026. On 3 November 2026 5 SWS Det 1's crew raised systems going into maintenance mode as part of what it reports. It serves the watch officers of every command that approves maintenance, each time a unit plans some. Addresses A75, *a unit will record its planned maintenance once, in the product*, and A55, *a field added on SECRET reaches TOP SECRET*.
 - **Confidence 80%.** Two commands asked for it, and CSpOC described how it keys the schedule in by hand today. But nobody has asked units where their schedule comes from, or whether they would record it once in the product (see A75 and Item 110, *Where does a unit's planned maintenance come from, and would the unit publish it once?*).
@@ -2179,12 +2272,12 @@ A report's reportable, status and time of incident come from its status change. 
 - On the unit page, the reporter invalidates a published report and confirms before it takes effect.
 - Invalidating saves and publishes a last version of the report, marked invalid (see Epic 1, *Report once, reach every subscriber*). Every earlier version is kept, so the mistake stays visible.
 - An invalidated report no longer counts toward reported status. The reportable's reported status comes from its remaining valid reports.
-- The invalidated report's status change also stops counting toward the reportable's working status. This works as when a draft is dismissed with a revert (see Epic 7, *Hold a status change until it's confirmed*, in spec.md).
+- The invalidated report's status change also stops counting toward the reportable's working status. This works the same way as dismissing a draft with a revert (see Epic 7, *Hold a status change until it's confirmed*, in spec.md).
 - No one can correct or restore an invalidated report.
 - The reporter then records the right status change (see Epic 10, *Record a status change*) and submits its report.
 - The reporter may instead invalidate a report and submit its replacement in one step. They record the right status change and fill in its report fields, as when reporting in one go (see Epic 28, *Report an incident's status changes together*). The product saves and publishes the invalid version and the new report together, or neither. So subscribers never see the reportable fall back to an earlier status between the two. That earlier status may show a capability as available when it is not.
 - Only a user with unit permission for the unit may invalidate its reports (see Epic 6, *Change only the units I have permission for*).
-- The mark is a new field on the published reports. Before the field is released, the product team tells the development team of each subscriber that reads the published reports about it. Their products can then leave invalidated reports out (see *What subscribers build*, in spec.md).
+- The mark is a new field on the published reports. Before the field is released, the product team describes it to the development team of each subscriber that reads the published reports. Their products can then leave invalidated reports out (see *What subscribers build*, in spec.md), or read the current reports instead (see Epic 49, *Read only the reports that still stand, without my command building a filter*).
 - The OPSCAP dashboard leaves out every invalidated report, on Warp Core Secret and Warp Core Top Secret.
 
 **User outcome**
@@ -2879,6 +2972,94 @@ Tested by a discovery item in discovery.md: Item 111 (Problem is real). A55 wait
 - **Given** A user is not allowed to see System 3's classification
 - **When** They read the published reportables
 - **Then** System 3's site and location are not shown
+
+---
+
+## Epic 49 — Read only the reports that still stand, without my command building a filter
+
+**As a** watch officer, **I want** my command's product to show only the reports that still stand, **so that** I never read an invalidated report as current.
+
+**Problem**
+Epic 11, *Invalidate a report whose status change was wrong*, keeps every version of an invalidated report in the published reports. It marks the last version invalid. A command's product that reads the published reports shows each report at its latest version. So it shows an invalidated report as if it still stood, beside the report that replaced it, unless its development team adds a filter on the new field. Each subscriber's team has to build that filter alone, on its own schedule. Until it does, its watch officers see a wrong report and can't tell it is wrong. We believe this, but we haven't asked which subscribers' products read the published reports, or how (see Item 129, *Which commands' products would show an invalidated report as current?*).
+
+**Output**
+- A new published output, the current reports. It holds each report's latest version, but only if that version is not invalid. A draft, a dismissed draft and an invalidated report are never in it.
+- It has the same fields as the published reports. So a product that reads the published reports can read the current reports instead, without remapping (see A82, *commands repoint without remapping*). The engineers choose whether it is its own dataset or another schema.
+- Each row keeps its report's classification, so only people allowed to see a report see it there (see Epic 9, *Show each reportable only to people cleared for it*, in spec.md).
+- It changes in the same step as the published reports, as the published reportables do.
+- It reaches Maven Secret and crosses the diode to Warp Core Top Secret, as the published reports do (see A55, *a field added on SECRET reaches TOP SECRET*).
+- The published reports don't change. Every version stays there, mistakes included, so a command that wants the full record keeps reading them. Each command chooses which one it reads.
+- Before release, the product team tells each subscriber's development team about it, along with Epic 11's notice about the invalid field. The product owner names the subscribers.
+- Built with Warp Core's low-code tools.
+
+**User outcome**
+Once their command's product reads the current reports, the watch officer stops reading invalidated reports as current. They no longer have to work out which of two reports for the same moment stands.
+
+**Impact**
+No command acts on a report its unit has invalidated, and no subscriber's development team has to build its own filter to prevent it.
+
+**Validation signal**
+
+**49.V1 · Outcome reached**
+- **Given** The baseline from Item 129, the platform owners' record of which products read the current reports, and the development teams of the subscribers the product owner names
+- **When** After launch, over the sample period, we count the subscribers' products that read the current reports. For each report invalidated in the period, we ask each team whether its product showed it as current
+- **Then** Every product that the baseline found showing invalidated reports as current now reads the current reports, or filters on the invalid field itself. No product showed an invalidated report as current
+- **If not** Ask each team that hasn't moved why. If teams would rather filter themselves, ask the product owner whether Epic 49 should stay
+
+**49.V2 · A82**
+- **Given** The development teams of the subscribers that point their product at the current reports
+- **When** After launch, as each team repoints, we ask what it had to change
+- **Then** No team remapped a field. Each changed only which output its product reads
+- **If not** Close A82 as false. Add what the teams remapped to the notice for the next subscribers, and rescore Epic 49
+
+Item 129, *Which commands' products would show an invalidated report as current?*, tests whether the problem is real and takes 49.V1's baseline. Item 130, *Read only the reports that still stand from one published output*, delivers Epic 49. It also checks that the new output crosses to Warp Core Top Secret, as A55 does for a new field.
+
+**Test cases**
+
+**49.1 · Success**
+- **Given** Unit A published report R1 of System 1 at FMC, then report R2 of System 1 at NMC, and corrected R2 once
+- **When** A subscriber reads the current reports
+- **Then** R1 is there once, at its only version, and R2 once, at its second version. No earlier version of either is there
+
+**49.2 · Success**
+- **Given** Unit A published report R1 of System 1 at FMC and report R2 at NMC, then invalidated R2
+- **When** A subscriber reads the current reports, then the published reports (one case each)
+- **Then** The current reports hold R1 and not R2. The published reports still hold both versions of R2, with the last marked invalid
+
+**49.3 · Success**
+- **Given** Unit A published report R1 of System 1 at FMC and report R2 at NMC, then invalidated R2 with a replacement, R3 at PMC (see Epic 11's case 11.12, *invalidated with a replacement in one step*)
+- **When** A subscriber reads the current reports
+- **Then** R1 and R3 are there, and R2 is not. R2 left and R3 arrived in the same step
+
+**49.4 · Success**
+- **Given** The published reports and the current reports
+- **When** Their fields are compared
+- **Then** Both have the same fields, with the same names and types
+
+**49.5 · Failure**
+- **Given** Unit A has report R1 in the current reports, and submitting a new report of System 1 fails to publish (see Epic 30, *Get a failed submission fixed without reporting it*, in spec.md)
+- **When** A subscriber reads the current reports
+- **Then** They hold R1 as before, and nothing of the failed report
+
+**49.6 · Failure**
+- **Given** A user cleared for SECRET with the REL TO FVEY caveat only, and Unit A has a current report whose classification carries the NOFORN caveat
+- **When** They read the current reports
+- **Then** The report is not shown to them, as in the published reports
+
+**49.7 · Empty**
+- **Given** Unit A's only report has been invalidated, or Unit A has never published a report (one case each)
+- **When** A subscriber reads the current reports
+- **Then** They hold nothing for Unit A
+
+**49.8 · In progress**
+- **Given** Unit A has report R1 of System 1 published, and a draft for System 1 waiting
+- **When** A subscriber reads the current reports
+- **Then** They hold R1 and nothing of the draft
+
+**49.9 · Reverted**
+- **Given** Unit A has report R2 in the current reports, and the reporter chose to invalidate it
+- **When** The reporter cancels before confirming
+- **Then** R2 is still in the current reports, at its latest version
 
 ---
 
@@ -3768,7 +3949,7 @@ We group open assumptions under spec.md's themes, plus one extra theme for roadm
 - **Opened** 2026-09-29 · **Severity** 1 · **Uncertainty** 3
 - **Assumption.** The published dataset in Warp Core Secret may gain a field that its copy in Warp Core Top Secret doesn't have yet. When that happens, reports keep crossing the diode and arrive there with the new field. This holds whichever network gets the change first.
 - **Risk.** The transfer fails, or drops the field, until Warp Core Top Secret has the change. So watch officers on the TOP SECRET network stop getting reports, or get them without the field. The order of deployment then has to be managed. Today no command relies on the published reports there. NSDC is the only command that reads the published dataset there. It reads only the published reportables and their reported status. When the reports stopped arriving there, the reportables and their status kept arriving, so NSDC kept its unit status. But a field added to the published reportables would put NSDC's unit status at risk. A command that comes to rely on the published reports there would lose them. The product may also take on a customer that works on the TOP SECRET network, but this is not confirmed (see A71, *MD3's component commands read on Maven Top Secret*). If it is confirmed, raise the severity.
-- **Addressed by.** Item 103, *Invalidate a report whose status change was wrong* (Epic 11); Epic 21, *Say why I invalidated a report* (when its delivery starts); Epic 19, *Link a status change to the change that caused it* (when its delivery starts); Epic 37, *See which part of a system is broken* (when its delivery starts); Epic 45, *See a unit's planned maintenance beside its status* (when its delivery starts); Epic 46, *See where each system is, by the name my command gives it* (when its delivery starts); Epic 47, *Know what each system is and why it matters* (when its delivery starts)
+- **Addressed by.** Item 103, *Invalidate a report whose status change was wrong* (Epic 11); Item 130, *Read only the reports that still stand from one published output* (Epic 49); Epic 21, *Say why I invalidated a report* (when its delivery starts); Epic 19, *Link a status change to the change that caused it* (when its delivery starts); Epic 37, *See which part of a system is broken* (when its delivery starts); Epic 45, *See a unit's planned maintenance beside its status* (when its delivery starts); Epic 46, *See where each system is, by the name my command gives it* (when its delivery starts); Epic 47, *Know what each system is and why it matters* (when its delivery starts)
 
 ## Who may change and see a unit's data
 
@@ -3875,6 +4056,12 @@ We group open assumptions under spec.md's themes, plus one extra theme for roadm
 - **Assumption.** A command or stakeholder that needs only CFC's units' status for its mission decisions can read it on the OPSCAP dashboard on Warp Core Secret or Warp Core Top Secret. One that needs more builds its own products on the published dataset, as CSpOC and NSDC do.
 - **Risk.** A command that needs only CFC's status works only on another instance of the platform, such as Maven, where the dashboard isn't. It then has to build a view it wouldn't otherwise need. Or it asks the product team to install the dashboard there. That means a separate install, and every change made by hand in each instance. As instances are added, this is more than the product team can keep up.
 - **Addressed by.** Item 56, *Which operational units, and which of their statuses, does each command need?* (Epic 32)
+
+**A82 · Commands repoint without remapping** · Priority 4
+- **Opened** 2026-11-04 · **Severity** 2 · **Uncertainty** 2
+- **Assumption.** When a command's product reads the published reports, it can read the current reports instead by changing only which output it reads.
+- **Risk.** The two differ in a way that makes development teams remap fields. So commands move slowly or not at all, and keep showing invalidated reports as current.
+- **Addressed by.** Epic 49, *Read only the reports that still stand, without my command building a filter* (49.V2)
 
 ## Keeping the product working
 

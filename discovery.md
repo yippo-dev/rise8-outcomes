@@ -36,6 +36,12 @@ We ask questions in the order of what their answers are worth, by score, highest
 - **Odds 3.** A61's and A53's uncertainty: the command with tactical control hears of each change on the unit's call. But one component command's operations cell says a report days late puts the mission at risk.
 - **Effort 2.** Questions to the watch officers of the commands with tactical control of the slowest units and of a few other subscribers
 
+**Item 129 — Which commands' products would show an invalidated report as current?** · Score 6.00
+- **Epic** Epic 49 — Read only the reports that still stand, without my command building a filter · **Kind** Value · **Gate** Before launch · **Blocked by** nothing
+- **Stake 3.** The answer could delete Epic 49. Its slice is a new published output that subscribers build on. So the slice can't be undone safely, and the stake is the epic's whole Value.
+- **Odds 2.** We don't know whether any subscriber's product reads the published reports, or how it picks the reports it shows. On the TOP SECRET network, NSDC reads only the published reportables.
+- **Effort 1.** A few questions to each subscriber's development team, asked with Item 103's notice about the invalid field. Also the platform owners' record of which products read the published reports.
+
 **Item 99 — Which units need to report on the TOP SECRET network, and why?** · Score 4.50
 - **Epic** Epic 41 — Report my unit's status on the TOP SECRET network · **Kind** Value · **Gate** Before delivery · **Blocked by** nothing
 - **Stake 3.** Epic 41 is deleted if no unit needs to report there, so its whole Value of 3 is at stake. Its thinnest slice runs the product on a second network, which costs far more than asking.
@@ -183,6 +189,20 @@ We ask questions in the order of what their answers are worth, by score, highest
 **We'll know** when the commands with tactical control of the slowest units, and the other subscribers we asked, say whether those late reports and their times of incident mattered to them, and why. S9LA's leadership needs their answers to set how up to date the published dataset must be. If they need only each unit's current status, close A61 as confirmed. If any of them needed a late report sooner, close A53 as confirmed. If a command expects the report by a set time after the call, the delays that matter to it are the ones past that time.
 
 **If not** if subscribers read the time of incident itself, close A61 as disproved. Also tell Item 44 that a wrong time of incident misleads them as well as our measures. If none of them needed the late reports sooner, close A53 as disproved. Then rescore Epics 20 and 27 and Item 44 down, and ask the product owner whether Item 44 is still needed.
+
+---
+
+## Item 129 — Which commands' products would show an invalidated report as current?
+
+**Epic** Epic 49 — Read only the reports that still stand, without my command building a filter · **Kind** Value · **For** watch officer · **Tests** Problem is real · **Gate** Before launch · **Blocked by** nothing
+
+**We believe** some commands' products read the published reports and show each report at its latest version. Once Epic 11, *Invalidate a report whose status change was wrong*, is released, they would show an invalidated report as current until their development team adds a filter.
+
+**To find out** Before Epic 11 is released, and alongside Item 103's notice about the invalid field, we ask the development team of each subscriber that the product owner names. Does its product read the published reports, or only the published reportables? How does it pick the reports it shows? The platform owners tell us which products read the published reports.
+
+**We'll know** At least one product reads the published reports and shows reports at their latest version. The products that do, and the commands that use them, are 49.V1's baseline.
+
+**If not** If no product reads the published reports, or every team would rather filter on the invalid field itself, delete Epic 49 and withdraw Item 130.
 
 ---
 
