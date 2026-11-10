@@ -17,7 +17,7 @@ This is the vision we propose, and we'd like to agree it with S9LA's leadership.
 
 These carry over from last week's report. The rest is under *Plans in detail* below.
 
-- **Generate a joining unit's page from data.** This tests whether a new unit can join without an engineer building its page, so the 16 units still to join can do so by February. It moves *reach every unit*.
+- **Generate a joining unit's page from data.** This tests whether a new unit can join without an engineer building its page, so the 17 units still to join can do so by February. It moves *reach every unit*.
 - **Show six units their oldest waiting drafts first.** At these units, reports lose most of their time while drafts wait to be sent. We'll measure week by week whether their reports go in sooner. It moves *up to date and accurate*.
 - **Check permission on every change to a unit's data.** Today the product checks it only when it decides what a page offers. It moves *up to date and accurate*.
 
@@ -37,6 +37,10 @@ We asked for these before, and they are still open.
 - **Generating a joining unit's page from data.** Under way.
 - **Showing six units their oldest waiting drafts first.** Under way.
 - **Checking permission on every change to a unit's data.** Under way.
+
+### One more unit to bring in
+
+77 SURS, a Mission Delta 7 squadron presented to a component field command, is now one of the units we aim to bring in. It joins with MD3's electronic warfare squadrons, the first group, so 17 units are still to join.
 
 ### What 5 SWS Det 1 told us
 

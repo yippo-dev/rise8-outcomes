@@ -669,6 +669,7 @@ NA	NA	MD2	2 STS	NA		NA					No reportables
 1	Component field command	MD3	16 EWS	N							
 1	Component field command	MD3	23 EWS	N							Doesn't report directly to its command, per Shawn. To confirm before it joins (Item 56)
 1	Component field command	MD3?	76 EWS	N							Reports directly to its command. Mission Delta to confirm
+1	Component field command	MD7	77 SURS	N							
 2	NSDC	MD9	3 SOPS	N							Special access program (SAP) unit. Joins only once leadership agrees to the investment and the product team has SAP access (Item 112)
 NA	NA	MD3	37 TIS	NA		NA					No reportables
 NA	NA	MD3	3 CTS	NA		NA					CHECK: Does this even exist?
