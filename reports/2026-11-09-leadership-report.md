@@ -40,7 +40,7 @@ We asked for these before, and they are still open.
 
 ### One more unit to bring in
 
-77 SURS, a Mission Delta 7 squadron presented to a component field command, is now one of the units we aim to bring in. It joins with MD3's electronic warfare squadrons, the first group, so 17 units are still to join.
+77 SURS, a Delta 7 squadron presented to a component field command, is now one of the units we aim to bring in. It joins with MD3's electronic warfare squadrons, the first group, so 17 units are still to join.
 
 ### What 5 SWS Det 1 told us
 
