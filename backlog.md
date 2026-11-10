@@ -208,6 +208,12 @@ We fix defects first, then build in the roadmap's order. A defect is an item tha
 - **Odds 3.** On 15 October 2026 the refactor of Item 77 dropped a corrected report from the dashboard and added a new report state. The product team caught both only by hand.
 - **Effort 2.** Three end-to-end checks of the dashboard on the NIPR copy, and one automated test of the report state.
 
+**Item 131 — Get the cause of the November publishing outage checked before every release to Warp Core Secret** · Score 4.50
+- **Epic** Epic 1 — Report once, reach every subscriber; Epic 31 — Keep reports reaching my command's network · **Kind** Upkeep · **Blocked by** nothing
+- **Stake 3.** The vision's *up to date and accurate*. During the outage, subscribers on SIPR and JWICS kept getting reports, but not the status they carried. So a command could see a system at FMC after its unit reported NMC. If the cause came back, nothing would warn the readers.
+- **Odds 3.** The outage began by 10 November 2026 and is on record. A rollback didn't fix it, so the cause isn't yet known.
+- **Effort 2.** It starts once the engineers have found the root cause. Then we add a step that prevents the cause and a check for it to the SIPR release checklist. We run the check once in Secret production.
+
 **Item 116 — Report an allied unit at a classification every ally cleared as I am can read** · Score 4.00
 - **Epic** Epic 9 — Show each reportable only to people cleared for it · **Kind** Delivery · **Blocked by** nothing
 - **Stake 2.** The product already does this, and a tester's check passed. The case guards this, so a change can't let an allied reporter classify a report above what other allies can read.
@@ -1877,6 +1883,37 @@ Copied from Epics 1 and 34. The epics own them, so make any change there first.
 - An automated test cites case 1.8. The end-to-end tests cite cases 34.6 to 34.8. Each fails against a stub that returns a wrong answer and passes against the product. Cases 34.1 to 34.5 still pass.
 - The end-to-end tests fail when run against the refactor as it stood on 15 October 2026. They name both faults: the dropped corrected report and the new report state.
 - They run and pass on a government-furnished Windows machine.
+
+---
+
+## Item 131 — Get the cause of the November publishing outage checked before every release to Warp Core Secret
+
+**Epic** Epic 1 — Report once, reach every subscriber; Epic 31 — Keep reports reaching my command's network · **Kind** Upkeep · **For** watch officer · **Covers** no new case: every test case of Epic 1 and Epic 31 still passes, unchanged · **Blocked by** nothing
+
+**As a** watch officer, **I want** each release to Warp Core Secret checked against the cause of the November publishing outage, **so that** my command's products never again show an old status while new reports arrive.
+
+**Context**
+When a report is submitted, it is published to the published dataset and carried across the diode to the TOP SECRET network (see Epic 1, *Report once, reach every subscriber*). By 10 November 2026, publishing had stopped working as it should. Reporters kept submitting, and every report was saved. Subscribers on SIPR and JWICS, such as OPS 360, kept getting the reports. But the status of each reportable stopped updating. So a command could still see a system at FMC after its unit had reported NMC. The OPSCAP dashboard showed no data at all. No data was lost: every report is to be published again once service is restored. Rolling back recent changes didn't restore publishing. The engineers are restoring service first and will find the root cause afterwards. The activity dashboard counts reports as they arrive (see Epic 31, *Keep reports reaching my command's network*). So it may not show a stop where reports still arrive but statuses don't update. This item makes sure the same cause can't reach Secret production again without anyone noticing. The product team checks each release to Warp Core Secret by hand against its SIPR release checklist. This item adds a step that prevents the cause and a check that it hasn't come back. It can start only once the root cause is known.
+
+**We ship**
+- Once the engineers have found the root cause, the item's result records it in plain words, without any classified value.
+- A step in the SIPR release checklist that prevents the cause, such as a setting to confirm or an order of steps to follow. If the cause can be prevented in the product or the pipeline instead, the step says what to confirm.
+- A check in the SIPR release checklist that tests for the cause after each release. On the test squad, someone records and submits a status change. Then they confirm that the reportable's status changes in the published dataset on Warp Core Secret and on Warp Core Top Secret, and on the OPSCAP dashboard.
+- The checklist says what to do if the check fails: stop the release and roll it back.
+- No behaviour is added or removed. No field is added to, removed from or renamed in the published dataset.
+
+**Out of scope**
+- Restoring service and republishing the reports: the engineers' incident work, which no item tracks.
+- Telling NSDC, CSpOC and other subscribers about the outage: the product owner and S9ALA's leadership, outside the backlog.
+- An automated test or alert for the cause: nothing yet. If the root cause shows one is needed, a delivery item on Epic 31 adds it, and the epic gets its case written first.
+
+**Test cases**
+None of its own. Every test case of Epic 1 and Epic 31 still passes, unchanged.
+
+**Done when**
+- The item's result records the root cause, and where the checklist's new step and check are.
+- The SIPR release checklist holds the step and the check, and the next release to Warp Core Secret runs both.
+- In Secret production, after that release, a test squad status change shows its new status in the published dataset on both networks and on the OPSCAP dashboard.
 
 ---
 
