@@ -17,16 +17,14 @@ This is the vision we propose, and we'd like to agree it with S9LA's leadership.
 
 These carry over from last week's report. The rest is under *Plans in detail* below.
 
-- **Generate a joining unit's page from data.** This tests whether a new unit can join without an engineer building its page, so the 17 units still to join can do so by February. It moves *reach every unit*.
+- **Generate a joining unit's page from data.** This tests whether a new unit can join without an engineer building its page, so the 16 units still to join can do so by February. It moves *reach every unit*.
 - **Show six units their oldest waiting drafts first.** At these units, reports lose most of their time while drafts wait to be sent. We'll measure week by week whether their reports go in sooner. It moves *up to date and accurate*.
 - **Check permission on every change to a unit's data.** Today the product checks it only when it decides what a page offers. It moves *up to date and accurate*.
 
 ## Helps
 
-We asked for these before, and they are still open.
-
-- **Decide whether to invest in bringing 3 and 5 SOPS in.** They work in a special access program, which nobody on the team has access to. If the investment is agreed, we'll need help getting one or more of four engineers, who already hold TS/SCI clearances, read in to it.
-- **Confirm that 13 units don't need to publish.** The reasons are in the report for 13 to 19 October.
+- **Confirm that we leave 3 and 5 SOPS out for now.** We recommend this because their classification makes bringing them in too hard for now. It replaces our earlier ask to decide whether to invest in access to their special access program. The reasons are under *Progress in detail*.
+- **Confirm that 13 units don't need to publish.** We asked for this before, and it is still open. The reasons are in the report for 13 to 19 October.
 
 ---
 
@@ -38,9 +36,11 @@ We asked for these before, and they are still open.
 - **Showing six units their oldest waiting drafts first.** Under way.
 - **Checking permission on every change to a unit's data.** Under way.
 
-### One more unit to bring in
+### Which units we aim to bring in
 
-77 SURS, a Delta 7 squadron presented to a component field command, is now one of the units we aim to bring in. It joins with MD3's electronic warfare squadrons, the first group, so 17 units are still to join.
+- **77 SURS is now one of them.** It is a Delta 7 squadron presented to a component field command. It joins with MD3's electronic warfare squadrons, the first group.
+- **We recommend leaving 3 and 5 SOPS out for now.** They are presented to NSDC and work in a special access program, which nobody on the team has access to. Their classification also means their real pages and data could exist only on the TOP SECRET network, where the product doesn't run yet. So bringing them in would need engineers read in to the program and the product running on the TOP SECRET network, about four months of work. NSDC keeps getting their status the way it does today.
+- **So 16 units are still to join:** the six squadrons presented to component field commands, then the ten cyber and ISR squadrons that are retained for internal operations.
 
 ### What 5 SWS Det 1 told us
 

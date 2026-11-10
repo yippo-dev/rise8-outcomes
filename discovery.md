@@ -96,12 +96,6 @@ We ask questions in the order of what their answers are worth, by score, highest
 - **Odds 3.** A59's and A60's uncertainty: the operations cell has a small staff. A reader has already asked what one colour on their own pages means.
 - **Effort 2.** A review of the component command's pages from the links its staff send, and questions to its staff and watch officers.
 
-**Item 112 — Should 3 and 5 SOPS join, and what would access to their special access program take?** · Score 3.00
-- **Epic** Epic 32 — Get the status of every operational unit presented to or retained by my command · **Kind** Requirement · **Gate** Before delivery · **Blocked by** nothing
-- **Stake 2.** The answer can't delete Epic 32. It decides whether two of its roughly 15 units join, and what it would take for them to join. Tests A76, *3 and 5 SOPS can publish through the product*.
-- **Odds 3.** A76's uncertainty: nobody has yet asked whether leadership will invest in it, or what the access needs.
-- **Effort 2.** A discussion with Lt Col Glandon about the investment. If it goes ahead, a request for access to the special access program.
-
 **Item 59 — Can the end-to-end tests run in Warp Core Secret?** · Score 3.00
 - **Epic** Epic 34 — Get changes to the product without waiting on manual testing · **Kind** Feasibility · **Gate** Anytime · **Blocked by** nothing
 - **Stake 2.** Epic 34 is delivered. If the tests can run where reporters use the product, the epic gains a delivery item that runs them there. Tests A45, *end-to-end tests can run in Warp Core Secret*.
@@ -329,20 +323,6 @@ We ask questions in the order of what their answers are worth, by score, highest
 **We'll know** when the product team has the list of SPACEFOR-NORTH's sources for unit status and its reasons. If those sources are second-hand, the problem is confirmed, and the list is the baseline for 32.V3, the epic's *Outcome reached* case for the component commands. If SPACEFOR-NORTH's team says it can add the reports to its page, close A59 as confirmed. If their watch officers read each level as the reportables define it, close A60 as confirmed.
 
 **If not** if SPACEFOR-NORTH already learns why from the published reports, drop 32.V3 from Epic 32. If their team cannot build a view of the reports, close A59 as disproved. Then ask the product owner what the component command needs, because *What subscribers build* in spec.md leaves the view to subscribers. If their watch officers read the levels differently, close A60 as disproved. Then add an epic to the roadmap to publish what each status level means, with its classification.
-
----
-
-## Item 112 — Should 3 and 5 SOPS join, and what would access to their special access program take?
-
-**Epic** Epic 32 — Get the status of every operational unit presented to or retained by my command · **Kind** Requirement · **For** watch officer · **Tests** A76, *3 and 5 SOPS can publish through the product* · **Gate** Before delivery · **Blocked by** nothing
-
-**We believe** 3 and 5 SOPS, which are presented to NSDC, can publish their status through the product, as the other units do (see A76). But they work in a special access program (SAP), and nobody on the product team has access to it. So they join after MD3's units, and only if leadership agrees to invest in getting that access.
-
-**To find out** before either unit is added, we discuss the investment with Lt Col Glandon. If the investment is agreed, we find out what the product team needs to get SAP access. The product team expects that one or more of four engineers, who already hold TS/SCI clearances, will need to be read in. We also find out whether the units' status may sit in the product and the published dataset. Until then, nothing from either unit goes on the NIPR copy or into the product.
-
-**We'll know** when the investment is agreed, the product team has SAP access, and the units' status may sit in the product. Then close A76 as confirmed. The units join after MD3's units, as Item 90, *See each new unit's status on the OPSCAP dashboard*, adds them.
-
-**If not** if the investment isn't agreed, ask the product owner whether the two units should still join. If not, record them as not publishing in the reach map, and close A76 as disproved. If the product team can't get the access, or their status can't sit in the product, close A76 as disproved. Then ask the product owner how NSDC should get their status.
 
 ---
 
