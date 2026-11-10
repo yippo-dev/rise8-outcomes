@@ -220,11 +220,17 @@ We fix defects first, then build in the roadmap's order. A defect is an item tha
 - **Odds 3.** On 15 October 2026 the refactor of Item 77 dropped a corrected report from the dashboard and added a new report state. The product team caught both only by hand.
 - **Effort 2.** Three end-to-end checks of the dashboard on the NIPR copy, and one automated test of the report state.
 
-**Item 131 — Get the cause of the November publishing outage checked before every release to Warp Core Secret** · Score 4.50
+**Item 136 — Get my command's statuses updating in Secret staging and production without the temporary override** · Score 4.00
 - **Epic** Epic 1 — Report once, reach every subscriber; Epic 31 — Keep reports reaching my command's network · **Kind** Upkeep · **Blocked by** nothing
+- **Stake 4.** The vision's *up to date and accurate*. After the November publishing outage, every subscriber's statuses in Secret staging and production depend on a temporary override. The SIPR-to-SIPR pipeline is still down. If the override stops working, statuses stop updating again. Nobody yet knows why they stopped the first time.
+- **Odds 3.** The outage is on record, the override is in place today and the pipeline is down.
+- **Effort 3.** Find the root cause, which a rollback didn't fix. Then get the published views generated without the override in Secret staging, then in production. Take the override out, and check both networks and the OPSCAP dashboard.
+
+**Item 131 — Get the cause of the November publishing outage checked before every release to Warp Core Secret** · Score 4.50
+- **Epic** Epic 1 — Report once, reach every subscriber; Epic 31 — Keep reports reaching my command's network · **Kind** Upkeep · **Blocked by** Item 136
 - **Stake 3.** The vision's *up to date and accurate*. During the outage, subscribers on SIPR and JWICS kept getting reports, but not the status they carried. So a command could see a system at FMC after its unit reported NMC. If the cause came back, nothing would warn the readers.
 - **Odds 3.** The outage began by 10 November 2026 and is on record. A rollback didn't fix it, so the cause isn't yet known.
-- **Effort 2.** It starts once the engineers have found the root cause. Then we add a step that prevents the cause and a check for it to the SIPR release checklist. We run the check once in Secret production.
+- **Effort 2.** It starts once Item 136 has found the root cause. Then we add two things to the SIPR release checklist: a step that prevents the cause, and a check for it. We run the check once in Secret production.
 
 **Item 116 — Report an allied unit at a classification every ally cleared as I am can read** · Score 4.00
 - **Epic** Epic 9 — Show each reportable only to people cleared for it · **Kind** Delivery · **Blocked by** nothing
@@ -2044,14 +2050,50 @@ Copied from Epics 1 and 34. The epics own them, so make any change there first.
 
 ---
 
-## Item 131 — Get the cause of the November publishing outage checked before every release to Warp Core Secret
+## Item 136 — Get my command's statuses updating in Secret staging and production without the temporary override
 
 **Epic** Epic 1 — Report once, reach every subscriber; Epic 31 — Keep reports reaching my command's network · **Kind** Upkeep · **For** watch officer · **Covers** no new case: every test case of Epic 1 and Epic 31 still passes, unchanged · **Blocked by** nothing
+
+**As a** watch officer, **I want** the product's published views generated the normal way again in Secret staging and production, **so that** my command's statuses keep updating without resting on a temporary fix.
+
+**Context**
+By 10 November 2026, publishing had broken. Reports were still saved and reached subscribers. But each reportable's status stopped updating, and the OPSCAP dashboard showed no data. Rolling back recent changes didn't restore publishing. The engineers restored service in Secret staging and Secret production with a temporary override. The SIPR-to-SIPR pipeline generates the published reports and the published reportables (see *Published dataset* in the spec.md glossary). It is still down. Nobody knows the root cause yet. So today every subscriber's statuses depend on the override. This item finds the root cause and makes staging and production publish without the override. Item 131, *Get the cause of the November publishing outage checked before every release to Warp Core Secret*, waits for the root cause this item finds. Item 132, *Get my command's statuses back quickly after an outage, without waiting on the SIPR-to-SIPR pipeline*, removes the pipeline. The team may merge the two items. If it does, this item's work moves into Item 132 and the team withdraws this item.
+
+**We ship**
+- The item's result records the root cause in plain words, without any classified value. It also records what the override does, and every place it is set.
+- The team generates the published views without the override, first in Secret staging, then in Secret production. Either the team repairs the SIPR-to-SIPR pipeline, or it generates the views without the pipeline, as Item 132 does. The team chooses which.
+- The team removes the override from Secret staging and Secret production once the views are generated without it.
+- Every report saved since the outage began is in the published reports at its latest version. Each reportable's reported status in the published reportables comes from its reports, as before the outage.
+- Saving a version and publishing it stay one step on SIPR. If publishing fails, the submission still fails (see Epic 30, *Get a failed submission fixed without reporting it*).
+- The views still cross the diode to the TOP SECRET network as they do today.
+- No field is added to, removed from or renamed in the published dataset, and no value is added to any field. No behaviour is added or removed.
+
+**Out of scope**
+- Checking each later release for the cause: Item 131.
+- Removing the pipeline, and the guide to regenerating the views: Item 132, unless the team merges the two items.
+- Telling NSDC, CSpOC and other subscribers about the outage: the product owner and S9ALA's leadership, outside the backlog.
+- An alert when statuses stop updating: nothing yet. If one is needed, a delivery item on Epic 31 adds it, and the epic gets its case written first.
+
+**Test cases**
+None of its own. Every test case of Epic 1 and Epic 31 still passes, unchanged.
+
+**Done when**
+- The item's result records the root cause and what the override did.
+- The full suite passes unchanged on the NIPR copy and in Secret production.
+- In Secret staging, then in Secret production, the override is gone. A test squad status change shows its new status in the published reportables on both networks and on the OPSCAP dashboard.
+- The activity dashboard on each network shows each command's activity as nominal.
+- Every report saved since the outage began is in the published reports at its latest version.
+
+---
+
+## Item 131 — Get the cause of the November publishing outage checked before every release to Warp Core Secret
+
+**Epic** Epic 1 — Report once, reach every subscriber; Epic 31 — Keep reports reaching my command's network · **Kind** Upkeep · **For** watch officer · **Covers** no new case: every test case of Epic 1 and Epic 31 still passes, unchanged · **Blocked by** Item 136, *Get my command's statuses updating in Secret staging and production without the temporary override*
 
 **As a** watch officer, **I want** each release to Warp Core Secret checked against the cause of the November publishing outage, **so that** my command's products never again show an old status while new reports arrive.
 
 **Context**
-When a report is submitted, it is published to the published dataset and carried across the diode to the TOP SECRET network (see Epic 1, *Report once, reach every subscriber*). By 10 November 2026, publishing had stopped working as it should. Reporters kept submitting, and every report was saved. Subscribers on SIPR and JWICS, such as OPS 360, kept getting the reports. But the status of each reportable stopped updating. So a command could still see a system at FMC after its unit had reported NMC. The OPSCAP dashboard showed no data at all. No data was lost: every report is to be published again once service is restored. Rolling back recent changes didn't restore publishing. The engineers are restoring service first and will find the root cause afterwards. The activity dashboard counts reports as they arrive (see Epic 31, *Keep reports reaching my command's network*). So it may not show a stop where reports still arrive but statuses don't update. This item makes sure the same cause can't reach Secret production again without anyone noticing. The product team checks each release to Warp Core Secret by hand against its SIPR release checklist. This item adds a step that prevents the cause and a check that it hasn't come back. It can start only once the root cause is known.
+When a reporter submits a report, the product publishes it to the published dataset and carries it across the diode to the TOP SECRET network (see Epic 1, *Report once, reach every subscriber*). By 10 November 2026, publishing had stopped working as it should. Reporters kept submitting, and every report was saved. Subscribers on SIPR and JWICS, such as OPS 360, kept getting the reports. But the status of each reportable stopped updating. So a command could still see a system at FMC after its unit had reported NMC. The OPSCAP dashboard showed no data at all. No data was lost: every report is to be published again once service is restored. Rolling back recent changes didn't restore publishing. The engineers restored service with a temporary override. Item 136, *Get my command's statuses updating in Secret staging and production without the temporary override*, finds the root cause. It also makes Secret staging and production publish without the override. The activity dashboard counts reports as they arrive (see Epic 31, *Keep reports reaching my command's network*). So it may not show a stop where reports still arrive but statuses don't update. This item makes sure the same cause can't reach Secret production again without anyone noticing. The product team checks each release to Warp Core Secret by hand against its SIPR release checklist. This item adds a step that prevents the cause and a check that it hasn't come back. It can start only once the root cause is known.
 
 **We ship**
 - Once the engineers have found the root cause, the item's result records it in plain words, without any classified value.
@@ -2061,7 +2103,7 @@ When a report is submitted, it is published to the published dataset and carried
 - No behaviour is added or removed. No field is added to, removed from or renamed in the published dataset.
 
 **Out of scope**
-- Restoring service and republishing the reports: the engineers' incident work, which no item tracks.
+- Finding the root cause, republishing the reports and taking out the temporary override: Item 136.
 - Telling NSDC, CSpOC and other subscribers about the outage: the product owner and S9ALA's leadership, outside the backlog.
 - An automated test or alert for the cause: nothing yet. If the root cause shows one is needed, a delivery item on Epic 31 adds it, and the epic gets its case written first.
 
@@ -2182,7 +2224,7 @@ Copied from Epic 43. The epic owns them, so make any change there first.
 **As a** watch officer, **I want** the product team to regenerate the published dataset straight from the saved reports, **so that** my command's products get every current status back soon after publishing breaks.
 
 **Context**
-Each version of a report is saved in the private dataset and published to the published dataset. The published dataset has two views: the published reports and the published reportables (see *Published dataset* in the spec.md glossary). Today these views are generated only through a pipeline that runs from SIPR to SIPR. So the published dataset can be rebuilt only by running that pipeline. By 10 November 2026, publishing had broken. Reports were still saved and reached subscribers, but statuses stopped updating. The product team found recovery hard because every fix had to go through the pipeline. A rollback of recent changes didn't restore publishing. No data was lost, because every report is still in the private dataset. This item removes the pipeline. The product team can then regenerate the views from the private dataset whenever it needs to. Subscribers build on the current fields and values, so they must read the same ones as today. Item 131, *Get the cause of the November publishing outage checked before every release to Warp Core Secret*, guards against the outage's cause. This item makes recovery faster, whatever the cause. Item 130, *Read only the reports that still stand from one published output*, builds the current reports as a view of the published reports. That view should be built the same way, so it can be regenerated too.
+Each version of a report is saved in the private dataset and published to the published dataset. The published dataset has two views: the published reports and the published reportables (see *Published dataset* in the spec.md glossary). Today these views are generated only through a pipeline that runs from SIPR to SIPR. So the published dataset can be rebuilt only by running that pipeline. By 10 November 2026, publishing had broken. Reports were still saved and reached subscribers, but statuses stopped updating. The product team found recovery hard because every fix had to go through the pipeline. A rollback of recent changes didn't restore publishing. No data was lost, because every report is still in the private dataset. The engineers restored service with a temporary override, and the pipeline is still down. Item 136, *Get my command's statuses updating in Secret staging and production without the temporary override*, takes the override out. This item removes the pipeline. The product team can then regenerate the views from the private dataset whenever it needs to. Subscribers build on the current fields and values, so they must read the same ones as today. Item 131, *Get the cause of the November publishing outage checked before every release to Warp Core Secret*, guards against the outage's cause. This item makes recovery faster, whatever the cause. Item 130, *Read only the reports that still stand from one published output*, builds the current reports as a view of the published reports. That view should be built the same way, so it can be regenerated too.
 
 **We ship**
 - The published reports and the published reportables are generated straight from the private dataset, without the SIPR-to-SIPR pipeline. The engineers choose how, using Warp Core's low-code tools wherever they allow it.
@@ -2195,7 +2237,7 @@ Each version of a report is saved in the private dataset and published to the pu
 - No field is added to, removed from or renamed in the published dataset, and no value is added to any field. No behaviour is added or removed.
 
 **Out of scope**
-- Restoring service in the current outage: the engineers' incident work, which no item tracks.
+- Taking out the temporary override that restored service in the current outage: Item 136, *Get my command's statuses updating in Secret staging and production without the temporary override*. The team may merge the two items.
 - Preventing the outage's cause: Item 131.
 - An alert when statuses stop updating: nothing yet. If one is needed, a delivery item on Epic 31 adds it, and the epic gets its case written first.
 
