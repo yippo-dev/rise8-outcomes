@@ -42,6 +42,12 @@ We ask questions in the order of what their answers are worth, by score, highest
 - **Odds 2.** We don't know whether any subscriber's product reads the published reports, or how it picks the reports it shows. On the TOP SECRET network, NSDC reads only the published reportables.
 - **Effort 1.** A few questions to each subscriber's development team, asked with Item 103's notice about the invalid field. Also the platform owners' record of which products read the published reports.
 
+**Item 134 — Would component field commands join the published reportables to their data by weapon system ID?** · Score 4.50
+- **Epic** Epic 50 — Join my command's data to each published system by its weapon system ID · **Kind** Value · **Gate** Before delivery · **Blocked by** nothing
+- **Stake 3.** The answer could delete or rewrite Epic 50. Its slice adds a field to the published dataset. That field can't be undone once subscribers build on it, so the stake is the epic's whole Value. Tests A83, *component field commands key their data on weapon system ID*.
+- **Odds 3.** A83's uncertainty. It is only the product team's belief.
+- **Effort 2.** Questions to two component field commands, in meetings that Item 56 already holds, and to 4 EWS.
+
 **Item 99 — Which units need to report on the TOP SECRET network, and why?** · Score 4.50
 - **Epic** Epic 41 — Report my unit's status on the TOP SECRET network · **Kind** Value · **Gate** Before delivery · **Blocked by** nothing
 - **Stake 3.** Epic 41 is deleted if no unit needs to report there, so its whole Value of 3 is at stake. Its thinnest slice runs the product on a second network, which costs far more than asking.
@@ -197,6 +203,20 @@ We ask questions in the order of what their answers are worth, by score, highest
 **We'll know** At least one product reads the published reports and shows reports at their latest version. The products that do, and the commands that use them, are 49.V1's baseline.
 
 **If not** If no product reads the published reports, or every team would rather filter on the invalid field itself, delete Epic 49 and withdraw Item 130.
+
+---
+
+## Item 134 — Would component field commands join the published reportables to their data by weapon system ID?
+
+**Epic** Epic 50 — Join my command's data to each published system by its weapon system ID · **Kind** Value · **For** watch officer · **Tests** Problem is real, A83, *component field commands key their data on weapon system ID* · **Gate** Before delivery · **Blocked by** nothing
+
+**We believe** the component field commands that MD3's electronic warfare squadrons (EWS) are presented to will need to match each published reportable to their own data on the same weapon systems. CSpOC and NSDC did this by hand. On 3 November 2026 the Palantir developer who built OPS 360 for CSpOC told us he renamed at least 70% of the published reportables by hand. We also believe the component field commands' data already names each weapon system by an ID from a list they use. A published weapon system ID would then let them join the two without a mapping of their own (see A83). We have not asked any component field command.
+
+**To find out** before Epic 50's delivery starts, we ask SPACEFOR-NORTH and SPACEFOR-CENT. We use the meetings that Item 56, *Which operational units, and which of their statuses, does each command need?*, already holds with them. We ask their development teams and watch officers what data they keep on the EWS's weapon systems. We ask how they would join the published reportables to it. We ask whether that data carries a weapon system ID, and from which list. We also ask 4 EWS which weapon system each of its reportables belongs to. We ask 4 EWS at what classification each ID may be published.
+
+**We'll know** when the component field commands say they would join on the weapon system ID, and name the list it comes from. Close A83 as confirmed. The baseline for 50.V1, the epic's *Outcome reached* case, is how they would match the published reportables today and how many they would match by hand.
+
+**If not** if they key their data on something else, close A83 as disproved and rewrite Epic 50 for that key. If they need no join, or won't read the published reportables in their own products, delete Epic 50 and tell Item 56.
 
 ---
 
