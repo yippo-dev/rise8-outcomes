@@ -232,6 +232,12 @@ We fix defects first, then build in the roadmap's order. A defect is an item tha
 - **Odds 3.** The product team asked for it on 8 October 2026, because without it they can't tell who uses the action.
 - **Effort 1.** One record written when the action runs and one Quiver dashboard of it, built with low-code tools. Plus two automated tests.
 
+**Item 132 — Get my command's statuses back quickly after an outage, without waiting on the SIPR-to-SIPR pipeline** · Score 2.25
+- **Epic** Epic 1 — Report once, reach every subscriber; Epic 31 — Keep reports reaching my command's network · **Kind** Upkeep · **Blocked by** nothing
+- **Stake 3.** The vision's *up to date and accurate*. Today the published dataset's views can only be generated through the SIPR-to-SIPR pipeline. So when publishing breaks, every subscriber reads old statuses until that pipeline runs again.
+- **Odds 3.** In the publishing outage that began by 10 November 2026, the product team found recovery hard, because recovery depends on the pipeline. A rollback didn't restore publishing.
+- **Effort 4.** It changes how the published dataset that every subscriber builds on is produced. So before the pipeline is retired, the new views must be compared field by field with today's. The comparison runs on the NIPR copy, Secret staging and both networks in production.
+
 **Item 121 — Keep my reports crossing to the TOP SECRET network, whatever characters they hold** · Score 2.00
 - **Epic** Epic 1 — Report once, reach every subscriber; Epic 31 — Keep reports reaching my command's network · **Kind** Upkeep · **Blocked by** nothing
 - **Stake 3.** The vision's *up to date and accurate*. A character the diode couldn't carry stopped the published reports reaching the TOP SECRET network for 2 months. A filter stops only the characters already known, so a new character could stop them again.
@@ -2014,6 +2020,42 @@ Copied from Epic 43. The epic owns them, so make any change there first.
 **Done when**
 - Automated tests citing cases 43.6 and 43.7 fail against today's product and pass once the record and the dashboard ship. Cases 43.1 to 43.5 still pass.
 - In Secret production, a product team member drafts a status email from a test squad report. They find it in the record with their name, the report and the time. The test squad's counts in the dashboard each go up by one. The published dataset is unchanged.
+
+---
+
+## Item 132 — Get my command's statuses back quickly after an outage, without waiting on the SIPR-to-SIPR pipeline
+
+**Epic** Epic 1 — Report once, reach every subscriber; Epic 31 — Keep reports reaching my command's network · **Kind** Upkeep · **For** watch officer · **Covers** no new case: every test case of Epic 1 and Epic 31 still passes, unchanged · **Blocked by** nothing
+
+**As a** watch officer, **I want** the product team to regenerate the published dataset straight from the saved reports, **so that** my command's products get every current status back soon after publishing breaks.
+
+**Context**
+Each version of a report is saved in the private dataset and published to the published dataset. The published dataset has two views: the published reports and the published reportables (see *Published dataset* in the spec.md glossary). Today these views are generated only through a pipeline that runs from SIPR to SIPR. So the published dataset can be rebuilt only by running that pipeline. By 10 November 2026, publishing had broken. Reports were still saved and reached subscribers, but statuses stopped updating. The product team found recovery hard because every fix had to go through the pipeline. A rollback of recent changes didn't restore publishing. No data was lost, because every report is still in the private dataset. This item removes the pipeline. The product team can then regenerate the views from the private dataset whenever it needs to. Subscribers build on the current fields and values, so they must read the same ones as today. Item 131, *Get the cause of the November publishing outage checked before every release to Warp Core Secret*, guards against the outage's cause. This item makes recovery faster, whatever the cause. Item 130, *Read only the reports that still stand from one published output*, builds the current reports as a view of the published reports. That view should be built the same way, so it can be regenerated too.
+
+**We ship**
+- The published reports and the published reportables are generated straight from the private dataset, without the SIPR-to-SIPR pipeline. The engineers choose how, using Warp Core's low-code tools wherever they allow it.
+- The product team can regenerate both views from the private dataset at any time. The regenerated views hold every version of every report saved in operations mode, with the latest version of each marked. They also hold each reportable's reported status.
+- A short guide says how to regenerate the views and how to check them afterwards. It is kept with the product team's other release guides.
+- Saving a version and publishing it stay one step on SIPR. If publishing fails, the submission still fails (see Epic 30, *Get a failed submission fixed without reporting it*).
+- The views still cross the diode to the TOP SECRET network as they do today.
+- The pipeline is retired only after the new views have matched the old ones field by field. They must match on the NIPR copy, on Secret staging and in production on both networks.
+- Before the change reaches production, the product team tells subscribers' development teams when it happens. It also tells them that their fields and values stay the same.
+- No field is added to, removed from or renamed in the published dataset, and no value is added to any field. No behaviour is added or removed.
+
+**Out of scope**
+- Restoring service in the current outage: the engineers' incident work, which no item tracks.
+- Preventing the outage's cause: Item 131.
+- An alert when statuses stop updating: nothing yet. If one is needed, a delivery item on Epic 31 adds it, and the epic gets its case written first.
+
+**Test cases**
+None of its own. Every test case of Epic 1 and Epic 31 still passes, unchanged.
+
+**Done when**
+- The full suite passes unchanged on the NIPR copy and in Secret production.
+- On Secret staging, the product team deletes the published views and regenerates them from the private dataset with the guide. Every field and value matches what was there before.
+- In Secret production, a test squad status change shows its new status in the published reportables on both networks and on the OPSCAP dashboard. The activity dashboard on each network shows each command's activity as nominal.
+- The SIPR-to-SIPR pipeline is retired, and the item's result says where the guide is.
+- Subscribers' development teams were told before the change, and none reports a difference in what it reads.
 
 ---
 
