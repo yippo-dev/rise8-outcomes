@@ -549,7 +549,7 @@ spec.md described invalidation as delivered, but the product has never had it. T
 - Invalidating saves a last version of the report, marked invalid, in the private dataset. In the same step, it publishes that version to the published dataset, as happens with every version (see Epic 1, *Report once, reach every subscriber*). Every earlier version stays unchanged. The invalid version is a version like any other, so it keeps the report's classification (see Epic 9, *Show each reportable only to people cleared for it*).
 - The mark is a new field on the published reports. Subscribers may build on it, so once released it is never removed or renamed.
 - Before the field is released to Secret production, the product team tells the development team of each subscriber that reads the published reports about it. The team gives the field's name and says it marks the last version of an invalidated report. This lets their products leave invalidated reports out. The product owner names the subscribers.
-- An invalidated report no longer counts toward reported status, on the unit page and in the published reportables. The reportable's reported status comes from its remaining valid reports, by the rule of Epic 8's case 8.10. If none are left, it has no reported status.
+- An invalidated report no longer counts toward reported status, on the unit page and in the published reportables. The reportable's reported status comes from its remaining valid reports, by the rule of Epic 8's case 8.10. If none are left, its reported status is FMC.
 - The invalidated report's status change no longer counts toward the reportable's working status, so the working status comes from the latest status change left. This is the same rule that Item 118, *Get the right working status back when I dismiss a draft with a revert*, fixes for a dismissal.
 - An invalidated report offers no correction and no second invalidation. It can't be restored.
 - The unit's history keeps an invalidated report listed, marked invalid (see Epic 5, *Look back at what was reported*). Its versions list the invalidation first, as the latest version (see Epic 12, *See every version of a report*).
@@ -592,9 +592,9 @@ Copied from Epics 11, 5 and 12. The epics own these cases, so make any change th
 - **Then** Neither is offered, and the report is unchanged
 
 **11.6 · Empty**
-- **Given** System 1's only report has been invalidated
+- **Given** System 1's only report, at NMC, has been invalidated
 - **When** Its reported status is worked out
-- **Then** System 1 has no reported status, and nothing shows the invalidated status as current
+- **Then** System 1's reported status is FMC, and nothing shows the invalidated NMC as current
 
 **11.7 · In progress**
 - **Given** The reporter has invalidated a report but not yet submitted the right status change
@@ -2557,7 +2557,7 @@ A report's reportable, status and time of incident come from its status change. 
 **Output**
 - On the unit page, the reporter invalidates a published report and confirms before it takes effect.
 - Invalidating saves and publishes a last version of the report, marked invalid (see Epic 1, *Report once, reach every subscriber*). Every earlier version is kept, so the mistake stays visible.
-- An invalidated report no longer counts toward reported status. The reportable's reported status comes from its remaining valid reports.
+- An invalidated report no longer counts toward reported status. The reportable's reported status comes from its remaining valid reports. If none are left, it is FMC.
 - The invalidated report's status change also stops counting toward the reportable's working status. This works the same way as dismissing a draft with a revert (see Epic 7, *Hold a status change until it's confirmed*, in spec.md).
 - No one can correct or restore an invalidated report.
 - The reporter then records the right status change (see Epic 10, *Record a status change*) and submits its report.
@@ -2610,9 +2610,9 @@ Epic 11 has no discovery item, because the product's data already shows the prob
 - **Then** Neither is offered, and the report is unchanged
 
 **11.6 · Empty**
-- **Given** System 1's only report has been invalidated
+- **Given** System 1's only report, at NMC, has been invalidated
 - **When** Its reported status is worked out
-- **Then** System 1 has no reported status, and nothing shows the invalidated status as current
+- **Then** System 1's reported status is FMC, and nothing shows the invalidated NMC as current
 
 **11.7 · In progress**
 - **Given** The reporter has invalidated a report but not yet submitted the right status change
