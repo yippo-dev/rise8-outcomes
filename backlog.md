@@ -64,23 +64,17 @@ We fix defects first, then build in the roadmap's order. A defect is an item tha
 - **Odds 3.** Yi Liu reproduced it in the product on 21 October 2026 by dismissing either of two waiting drafts. The product's own warning on the revert choice says there may be discrepancies.
 - **Effort 2.** Find the rule the revert follows today. Change it to take the latest status change that is left. Then test both orders on the NIPR copy and the test squad.
 
-**Item 103 — Invalidate a report whose status change was wrong** · Score 2.67
+**Item 103 — Invalidate a report whose status change was wrong** · Score 4.00
 - **Epic** Epic 11 — Invalidate a report whose status change was wrong · **Kind** Delivery · **Blocked by** Item 118
 - **Stake 4.** The whole of Epic 11.
 - **Odds 2.** Epic 11's confidence is 80%.
-- **Effort 3.** We build an Action, with a confirmation, that saves and publishes a version marked invalid. On the unit page and in the published reportables, reported status skips an invalidated report. Then the mark shows in the unit's history and versions. Then we tell subscribers' development teams about the new field before release. Last, we check that the new field crosses to Warp Core Top Secret.
+- **Effort 2.** We build an Action that asks for confirmation, then saves a version marked invalid in the private dataset. The published dataset leaves the invalidated report out, so it gains no field. On the unit page and in the published reportables, reported status skips an invalidated report. Then the mark shows in the unit's history and versions. Last, we regression-test the OPSCAP dashboard on Warp Core Secret and Warp Core Top Secret.
 
 **Item 128 — Invalidate a wrong report and submit its replacement in one step** · Score 3.00
 - **Epic** Epic 11 — Invalidate a report whose status change was wrong · **Kind** Delivery · **Blocked by** Item 103
 - **Stake 3.** Part of Epic 11, and the vision's *up to date and accurate*. Without it, every subscriber sees the reportable fall back to its earlier status between the invalidation and the right report. That earlier status may show a capability as available when it is not.
 - **Odds 2.** Epic 11's confidence is 80%.
 - **Effort 2.** We extend Item 103's Action so it also records and submits the replacement, as reporting in one go does. The Action then saves and publishes both in one step. Then we check on Secret staging that the published reportables never show the earlier status.
-
-**Item 105 — See only valid reports on the OPSCAP dashboard** · Score 2.00
-- **Epic** Epic 11 — Invalidate a report whose status change was wrong · **Kind** Delivery · **Blocked by** Item 103
-- **Stake 2.** Part of Epic 11. Without it, the product team's own dashboard keeps showing an invalidated report as valid to its readers, such as HQ leadership.
-- **Odds 2.** Epic 11's confidence is 80%.
-- **Effort 2.** First, we find which of the dashboard's tabs show reports. Then we filter them on the new field, on Warp Core Secret and Warp Core Top Secret.
 
 **Item 91 — Spike and guide: get my unit's page generated from the template** · Score 2.67
 - **Epic** Epic 23 — Keep each unit's list of systems as data, not code · **Kind** Probe · **Blocked by** nothing
@@ -536,21 +530,20 @@ Copied from Epic 7. The epic owns them, so make any change there first.
 
 ## Item 103 — Invalidate a report whose status change was wrong
 
-**Epic** Epic 11 — Invalidate a report whose status change was wrong · **Kind** Delivery · **For** unit reporter · **Covers** 11.1–11.7 and 11.9–11.11; Epic 5's case 5.6, *an invalidated report stays in the history, marked invalid*; and Epic 12's case 12.2, *the invalidation is listed as the latest version* · **Blocked by** Item 118, *Get the right working status back when I dismiss a draft with a revert*
+**Epic** Epic 11 — Invalidate a report whose status change was wrong · **Kind** Delivery · **For** unit reporter · **Covers** 11.1–11.11; Epic 5's case 5.6, *an invalidated report stays in the history, marked invalid*; and Epic 12's case 12.2, *the invalidation is listed as the latest version* · **Blocked by** Item 118, *Get the right working status back when I dismiss a draft with a revert*
 
 **As a** unit reporter, **I want** to invalidate a published report whose reportable, status or time of incident is wrong, **so that** subscribers stop acting on a status that was never true.
 
 **Context**
-spec.md described invalidation as delivered, but the product has never had it. Today a reporter fixes a wrong status by recording the right one with the same time of incident. Since 29 October 2026, the reported status comes from that report (see Epic 8's case 8.10, *the status change recorded later gives the reported status*). But the wrong report still reads as valid in the published reports. A reporter can't fix a wrong reportable at all. Nor can they fix a time of incident that is later than the real one. Epics 5 and 12 in spec.md already say how an invalidated report shows in the unit's history and versions. So this slice builds those too. Epic 6, *Change only the units I have permission for*, doesn't cover invalidating, because it describes what is built. Instead, Epic 11's cases 11.9 and 11.10 say who may invalidate a report. This slice builds all of Epic 11 except the OPSCAP dashboard and invalidating with a replacement. Item 105, *See only valid reports on the OPSCAP dashboard*, makes that dashboard leave out invalidated reports. Item 128, *Invalidate a wrong report and submit its replacement in one step*, builds the replacement. Epic 21, *Say why I invalidated a report*, covers giving a reason for invalidating.
+spec.md described invalidation as delivered, but the product has never had it. Today a reporter fixes a wrong status by recording the right one with the same time of incident. Since 29 October 2026, the reported status comes from that report (see Epic 8's case 8.10, *the status change recorded later gives the reported status*). But the wrong report still reads as valid in the published reports. A reporter can't fix a wrong reportable at all. Nor can they fix a time of incident that is later than the real one. Epics 5 and 12 in spec.md already say how an invalidated report shows in the unit's history and versions. So this slice builds those too. Epic 6, *Change only the units I have permission for*, doesn't cover invalidating, because it describes what is built. Instead, Epic 11's cases 11.9 and 11.10 say who may invalidate a report. The product controls what goes into the published dataset, so it leaves an invalidated report out there. The published dataset gains no field, and subscribers' products and the OPSCAP dashboard, which read it, leave the report out with no change of their own. So the dashboard needs only a regression test (case 11.8). This slice builds all of Epic 11 except invalidating with a replacement. Item 128, *Invalidate a wrong report and submit its replacement in one step*, builds the replacement. Epic 21, *Say why I invalidated a report*, covers giving a reason for invalidating.
 
 **We ship**
 - On the unit page, each published report offers an option to invalidate it. Only a user with unit permission for the unit gets this option. The product checks that permission with the shared identity service, as it does for every change (see Epic 6, *Change only the units I have permission for*). The product refuses an invalidation sent without that permission.
-- The reporter confirms before the invalidation takes effect. Cancelling saves and publishes nothing.
-- Invalidating saves a last version of the report, marked invalid, in the private dataset. In the same step, it publishes that version to the published dataset, as happens with every version (see Epic 1, *Report once, reach every subscriber*). Every earlier version stays unchanged. The invalid version is a version like any other, so it keeps the report's classification (see Epic 9, *Show each reportable only to people cleared for it*).
-- The mark is a new field on the published reports. Subscribers may build on it, so once released it is never removed or renamed.
-- Before the field is released to Secret production, the product team tells the development team of each subscriber that reads the published reports about it. The team gives the field's name and says it marks the last version of an invalidated report. This lets their products leave invalidated reports out. The product owner names the subscribers.
+- The reporter confirms before the invalidation takes effect. If they cancel, the product saves and publishes nothing.
+- Invalidating saves a last version of the report, marked invalid, in the private dataset. Every earlier version stays unchanged there. The invalid version is a version like any other, so it keeps the report's classification (see Epic 9, *Show each reportable only to people cleared for it*).
+- In the same step, the published dataset leaves out every version of the invalidated report (see Epic 1, *Report once, reach every subscriber*). The published dataset gains no field, so subscribers have nothing new to build on.
 - An invalidated report no longer counts toward reported status, on the unit page and in the published reportables. The reportable's reported status comes from its remaining valid reports, by the rule of Epic 8's case 8.10. If none are left, its reported status is FMC.
-- The invalidated report's status change no longer counts toward the reportable's working status, so the working status comes from the latest status change left. This is the same rule that Item 118, *Get the right working status back when I dismiss a draft with a revert*, fixes for a dismissal.
+- The invalidated report's status change no longer counts toward the reportable's working status. So the working status comes from the latest status change left. Item 118, *Get the right working status back when I dismiss a draft with a revert*, fixes the same rule for a dismissal.
 - An invalidated report offers no correction and no second invalidation. It can't be restored.
 - The unit's history keeps an invalidated report listed, marked invalid (see Epic 5, *Look back at what was reported*). Its versions list the invalidation first, as the latest version (see Epic 12, *See every version of a report*).
 - Built with Warp Core's low-code tools: an Action saves the invalid version.
@@ -558,8 +551,7 @@ spec.md described invalidation as delivered, but the product has never had it. T
 **Out of scope**
 - A reason for invalidating: Epic 21.
 - Invalidating a report and submitting its replacement in one step: Item 128.
-- Leaving invalidated reports out of the OPSCAP dashboard: Item 105.
-- Leaving them out of subscribers' own products: nothing, because their development teams do it themselves (see *What subscribers build* in spec.md). They can also point their products at the current reports that Item 130, *Read only the reports that still stand from one published output*, builds.
+- Changing the OPSCAP dashboard or subscribers' own products: nothing, because they read the published dataset, which leaves invalidated reports out. This slice regression-tests the dashboard.
 - Notifying the product team when invalidating fails: nothing, because Epic 30, *Get a failed submission fixed without reporting it*, doesn't monitor it.
 - An end-to-end test of invalidating: nothing, because Epic 34, *Get changes to the product without waiting on manual testing*, doesn't cover it.
 
@@ -601,6 +593,11 @@ Copied from Epics 11, 5 and 12. The epics own these cases, so make any change th
 - **When** A subscriber reads the published dataset
 - **Then** They see the report marked invalid, and the reportable's reported status from its remaining valid reports
 
+**11.8 · Success**
+- **Given** Unit A published System 1 at FMC, then at NMC, and the NMC report has been invalidated
+- **When** A reader opens the OPSCAP dashboard
+- **Then** It shows System 1 at FMC, and does not show the NMC report
+
 **5.6 · Success**
 - **Given** A reporter has invalidated one of Unit A's reports
 - **When** The reporter opens Unit A's history
@@ -628,10 +625,9 @@ Copied from Epics 11, 5 and 12. The epics own these cases, so make any change th
 
 **Done when**
 - Each case above has an automated test that cites its ID. Each test fails against a stub and passes against the product.
-- Before release, the product team counts the reports that were replaced by a later report for the same reportable and time of incident. The team counts over a period as long as the sample period. That count is 11.V1's baseline.
-- In Secret production, on the test squad, a reporter invalidates a report. The report shows as marked invalid in the unit's history, in its versions and in the published reports. The reportable's reported status comes from its remaining valid reports.
-- The invalid version arrives in Warp Core Top Secret with its mark. The published reportables keep arriving there. The item's result records this for A55, *a field added on SECRET reaches TOP SECRET*.
-- Before release, each subscriber the product owner named confirms its development team has been told about the field. The item's result records who was told and when.
+- Before release, the product team counts the reports that a later report replaced for the same reportable and time of incident. The team counts over a period as long as the sample period. That count is 11.V1's baseline.
+- In Secret production, on the test squad, a reporter invalidates a report. The report shows as marked invalid in the unit's history and in its versions, and is gone from the published reports. The reportable's reported status comes from its remaining valid reports.
+- On Warp Core Secret and on Warp Core Top Secret, no tab or subtab of the OPSCAP dashboard shows the invalidated report, and each reportable shows its reported status. Epic 8's case 8.11, *the OPSCAP dashboard lists a corrected report once, at its latest version*, still passes.
 
 ---
 
@@ -642,7 +638,7 @@ Copied from Epics 11, 5 and 12. The epics own these cases, so make any change th
 **As a** unit reporter, **I want** to invalidate a wrong report and submit the right one in one step, **so that** subscribers never see my reportable fall back to an earlier status in between.
 
 **Context**
-Item 103 builds invalidation on its own. After it, a reporter fixes a wrong report in two steps: they invalidate it, then record the right status change and submit its report. Between the two steps, the reportable's reported status falls back to its latest valid report. Every subscriber sees that earlier status, which may show a capability as available when it is not. Today, reporters fix a wrong status by submitting a report with the same time of incident. So the new report replaces the wrong status as soon as it arrives (see Epic 8's case 8.10, *the status change recorded later gives the reported status*). Invalidating first would add a gap that today's fix doesn't have. This slice closes that gap. Invalidating on its own stays for a status change that never happened, because then the earlier status is the right one. Item 105, *See only valid reports on the OPSCAP dashboard*, makes the dashboard leave out invalidated reports, including those invalidated here.
+Item 103 builds invalidation on its own. After it, a reporter fixes a wrong report in two steps: they invalidate it, then record the right status change and submit its report. Between the two steps, the reportable's reported status falls back to its latest valid report. Every subscriber sees that earlier status. It may show a capability as available when it is not. Today, reporters fix a wrong status by submitting a report with the same time of incident. So the new report replaces the wrong status as soon as it arrives (see Epic 8's case 8.10, *the status change recorded later gives the reported status*). Invalidating first would add a gap that today's fix doesn't have. This slice closes that gap. Invalidating on its own stays for a status change that never happened, because then the earlier status is the right one. As in Item 103, the published dataset leaves out every report invalidated here. So the OPSCAP dashboard leaves it out too.
 
 **We ship**
 - On the unit page, wherever a published report offers to invalidate it, it also offers to invalidate it with a replacement. Only a user with unit permission for the unit gets this option. The product checks that permission on the change itself and refuses a change sent without it (see Epic 6, *Change only the units I have permission for*).
@@ -656,7 +652,6 @@ Item 103 builds invalidation on its own. After it, a reporter fixes a wrong repo
 - Invalidation on its own, and the field that marks it: Item 103.
 - Starting the replacement's fields from the wrong report's: nothing, because neither the epic nor the glossary asks for it.
 - Replacing several reports at once: nothing, because Epic 11 invalidates one report at a time.
-- Leaving invalidated reports out of the OPSCAP dashboard: Item 105.
 - Notifying the product team when invalidating with a replacement fails: nothing, because Epic 30, *Get a failed submission fixed without reporting it*, doesn't monitor invalidating.
 - An end-to-end test of invalidating with a replacement: nothing, because Epic 34, *Get changes to the product without waiting on manual testing*, doesn't cover invalidating.
 
@@ -692,40 +687,6 @@ Copied from Epic 11. The epic owns them, so make any change there first.
 - Each case above has an automated test that cites its ID. Each test fails against a stub and passes against the product.
 - In Secret production, on the test squad, a reporter invalidates a report with a replacement. The published reportables go from the wrong report's status straight to the replacement's, with no row between them at the earlier status. The invalidated report shows as marked invalid in the unit's history and versions.
 - Epic 11's Output says the reporter then records the right status change and submits its report. That stays true for invalidating on its own.
-
----
-
-## Item 105 — See only valid reports on the OPSCAP dashboard
-
-**Epic** Epic 11 — Invalidate a report whose status change was wrong · **Kind** Delivery · **For** watch officer · **Covers** 11.8 · **Blocked by** Item 103, *Invalidate a report whose status change was wrong*
-
-**As a** watch officer reading the OPSCAP dashboard, **I want** it to leave out every invalidated report, **so that** I never act on a status that was never true.
-
-**Context**
-The OPSCAP dashboard is the product team's own dashboard on the published dataset. It is on Warp Core Secret and Warp Core Top Secret (see *OPSCAP dashboard* in the spec.md glossary). It shows every unit that publishes, and some subscribers' products link to it. Item 103 builds invalidation. It publishes a last version of a wrong report, and a new field on the published reports marks that version invalid. Reported status in the published reportables skips that report. The dashboard does not know about that field yet. So wherever it shows reports, it would still show an invalidated one as valid. This slice uses the new field so the dashboard leaves out every invalidated report. Nobody has yet checked which dashboard tabs show reports and which read only the published reportables. So the first step is to find them. The field reaches Warp Core Top Secret only if A55, *a field added on SECRET reaches TOP SECRET*, holds. Item 103 checks whether it holds.
-
-**We ship**
-- On every tab and subtab of the OPSCAP dashboard, on Warp Core Secret and Warp Core Top Secret, an invalidated report is not shown. Every report shown is a valid one.
-- The dashboard shows each reportable at its reported status. That status comes from its remaining valid reports, as in the published reportables.
-- Built with Warp Core's low-code tools, by filtering on the field Item 103 adds. Nothing about the dashboard's tabs, subtabs or addresses changes (see Epic 40, *Open the OPSCAP dashboard at the tab I need*).
-
-**Out of scope**
-- Invalidation itself, and the field that marks it: Item 103.
-- Subscribers' own dashboards and products: nothing, because their development teams filter on the field themselves (see *What subscribers build* in spec.md). Item 103 tells them about it.
-- Showing invalidated reports, marked invalid, on the dashboard: nothing, because neither the epic nor the glossary asks for it.
-
-**Test cases**
-Copied from Epic 11. The epic owns them, so make any change there first.
-
-**11.8 · Success**
-- **Given** Unit A published System 1 at FMC, then at NMC, and the NMC report has been invalidated
-- **When** A reader opens the OPSCAP dashboard
-- **Then** It shows System 1 at FMC, and does not show the NMC report
-
-**Done when**
-- Each case above has an automated test that cites its ID. Each test fails against a stub and passes against the product.
-- In Secret production, on the test squad, a reporter invalidates a report. On Warp Core Secret and on Warp Core Top Secret, no tab or subtab of the OPSCAP dashboard shows it, and each reportable shows its reported status.
-- Epic 8 has a sentence saying the dashboard's list shows each published report at its latest version. That sentence now leaves out an invalidated report. Epic 8's case 8.11, *the OPSCAP dashboard lists a corrected report once, at its latest version*, still passes.
 
 ---
 
@@ -2051,7 +2012,7 @@ The end-to-end tests of Epic 34 check the main reporting workflows on the copy o
 **Out of scope**
 - Checking the dashboard on Warp Core Secret or Warp Core Top Secret: nothing, because the end-to-end tests run only on the NIPR copy. Item 59, *Can the end-to-end tests run in Warp Core Secret?*, in discovery.md, asks whether they can run there.
 - The dashboard's other tabs and subtabs, and its links (see Epic 40, *Open the OPSCAP dashboard at the tab I need*): nothing.
-- Leaving invalidated reports off the dashboard: Item 105, *See only valid reports on the OPSCAP dashboard*.
+- Leaving invalidated reports off the dashboard: Item 103, *Invalidate a report whose status change was wrong*. That item leaves them out of the published dataset and regression-tests the dashboard.
 - Publishing submitted update: nothing for now (see Item 77).
 
 **Test cases**
@@ -2436,9 +2397,9 @@ Score = (Value × Confidence) ÷ Complexity, and epics are listed highest first.
 Leadership is exploring handing the product to another team. That team would change it only with Warp Core's low-code tools (see A29, *the team taking over uses only low-code tools*). The handoff is likely but not decided, and the product owner expects it to be quarters away. So Complexity also counts anything an epic needs beyond those tools, because nobody could maintain it after a handoff. Who maintains the product in the long run is an open question for leadership: Rise8, another team or the commands themselves. The options brief sets out this question. The scores below are not yet judged against each option.
 
 **Epic 11 — Invalidate a report whose status change was wrong** · Score 1.60
-- **Value 4.** The vision's *up to date and accurate*. A report may name the wrong reportable, or give a time of incident later than the real one. Either way, every subscriber is left on a status that was never true, and nothing in the product removes it. A reporter can replace a wrong status by recording the right one with the same time of incident (see Epic 8's case 8.10, *the status change recorded later gives the reported status*). But the wrong report still reads as valid in the published reports. It serves every reporter who makes a mistake, and the product's data shows mistakes are common. Addresses A55, *a field added on SECRET reaches TOP SECRET*.
+- **Value 4.** The vision's *up to date and accurate*. A report may name the wrong reportable, or give a time of incident later than the real one. Either way, every subscriber is left on a status that was never true, and nothing in the product removes it. A reporter can replace a wrong status by recording the right one with the same time of incident (see Epic 8's case 8.10, *the status change recorded later gives the reported status*). But the wrong report still reads as valid in the published reports. It serves every reporter who makes a mistake. The product's data shows mistakes are common.
 - **Confidence 80%.** In October 2026 the product's data held about 600 reports that shared their reportable and time of incident with another report. The product team reads these as reporters fixing a mistake. This is usage data, and it shows wrong statuses. On 3 November 2026 5 SWS Det 1's crew told us they submit duplicate reports to replace a stale one. They also asked to cancel a report. Nobody knows how often the reportable or time of incident is wrong. spec.md described this epic as delivered, but the product has never had it.
-- **Complexity 2.** The product saves and publishes a last version, marked invalid, like any other version. Reported status skips it. Both use parts the product already has. But the mark is a new field on the published reports. It can't be undone once subscribers build on it, so their development teams are told before it is released. It must cross the diode to Warp Core Top Secret (see A55). The OPSCAP dashboard then filters on it. Invalidating a report and submitting its replacement in one step publishes both together, in one Action (Item 128).
+- **Complexity 2.** The product saves a last version of the report, marked invalid, in the private dataset. The published dataset leaves the report out. Reported status skips it. Both use parts the product already has. The published dataset gains no field, so subscribers and the OPSCAP dashboard need no change. Invalidating a report and submitting its replacement in one step publishes both together, in one Action (Item 128).
 
 **Epic 23 — Keep each unit's list of systems as data, not code** · Score 1.25
 - **Value 5.** The vision's *reach every unit*, and *adaptable*. Keeping units and reportables as data lets the roughly 15 operational units that don't publish yet join without an engineer for each. They join through Epic 32, *Get the status of every operational unit presented to or retained by my command*. Mission Delta 3's (MD3's) units come first, so they are its first real test. A unit's reportables also change less than once a quarter, usually as a batch when it moves to a new command's tactical control. Today each change needs an engineer, because what a unit reports is partly in code. Once they are data, a change still goes out in a release. But it needs no engineer, whoever maintains the product, Rise8 included (see the options brief). Addresses A29, *the team taking over uses only low-code tools*, A63, *every data change can be made with the platform's own tools*, and A65, *a unit's page can be generated from its data*.
@@ -2556,15 +2517,14 @@ A report's reportable, status and time of incident come from its status change. 
 
 **Output**
 - On the unit page, the reporter invalidates a published report and confirms before it takes effect.
-- Invalidating saves and publishes a last version of the report, marked invalid (see Epic 1, *Report once, reach every subscriber*). Every earlier version is kept, so the mistake stays visible.
+- Invalidating saves a last version of the report, marked invalid, in the private dataset. Every earlier version is kept there, so the mistake stays on the record. The published dataset leaves out every version of the invalidated report (see Epic 1, *Report once, reach every subscriber*).
 - An invalidated report no longer counts toward reported status. The reportable's reported status comes from its remaining valid reports. If none are left, it is FMC.
 - The invalidated report's status change also stops counting toward the reportable's working status. This works the same way as dismissing a draft with a revert (see Epic 7, *Hold a status change until it's confirmed*, in spec.md).
 - No one can correct or restore an invalidated report.
 - The reporter then records the right status change (see Epic 10, *Record a status change*) and submits its report.
 - The reporter may instead invalidate a report and submit its replacement in one step. They record the right status change and fill in its report fields, as when reporting in one go (see Epic 28, *Report an incident's status changes together*). The product saves and publishes the invalid version and the new report together, or neither. So subscribers never see the reportable fall back to an earlier status between the two. That earlier status may show a capability as available when it is not.
 - Only a user with unit permission for the unit may invalidate its reports (see Epic 6, *Change only the units I have permission for*).
-- The mark is a new field on the published reports. Before the field is released, the product team describes it to the development team of each subscriber that reads the published reports. Their products can then leave invalidated reports out (see *What subscribers build*, in spec.md), or read the current reports instead (see Epic 49, *Read only the reports that still stand, without my command building a filter*).
-- The OPSCAP dashboard leaves out every invalidated report, on Warp Core Secret and Warp Core Top Secret.
+- The published dataset gains no field. So the OPSCAP dashboard on Warp Core Secret and Warp Core Top Secret leaves out every invalidated report without needing any change. Subscribers' own products do the same, also without any change.
 
 **User outcome**
 The reporter takes a wrong status change out of the picture in the product, instead of messaging subscribers to ignore a report.
@@ -2580,7 +2540,7 @@ No subscriber acts on a status reported against the wrong reportable or at the w
 - **Then** Reporters invalidate wrong reports in the product. Fewer replaced reports stay valid than before launch, and subscribers get no messages telling them to ignore a report
 - **If not** Ask reporters why they still send these messages, and add an epic to the roadmap for it, such as Epic 21, *Say why I invalidated a report*
 
-Epic 11 has no discovery item, because the product's data already shows the problem. About 600 reports share their reportable and time of incident with another report. 11.V1 takes its baseline from reports submitted before launch. Three items deliver Epic 11: Item 103, *Invalidate a report whose status change was wrong*, Item 128, *Invalidate a wrong report and submit its replacement in one step*, and Item 105, *See only valid reports on the OPSCAP dashboard*. Item 103 tests A55, *a field added on SECRET reaches TOP SECRET*.
+Epic 11 has no discovery item, because the product's data already shows the problem. About 600 reports share their reportable and time of incident with another report. 11.V1 takes its baseline from reports submitted before launch. Two items deliver Epic 11: Item 103, *Invalidate a report whose status change was wrong*, and Item 128, *Invalidate a wrong report and submit its replacement in one step*.
 
 **Test cases**
 
@@ -4329,7 +4289,7 @@ We group open assumptions under spec.md's themes, plus one extra theme for roadm
 - **Opened** 2026-09-29 · **Severity** 1 · **Uncertainty** 3
 - **Assumption.** The published dataset in Warp Core Secret may gain a field that its copy in Warp Core Top Secret doesn't have yet. When that happens, reports keep crossing the diode and arrive there with the new field. This holds whichever network gets the change first.
 - **Risk.** The transfer fails, or drops the field, until Warp Core Top Secret has the change. So watch officers on the TOP SECRET network stop getting reports, or get them without the field. The order of deployment then has to be managed. Today no command relies on the published reports there. NSDC is the only command that reads the published dataset there. It reads only the published reportables and their reported status. When the reports stopped arriving there, the reportables and their status kept arriving, so NSDC kept its unit status. But a field added to the published reportables would put NSDC's unit status at risk. A command that comes to rely on the published reports there would lose them. The product may also take on a customer that works on the TOP SECRET network. This is not confirmed (see A71, *MD3's component commands read on Maven Top Secret*). If it is confirmed, raise the severity.
-- **Addressed by.** Item 103, *Invalidate a report whose status change was wrong* (Epic 11); Item 130, *Read only the reports that still stand from one published output* (Epic 49); Item 135, *Join my command's data to each EW squadron's systems by weapon system ID* (Epic 50); Epic 21, *Say why I invalidated a report* (when its delivery starts); Epic 19, *Link a status change to the change that caused it* (when its delivery starts); Epic 37, *See which part of a system is broken* (when its delivery starts); Epic 45, *See a unit's planned maintenance beside its status* (when its delivery starts); Epic 46, *See where each system is, by the name my command gives it* (when its delivery starts); Epic 47, *Know what each system is and why it matters* (when its delivery starts)
+- **Addressed by.** Item 130, *Read only the reports that still stand from one published output* (Epic 49); Item 135, *Join my command's data to each EW squadron's systems by weapon system ID* (Epic 50); Epic 21, *Say why I invalidated a report* (when its delivery starts); Epic 19, *Link a status change to the change that caused it* (when its delivery starts); Epic 37, *See which part of a system is broken* (when its delivery starts); Epic 45, *See a unit's planned maintenance beside its status* (when its delivery starts); Epic 46, *See where each system is, by the name my command gives it* (when its delivery starts); Epic 47, *Know what each system is and why it matters* (when its delivery starts)
 
 ## Who may change and see a unit's data
 
