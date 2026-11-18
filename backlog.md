@@ -561,7 +561,7 @@ Copied from Epics 11, 5 and 12. The epics own these cases, so make any change th
 **11.1 · Success**
 - **Given** Unit A published System 1 at NMC, but it was System 2 that changed. System 1's previous report was FMC
 - **When** The reporter invalidates the System 1 report, then records and submits a status change of System 2 to NMC
-- **Then** System 1's reported status is FMC again and System 2's is NMC. The invalidated report stays visible, marked invalid
+- **Then** System 1's reported status is FMC again and System 2's is NMC. The invalidated report stays on the unit page, marked invalid, and is gone from the published reports
 
 **11.2 · Success**
 - **Given** Unit A published System 1 at NMC with a time of incident later than the real one
@@ -571,7 +571,7 @@ Copied from Epics 11, 5 and 12. The epics own these cases, so make any change th
 **11.3 · Success**
 - **Given** Unit A published System 1 at NMC, but it was really at PMC
 - **When** The reporter invalidates it, then records and submits a status change of System 1 to PMC with the same time of incident
-- **Then** System 1's reported status is PMC. The NMC report stays visible, marked invalid
+- **Then** System 1's reported status is PMC. The NMC report stays on the unit page, marked invalid, and is gone from the published reports
 
 **11.4 · Reverted**
 - **Given** The reporter has chosen to invalidate a report but not confirmed
@@ -591,7 +591,7 @@ Copied from Epics 11, 5 and 12. The epics own these cases, so make any change th
 **11.7 · In progress**
 - **Given** The reporter has invalidated a report but not yet submitted the right status change
 - **When** A subscriber reads the published dataset
-- **Then** They see the report marked invalid, and the reportable's reported status from its remaining valid reports
+- **Then** No version of the invalidated report is there, and the reportable's reported status comes from its remaining valid reports
 
 **11.8 · Success**
 - **Given** Unit A published System 1 at FMC, then at NMC, and the NMC report has been invalidated
@@ -2547,7 +2547,7 @@ Epic 11 has no discovery item, because the product's data already shows the prob
 **11.1 · Success**
 - **Given** Unit A published System 1 at NMC, but it was System 2 that changed. System 1's previous report was FMC
 - **When** The reporter invalidates the System 1 report, then records and submits a status change of System 2 to NMC
-- **Then** System 1's reported status is FMC again and System 2's is NMC. The invalidated report stays visible, marked invalid
+- **Then** System 1's reported status is FMC again and System 2's is NMC. The invalidated report stays on the unit page, marked invalid, and is gone from the published reports
 
 **11.2 · Success**
 - **Given** Unit A published System 1 at NMC with a time of incident later than the real one
@@ -2557,7 +2557,7 @@ Epic 11 has no discovery item, because the product's data already shows the prob
 **11.3 · Success**
 - **Given** Unit A published System 1 at NMC, but it was really at PMC
 - **When** The reporter invalidates it, then records and submits a status change of System 1 to PMC with the same time of incident
-- **Then** System 1's reported status is PMC. The NMC report stays visible, marked invalid
+- **Then** System 1's reported status is PMC. The NMC report stays on the unit page, marked invalid, and is gone from the published reports
 
 **11.4 · Reverted**
 - **Given** The reporter has chosen to invalidate a report but not confirmed
@@ -2577,7 +2577,7 @@ Epic 11 has no discovery item, because the product's data already shows the prob
 **11.7 · In progress**
 - **Given** The reporter has invalidated a report but not yet submitted the right status change
 - **When** A subscriber reads the published dataset
-- **Then** They see the report marked invalid, and the reportable's reported status from its remaining valid reports
+- **Then** No version of the invalidated report is there, and the reportable's reported status comes from its remaining valid reports
 
 **11.8 · Success**
 - **Given** Unit A published System 1 at FMC, then at NMC, and the NMC report has been invalidated
