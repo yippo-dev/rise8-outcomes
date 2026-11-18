@@ -76,6 +76,12 @@ We fix defects first, then build in the roadmap's order. A defect is an item tha
 - **Odds 2.** Epic 11's confidence is 80%.
 - **Effort 2.** We extend Item 103's Action so it also records and submits the replacement, as reporting in one go does. The Action then saves and publishes both in one step. Then we check on Secret staging that the published reportables never show the earlier status.
 
+**Item 137 — Start a replacement from the wrong report, changing only what was wrong** · Score 4.00
+- **Epic** Epic 11 — Invalidate a report whose status change was wrong · **Kind** Delivery · **Blocked by** Item 128
+- **Stake 2.** Part of Epic 11. It also serves the vision's *up to date and accurate*, a little. A replacement usually differs from the wrong report in one value. Without this item, the reporter retypes every report field while working the incident. That delays the replacement and may add a new mistake.
+- **Odds 2.** Epic 11's confidence is 80%.
+- **Effort 1.** Default each field of Item 128's form to the wrong report's value, using low-code tools. Add two automated tests and check it on Secret staging.
+
 **Item 91 — Spike and guide: get my unit's page generated from the template** · Score 2.67
 - **Epic** Epic 23 — Keep each unit's list of systems as data, not code · **Kind** Probe · **Blocked by** nothing
 - **Stake 4.** Without a page, a unit added as data can't report. So every unit Epic 32 adds needs a page built for it. The units already in the product move onto generated pages only once one has been generated. Tests A65, *a unit's page can be generated from its data*.
@@ -650,7 +656,7 @@ Item 103 builds invalidation on its own. After it, a reporter fixes a wrong repo
 
 **Out of scope**
 - Invalidation on its own, and the field that marks it: Item 103.
-- Starting the replacement's fields from the wrong report's: nothing, because neither the epic nor the glossary asks for it.
+- Starting the replacement's fields from the wrong report's: Item 137, *Start a replacement from the wrong report, changing only what was wrong*.
 - Replacing several reports at once: nothing, because Epic 11 invalidates one report at a time.
 - Notifying the product team when invalidating with a replacement fails: nothing, because Epic 30, *Get a failed submission fixed without reporting it*, doesn't monitor invalidating.
 - An end-to-end test of invalidating with a replacement: nothing, because Epic 34, *Get changes to the product without waiting on manual testing*, doesn't cover invalidating.
@@ -687,6 +693,47 @@ Copied from Epic 11. The epic owns them, so make any change there first.
 - Each case above has an automated test that cites its ID. Each test fails against a stub and passes against the product.
 - In Secret production, on the test squad, a reporter invalidates a report with a replacement. The published reportables go from the wrong report's status straight to the replacement's, with no row between them at the earlier status. The invalidated report shows as marked invalid in the unit's history and versions.
 - Epic 11's Output says the reporter then records the right status change and submits its report. That stays true for invalidating on its own.
+
+---
+
+## Item 137 — Start a replacement from the wrong report, changing only what was wrong
+
+**Epic** Epic 11 — Invalidate a report whose status change was wrong · **Kind** Delivery · **For** unit reporter · **Covers** 11.17–11.18 · **Blocked by** Item 128, *Invalidate a wrong report and submit its replacement in one step*
+
+**As a** unit reporter, **I want** the replacement to start from the wrong report's values, **so that** I change only what was wrong instead of retyping the whole report during an incident.
+
+**Context**
+Item 128 lets a reporter invalidate a wrong report and submit its replacement in one step. Its form starts empty, so the reporter fills in the reportable, status, time of incident and every report field again. A replacement usually differs from the wrong report in one value: the status (see case 11.12), the reportable (see case 11.13) or the time of incident. This slice fills in the form from the wrong report, so the reporter changes only that value. Everything Item 128 checks and publishes stays the same.
+
+**We ship**
+- When the reporter chooses to invalidate a report with a replacement, the replacement's form starts with the wrong report's values. These are its reportable, status, time of incident and report fields: the status reason, mission impact, actions taken, ETRO, classification and any optional field it holds.
+- The reporter may change any of them before confirming. Item 128's checks still apply when they confirm: the time of incident cannot be in the future, and every required report field must be filled in.
+- If the reporter changes the status to FMC, the form hides the ETRO. The replacement is then published with no ETRO, as for any report at FMC (see *Report fields* in spec.md's glossary).
+- Only a user with unit permission for the unit gets the form, as in Item 128.
+- Built with Warp Core's low-code tools: default values on Item 128's Action.
+
+**Out of scope**
+- Invalidating with a replacement, and how the two are saved and published: Item 128.
+- Changing the classification to match the new reportable when the reporter changes the reportable: nothing, because the classification starts from the wrong report's. Defaulting a report's classification to its reportable's is Epic 29, *Default my report's classification to its reportable's*.
+- Starting a status change from the invalidated report when the reporter records it after invalidating on its own: nothing, because Epic 11 asks for this only on a replacement.
+
+**Test cases**
+Copied from Epic 11. The epic owns them, so make any change there first.
+
+**11.17 · Success**
+- **Given** Unit A published System 1 at NMC with a time of incident of 09:00, a status reason, a mission impact, actions taken, an ETRO and a classification
+- **When** The reporter chooses to invalidate it with a replacement
+- **Then** The replacement shows System 1, NMC, 09:00 and each of the report's field values, ready to change
+
+**11.18 · Success**
+- **Given** Unit A published System 1 at NMC with an ETRO, but System 1 was really at FMC
+- **When** The reporter invalidates it with a replacement, changes only the status to FMC, and confirms
+- **Then** The replacement is published at FMC with no ETRO, and every other report field keeps the wrong report's value
+
+**Done when**
+- Each case above has an automated test that cites its ID. Each test fails against a stub and passes against the product.
+- Item 128's cases 11.12–11.16 still pass.
+- On Secret staging, a reporter opens a replacement for a report on the test squad and sees every value from the wrong report. They change one value and confirm. The published replacement differs from the wrong report only in that value.
 
 ---
 
@@ -2399,7 +2446,7 @@ Leadership is exploring handing the product to another team. That team would cha
 **Epic 11 — Invalidate a report whose status change was wrong** · Score 1.60
 - **Value 4.** The vision's *up to date and accurate*. A report may name the wrong reportable, or give a time of incident later than the real one. Either way, every subscriber is left on a status that was never true, and nothing in the product removes it. A reporter can replace a wrong status by recording the right one with the same time of incident (see Epic 8's case 8.10, *the status change recorded later gives the reported status*). But the wrong report still reads as valid in the published reports. It serves every reporter who makes a mistake. The product's data shows mistakes are common.
 - **Confidence 80%.** In October 2026 the product's data held about 600 reports that shared their reportable and time of incident with another report. The product team reads these as reporters fixing a mistake. This is usage data, and it shows wrong statuses. On 3 November 2026 5 SWS Det 1's crew told us they submit duplicate reports to replace a stale one. They also asked to cancel a report. Nobody knows how often the reportable or time of incident is wrong. spec.md described this epic as delivered, but the product has never had it.
-- **Complexity 2.** The product saves a last version of the report, marked invalid, in the private dataset. The published dataset leaves the report out. Reported status skips it. Both use parts the product already has. The published dataset gains no field, so subscribers and the OPSCAP dashboard need no change. Invalidating a report and submitting its replacement in one step publishes both together, in one Action (Item 128).
+- **Complexity 2.** The product saves a last version of the report, marked invalid, in the private dataset. The published dataset leaves the report out. Reported status skips it. Both use parts the product already has. The published dataset gains no field, so subscribers and the OPSCAP dashboard need no change. Invalidating a report and submitting its replacement in one step publishes both together, in one Action (Item 128). Starting the replacement from the wrong report's values only fills in that Action's form (Item 137).
 
 **Epic 23 — Keep each unit's list of systems as data, not code** · Score 1.25
 - **Value 5.** The vision's *reach every unit*, and *adaptable*. Keeping units and reportables as data lets the roughly 15 operational units that don't publish yet join without an engineer for each. They join through Epic 32, *Get the status of every operational unit presented to or retained by my command*. Mission Delta 3's (MD3's) units come first, so they are its first real test. A unit's reportables also change less than once a quarter, usually as a batch when it moves to a new command's tactical control. Today each change needs an engineer, because what a unit reports is partly in code. Once they are data, a change still goes out in a release. But it needs no engineer, whoever maintains the product, Rise8 included (see the options brief). Addresses A29, *the team taking over uses only low-code tools*, A63, *every data change can be made with the platform's own tools*, and A65, *a unit's page can be generated from its data*.
@@ -2523,8 +2570,9 @@ A report's reportable, status and time of incident come from its status change. 
 - No one can correct or restore an invalidated report.
 - The reporter then records the right status change (see Epic 10, *Record a status change*) and submits its report.
 - The reporter may instead invalidate a report and submit its replacement in one step. They record the right status change and fill in its report fields, as when reporting in one go (see Epic 28, *Report an incident's status changes together*). The product saves and publishes the invalid version and the new report together, or neither. So subscribers never see the reportable fall back to an earlier status between the two. That earlier status may show a capability as available when it is not.
+- The replacement starts with the wrong report's reportable, status, time of incident and report fields filled in. The reporter changes only what was wrong. If they change the status to FMC, the replacement has no ETRO, as with any report at FMC.
 - Only a user with unit permission for the unit may invalidate its reports (see Epic 6, *Change only the units I have permission for*).
-- The published dataset gains no field. So the OPSCAP dashboard on Warp Core Secret and Warp Core Top Secret leaves out every invalidated report without needing any change. Subscribers' own products do the same, also without any change.
+- The published dataset gains no field. So the OPSCAP dashboard on Warp Core Secret and Warp Core Top Secret leaves out every invalidated report without any change. Subscribers' own products do the same, also without any change.
 
 **User outcome**
 The reporter takes a wrong status change out of the picture in the product, instead of messaging subscribers to ignore a report.
@@ -2540,7 +2588,7 @@ No subscriber acts on a status reported against the wrong reportable or at the w
 - **Then** Reporters invalidate wrong reports in the product. Fewer replaced reports stay valid than before launch, and subscribers get no messages telling them to ignore a report
 - **If not** Ask reporters why they still send these messages, and add an epic to the roadmap for it, such as Epic 21, *Say why I invalidated a report*
 
-Epic 11 has no discovery item, because the product's data already shows the problem. About 600 reports share their reportable and time of incident with another report. 11.V1 takes its baseline from reports submitted before launch. Two items deliver Epic 11: Item 103, *Invalidate a report whose status change was wrong*, and Item 128, *Invalidate a wrong report and submit its replacement in one step*.
+Epic 11 has no discovery item, because the product's data already shows the problem. About 600 reports share their reportable and time of incident with another report. 11.V1 takes its baseline from reports submitted before launch. Three items deliver Epic 11: Item 103, *Invalidate a report whose status change was wrong*, Item 128, *Invalidate a wrong report and submit its replacement in one step*, and Item 137, *Start a replacement from the wrong report, changing only what was wrong*.
 
 **Test cases**
 
@@ -2623,6 +2671,16 @@ Epic 11 has no discovery item, because the product's data already shows the prob
 - **Given** The reporter is filling in a replacement for a report of System 1 at NMC and has not confirmed
 - **When** A subscriber reads the published dataset
 - **Then** The NMC report is still valid and gives System 1's reported status. Nothing about the replacement is published
+
+**11.17 · Success**
+- **Given** Unit A published System 1 at NMC with a time of incident of 09:00, a status reason, a mission impact, actions taken, an ETRO and a classification
+- **When** The reporter chooses to invalidate it with a replacement
+- **Then** The replacement shows System 1, NMC, 09:00 and each of the report's field values, ready to change
+
+**11.18 · Success**
+- **Given** Unit A published System 1 at NMC with an ETRO, but System 1 was really at FMC
+- **When** The reporter invalidates it with a replacement, changes only the status to FMC, and confirms
+- **Then** The replacement is published at FMC with no ETRO, and every other report field keeps the wrong report's value
 
 ---
 
