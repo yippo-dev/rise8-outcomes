@@ -69,10 +69,12 @@ On 3 November we spoke with the Palantir developer who built CSpOC's operations 
 
 By 10 November, units' reports still reached commands, but the status each report carried stopped updating. So a command could see a system as fully working after its unit reported it down. No report was lost. Our engineers restored the live copy on the SECRET network with a temporary fix. The break showed first in the staging copy there, where we check each release before it goes live. Nobody noticed, because our checks there stopped before the step that publishes a status. Had we looked at the status dashboard in staging, we would have seen it.
 
+Our engineers have since found how it broke. One release updated two parts of the product together. One of them offered new settings for the security markings of the data that publishing reads. Left empty, these settings should have changed nothing. Even so, that data appears to have been re-marked from US-only to releasable to allies. Publishing then read nothing and cleared every status. The temporary fix is a copy of that data our engineers made by hand, marked correctly. A release can't re-mark it. We plan to replace the part of the product that reads this data, and once we do, the hand-made copy is no longer needed.
+
 ## Plans in detail
 
 - **Checking every release all the way to the status dashboard.** We'll fix the staging copy the same way as the live one. Then both our release checklists, for the unclassified and SECRET networks, will follow a test status change until it shows on the status dashboard, in staging before a release goes live and again after. The incident isn't closed until both checklists hold that check. It moves *up to date and accurate*.
-- **Finding why publishing broke,** so the temporary fix can come out and a step in our release checklist prevents it.
+- **Finishing the release that broke publishing, safely.** We'll repeat the release in staging and record every security marking setting it offers, to find which part re-marked the data. Then we'll finish it in staging and on the live copy, planned for 1 December, and add a step to our release checklist that checks these settings. We recommend keeping the hand-made copy in every copy of the product until the part that reads it is replaced. It moves *up to date and accurate*.
 - **Next: the faults found so far**, in this order: checking permission on every change; the training and operations mode switch; the false alarms in our failure alerts; the stray line in the drafted email; marking which tab is open on a unit's page; taking down an old outage notice; then the fault in dismissing a draft. After those comes letting reporters mark a wrong report as wrong, because it relies on the dismissing fault being fixed.
 - **Our status dashboard in the automated tests**, so a change that drops a report from it is stopped before release.
 - **Showing 4 EWS, the first electronic warfare squadron, a demo of its page**, once a generated page works. We meet it in person on 5 or 9 November. If the page isn't ready, that meeting gathers what it needs.
@@ -84,3 +86,4 @@ By 10 November, units' reports still reached commands, but the status each repor
 Smaller recommendations to confirm when you have time. The reasons are under *Progress in detail*.
 
 - **Confirm that we don't add a contact for each system's owner** to the published data.
+- **Confirm that we keep the hand-made fix for publishing** in every copy of the product, rather than going back to the original setup, until the part that reads it is replaced.
