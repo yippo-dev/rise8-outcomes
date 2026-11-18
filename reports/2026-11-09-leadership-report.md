@@ -65,8 +65,14 @@ On 3 November we spoke with the Palantir developer who built CSpOC's operations 
 - **He suggested units keep this information themselves,** since they know their systems best. That is part of a later idea, letting units add their own systems without our team.
 - **The map tool his views use may not be on the unclassified copy of Warp Core,** where we build and test first. Our team will raise this with the platform team this week.
 
+### A break in publishing that our release checks missed
+
+By 10 November, units' reports still reached commands, but the status each report carried stopped updating. So a command could see a system as fully working after its unit reported it down. No report was lost. Our engineers restored the live copy on the SECRET network with a temporary fix. The break showed first in the staging copy there, where we check each release before it goes live. Nobody noticed, because our checks there stopped before the step that publishes a status. Had we looked at the status dashboard in staging, we would have seen it.
+
 ## Plans in detail
 
+- **Checking every release all the way to the status dashboard.** We'll fix the staging copy the same way as the live one. Then both our release checklists, for the unclassified and SECRET networks, will follow a test status change until it shows on the status dashboard, in staging before a release goes live and again after. The incident isn't closed until both checklists hold that check. It moves *up to date and accurate*.
+- **Finding why publishing broke,** so the temporary fix can come out and a step in our release checklist prevents it.
 - **Next: the faults found so far**, in this order: checking permission on every change; the training and operations mode switch; the false alarms in our failure alerts; the stray line in the drafted email; marking which tab is open on a unit's page; taking down an old outage notice; then the fault in dismissing a draft. After those comes letting reporters mark a wrong report as wrong, because it relies on the dismissing fault being fixed.
 - **Our status dashboard in the automated tests**, so a change that drops a report from it is stopped before release.
 - **Showing 4 EWS, the first electronic warfare squadron, a demo of its page**, once a generated page works. We meet it in person on 5 or 9 November. If the page isn't ready, that meeting gathers what it needs.
