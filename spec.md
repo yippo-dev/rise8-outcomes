@@ -225,6 +225,7 @@ Today a reporter can send a status that a reportable doesn't have, or a time of 
 **Output**
 - On the unit page, the reporter selects a reportable, then its new status, then the time of incident.
 - Only the statuses that reportable allows are presented. The time of incident starts empty, must be chosen before the status change can be recorded, and cannot be in the future.
+- Wherever the reporter records a status change or submits a report, one at a time or several in one go, the form shows this under the time of incident: "Commands see the status with the latest time of incident. Earlier reports are kept as history." It shows whatever time of incident is chosen. Nothing interrupts recording or submitting when the reportable already has a report with a later time of incident. A field the reporter can't change, such as a draft's reportable, status and time of incident, isn't marked as required.
 - The status change takes the reportable's classification (see Epic 9, *Show each reportable only to people cleared for it*).
 - Recording a status change drafts a report (see Epic 7, *Hold a status change until it's confirmed*), unless the reporter records it and submits its report in one go (see Epic 28, *Report an incident's status changes together*).
 - Only a user with unit permission for the unit may record a status change (see Epic 6, *Change only the units I have permission for*).
@@ -267,6 +268,16 @@ Tested by a discovery item in discovery.md: Item 3, *Does the time of incident m
 - **When** They choose the status
 - **Then** Only FMC and NMC are presented
 
+**10.5 · Success**
+- **Given** System 1 of Unit A has a published report at NMC with a time of incident of 10:00
+- **When** The reporter records System 1 at PMC with a time of incident of 09:00 and submits its report, on its own or in one go (one case each)
+- **Then** Nothing interrupts recording or submitting. The PMC report is published, and System 1's reported status stays NMC
+
+**10.6 · In progress**
+- **Given** The reporter has opened the form to record a status change, to submit a draft's report, or to record and submit in one go (one case each)
+- **When** The form is shown
+- **Then** "Commands see the status with the latest time of incident. Earlier reports are kept as history." shows under the time of incident. On the form to submit a draft's report, the reportable, status and time of incident show read-only, and none of them is marked as required
+
 ---
 
 ## Epic 7 — Hold a status change until it's confirmed
@@ -277,13 +288,13 @@ Tested by a discovery item in discovery.md: Item 3, *Does the time of incident m
 If reporters report every change the moment it happens, the commands get flooded with changes that turn out to be false positives. But if reporters wait too long, they risk missing the timing standard of the command with tactical control. At its strictest, that standard is about 5 minutes. The reporter has no place to hold a change while they confirm it.
 
 **Output**
-- Recording a status change (see Epic 10, *Record a status change*) drafts a report. Nothing is published until the draft is submitted (see Epic 1, *Report once, reach every subscriber*). A reporter may instead record several status changes and submit their reports in one go. This path never makes a draft (see Epic 28, *Report an incident's status changes together*).
+- Recording a status change (see Epic 10, *Record a status change*) drafts a report. Nothing is published until the reporter submits the draft (see Epic 1, *Report once, reach every subscriber*). Instead, a reporter may record several status changes and submit their reports in one go. This path never makes a draft (see Epic 28, *Report an incident's status changes together*).
 - The reporter fills in the report fields while they wait.
-- The draft's reportable, status and time of incident come from the status change, and the reporter cannot edit them. To change them, the reporter dismisses the draft and records a new status change.
+- The draft's reportable, status and time of incident come from the status change, and the reporter cannot edit them. The form to submit the draft shows all three. To change them, the reporter dismisses the draft and records a new status change.
 - If the change turns out to be a false positive, the reporter dismisses the draft and nothing is sent.
-- Dismissing a draft is a soft delete. Government data is not deleted, so the draft stays in the private dataset as it was, marked dismissed. This lets us count the false positives stopped before publishing. A dismissed draft is never published, so watch officers and other subscribers never see it.
+- Dismissing a draft is a soft delete. We don't delete government data, so the draft stays in the private dataset as it was, marked dismissed. This lets us count the false positives stopped before publishing. A dismissed draft is never published, so watch officers and other subscribers never see it.
 - To dismiss a draft, the reporter must give a dismissal reason and set the dismissal's classification. Both are required. The classification starts unmarked. It can be no higher than the reporter is allowed to see (see Epic 9, *Show each reportable only to people cleared for it*). The product records who dismissed the draft and when.
-- The reporter also chooses whether to revert the status. The choice is required and starts at No. With Yes, the dismissed status change no longer counts toward the reportable's working status. The working status then comes from the latest status change that remains, whether its report is a draft or submitted. With No, the dismissed status change still counts, so the working status stays the same. This lets a reporter fix a wrong working status without sending a report. They record the right status, then dismiss the draft with No. Dismissing never changes the reported status.
+- The reporter also chooses whether to revert the status. The choice is required and starts at No. With Yes, the dismissed status change no longer counts toward the reportable's working status. The working status then comes from the latest remaining status change, whether its report is a draft or submitted. With No, the dismissed status change still counts, so the working status stays the same. This lets a reporter fix a wrong working status without sending a report. They record the right status, then dismiss the draft with No. Dismissing never changes the reported status.
 - The reporter may select several drafts and dismiss them at once. The dismissal reason, the classification and the choice to revert apply to each.
 - On the unit page, a dismissed draft moves from the drafts to the Dismissed tab, most recently dismissed first. This lets the unit's reporters see what was dismissed. Each dismissed draft shows the dismissal's *Classification*, the reportable's *Name*, and the *Status* and *Time of Incident* of its status change. It also shows the *Dismissal Reason*, *Dismissed At* and *Dismissed By*.
 - Only a user with unit permission for the unit may submit or dismiss a draft (see Epic 6, *Change only the units I have permission for*).

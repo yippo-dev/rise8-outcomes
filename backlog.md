@@ -64,6 +64,12 @@ We fix defects first, then build in the roadmap's order. A defect is an item tha
 - **Odds 3.** Yi Liu reproduced it in the product on 21 October 2026 by dismissing either of two waiting drafts. The product's own warning on the revert choice says there may be discrepancies.
 - **Effort 2.** Find the rule the revert follows today. Change it to take the latest status change that is left. Then test both orders on the NIPR copy and the test squad.
 
+**Item 138 — Report an earlier time of incident without a popup, and see why my statuses are what they are** · Score 3.00
+- **Epic** Epic 10 — Record a status change · **Kind** Delivery · **Blocked by** nothing
+- **Stake 2.** The vision's *up to date and accurate*. When a reporter reports an earlier time of incident than a report already has, a popup stands between them and the command. The popup also shows when it shouldn't. Nothing wrong is published, but each interruption delays a report.
+- **Odds 3.** The product team has seen the popup show when it shouldn't, but couldn't repeat it. Epic 10 now says nothing interrupts recording or submitting.
+- **Effort 2.** Remove the popup from three forms. Then make three changes with low-code tools: add the same description to each form's time of incident, add the time of incident to the form that submits a draft's report, and unmark the fields the reporter can't change. Add automated tests for both cases.
+
 **Item 103 — Invalidate a report whose status change was wrong** · Score 4.00
 - **Epic** Epic 11 — Invalidate a report whose status change was wrong · **Kind** Delivery · **Blocked by** Item 118
 - **Stake 4.** The whole of Epic 11.
@@ -534,6 +540,49 @@ Copied from Epic 7. The epic owns them, so make any change there first.
 
 ---
 
+## Item 138 — Report an earlier time of incident without a popup, and see why my statuses are what they are
+
+**Epic** Epic 10 — Record a status change · **Kind** Delivery · **For** unit reporter · **Covers** 10.5–10.6 · **Blocked by** nothing
+
+**As a** unit reporter, **I want** to report a status change without a popup, even when its time of incident is earlier than an existing report's, and to see on the form what commands receive, **so that** nothing stands between me and the command, and I understand why the unit page shows the statuses it does.
+
+**Context**
+This is a defect. A reporter may submit a report whose time of incident is earlier than another report's for the same reportable. The product then shows a popup before the report goes through. The product team has seen the popup show when it shouldn't, and couldn't repeat it. Neither spec.md nor this backlog describes the popup. So nobody knows its trigger, and no test covers it. What it warns about isn't a problem. The reported status already comes from the valid report with the latest time of incident, and the product keeps every earlier report (see *Reported status* in spec.md's glossary). So this slice removes the popup and puts one line of copy on each form instead. The copy explains what commands receive. It also helps the reporter understand why the unit page's *Status* and *Reported Status* differ. Today the form to submit a draft's report doesn't show the time of incident. The time shows only in the details below the form, after Submit. So this slice adds it to the form, read-only, beside the reportable and status. That form and the form to record and submit in one go both mark the reportable as required, though the reporter can't change it. This slice removes that mark. Items 103 and 128 put the same copy, with "among valid reports" added, where a reporter confirms an invalidation.
+
+**We ship**
+- No popup shows when a reporter records a status change, submits a draft's report, or records and submits in one go. This holds for one report or several, whatever the time of incident. Recording and submitting otherwise work as today.
+- On all three forms, this copy shows under the time of incident: "Commands see the status with the latest time of incident. Earlier reports are kept as history." The first sentence uses the labels' weight. The second uses the form's muted helper text. The copy has no icon, box or colour. It lines up on the left with the field's label and input. It shows whatever time of incident the reporter chooses.
+- The copy is the time of incident parameter's description on each form's Action. So the team changes it there and nowhere else.
+- The form to submit a draft's report shows the time of incident read-only, after the reportable and status, with the copy under it. Reporters also use this form to submit several drafts at once.
+- On the form to submit a draft's report, the reportable, status and time of incident aren't marked as required. On the form to record and submit in one go, the reportable isn't.
+- The way the product works out the reported status and working status doesn't change.
+- Only a user with unit permission for the unit may record or submit, as today (see Epic 6, *Change only the units I have permission for*).
+- Built with Warp Core's low-code tools: the Actions' parameter descriptions and settings.
+
+**Out of scope**
+- The copy where a reporter confirms an invalidation: Items 103 and 128.
+- Copy on the unit page, beside *Status* or *Reported Status*: nothing, because the copy stays on the forms, where the reporter chooses the time of incident.
+- Telling reporters in What's new that the popup is gone: nothing, unless the product owner asks for it.
+
+**Test cases**
+Copied from Epic 10. The epic owns them, so make any change there first.
+
+**10.5 · Success**
+- **Given** System 1 of Unit A has a published report at NMC with a time of incident of 10:00
+- **When** The reporter records System 1 at PMC with a time of incident of 09:00 and submits its report, on its own or in one go (one case each)
+- **Then** Nothing interrupts recording or submitting. The PMC report is published, and System 1's reported status stays NMC
+
+**10.6 · In progress**
+- **Given** The reporter has opened the form to record a status change, to submit a draft's report, or to record and submit in one go (one case each)
+- **When** The form is shown
+- **Then** "Commands see the status with the latest time of incident. Earlier reports are kept as history." shows under the time of incident. On the form to submit a draft's report, the reportable, status and time of incident show read-only, and none of them is marked as required
+
+**Done when**
+- Each case above has an automated test that cites its ID. Each test fails against a stub and passes against the product.
+- In Secret production, on the test squad, a reporter submits a report with an earlier time of incident than an existing one, on each of the three forms. No popup shows. Each form shows the copy under the time of incident.
+
+---
+
 ## Item 103 — Invalidate a report whose status change was wrong
 
 **Epic** Epic 11 — Invalidate a report whose status change was wrong · **Kind** Delivery · **For** unit reporter · **Covers** 11.1–11.11; Epic 5's case 5.6, *an invalidated report stays in the history, marked invalid*; and Epic 12's case 12.2, *the invalidation is listed as the latest version* · **Blocked by** Item 118, *Get the right working status back when I dismiss a draft with a revert*
@@ -546,9 +595,10 @@ spec.md described invalidation as delivered, but the product has never had it. T
 **We ship**
 - On the unit page, each published report offers an option to invalidate it. Only a user with unit permission for the unit gets this option. The product checks that permission with the shared identity service, as it does for every change (see Epic 6, *Change only the units I have permission for*). The product refuses an invalidation sent without that permission.
 - The reporter confirms before the invalidation takes effect. If they cancel, the product saves and publishes nothing.
+- The confirmation says why the reported status will change: "Commands see the status with the latest time of incident among valid reports. Earlier reports are kept as history."
 - Invalidating saves a last version of the report, marked invalid, in the private dataset. Every earlier version stays unchanged there. The invalid version is a version like any other, so it keeps the report's classification (see Epic 9, *Show each reportable only to people cleared for it*).
 - In the same step, the published dataset leaves out every version of the invalidated report (see Epic 1, *Report once, reach every subscriber*). The published dataset gains no field, so subscribers have nothing new to build on.
-- An invalidated report no longer counts toward reported status, on the unit page and in the published reportables. The reportable's reported status comes from its remaining valid reports, by the rule of Epic 8's case 8.10. If none are left, its reported status is FMC.
+- An invalidated report no longer counts toward reported status, on the unit page or in the published reportables. The reportable's reported status comes from its remaining valid reports, using the rule in Epic 8's case 8.10. If none are left, its reported status is FMC.
 - The invalidated report's status change no longer counts toward the reportable's working status. So the working status comes from the latest status change left. Item 118, *Get the right working status back when I dismiss a draft with a revert*, fixes the same rule for a dismissal.
 - An invalidated report offers no correction and no second invalidation. It can't be restored.
 - The unit's history keeps an invalidated report listed, marked invalid (see Epic 5, *Look back at what was reported*). Its versions list the invalidation first, as the latest version (see Epic 12, *See every version of a report*).
@@ -647,9 +697,10 @@ Copied from Epics 11, 5 and 12. The epics own these cases, so make any change th
 Item 103 builds invalidation on its own. After it, a reporter fixes a wrong report in two steps: they invalidate it, then record the right status change and submit its report. Between the two steps, the reportable's reported status falls back to its latest valid report. Every subscriber sees that earlier status. It may show a capability as available when it is not. Today, reporters fix a wrong status by submitting a report with the same time of incident. So the new report replaces the wrong status as soon as it arrives (see Epic 8's case 8.10, *the status change recorded later gives the reported status*). Invalidating first would add a gap that today's fix doesn't have. This slice closes that gap. Invalidating on its own stays for a status change that never happened, because then the earlier status is the right one. As in Item 103, the published dataset leaves out every report invalidated here. So the OPSCAP dashboard leaves it out too.
 
 **We ship**
-- On the unit page, wherever a published report offers to invalidate it, it also offers to invalidate it with a replacement. Only a user with unit permission for the unit gets this option. The product checks that permission on the change itself and refuses a change sent without it (see Epic 6, *Change only the units I have permission for*).
+- Wherever the unit page offers to invalidate a published report, it also offers to invalidate it with a replacement. Only a user with unit permission for the unit gets this option. The product checks that permission on the change itself and refuses a change sent without it (see Epic 6, *Change only the units I have permission for*).
 - The reporter records the replacement's status change and fills in its report fields, as when reporting in one go (see Epic 28, *Report an incident's status changes together*). The replacement's reportable, status and time of incident may differ from the wrong report's. The time of incident cannot be in the future, and every required report field must be filled in.
 - The reporter confirms before the change takes effect. Cancelling saves and publishes nothing.
+- The confirmation shows the same copy as Item 103's: "Commands see the status with the latest time of incident among valid reports. Earlier reports are kept as history."
 - When the reporter confirms, the product saves the invalid version of the wrong report, as Item 103 does. It also saves the replacement's status change and first version, as reporting in one go does. It publishes both in the same step, so the published reportables go straight from the wrong report's status to the replacement's. If either can't be saved or published, neither is, and the wrong report stays valid.
 - Working status and reported status come from the replacement, by the rules Item 103 follows for an invalidated report.
 - Built with Warp Core's low-code tools: Item 103's Action, extended to record and submit the replacement.
@@ -2564,7 +2615,7 @@ A report's reportable, status and time of incident come from its status change. 
 
 **Output**
 - On the unit page, the reporter invalidates a published report and confirms before it takes effect.
-- Invalidating saves a last version of the report, marked invalid, in the private dataset. Every earlier version is kept there, so the mistake stays on the record. The published dataset leaves out every version of the invalidated report (see Epic 1, *Report once, reach every subscriber*).
+- Invalidating saves a last version of the report, marked invalid, in the private dataset. Every earlier version stays there, so the mistake stays on the record. The published dataset leaves out every version of the invalidated report (see Epic 1, *Report once, reach every subscriber*).
 - An invalidated report no longer counts toward reported status. The reportable's reported status comes from its remaining valid reports. If none are left, it is FMC.
 - The invalidated report's status change also stops counting toward the reportable's working status. This works the same way as dismissing a draft with a revert (see Epic 7, *Hold a status change until it's confirmed*, in spec.md).
 - No one can correct or restore an invalidated report.
@@ -2572,7 +2623,8 @@ A report's reportable, status and time of incident come from its status change. 
 - The reporter may instead invalidate a report and submit its replacement in one step. They record the right status change and fill in its report fields, as when reporting in one go (see Epic 28, *Report an incident's status changes together*). The product saves and publishes the invalid version and the new report together, or neither. So subscribers never see the reportable fall back to an earlier status between the two. That earlier status may show a capability as available when it is not.
 - The replacement starts with the wrong report's reportable, status, time of incident and report fields filled in. The reporter changes only what was wrong. If they change the status to FMC, the replacement has no ETRO, as with any report at FMC.
 - Only a user with unit permission for the unit may invalidate its reports (see Epic 6, *Change only the units I have permission for*).
-- The published dataset gains no field. So the OPSCAP dashboard on Warp Core Secret and Warp Core Top Secret leaves out every invalidated report without any change. Subscribers' own products do the same, also without any change.
+- Wherever the reporter confirms an invalidation, with or without a replacement, the product says why the reported status will change: "Commands see the status with the latest time of incident among valid reports. Earlier reports are kept as history." This is the same copy that the forms to record a status change and submit a report show (see Epic 10, *Record a status change*, in spec.md), with "among valid reports" added.
+- The published dataset gets no new field. So the OPSCAP dashboard on Warp Core Secret and Warp Core Top Secret leaves out every invalidated report, with no change needed. Subscribers' own products also leave them out, with no change needed.
 
 **User outcome**
 The reporter takes a wrong status change out of the picture in the product, instead of messaging subscribers to ignore a report.
