@@ -51,7 +51,7 @@
   p, li { color: var(--text-secondary); }
   p { margin: 8px 0; }
   strong { color: var(--text-primary); }
-  ul { padding-left: 20px; margin: 8px 0; }
+  ul, ol { padding-left: 20px; margin: 8px 0; }
   li { margin: 6px 0; }
   .meta { color: var(--text-muted); font-size: 13px; }
   .vision {
@@ -74,19 +74,26 @@
   <section class="vision">
     <h2>Our proposed vision</h2>
     <p>This is the vision we propose, and we'd like to agree it with S9ALA's leadership. Every operational unit presented to or retained by a command publishes its status once, and every command, stakeholder and system that needs it reads the same report in its own products, without calling the unit. That status has to be up to date and accurate, matter enough to commands and units that they choose to use it, and keep working as units are added and OSIT is handed over.</p>
+    <p>The vision rests on four pillars, in priority order. We rank our work by the highest pillar it moves.</p>
+    <ol class="pillars">
+      <li><strong>Reach every unit.</strong> Every operational unit presented to or retained by a command publishes through OSIT. About 20 of roughly 35 do today.</li>
+      <li><strong>Up to date and accurate.</strong> The published status is current and right, so nobody decides on a status that isn't true or has to call the unit.</li>
+      <li><strong>Mission relevant.</strong> Commands and reporters find the units and systems they need to plan, task, brief and report, so they choose to use it.</li>
+      <li><strong>Adaptable.</strong> Units and systems can be added and kept up to date without our team, and OSIT keeps working after it is handed over.</li>
+    </ol>
   </section>
 
   <h2>Progress</h2>
   <ul>
-    <li><strong>We confirmed OSIT's own user records on SIPR can drive our reporter survey.</strong> The survey asks reporters why their reports on OSIT can be delayed. The records show who reports for each unit today. So the survey goes only to people still in those units who report, not to operators who have moved on or who rarely report. <span class="tag">Moves: up to date and accurate.</span></li>
+    <li><strong>We confirmed OSIT's own user records on SIPR can drive our reporter survey.</strong> The survey asks reporters why their reports on OSIT can be delayed. The records show who reports for each unit today. So the survey goes only to people still in those units who report, not to operators who have moved on or who rarely report. <span class="tag">Pillar: up to date and accurate.</span></li>
   </ul>
 
   <h2>Plans</h2>
   <ul>
-    <li><strong>Deploy a template that builds a joining unit's page, on 1 December at 1000 MT.</strong> Today an engineer builds each new unit's page by hand. The template should let units join faster. <span class="tag">Moves: reach every unit.</span></li>
-    <li><strong>In the same deployment, make reports left unsubmitted easy to see.</strong> Reporters told us they didn't realise some of their reports were never submitted, so those reports reached nobody. We plan to test new ways of reporting later. For now we're stopping the bleeding with a cheap change that shows reporters, much more clearly than today, that they still have reports to submit. <span class="tag">Moves: up to date and accurate.</span></li>
-    <li><strong>Pull the list of reporters for the survey, to learn why reporting on OSIT can be delayed.</strong> The data sits in many separate tables on SIPR, and they are hard to search together. It's like having to look up a person in several different address books every time. In the long term we'll publish one combined copy, like a single address book, so it is easy to analyse. <span class="tag">Moves: up to date and accurate.</span></li>
-    <li><strong>Talk with units about reporting in one step.</strong> Today the standard way to send an OPSCAP / SYSCAP report takes two forms. We'll ask some units whether one form would work for them, and what risk it carries, before changing anything. <span class="tag">Moves: up to date and accurate.</span></li>
+    <li><strong>Deploy a template that builds a joining unit's page, on 1 December at 1000 MT.</strong> Today an engineer builds each new unit's page by hand. The template should let units join faster. <span class="tag">Pillar: reach every unit.</span></li>
+    <li><strong>In the same deployment, make reports left unsubmitted easy to see.</strong> Reporters told us they didn't realise some of their reports were never submitted, so those reports reached nobody. We plan to test new ways of reporting later. For now we're stopping the bleeding with a cheap change that shows reporters, much more clearly than today, that they still have reports to submit. <span class="tag">Pillar: up to date and accurate.</span></li>
+    <li><strong>Pull the list of reporters for the survey, to learn why reporting on OSIT can be delayed.</strong> The data sits in many separate tables on SIPR, and they are hard to search together. It's like having to look up a person in several different address books every time. In the long term we'll publish one combined copy, like a single address book, so it is easy to analyse. <span class="tag">Pillar: up to date and accurate.</span></li>
+    <li><strong>Talk with units about reporting in one step.</strong> Today the standard way to send an OPSCAP / SYSCAP report takes two forms. We'll ask some units whether one form would work for them, and what risk it carries, before changing anything. <span class="tag">Pillar: up to date and accurate.</span></li>
   </ul>
 
   <h2>Helps</h2>
