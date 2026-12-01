@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OSIT weekly update</title>
+<style>
+  :root {
+    color-scheme: light;
+    --surface: #fcfcfb;
+    --surface-2: #f3f2ef;
+    --text-primary: #0b0b0b;
+    --text-secondary: #52514e;
+    --text-muted: #7a7974;
+    --grid: #e4e3df;
+    --step1: #2a78d6;
+    --step2: #eb6834;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --surface: #1a1a19;
+      --surface-2: #242423;
+      --text-primary: #f0efec;
+      --text-secondary: #c3c2b7;
+      --text-muted: #8f8e86;
+      --grid: #33332f;
+      --step1: #3987e5;
+      --step2: #d95926;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --surface: #1a1a19;
+    --surface-2: #242423;
+    --text-primary: #f0efec;
+    --text-secondary: #c3c2b7;
+    --text-muted: #8f8e86;
+    --grid: #33332f;
+    --step1: #3987e5;
+    --step2: #d95926;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--surface);
+    color: var(--text-primary);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  main { max-width: 960px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  h2 { font-size: 17px; margin: 40px 0 4px; }
+  p { margin: 8px 0; color: var(--text-secondary); max-width: 72ch; }
+  .sub { color: var(--text-muted); font-size: 13px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; margin: 20px 0 8px; font-size: 13px; color: var(--text-secondary); }
+  .controls label { display: inline-flex; align-items: center; gap: 6px; }
+  select {
+    font: inherit; color: var(--text-primary); background: var(--surface-2);
+    border: 1px solid var(--grid); border-radius: 6px; padding: 4px 8px;
+  }
+  .legend { display: flex; flex-wrap: wrap; gap: 16px; margin: 8px 0 4px; font-size: 13px; color: var(--text-secondary); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+  .chart { width: 100%; display: block; }
+  svg text { font-family: inherit; }
+  .source { font-size: 13px; color: var(--text-muted); margin-top: 4px; max-width: 72ch; }
+  .tip {
+    position: fixed; pointer-events: none; z-index: 10;
+    background: var(--surface-2); color: var(--text-primary);
+    border: 1px solid var(--grid); border-radius: 6px;
+    padding: 8px 10px; font-size: 13px; line-height: 1.4;
+    box-shadow: 0 4px 16px rgba(0,0,0,.15); display: none; max-width: 280px;
+  }
+  .tip b { display: block; margin-bottom: 2px; }
+  .hit { fill: transparent; }
+  details { margin-top: 12px; }
+  summary { cursor: pointer; color: var(--text-secondary); font-size: 13px; }
+  .table-wrap { overflow-x: auto; }
+  table { border-collapse: collapse; margin-top: 8px; font-size: 13px; width: 100%; }
+  th, td { text-align: left; padding: 4px 8px; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+  th { white-space: normal; vertical-align: bottom; min-width: 64px; }
+  th { color: var(--text-secondary); font-weight: 600; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  .defs { margin: 8px 0 0; padding-left: 20px; max-width: 72ch; }
+  .defs ul { padding-left: 20px; margin: 4px 0; }
+  .defs li { margin: 6px 0; color: var(--text-secondary); }
+  .defs b { color: var(--text-primary); font-weight: 600; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 12px; }
+  .tile { background: var(--surface-2); border-radius: 8px; padding: 12px 14px; }
+  .tile .v { font-size: 26px; font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .tile .k { font-size: 13px; color: var(--text-secondary); }
+  .note { background: var(--surface-2); border-radius: 8px; padding: 12px 16px; margin-top: 16px; }
+  .note p { color: var(--text-primary); margin: 0; }
+  .note ul { margin: 6px 0 0; padding-left: 20px; }
+  .note li { margin: 4px 0; color: var(--text-primary); }
+  .note .hint { color: var(--text-secondary); font-style: italic; font-size: 14px; margin-top: 4px; }
+  .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--grid); margin: 0 0 28px; overflow-x: auto; overflow-y: hidden; }
+  .tabs a {
+    padding: 8px 14px; font-size: 14px; color: var(--text-secondary); text-decoration: none;
+    border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap;
+  }
+  .tabs a[aria-selected="true"] { color: var(--text-primary); border-bottom-color: var(--step1); font-weight: 600; }
+  .panel[hidden] { display: none; }
+  .brief h2 { margin-top: 32px; }
+  .brief h2:first-of-type { margin-top: 8px; }
+  .brief ul { padding-left: 20px; margin: 8px 0; }
+  .brief li { margin: 10px 0; max-width: 72ch; color: var(--text-primary); }
+  .brief li.group { font-weight: 600; margin-top: 16px; }
+  .brief li.group > ul { font-weight: 400; margin-top: 4px; }
+  .brief li li { margin: 6px 0; }
+  .brief a, .panel a { color: var(--step1); }
+  .print-only { display: none; }
+  .player { margin-top: 20px; }
+  .steps { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 4px; }
+  .steps button, .player .controls button {
+    font: inherit; font-size: 13px; color: var(--text-secondary); background: var(--surface-2);
+    border: 1px solid var(--grid); border-radius: 999px; padding: 4px 12px; cursor: pointer;
+  }
+  .steps button[aria-pressed="true"] { color: var(--text-primary); border-color: var(--hl-line); background: var(--hl); font-weight: 600; }
+  .player .controls button { border-radius: 6px; }
+  .player .controls button:disabled { opacity: .4; cursor: default; }
+  .player #st-text { min-height: 3em; }
+  @media print {
+    .screen-only, .tabs { display: none !important; }
+    .print-only { display: block; }
+    .wide { width: 100%; left: 0; transform: none; overflow: visible; }
+    .diagram { min-width: 0; }
+    .fig, .wide, .note, .callout { break-inside: avoid; }
+  }
+  h2.part { font-size: 20px; margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--grid); }
+  :root { --hl: #d8e8fb; --hl-line: #2a78d6; --ghost: #b9b8b2; --bad: #fbe0dc; --bad-line: #c8322b; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --hl: #1e3350; --hl-line: #3987e5; --ghost: #55544f; --bad: #4a1f1c; --bad-line: #e8574d; } }
+  :root[data-theme="dark"] { --hl: #1e3350; --hl-line: #3987e5; --ghost: #55544f; --bad: #4a1f1c; --bad-line: #e8574d; }
+  .wide { width: min(1480px, calc(100vw - 32px)); position: relative; left: 50%; transform: translateX(-50%); overflow-x: auto; }
+  .diagram { display: block; margin: 0 auto; width: 100%; min-width: 1100px; max-width: 1480px; height: auto; }
+  .fig { margin: 32px 0 8px; }
+  .fig h3 { font-size: 15px; margin: 0 0 2px; }
+  .fig p { margin: 2px 0 8px; }
+  .timeline { list-style: none; padding: 0; margin: 8px 0; max-width: 72ch; }
+  .timeline > li { position: relative; padding: 0 0 16px 20px; border-left: 2px solid var(--grid); margin-left: 6px; color: var(--text-primary); }
+  .timeline > li::before { content: ""; position: absolute; left: -7px; top: 5px; width: 12px; height: 12px; border-radius: 50%; background: var(--step1); }
+  .timeline.end > li:last-child { border-left-color: transparent; }
+  .timeline + .fig.in-tl, .fig.in-tl { margin-top: 8px; }
+  .wide + .timeline { margin-top: 24px; }
+  .timeline > li > b { display: block; }
+  .timeline ul { padding-left: 18px; margin: 4px 0 0; }
+  .timeline ul li { margin: 4px 0; color: var(--text-secondary); }
+  .outage ul.plain { padding-left: 20px; max-width: 72ch; }
+  .outage ul.plain li { margin: 6px 0; color: var(--text-primary); }
+  .callout { display: flex; gap: 10px; align-items: flex-start; background: var(--hl); border-left: 3px solid var(--hl-line); border-radius: 6px; padding: 10px 12px; margin: 10px 0 4px; max-width: 68ch; }
+  .callout p { margin: 0; color: var(--text-primary); font-size: 14px; }
+  .callout .ci { flex: none; width: 18px; height: 18px; border-radius: 50%; background: var(--hl-line); color: var(--surface); font: 600 12px/18px Georgia, serif; text-align: center; margin-top: 1px; }
+  .outage ul.plain ul { padding-left: 20px; margin: 4px 0; }
+  .fig ul.plain { margin: 4px 0 8px; }
+</style>
+</head>
+<body>
+<main>
+  <nav class="tabs" role="tablist">
+    <a href="#update" id="tab-update" role="tab" aria-controls="panel-update" aria-selected="true">Progress, plans, problems</a>
+    <a href="#survey" id="tab-survey" role="tab" aria-controls="panel-survey" aria-selected="false">Delayed reporting survey</a>
+    <a href="#outage" id="tab-outage" role="tab" aria-controls="panel-outage" aria-selected="false">Nov 10 outage</a>
+  </nav>
+
+  <section id="panel-update" class="panel brief" role="tabpanel" aria-labelledby="tab-update">
+    <h1>OSIT: Progress, Plans, Problems</h1>
+    <h2>Progress</h2>
+    <ul>
+      <li class="group">Mission decisions
+        <ul>
+          <li>Connected with Maj Milligan (TSpOC Director, Space Forces Pacific), who directed us to coordinate with S33 as our entry point to S8 regarding new tools coming online.</li>
+        </ul>
+      </li>
+      <li class="group">Report timing
+        <ul>
+          <li>Identified the 11 units with the longest reporting times (over 45 minutes from incident to submission), which account for 91% of the total delay between incidents and OSIT entry (see <a href="#survey">Delayed reporting survey</a>).</li>
+          <li>Drafted a brief survey for these units to pinpoint delay causes, including system access, determining reportability, and gathering required information.</li>
+        </ul>
+      </li>
+      <li class="group">Publishing
+        <ul>
+          <li>The 10 November release stopped system and mission statuses publishing on SIPR for about six hours. Reports continued saving normally, no data was lost, and we restored publishing the same day. (<a href="#outage">Details in Nov 10 outage.</a>)</li>
+        </ul>
+      </li>
+    </ul>
+    <h2>Plans</h2>
+    <ul>
+      <li class="group">Mission decisions
+        <ul>
+          <li>Meet with S33 and S8 to map out the mission decisions made by commands reporting to MD3, the data they rely on, and where that data resides—ensuring we drive mission impact for operators and commands rather than simply collecting data.</li>
+          <li>Convene after Thanksgiving to carefully assess the risks and downstream impacts (including JWICS syncs) of adding standard identifiers, which would allow commands to merge our status data with Warp Core and Maven datasets.</li>
+        </ul>
+      </li>
+      <li class="group">Report timing
+        <ul>
+          <li>Distribute the survey to the 11 units via NIPR and SIPR email, linking to the SIPR form so units can include classified context where needed.</li>
+          <li>Analyze responses to prioritize fixes and follow up with units where additional clarification is helpful.</li>
+        </ul>
+      </li>
+      <li class="group">Publishing
+        <ul>
+          <li>Re-release the 10 November update on 1 December and return publishing to the original views. We now check published data before and after every release, so a stall is caught immediately.</li>
+        </ul>
+      </li>
+      <li class="group">Unit coverage
+        <ul>
+          <li>Continue following up with units on their requirements so we can build their pages promptly upon receipt.</li>
+        </ul>
+      </li>
+    </ul>
+    <h2>Problems</h2>
+    <ul>
+      <li class="group">System logs
+        <ul>
+          <li><b>Operational need for log access:</b> We currently lack access to detailed system logs and audit events required for effective triage and root cause analysis. While Palantir's troubleshooting support has been helpful, sustainment teams need direct log access to maintain operations independently over the long term.</li>
+          <li><b>Security compliance risk (AU-2):</b> Without visibility into system logs, we cannot verify compliance with the AU-2 (Audit Events) security control, which requires defining audited events, coordinating audit requirements across stakeholder organizations, and demonstrating that logs are sufficient for post-incident security investigations.</li>
+          <li><b>Immediate next step:</b> Follow up with Amanda and Rakesh on the current status of system logging, giving their team the first opportunity to respond.</li>
+          <li><b>Escalation and alignment:</b> If we do not receive clear confirmation that system logging will be delivered in the near term, we request Government assistance to coordinate with our COR, ISSO/ISSM, and Palantir to build shared awareness and urgency around this gap and ensure full compliance.</li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+
+  <section id="panel-survey" class="panel" role="tabpanel" aria-labelledby="tab-survey" hidden>
+    <h1>Delayed Reporting Survey</h1>
+    <p>We will send the survey by email on both NIPR and SIPR. The form is on SIPR, so units can give classified detail where they need to explain a delay. Its main question:</p>
+    <div class="note">
+      <p><b>Which of the following contribute to delayed reporting on OSIT?</b></p>
+      <p class="hint">Select all that apply.</p>
+      <ul>
+        <li>OSIT is a low-priority reporting mode</li>
+        <li>Accessing required reporting system (including SIPR)</li>
+        <li>Drafting and formatting reports</li>
+        <li>Determining what is reportable</li>
+        <li>Insufficient personnel</li>
+        <li>Gathering the information needed for the report</li>
+        <li>Reviewing and validating report accuracy</li>
+        <li>Other (please specify)</li>
+      </ul>
+    </div>
+
+    <h2 class="part">The 11 Slowest-Reporting Units</h2>
+
+    <h2>Baseline &amp; Methodology</h2>
+    <ul class="defs">
+      <li><b>Data source:</b> Established from OSIT baseline data, measuring each unit's typical (median) monthly reporting time averaged across active reporting months.</li>
+      <li><b>Reporting workflow:</b>
+        <ul>
+          <li><b>Step 1 (Incident to Recorded):</b> Time from when an incident occurs until it is entered into OSIT.</li>
+          <li><b>Step 2 (Recorded to Submitted):</b> Time from OSIT entry until final submission, at which point the update immediately appears on command dashboards.</li>
+        </ul>
+      </li>
+      <li><b>Impact metrics:</b>
+        <ul>
+          <li><b>Waiting time:</b> Calculated as reports × time, representing the total monthly hours that command dashboards display outdated status information.</li>
+          <li><b>Step share:</b> Each unit's percentage contribution to the total waiting time across all 25 units for that specific step.</li>
+        </ul>
+      </li>
+    </ul>
+
+    <h2>Key Takeaways</h2>
+    <div class="tiles" id="tiles"></div>
+
+    <h2>How long each unit takes</h2>
+    <div class="controls">
+      <label>Time scale
+        <select id="cap">
+          <option value="7200">2 hours</option>
+          <option value="86400" selected>1 day</option>
+          <option value="604800">1 week</option>
+        </select>
+      </label>
+    </div>
+    <div class="legend" aria-hidden="true">
+      <span><i class="sw" style="background:var(--step1)"></i>Step 1: Incident to recorded</span>
+      <span><i class="sw" style="background:var(--step2)"></i>Step 2: Recorded to submitted</span>
+    </div>
+    <svg id="chart" class="chart" role="img" aria-label="Stacked bars of each survey unit's typical Step 1 and Step 2 times, longest first"></svg>
+    <p class="source">Bars longer than the time scale are cut off; the label shows the full time.</p>
+    <details open>
+      <summary>Show as a table</summary>
+      <div class="table-wrap"><table id="table"></table></div>
+    </details>
+  </section>
+
+  <section id="panel-outage" class="panel outage" role="tabpanel" aria-labelledby="tab-outage" hidden>
+    <h1>The 10 November Publishing Outage</h1>
+    <p><b>Background:</b> A materialized view is a stored copy of OSIT's data read by the publishing service to feed downstream command tools.</p>
+    <div class="legend" aria-hidden="true">
+      <span><svg width="26" height="12"><line x1="0" y1="6" x2="26" y2="6" stroke="var(--text-secondary)" stroke-width="2"/></svg>Active flow</span>
+      <span><svg width="26" height="12"><line x1="0" y1="6" x2="26" y2="6" stroke="var(--ghost)" stroke-width="2" stroke-dasharray="6 4"/></svg>Unused or on-demand</span>
+      <span><i class="sw" style="background:var(--hl);border:1.5px solid var(--hl-line)"></i>Changes at this stage</span>
+      <span><i class="sw" style="background:var(--bad);border:1.5px solid var(--bad-line)"></i>Stuck and empty</span>
+      <span><i class="sw" style="border:1.5px dashed var(--ghost)"></i>Removed</span>
+    </div>
+    <div class="player screen-only">
+      <div class="steps" id="st-chips" aria-label="Choose a point in time"></div>
+      <div class="fig">
+        <h3 id="st-title"></h3>
+        <p id="st-text"></p>
+      </div>
+      <div class="controls">
+        <button type="button" id="st-prev">&larr; Earlier</button>
+        <span id="st-count" class="sub"></span>
+        <button type="button" id="st-next">Later &rarr;</button>
+      </div>
+      <div class="wide"><svg class="diagram" id="dg-player" role="img" aria-live="polite" aria-label="How data flowed at the chosen point in time"></svg></div>
+    </div>
+    <div class="print-only">
+    <div class="fig">
+      <h3>From the 10 November patch until self-healing</h3>
+      <ul class="plain">
+        <li>The original materialized views were stuck in an "in progress" state and empty, so they could no longer drive publishing.</li>
+        <li>From about 1600 MT on 10 November, published statuses were served from our manually created views.</li>
+      </ul>
+    </div>
+    <div class="wide"><svg class="diagram" id="dg-before" role="img" aria-label="Before self-healing: the original views are stuck and empty; hand-made views added on 10 November drive the published entities pipeline"></svg></div>
+    </div>
+
+    <h2>Incident Overview</h2>
+    <ul class="plain">
+      <li><b>What happened:</b> Following a 10 November release, OSIT stopped publishing updated system and mission statuses on SIPR. Individual reports continued saving normally, and no data was lost.</li>
+      <li><b>Operational impact:</b> Between approximately 1000 and 1600 MT, downstream command tools read an empty or incomplete dataset, affecting:
+        <ul>
+          <li><b>SIPR:</b> OPS 360, the CFC OPSCAP Dashboard, and Maven tools.</li>
+          <li><b>JWICS:</b> COMET 2 and the CFC OPSCAP Dashboard, via Space Elevator.</li>
+        </ul>
+      </li>
+      <li><b>Resolution:</b> Service was restored the same day by deploying manually created copies of OSIT's data as a temporary fix.</li>
+    </ul>
+
+    <h2>Root Cause Investigation</h2>
+    <ul class="plain">
+      <li><b>Platform limitations:</b> Because OSIT runs as a tenant on Palantir's platform rather than self-hosted infrastructure, we lack access to detailed system logs.</li>
+      <li><b>Vendor escalation:</b> We escalated the defect to Palantir's platform owners for joint troubleshooting, though they were also unable to isolate a definitive root cause.</li>
+      <li><b>Primary suspect:</b> Our investigation is centered on an upstream change to the security markings (CBAC) applied to the original views by the Palantir platform team.</li>
+    </ul>
+
+    <h2>Incident Timeline</h2>
+    <ul class="timeline end">
+      <li><b>10 November (Outage &amp; Mitigation)</b>Post-deployment, the materialized views in both SIPR Prod and SIPR Staging stalled in an "in progress" state and remained empty.
+        <ul>
+          <li><b>Pre-installation:</b> Published statuses were healthy.</li>
+          <li><b>~1000 MT (Post-installation):</b> The published data copy appeared empty.</li>
+          <li><b>~1100 MT (Post-rollback):</b> Partially populated as operators actively updated data.</li>
+          <li><b>~1600 MT (Post-patch):</b> Fully healthy; all data was restored to its accurate state.</li>
+        </ul>
+        <div class="callout" role="note"><span class="ci" aria-hidden="true">i</span><p>Published data on SIPR Staging was not inspected prior to the 10 November release, allowing the defect to pass unnoticed. We have since closed this gap: inspecting published data before and after every deployment is now a standard, required step to catch stalls immediately.</p></div>
+      </li>
+      <li><b>17 November (Original Views Self-Heal in Prod)</b>Pipeline checks showed SIPR Prod had self-healed, with its materialized view finishing updates and populating completely. SIPR Staging remained empty and stuck.</li>
+      <li><b>19 November (Original Views Self-Heal in Staging)</b>Hypothesizing that active operator traffic (status changes and reports) had unblocked SIPR Prod, we manually generated test data in SIPR Staging—immediately unblocking and self-healing its pipeline.</li>
+    </ul>
+    <div class="fig in-tl">
+      <h3>Current state (since 19 November — SIPR Staging &amp; SIPR Prod)</h3>
+      <ul class="plain">
+        <li>Published statuses are actively served from our manually created views.</li>
+        <li>The original materialized views have self-healed and populated, though they are not yet driving live publishing.</li>
+      </ul>
+    </div>
+    <div class="wide"><svg class="diagram" id="dg-now" role="img" aria-label="Today: OSIT entities data feeds hand-made views, which drive the published entities pipeline; the original views have healed but are not in use"></svg></div>
+
+    <h2>Architecture &amp; Data Flow Updates</h2>
+
+    <div class="fig">
+      <h3>1 December (Return to Original Views)</h3>
+      <ul class="plain">
+        <li>Re-release the 10 November update.</li>
+        <li>Restore the original materialized views to actively drive publishing.</li>
+        <li>Keep the temporary manual views in place, but stop using them to drive publishing.</li>
+      </ul>
+    </div>
+    <div class="wide"><svg class="diagram" id="dg-dec" role="img" aria-label="1 December: the original views drive the published entities pipeline again; the hand-made views stay but are not used"></svg></div>
+
+    <div class="note">
+      <p><b>Why Return to the Original Views</b></p>
+      <ul>
+        <li><b>Reproducible via code:</b> The original views function properly and are defined as code, ensuring any engineer can regenerate them with identical, reliable results.</li>
+        <li><b>Eliminating manual drift:</b> Manually created views are prone to human error; minor variations or missed steps between engineers can lead to inconsistent outputs.</li>
+        <li><b>Supporting future upgrades:</b> Upcoming architectural changes—similar to our transition from Force Structure 1 to Force Structure 2 (the S9ALA identity service)—will likely require rebuilding these views cleanly.</li>
+        <li><b>Managed risk trade-off:</b> While a future release could still disrupt publishing, our updated release checklist will catch issues in staging, and our operational playbook provides clear mitigation steps (such as bypassing the pipeline) to maintain continuity.</li>
+      </ul>
+    </div>
+
+    <div class="fig">
+      <h3>Long-Term Architecture Plan (Targeted for 2027)</h3>
+      <ul class="plain">
+        <li><b>Eliminate entity views and continuous pipelines:</b> Move away from always-on entity views and automated pipelines.</li>
+        <li><b>Direct operator updates:</b> Operator status updates will continue publishing directly, matching today's behavior.</li>
+        <li><b>On-demand admin refreshes:</b> Replace continuous background updates with an administrative utility that refreshes the published copy only when needed.</li>
+        <li><b>Retain report views:</b> Existing views dedicated to reports will remain unchanged.</li>
+      </ul>
+    </div>
+    <div class="wide"><svg class="diagram" id="dg-2027" role="img" aria-label="2027: the entity views and pipeline are removed; an admin utility refreshes published entities only when needed"></svg></div>
+  </section>
+</main>
+<div class="tip" id="tip" role="tooltip"></div>
+<script>
+// Seconds. Each step is the unit's median that month, averaged across its months.
+// reports = average reports a month. Same OSIT baseline as the 11 November update.
+const ALL = [
+  { unit: "5 SWS Det 2",                cmd: "CSpOC", reports: 3.0,   s1: 443019.0, s2: 575.5 },
+  { unit: "18 SDS",                     cmd: "NSDC",  reports: 7.0,   s1: 1.0,      s2: 255.0 },
+  { unit: "15 SPSS Det 1",              cmd: "NSDC",  reports: 31.8,  s1: 40.0,     s2: 59.0 },
+  { unit: "5 SWS Det 3",                cmd: "CSpOC", reports: 373.8, s1: 70.0,     s2: 51.6 },
+  { unit: "5 SWS Det 1",                cmd: "CSpOC", reports: 14.0,  s1: 2010.0,   s2: 1352.8 },
+  { unit: "4 SOPS",                     cmd: "CSpOC", reports: 5.3,   s1: 1974.0,   s2: 930.0 },
+  { unit: "7 SWS",                      cmd: "CSpOC", reports: 151.2, s1: 464.4,    s2: 166.0 },
+  { unit: "19 SDS (Suitland)",          cmd: "NSDC",  reports: 2.3,   s1: 7614.7,   s2: 441.0 },
+  { unit: "15 SPSS",                    cmd: "NSDC",  reports: 32.0,  s1: 169.4,    s2: 38.8 },
+  { unit: "6 SWS",                      cmd: "CSpOC", reports: 60.6,  s1: 569.4,    s2: 114.2 },
+  { unit: "15 SPSS Det 2",              cmd: "NSDC",  reports: 54.8,  s1: 503.0,    s2: 91.0 },
+  { unit: "19 SDS (Dahlgren)",          cmd: "NSDC",  reports: 9.6,   s1: 2831.6,   s2: 390.6 },
+  { unit: "13 SWS",                     cmd: "CSpOC", reports: 91.2,  s1: 303.0,    s2: 41.2 },
+  { unit: "1 SOPS",                     cmd: "NSDC",  reports: 9.8,   s1: 1315.8,   s2: 134.0 },
+  { unit: "22 SOPS",                    cmd: "CSpOC", reports: 128.8, s1: 1242.8,   s2: 125.6 },
+  { unit: "53 SOPS",                    cmd: "CSpOC", reports: 5.5,   s1: 5932.3,   s2: 271.5 },
+  { unit: "10 SWS",                     cmd: "CSpOC", reports: 128.4, s1: 272.6,    s2: 11.4 },
+  { unit: "2 SWS",                      cmd: "CSpOC", reports: 32.8,  s1: 3929.0,   s2: 160.0 },
+  { unit: "5 SWS Det 4",                cmd: "CSpOC", reports: 90.8,  s1: 7048.2,   s2: 178.2 },
+  { unit: "Cobra Dane (weapon system)", cmd: "CSpOC", reports: 122.4, s1: 396.0,    s2: 9.8 },
+  { unit: "11 SWS",                     cmd: "CSpOC", reports: 4.0,   s1: 5661.8,   s2: 252383.8 },
+  { unit: "12 SWS",                     cmd: "CSpOC", reports: 78.2,  s1: 50410.8,  s2: 157.4 },
+  { unit: "Fylingdales (allied force)", cmd: "CSpOC", reports: 29.6,  s1: 5424.6,   s2: 0.0 },
+  { unit: "20 SPSS",                    cmd: "NSDC",  reports: 187.0, s1: 975.8,    s2: 0.0 },
+  { unit: "2 NWS",                      cmd: "CSpOC", reports: 39.0,  s1: 20.0,     s2: 0.0 },
+];
+const SURVEY = ["5 SWS Det 2", "11 SWS", "12 SWS", "19 SDS (Suitland)", "5 SWS Det 4", "53 SOPS",
+  "Fylingdales (allied force)", "2 SWS", "5 SWS Det 1", "19 SDS (Dahlgren)", "4 SOPS"];
+const total = d => d.s1 + d.s2;
+const UNITS = ALL.filter(d => SURVEY.includes(d.unit)).sort((a, b) => total(b) - total(a));
+
+const $ = id => document.getElementById(id);
+const NS = "http://www.w3.org/2000/svg";
+const tip = $("tip");
+function el(name, attrs, parent) {
+  const e = document.createElementNS(NS, name);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function text(parent, x, y, s, attrs = {}) {
+  const t = el("text", { x, y, "font-size": 12, fill: "var(--text-secondary)", ...attrs }, parent);
+  t.textContent = s;
+  return t;
+}
+const trim = v => (v < 10 ? v.toFixed(1).replace(/\.0$/, "") : String(Math.round(v)));
+function fmt(sec) {
+  if (sec < 60) return `${Math.round(sec)} s`;
+  const min = sec / 60;
+  if (min < 60) return `${trim(min)} min`;
+  const h = min / 60;
+  if (h < 24) return `${trim(h)} ${h === 1 ? "hour" : "hours"}`;
+  const d = h / 24;
+  return `${trim(d)} ${d === 1 ? "day" : "days"}`;
+}
+function tick(sec) {
+  if (sec === 0) return "0";
+  if (sec < 3600) return `${sec / 60} min`;
+  if (sec < 86400) return `${sec / 3600} h`;
+  return `${sec / 86400} d`;
+}
+const pct = v => `${Math.round(v * 100)}%`;
+function showTip(ev, html) {
+  tip.innerHTML = html; tip.style.display = "block";
+  const pad = 14, r = tip.getBoundingClientRect();
+  let x = ev.clientX + pad, y = ev.clientY + pad;
+  if (x + r.width > innerWidth - 8) x = ev.clientX - r.width - pad;
+  if (y + r.height > innerHeight - 8) y = ev.clientY - r.height - pad;
+  tip.style.left = x + "px"; tip.style.top = y + "px";
+}
+function hideTip() { tip.style.display = "none"; }
+function endRounded(x, y, w, h, r) {
+  if (w <= 0) return "";
+  r = Math.min(r, w, h / 2);
+  return `M${x},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h - r}Q${x + w},${y + h} ${x + w - r},${y + h}H${x}Z`;
+}
+
+// Waiting time = reports × time, summed across all units.
+const sum = (arr, f) => arr.reduce((a, d) => a + f(d), 0);
+const allReports = sum(ALL, d => d.reports), allW1 = sum(ALL, d => d.reports * d.s1), allW2 = sum(ALL, d => d.reports * d.s2);
+const svReports = sum(UNITS, d => d.reports), svW1 = sum(UNITS, d => d.reports * d.s1), svW2 = sum(UNITS, d => d.reports * d.s2);
+
+const share = (name, step) => { const d = UNITS.find(u => u.unit === name); return ((d.reports * d[step]) / (step === "s1" ? allW1 : allW2) * 100).toFixed(1) + "%"; };
+$("tiles").innerHTML = [
+  [`${UNITS.length} of ${ALL.length}`, "total units are included in this targeted survey group."],
+  [pct(svReports / allReports), `of all reports originate from these ${UNITS.length} units.`],
+  [pct(svW1 / allW1), `of all Step 1 waiting time is concentrated within this group (driven heavily by 12 SWS at ${share("12 SWS", "s1")} and 5 SWS Det 2 at ${share("5 SWS Det 2", "s1")}).`],
+  [pct(svW2 / allW2), `of all Step 2 waiting time occurs within this group (driven primarily by 11 SWS at ${share("11 SWS", "s2")}).`],
+].map(([v, k]) => `<div class="tile"><div class="v">${v}</div><div class="k">${k}</div></div>`).join("");
+
+const TICKS = {
+  7200: [0, 1800, 3600, 5400, 7200],
+  86400: [0, 21600, 43200, 64800, 86400],
+  604800: [0, 86400, 172800, 259200, 345600, 432000, 518400, 604800],
+};
+function draw() {
+  const svg = $("chart");
+  svg.innerHTML = "";
+  const W = svg.clientWidth || 900;
+  const narrow = W < 560;
+  const left = narrow ? 128 : 236, right = narrow ? 76 : 120, top = 8, rowH = 28, barH = 14;
+  const H = top + UNITS.length * rowH + 28;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
+  const cap = +$("cap").value, plotW = W - left - right;
+  const x = v => left + Math.min(v, cap) / cap * plotW;
+  const ticks = TICKS[cap];
+  ticks.forEach((t, i) => {
+    el("line", { x1: x(t), x2: x(t), y1: top, y2: H - 24, stroke: "var(--grid)", "stroke-width": 1 }, svg);
+    if (!narrow || i === 0 || i === ticks.length - 1 || i === ticks.length >> 1)
+      text(svg, x(t), H - 8, tick(t), { "text-anchor": "middle", fill: "var(--text-muted)" });
+  });
+  UNITS.forEach((d, i) => {
+    const y = top + i * rowH + (rowH - barH) / 2, cy = y + barH / 2;
+    text(svg, left - 10, cy + 4, d.unit, { "text-anchor": "end" });
+    if (!narrow) text(svg, 8, cy + 4, d.cmd, { fill: "var(--text-muted)", "font-size": 11 });
+    const x1 = x(d.s1), x2 = x(d.s1 + d.s2);
+    const gap = d.s2 > 0 && x2 - x1 > 2 ? 2 : 0;
+    if (d.s2 > 0 && x2 - x1 > 0) {
+      el("path", { d: endRounded(left, y, x2 - left, barH, 4), fill: "var(--step2)" }, svg);
+      el("rect", { x: left, y, width: Math.max(0, x1 - left - gap / 2), height: barH, fill: "var(--step1)" }, svg);
+      if (gap) el("rect", { x: x1 - 1, y, width: 2, height: barH, fill: "var(--surface)" }, svg);
+    } else {
+      el("path", { d: endRounded(left, y, x1 - left, barH, 4), fill: "var(--step1)" }, svg);
+    }
+    const cut = total(d) > cap;
+    text(svg, x2 + 8, cy + 4, (cut ? "› " : "") + fmt(total(d)), { fill: "var(--text-primary)" });
+    const hit = el("rect", { class: "hit", x: 0, y: top + i * rowH, width: W, height: rowH }, svg);
+    hit.addEventListener("mousemove", ev => showTip(ev,
+      `<b>${d.unit}</b>${d.cmd} · ${trim(d.reports)} reports a month<br>Step 1: ${fmt(d.s1)}<br>Step 2: ${fmt(d.s2)}<br>Total: ${fmt(total(d))}`));
+    hit.addEventListener("mouseleave", hideTip);
+  });
+}
+function table() {
+  const rows = UNITS.map(d => `<tr><td>${d.unit}</td><td>${d.cmd}</td><td class="n">${trim(d.reports)}</td>
+    <td class="n">${fmt(d.s1)}</td><td class="n">${fmt(d.s2)}</td><td class="n">${fmt(total(d))}</td>
+    <td class="n">${Math.round(d.reports * total(d) / 3600)} h</td>
+    <td class="n">${((d.reports * d.s1) / allW1 * 100).toFixed(1)}%</td>
+    <td class="n">${((d.reports * d.s2) / allW2 * 100).toFixed(1)}%</td></tr>`).join("");
+  $("table").innerHTML = `<thead><tr><th>Unit</th><th>Command</th><th class="n">Reports / Month</th>
+    <th class="n">Step 1 (Incident to Recorded)</th><th class="n">Step 2 (Recorded to Submitted)</th><th class="n">Total Time</th><th class="n">Monthly Waiting Time</th>
+    <th class="n">Step 1 Share</th><th class="n">Step 2 Share</th></tr></thead><tbody>${rows}</tbody>`;
+}
+
+// Architecture drawings for the outage tab. Coordinates are in pixels at natural size.
+const DG_W = 1480, DG_H = 590;
+const BASE_NODES = {
+  ent:  { x: 20,   y: 130, w: 170, h: 110, title: "OSIT entities data", body: "Systems, missions and their latest reported status" },
+  rep:  { x: 20,   y: 470, w: 170, h: 90,  title: "OSIT report data", body: "Historical reports and report versions" },
+  old:  { x: 290,  y: 110, w: 240, h: 140, title: "Original entity views" },
+  pipe: { x: 620,  y: 150, w: 130, h: 70,  title: "Published entities pipeline" },
+  rmv:  { x: 290,  y: 480, w: 240, h: 70,  title: "Report views", body: "Never broke during the outage" },
+  pent: { x: 820,  y: 100, w: 260, h: 170, title: "Published entities", body: "Each system's and mission's latest status, as commands read it" },
+  prep: { x: 820,  y: 480, w: 260, h: 70,  title: "Published reports" },
+  elev: { x: 1130, y: 355, w: 110, h: 60,  title: "Space Elevator" },
+  sipr: { x: 1290, y: 100, w: 180, h: 120, title: "SIPR consumers", bullets: ["C2 tool: OPS 360", "CFC OPSCAP Dashboard", "Maven tools"] },
+  jw:   { x: 1290, y: 330, w: 180, h: 100, title: "JWICS consumers", bullets: ["C2 tool: COMET 2", "CFC OPSCAP Dashboard"] },
+};
+const BASE_EDGES = [
+  { pts: [[105,130],[105,50],[950,50],[950,100]], label: ["Operators updating data update published entities automatically"], at: [527, 50] },
+  { pts: [[1080,160],[1290,160]] },
+  { pts: [[1080,240],[1185,240],[1185,355]] },
+  { pts: [[1240,385],[1290,385]] },
+  { pts: [[190,515],[290,515]] },
+  { pts: [[530,515],[820,515]] },
+  { pts: [[1080,500],[1265,500],[1265,250],[1380,250],[1380,220]] },
+  { pts: [[1080,530],[1185,530],[1185,415]] },
+];
+const DIAGRAMS = {
+  "st-pre": {
+    nodes: { old: { body: "Built by code. Drive publishing" } },
+    edges: [
+      { pts: [[190,180],[290,180]] },
+      { pts: [[530,185],[620,185]] },
+      { pts: [[750,185],[820,185]] },
+    ],
+  },
+  "st-1000": {
+    nodes: {
+      old: { body: "Stuck \u201cin progress\u201d and empty after the installation", bad: true },
+      pent: { body: "Empty: commands' tools read no system or mission statuses", bad: true },
+    },
+    edges: [
+      { pts: [[190,180],[290,180]], dashed: true, label: ["stuck"], at: [240, 170] },
+      { pts: [[530,185],[620,185]], label: ["empty"], at: [575, 172] },
+      { pts: [[750,185],[820,185]] },
+    ],
+  },
+  "st-1100": {
+    nodes: {
+      old: { body: "Still stuck \u201cin progress\u201d and empty after the rollback", bad: true },
+      pent: { body: "Partly populated, only where operators changed data", bad: true },
+    },
+    edges: [
+      { pts: [[190,180],[290,180]], dashed: true, label: ["stuck"], at: [240, 170] },
+      { pts: [[530,185],[620,185]], label: ["empty"], at: [575, 172] },
+      { pts: [[750,185],[820,185]] },
+    ],
+  },
+  "st-17": {
+    nodes: {
+      old: { body: "Healed itself in Prod on 17 Nov. Still stuck in Staging until 19 Nov", hl: true },
+      hand: { x: 290, y: 300, w: 240, h: 120, title: "Hand-made entity views", body: "Made by hand with the correct CBAC markings after the outage. Can't be rebuilt by code" },
+    },
+    edges: [
+      { pts: [[190,180],[290,180]], label: ["healed"], at: [240, 170] },
+      { pts: [[530,185],[620,185]], dashed: true, label: ["not in", "use yet"], at: [575, 160] },
+      { pts: [[105,240],[105,360],[290,360]], label: ["added after the outage"], at: [198, 350] },
+      { pts: [[530,360],[685,360],[685,220]], label: ["drives publishing"], at: [608, 350] },
+      { pts: [[750,185],[820,185]] },
+    ],
+  },
+  "dg-before": {
+    nodes: {
+      old: { body: "Stuck “in progress” and empty since the 10 Nov release. Its CBAC markings changed upstream, our main area of focus", bad: true },
+      hand: { x: 290, y: 300, w: 240, h: 120, title: "Hand-made entity views", body: "Made by hand with the correct CBAC markings, about 1600 MT on 10 Nov. Can't be rebuilt by code", hl: true },
+    },
+    edges: [
+      { pts: [[190,180],[290,180]], dashed: true, label: ["stuck"], at: [240, 170] },
+      { pts: [[530,185],[620,185]], dashed: true, label: ["no longer", "used"], at: [575, 160] },
+      { pts: [[105,240],[105,360],[290,360]], label: ["added 10 Nov"], at: [198, 350] },
+      { pts: [[530,360],[685,360],[685,220]], label: ["drives publishing"], at: [608, 350] },
+      { pts: [[750,185],[820,185]] },
+    ],
+  },
+  "dg-now": {
+    nodes: {
+      old: { body: "Healed itself: 17 Nov in Prod, 19 Nov in Staging. Its CBAC markings changed upstream, our main area of focus", hl: true },
+      hand: { x: 290, y: 300, w: 240, h: 120, title: "Hand-made entity views", body: "Made by hand with the correct CBAC markings after the outage. Can't be rebuilt by code" },
+    },
+    edges: [
+      { pts: [[190,180],[290,180]], label: ["healed"], at: [240, 170] },
+      { pts: [[530,185],[620,185]], dashed: true, label: ["not in", "use yet"], at: [575, 160] },
+      { pts: [[105,240],[105,360],[290,360]], label: ["added after the outage"], at: [198, 350] },
+      { pts: [[530,360],[685,360],[685,220]], label: ["drives publishing"], at: [608, 350] },
+      { pts: [[750,185],[820,185]] },
+    ],
+  },
+  "dg-dec": {
+    nodes: {
+      old: { body: "Drive publishing again. Can be rebuilt by code", hl: true },
+      hand: { x: 290, y: 300, w: 240, h: 120, title: "Hand-made entity views", body: "Kept in place, but no longer drive publishing" },
+    },
+    edges: [
+      { pts: [[190,180],[290,180]] },
+      { pts: [[530,185],[620,185]], label: ["in use", "again"], at: [575, 160] },
+      { pts: [[105,240],[105,360],[290,360]] },
+      { pts: [[530,360],[685,360],[685,220]], dashed: true, label: ["not in use"], at: [608, 350] },
+      { pts: [[750,185],[820,185]] },
+    ],
+  },
+  "dg-2027": {
+    nodes: {
+      old: { body: "Removed", ghost: true },
+      hand: { x: 290, y: 300, w: 240, h: 120, title: "Hand-made entity views", body: "Removed", ghost: true },
+      pipe: { title: "Published entities pipeline", body: "Removed", ghost: true, x: 620, y: 300, w: 150, h: 80 },
+      admin: { x: 620, y: 140, w: 150, h: 90, title: "Admin utility", body: "Ad-hoc refresh", hl: true },
+    },
+    edges: [
+      { pts: [[190,200],[260,200],[260,270],[600,270],[600,185],[620,185]], dashed: true, label: ["only when needed"], at: [430, 270] },
+      { pts: [[770,185],[820,185]], dashed: true },
+    ],
+  },
+};
+function wrap(s, max) {
+  const out = []; let line = "";
+  for (const w of s.split(" ")) {
+    if (line && (line + " " + w).length > max) { out.push(line); line = w; } else line = line ? line + " " + w : w;
+  }
+  if (line) out.push(line);
+  return out;
+}
+function drawDiagram(id, key = id) {
+  const svg = $(id), spec = DIAGRAMS[key];
+  svg.innerHTML = "";
+  svg.setAttribute("viewBox", `0 0 ${DG_W} ${DG_H}`);
+  const defs = el("defs", {}, svg);
+  [["a", "var(--text-secondary)"], ["g", "var(--ghost)"]].forEach(([k, c]) => {
+    const m = el("marker", { id: `${id}-${k}`, viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 9, markerHeight: 9, orient: "auto-start-reverse", markerUnits: "userSpaceOnUse" }, defs);
+    el("path", { d: "M1,1 L9,5 L1,9", fill: "none", stroke: c, "stroke-width": 1.6, "stroke-linecap": "round", "stroke-linejoin": "round" }, m);
+  });
+  const nodes = {};
+  for (const k in BASE_NODES) nodes[k] = { ...BASE_NODES[k] };
+  for (const k in spec.nodes) nodes[k] = { ...(nodes[k] || {}), ...spec.nodes[k] };
+  const edges = [...BASE_EDGES, ...spec.edges];
+  const labels = el("g", {}, svg);
+  edges.forEach(e => {
+    const c = e.dashed ? "var(--ghost)" : "var(--text-secondary)";
+    el("polyline", {
+      points: e.pts.map(p => p.join(",")).join(" "), fill: "none", stroke: c, "stroke-width": 2,
+      "stroke-linejoin": "round", "stroke-dasharray": e.dashed ? "6 4" : "none",
+      "marker-end": `url(#${id}-${e.dashed ? "g" : "a"})`,
+    }, svg);
+    if (e.label) {
+      const [lx, ly] = e.at, lh = 15;
+      const top = ly - (e.label.length * lh) / 2;
+      const wmax = Math.max(...e.label.map(s => s.length)) * 6.6 + 10;
+      el("rect", { x: lx - wmax / 2, y: top - 1, width: wmax, height: e.label.length * lh + 2, fill: "var(--surface)" }, labels);
+      e.label.forEach((s, i) => text(labels, lx, top + i * lh + 11.5, s, { "text-anchor": "middle", "font-size": 12, fill: "var(--text-muted)" }));
+    }
+  });
+  svg.appendChild(labels);
+  for (const k in nodes) {
+    const n = nodes[k];
+    el("rect", {
+      x: n.x, y: n.y, width: n.w, height: n.h, rx: 6,
+      fill: n.ghost ? "none" : n.bad ? "var(--bad)" : n.hl ? "var(--hl)" : "var(--surface-2)",
+      stroke: n.ghost ? "var(--ghost)" : n.bad ? "var(--bad-line)" : n.hl ? "var(--hl-line)" : "var(--grid)",
+      "stroke-width": n.hl || n.ghost || n.bad ? 1.5 : 1, "stroke-dasharray": n.ghost ? "5 4" : "none",
+    }, svg);
+    const max = Math.floor((n.w - 24) / 6.8);
+    const ink = n.ghost ? "var(--text-muted)" : "var(--text-primary)";
+    let y = n.y + 22;
+    wrap(n.title, max).forEach(s => { text(svg, n.x + 12, y, s, { "font-size": 13, "font-weight": 600, fill: ink }); y += 17; });
+    y += 3;
+    if (n.body) wrap(n.body, max + 1).forEach(s => { text(svg, n.x + 12, y, s, { fill: n.ghost ? "var(--text-muted)" : "var(--text-secondary)" }); y += 16; });
+    if (n.bullets) n.bullets.forEach(b => wrap(b, max - 2).forEach((s, i) => { text(svg, n.x + 12, y, (i ? "   " : "• ") + s, { fill: "var(--text-secondary)" }); y += 16; }));
+  }
+}
+const STATIC = ["dg-before", "dg-now", "dg-dec", "dg-2027"];
+const STEPS = [
+  { chip: "Before 10 Nov", key: "st-pre", title: "Before the 10 November release",
+    text: "The original materialized views, built by code, fed the published entities pipeline. Commands' tools on SIPR and JWICS read current statuses." },
+  { chip: "10 Nov ~1000 MT", key: "st-1000", title: "10 November, ~1000 MT: after installation",
+    text: "The original views stalled \u201cin progress\u201d and stayed empty. The pipeline read nothing, so the published copy of system and mission statuses was empty. Individual reports continued saving normally." },
+  { chip: "~1100 MT", key: "st-1100", title: "10 November, ~1100 MT: after rollback",
+    text: "Rolling back didn't unstick the original views. The published copy was only partly populated, where operators' own updates published directly." },
+  { chip: "~1600 MT", key: "dg-before", title: "10 November, ~1600 MT: after our patch",
+    text: "We created views by hand with the correct CBAC markings and pointed the pipeline at them. Published statuses were fully healthy again." },
+  { chip: "17 Nov", key: "st-17", title: "17 November: original views self-heal in Prod",
+    text: "In SIPR Prod, the original views finished updating and populated completely. SIPR Staging stayed stuck. Publishing still ran on the hand-made views." },
+  { chip: "19 Nov (now)", key: "dg-now", title: "19 November to today: original views self-heal in Staging",
+    text: "Generating test data in SIPR Staging unstuck its original views too. Both environments now have healthy original views, but publishing still runs on the hand-made views." },
+  { chip: "1 Dec", key: "dg-dec", title: "1 December: return to the original views",
+    text: "We re-release the 10 November update and point publishing back at the original views. The hand-made views stay in place, but no longer drive publishing." },
+  { chip: "2027", key: "dg-2027", title: "Targeted for 2027: no entity views or pipeline",
+    text: "Operators' updates keep publishing directly. An admin utility refreshes the published copy only when needed. Report views stay unchanged." },
+];
+let step = 0;
+function showStep(i) {
+  step = Math.max(0, Math.min(STEPS.length - 1, i));
+  const st = STEPS[step];
+  $("st-title").textContent = st.title;
+  $("st-text").textContent = st.text;
+  $("st-count").textContent = `${step + 1} of ${STEPS.length}`;
+  $("st-prev").disabled = step === 0;
+  $("st-next").disabled = step === STEPS.length - 1;
+  [...$("st-chips").children].forEach((b, j) => b.setAttribute("aria-pressed", String(j === step)));
+  drawDiagram("dg-player", st.key);
+}
+$("st-chips").innerHTML = STEPS.map(st => `<button type="button" aria-pressed="false">${st.chip}</button>`).join("");
+[...$("st-chips").children].forEach((b, j) => b.addEventListener("click", () => showStep(j)));
+$("st-prev").addEventListener("click", () => showStep(step - 1));
+$("st-next").addEventListener("click", () => showStep(step + 1));
+document.querySelector(".player").addEventListener("keydown", e => {
+  if (e.key === "ArrowLeft") showStep(step - 1);
+  if (e.key === "ArrowRight") showStep(step + 1);
+});
+function drawDiagrams() { STATIC.forEach(id => drawDiagram(id)); showStep(step); }
+
+const tabs = [...document.querySelectorAll(".tabs a")];
+function showTab(id) {
+  const name = ["update", "survey", "outage"].includes(id) ? id : "update";
+  tabs.forEach(t => t.setAttribute("aria-selected", String(t.id === `tab-${name}`)));
+  document.querySelectorAll(".panel").forEach(p => p.hidden = p.id !== `panel-${name}`);
+  if (name === "survey") draw();
+  if (name === "outage") drawDiagrams();
+}
+addEventListener("hashchange", () => showTab(location.hash.slice(1)));
+$("cap").addEventListener("change", draw);
+addEventListener("resize", () => { if (!$("panel-survey").hidden) draw(); });
+table();
+showTab(location.hash.slice(1));
+</script>
+</body>
+</html>

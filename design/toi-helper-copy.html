@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time of Incident Helper</title>
+<style>
+/* Mocks of the Foundry "Update Status" and "Report" Action forms (dark, Blueprint-style), showing the
+   time-of-incident helper text that replaces the backdated-report popup. */
+:root {
+  --page: #1C2127;
+  --panel: #2F343C;
+  --panel-2: #383E47;
+  --panel-line: #404854;
+  --field: #252A31;
+  --field-line: #5F6B7C;
+  --text: #F6F7F9;
+  --label: #D3D8DE;
+  --muted: #ABB3BF;
+  --required: #E76A6E;
+  --training: #D1980B;
+  --submit: #238551;
+  --note: #8ABBFF;
+  --note-ink: #1C2127;
+  --cui: #7961DB;
+  --font: "Segoe UI", -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--text); font-family: var(--font); padding: 32px 16px 48px; }
+.wrap { max-width: 1180px; margin: 0 auto; }
+h1 { font-size: 22px; font-weight: 600; margin: 0 0 6px; }
+.lede { color: var(--muted); font-size: 15px; margin: 0 0 32px; max-width: 760px; line-height: 1.5; }
+.section-title { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 44px 0 12px; }
+.section-title:first-of-type { margin-top: 0; }
+
+.stage { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; align-items: start; }
+@media (max-width: 900px) { .stage { grid-template-columns: 1fr; } }
+
+/* Form mock */
+.dialog { background: var(--panel); border: 1px solid var(--panel-line); border-radius: 4px; overflow: hidden; }
+.dlg-head { display: flex; align-items: center; gap: 24px; padding: 6px 16px 6px 14px; border-bottom: 1px solid var(--panel-line); }
+.dlg-head h2 { font-size: 22px; font-weight: 600; margin: 0; white-space: nowrap; }
+.dlg-head.plain { padding: 14px 18px; }
+.dlg-head.plain h2 { font-size: 18px; font-weight: 400; font-style: italic; }
+.mode { flex: 1; background: var(--training); color: #fff; font-weight: 700; font-size: 18px; padding: 8px 22px; }
+.mode span { font-weight: 400; opacity: .75; margin-right: 10px; }
+.close { font-size: 26px; color: var(--muted); line-height: 1; }
+.dlg-body { padding: 26px 20px 40px; display: grid; gap: 26px; }
+.f label { display: block; font-size: 15px; font-weight: 600; color: var(--label); margin-bottom: 7px; }
+.f label i { color: var(--required); font-style: normal; margin-left: 2px; }
+.tag { display: inline-block; background: #404854; border-radius: 3px; padding: 4px 9px; font-size: 17px; }
+.input { display: flex; align-items: center; justify-content: space-between; background: var(--field); border: 1px solid var(--field-line); border-radius: 3px; padding: 9px 8px 9px 12px; font-size: 17px; color: var(--muted); }
+.input.select { background: var(--panel); color: var(--text); }
+.input .utc { background: var(--panel-2); color: var(--text); font-size: 14px; border-radius: 3px; padding: 3px 9px; }
+.input.area { height: 72px; align-items: flex-start; }
+.caret { width: 0; height: 0; border: 6px solid transparent; border-top: 7px solid var(--muted); margin-top: 6px; }
+.faded { opacity: .45; }
+
+/* The proposal: Blueprint form helper text, on the same left edge as the label and field */
+.helper { margin: 7px 0 0; font-size: 14px; line-height: 1.45; color: var(--muted); }
+.helper b { font-weight: 600; color: var(--label); }
+
+.dlg-foot { display: flex; justify-content: flex-end; padding: 14px 20px; border-top: 1px solid var(--panel-line); }
+.submit { background: var(--submit); color: #fff; font-size: 17px; font-weight: 600; padding: 9px 13px; border-radius: 3px; }
+
+/* Object detail panel under the Report form */
+.details { background: var(--panel-2); padding: 16px 14px; display: grid; grid-template-columns: 225px 1fr; row-gap: 8px; font-size: 17px; }
+.details dt { color: var(--muted); }
+.details dd { margin: 0; }
+.pill { display: inline-block; border-radius: 3px; padding: 1px 6px; font-size: 16px; }
+.pill.cui { background: var(--cui); }
+.pill.nmc { border: 1px solid var(--required); color: var(--required); }
+
+/* Callout markers */
+.new { position: relative; outline: 2px dashed var(--note); outline-offset: 7px; border-radius: 2px; }
+.pin { position: absolute; left: -38px; top: -2px; width: 22px; height: 22px; border-radius: 50%; background: var(--note); color: var(--note-ink); font-size: 13px; font-weight: 700; display: grid; place-items: center; }
+@media (max-width: 900px) { .pin { left: auto; right: -4px; top: -32px; } }
+
+/* Spec notes */
+.notes { display: grid; gap: 14px; }
+.note { background: #252A31; border: 1px solid var(--panel-line); border-left: 3px solid var(--note); border-radius: 3px; padding: 12px 14px; font-size: 14px; line-height: 1.5; color: var(--label); }
+.note h3 { margin: 0 0 4px; font-size: 14px; color: var(--text); }
+.note code { font-family: Consolas, monospace; font-size: 13px; color: var(--note); }
+.note.no { border-left-color: var(--required); }
+.note ul { margin: 4px 0 0; padding-left: 18px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Time of incident helper text</h1>
+  <p class="lede">The backdated-report popup is gone. In its place, one line of muted helper text with the time of incident tells operators what commands receive, without stopping them from submitting.</p>
+
+  <p class="section-title">Update Status</p>
+  <div class="stage">
+    <div class="dialog" aria-label="Update Status form mock">
+      <div class="dlg-head">
+        <h2>Update Status</h2>
+        <div class="mode"><span>Mode:</span>TRAINING / EVALUATION</div>
+        <div class="close">×</div>
+      </div>
+      <div class="dlg-body">
+        <div class="f">
+          <label>Name(s)</label>
+          <span class="tag">10 SOPS F8</span>
+        </div>
+        <div class="f">
+          <label>New Status<i>*</i></label>
+          <div class="input select">Select an option… <span class="caret"></span></div>
+        </div>
+        <div class="f">
+          <label>Time Of Incident<i>*</i></label>
+          <div class="input">Select a timestamp (dd/MM/yyyy, HH:mm) <span class="utc">UTC</span></div>
+          <div class="new">
+            <span class="pin">1</span>
+            <p class="helper"><b>Commands see the status with the latest time of incident.</b> Earlier reports are kept as history.</p>
+          </div>
+        </div>
+      </div>
+      <div class="dlg-foot"><span class="submit">Submit</span></div>
+    </div>
+
+    <div class="notes">
+      <div class="note">
+        <h3>1 · Treatment</h3>
+        <ul>
+          <li>Plain helper text under the field. No icon, box or colour.</li>
+          <li>One left edge for everything: label, field and helper text line up, on every form.</li>
+          <li>14px, the form's muted grey (Blueprint <code>form-helper-text</code>), 7px below the input.</li>
+          <li>First sentence in label weight; the second stays muted.</li>
+          <li>Always shown, never conditional on the time chosen. Nothing to trigger, so nothing to break.</li>
+        </ul>
+      </div>
+      <div class="note">
+        <h3>Where it lives</h3>
+        The Time Of Incident parameter's description on the Action, not a Workshop text widget. One string, edited in one place per Action.
+      </div>
+    </div>
+  </div>
+
+  <p class="section-title">Submit Report · also reporting several in one go</p>
+  <div class="stage">
+    <div class="dialog" aria-label="Submit Report form mock">
+      <div class="dlg-head plain"><h2>1 [OSIT] Report</h2></div>
+      <div class="dlg-body">
+        <div class="f">
+          <label>Name(s)</label>
+          <span class="tag">10 SOPS F8</span>
+        </div>
+        <div class="f">
+          <label>New Status</label>
+          <span class="tag">NMC</span>
+        </div>
+        <div class="f">
+          <label>Time Of Incident</label>
+          <span class="tag">20 Nov 2026, 21:06 UTC</span>
+          <div class="new">
+            <span class="pin">2</span>
+            <p class="helper"><b>Commands see the status with the latest time of incident.</b> Earlier reports are kept as history.</p>
+          </div>
+        </div>
+        <div class="f faded">
+          <label>Line Number</label>
+          <div class="input">&nbsp;</div>
+        </div>
+        <div class="f faded">
+          <label>Status Reason<i>*</i></label>
+          <div class="input area">&nbsp;</div>
+        </div>
+      </div>
+      <div class="dlg-foot"><span class="submit">Submit</span></div>
+      <dl class="details faded">
+        <dt>Classification</dt><dd><span class="pill cui">CUI</span></dd>
+        <dt>Name</dt><dd>10 SOPS F8</dd>
+        <dt>Status</dt><dd><span class="pill nmc">NMC</span></dd>
+        <dt>Time of Incident</dt><dd>2026-11-20 21:06:45 Z</dd>
+        <dt>Updated At</dt><dd>2026-11-20 21:06:48 Z</dd>
+      </dl>
+    </div>
+
+    <div class="notes">
+      <div class="note">
+        <h3>2 · New read-only field</h3>
+        <ul>
+          <li>Time Of Incident joins Name(s) and New Status as a read-only tag, so the form shows the whole status change before the report fields.</li>
+          <li>Same helper text and treatment as Update Status.</li>
+          <li>Name(s), New Status and Time Of Incident have no red asterisk: they're read-only, so there's nothing to fill in.</li>
+          <li>The details panel below stays as it is.</li>
+          <li>Reporting several in one go uses this same form, so it gets the same treatment.</li>
+        </ul>
+      </div>
+      <div class="note no">
+        <h3>Not this</h3>
+        <ul>
+          <li>Copy in the details panel: it sits below Submit, so it's read after the decision, and it would be a second string in a Workshop widget.</li>
+          <li>A warning or info callout: reads as a problem and gets ignored.</li>
+          <li>Showing it only for a backdated time: that's the popup's logic again.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <p class="section-title">Quick Report(s)</p>
+  <div class="stage">
+    <div class="dialog" aria-label="Quick Report form mock">
+      <div class="dlg-head">
+        <h2>Quick Report(s)</h2>
+        <div class="mode"><span>Mode:</span>TRAINING / EVALUATION</div>
+        <div class="close">×</div>
+      </div>
+      <div class="dlg-body">
+        <div class="f">
+          <label>Name(s)</label>
+          <span class="tag">Space</span> <span class="tag">MWTL 10 SWS</span>
+        </div>
+        <div class="f">
+          <label>New Status<i>*</i></label>
+          <div class="input select">Select an option… <span class="caret"></span></div>
+        </div>
+        <div class="f">
+          <label>Time Of Incident<i>*</i></label>
+          <div class="input">Select a timestamp (dd/MM/yyyy, HH:mm) <span class="utc">UTC</span></div>
+          <div class="new">
+            <span class="pin">3</span>
+            <p class="helper"><b>Commands see the status with the latest time of incident.</b> Earlier reports are kept as history.</p>
+          </div>
+        </div>
+        <div class="f faded">
+          <label>Line Number</label>
+          <div class="input">&nbsp;</div>
+        </div>
+        <div class="f faded">
+          <label>Status Reason<i>*</i></label>
+          <div class="input area">&nbsp;</div>
+        </div>
+      </div>
+      <div class="dlg-foot"><span class="submit">Submit</span></div>
+    </div>
+
+    <div class="notes">
+      <div class="note">
+        <h3>3 · Same as Update Status</h3>
+        <ul>
+          <li>Time Of Incident is a field here, so the helper text goes under it exactly as on Update Status.</li>
+          <li>Name(s) loses its red asterisk: it's filled in already and can't be changed, as on Submit Report.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

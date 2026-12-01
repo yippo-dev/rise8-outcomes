@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invalid report flows</title>
+<style>
+:root {
+  --bg: #f7f7f5; --panel: #ffffff; --ink: #1d1d1b; --quiet: #62625e; --line: #d8d8d2; --edge: #8a8a84;
+  --accent: #2f5fd0; --accent-tint: rgba(47,95,208,.12);
+  --fmc: #1f7a3f; --fmc-bg: #e3f3e8; --pmc: #8a5a00; --pmc-bg: #fbefd6; --nmc: #b42318; --nmc-bg: #fbe4e1;
+  --warn: #b42318; --warn-bg: #fff4f2;
+  --z-private: #ececea; --z-private-ink: #5a5a55; --z-screen: #fbf0d9; --z-screen-ink: #8a5a00; --z-pub: #e2eef9; --z-pub-ink: #2a5a8a;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161615; --panel: #1f1f1d; --ink: #ecece8; --quiet: #a3a39d; --line: #3a3a37; --edge: #8f8f88;
+    --accent: #7ea2ff; --accent-tint: rgba(126,162,255,.16);
+    --fmc: #6fd394; --fmc-bg: #183324; --pmc: #f0c060; --pmc-bg: #3a2e12; --nmc: #ff8a7a; --nmc-bg: #3e1c18;
+    --warn: #ff8a7a; --warn-bg: #2e1a17;
+    --z-private: #2a2a28; --z-private-ink: #b5b5ae; --z-screen: #33291a; --z-screen-ink: #f0c060; --z-pub: #1c2a38; --z-pub-ink: #8fbbe6;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161615; --panel: #1f1f1d; --ink: #ecece8; --quiet: #a3a39d; --line: #3a3a37; --edge: #8f8f88;
+  --accent: #7ea2ff; --accent-tint: rgba(126,162,255,.16);
+  --fmc: #6fd394; --fmc-bg: #183324; --pmc: #f0c060; --pmc-bg: #3a2e12; --nmc: #ff8a7a; --nmc-bg: #3e1c18;
+  --warn: #ff8a7a; --warn-bg: #2e1a17;
+  --z-private: #2a2a28; --z-private-ink: #b5b5ae; --z-screen: #33291a; --z-screen-ink: #f0c060; --z-pub: #1c2a38; --z-pub-ink: #8fbbe6;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 980px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 26px; margin: 0 0 6px; }
+h2 { font-size: 19px; margin: 40px 0 6px; }
+h3 { font-size: 14px; margin: 18px 0 4px; }
+p { margin: 6px 0; max-width: 72ch; }
+.sub { color: var(--quiet); font-size: 13px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin-top: 14px; }
+svg text { font-family: inherit; }
+.node rect { fill: var(--panel); stroke: var(--edge); stroke-width: 1.25; }
+.zone rect { stroke: none; }
+.zone text { font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.z-private rect { fill: var(--z-private); } .z-private text { fill: var(--z-private-ink); }
+.z-screen rect { fill: var(--z-screen); } .z-screen text { fill: var(--z-screen-ink); }
+.z-pub rect { fill: var(--z-pub); } .z-pub text { fill: var(--z-pub-ink); }
+.node text { fill: var(--ink); font-size: 14px; font-weight: 600; text-anchor: middle; }
+.node .tag { fill: var(--quiet); font-size: 11px; font-weight: 400; }
+.node.active rect { fill: var(--accent-tint); stroke: var(--accent); stroke-width: 2.5; }
+.edge path { fill: none; stroke: var(--edge); stroke-width: 1.25; }
+.edge text { fill: var(--quiet); font-size: 12px; }
+.edge.active path { stroke: var(--accent); stroke-width: 2.5; }
+.edge.active text { fill: var(--accent); font-weight: 600; }
+.legend { display: flex; flex-wrap: wrap; gap: 18px; font-size: 12.5px; color: var(--quiet); margin-top: 8px; }
+.legend span::before { content: ""; display: inline-block; width: 22px; height: 12px; margin-right: 6px; vertical-align: -1px; border: 1.25px solid var(--edge); border-radius: 3px; }
+.legend .l-private::before { border-style: dashed; }
+.legend .l-screen::before { border-style: dotted; }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+button { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+button:hover { border-color: var(--edge); }
+button[aria-pressed="true"] { background: var(--accent-tint); border-color: var(--accent); color: var(--ink); font-weight: 600; }
+button:disabled { opacity: .4; cursor: default; }
+.steps { display: flex; gap: 4px; margin: 14px 0 10px; flex-wrap: wrap; }
+.steps button { min-width: 34px; padding: 4px 8px; }
+.stepnav { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+.action { font-size: 16px; font-weight: 600; margin: 4px 0 2px; }
+.intro { margin: 12px 0 0; padding: 10px 12px; border-radius: 8px; background: var(--bg); font-size: 14.5px; max-width: none; }
+.note { color: var(--quiet); font-size: 13.5px; min-height: 1.5em; }
+.gap { margin-top: 6px; padding: 6px 10px; border-left: 3px solid var(--warn); background: var(--warn-bg); color: var(--ink); }
+.grid { width: 100%; border-collapse: separate; border-spacing: 0 6px; margin-top: 4px; }
+.grid th { text-align: left; font-size: 12px; font-weight: 600; color: var(--quiet); padding: 0 8px; vertical-align: bottom; }
+.grid th small { display: block; font-weight: 400; }
+.grid td { padding: 6px 8px; background: var(--bg); }
+.grid td:first-child { border-radius: 8px 0 0 8px; font-weight: 600; }
+.grid td:last-child { border-radius: 0 8px 8px 0; }
+.chip { display: inline-block; min-width: 46px; text-align: center; padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: 13px; }
+.FMC { color: var(--fmc); background: var(--fmc-bg); }
+.PMC { color: var(--pmc); background: var(--pmc-bg); }
+.NMC { color: var(--nmc); background: var(--nmc-bg); }
+.none { color: var(--quiet); }
+.cellnote { font-size: 12px; color: var(--quiet); margin-left: 6px; }
+.changed .chip { box-shadow: 0 0 0 2px var(--accent); }
+.scroll { overflow-x: auto; }
+.log { width: 100%; border-collapse: collapse; font-size: 14px; }
+.log th, .log td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.log th { font-size: 12px; color: var(--quiet); }
+.log tr.new td { background: var(--accent-tint); }
+.log tr.old td { color: var(--quiet); }
+.badge { display: inline-block; font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 4px; border: 1px solid var(--line); color: var(--quiet); margin-right: 4px; }
+.badge.latest { border-color: var(--accent); color: var(--accent); }
+.badge.invalid { border-color: var(--warn); color: var(--warn); }
+.badge.current { border-color: var(--fmc); color: var(--fmc); }
+.badge.sees { background: var(--accent); border-color: var(--accent); color: var(--panel); }
+.outputs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+.out { border: 1px solid var(--line); border-radius: 10px; padding: 12px; background: var(--panel); }
+.out.new { border-color: var(--accent); }
+.out h3 { margin: 0 0 6px; }
+.out p { font-size: 13px; margin: 4px 0; }
+@media (max-width: 700px) { .outputs { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Invalid reports: states and user flows</h1>
+  <p class="sub">Draft, 4 November 2026 · placeholder statuses and reportables only · companion to invalid-reports-states-and-flows.md</p>
+  <p>A reporter invalidates a published report whose reportable, status or time of incident was wrong. The product publishes a last version of the report, marked <em>invalid</em>, which becomes its latest version. A new <em>current reports</em> output holds each report's latest version, only if it is valid. Each command chooses: stay on the published reports and see everything, or repoint to the current reports and see only active reports, with no filter of its own. The flows below show a command that has repointed.</p>
+
+  <h2>Three published outputs</h2>
+  <div class="outputs">
+    <div class="out"><h3>Published reportables</h3><p>Each reportable with its reported status. Leaves invalid reports out.</p><p class="sub">Exists today.</p></div>
+    <div class="out"><h3>Published reports</h3><p>Every version of every report, mistakes included. The latest version of each report is tagged <span class="badge latest">latest</span>, and an invalidation's version <span class="badge invalid">invalid</span>.</p><p class="sub">Exists today. The <em>invalid</em> field is new. The full record, for audit.</p></div>
+    <div class="out new"><h3>Current reports</h3><p>Each report's latest version, only if it is not invalid <span class="badge current">current</span>. Same fields as the published reports.</p><p class="sub">New. A command repoints here to see only active reports, with no remapping. Separate dataset or schema: the engineers' call.</p></div>
+  </div>
+
+  <h2>Report states</h2>
+  <p>Pick a flow below and step through it. The diagram lights up the state the report reaches and the transition that took it there.</p>
+  <div class="panel">
+    <div class="scroll">
+    <svg id="diagram" viewBox="0 0 870 290" width="100%" role="img" aria-label="Report state diagram">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--edge)"/></marker>
+        <marker id="arr-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker>
+      </defs>
+      <g class="zone z-private"><rect x="138" y="14" width="184" height="266" rx="12"/><text x="150" y="32">Private dataset</text></g>
+      <g class="zone z-screen"><rect x="638" y="14" width="224" height="94" rx="12"/><text x="650" y="32">On screen only</text></g>
+      <g class="zone z-pub"><rect x="388" y="114" width="474" height="166" rx="12"/><text x="400" y="270">Published</text></g>
+      <g class="edge" id="e-record"><path d="M56 144 L153 78"/><text x="72" y="100">Record</text></g>
+      <g class="edge" id="e-quick"><path d="M58 150 L403 150"/><text x="250" y="168">Quick report</text></g>
+      <g class="edge" id="e-submit"><path d="M305 80 L425 125"/><text x="372" y="92">Submit</text></g>
+      <g class="edge" id="e-dismiss"><path d="M230 94 L230 214"/><text x="240" y="196">Dismiss</text></g>
+      <g class="edge" id="e-correct"><path d="M462 174 C 445 240, 515 240, 498 176"/><text x="525" y="232">Correct (new version)</text></g>
+      <g class="edge" id="e-invalidate"><path d="M540 126 L653 80"/><text x="560" y="92">Invalidate</text></g>
+      <g class="edge" id="e-cancel"><path d="M675 94 L557 162"/><text x="630" y="150">Cancel</text></g>
+      <g class="edge" id="e-confirm"><path d="M730 94 L730 214"/><text x="740" y="150">Confirm</text><text x="740" y="166">(alone, or with a</text><text x="740" y="182">replacement)</text></g>
+
+      <circle cx="48" cy="150" r="8" fill="var(--ink)"/>
+      <g class="node private" id="n-draft"><rect x="155" y="46" width="150" height="48" rx="8"/><text x="230" y="68">Draft</text><text class="tag" x="230" y="84">waiting to submit</text></g>
+      <g class="node private" id="n-dismissed"><rect x="155" y="216" width="150" height="48" rx="8"/><text x="230" y="238">Dismissed</text><text class="tag" x="230" y="254">final · never published</text></g>
+      <g class="node" id="n-valid"><rect x="405" y="126" width="150" height="48" rx="8"/><text x="480" y="148">Valid</text><text class="tag" x="480" y="164">in current reports</text></g>
+      <g class="node screen" id="n-confirming"><rect x="655" y="46" width="150" height="48" rx="8"/><text x="730" y="68">Confirming</text><text class="tag" x="730" y="84">cancel saves nothing</text></g>
+      <g class="node" id="n-invalid"><rect x="655" y="216" width="150" height="48" rx="8"/><text x="730" y="238">Invalid</text><text class="tag" x="730" y="254">final · not in current</text></g>
+    </svg>
+    </div>
+    <p class="sub" style="margin-top:8px">The tinted zones show where each state lives: only in the private dataset, only on screen (nothing saved), or published.</p>
+  </div>
+
+  <h2>Step through a flow</h2>
+  <p>The five flows tell one story, in order: a dismissed draft is harmless; a wrong submitted report leaves a gap when it is invalidated; a batch widens the gap; a quick report makes it stranger; and invalidating with a replacement closes it.</p>
+  <p class="sub">The top table is each reportable's status. The log below it is every version in the published reports, with its tags, so you can follow what a command sees. A command reads the current reports, and for each reportable the report with the latest time of incident wins. On a tie, the one recorded later wins, as in the product.</p>
+  <div class="panel">
+    <div class="tabs" id="tabs" role="group" aria-label="Flows"></div>
+    <p class="intro" id="intro"></p>
+    <div class="steps" id="steps" role="group" aria-label="Steps"></div>
+    <div class="action" id="action"></div>
+    <div class="note" id="note"></div>
+    <div class="scroll">
+    <table class="grid">
+      <thead><tr>
+        <th>Reportable</th>
+        <th>Working status<small>current · unit page "Status"</small></th>
+        <th>Reported status<small>last reported · published reportables</small></th>
+        <th>Command sees<small>winning report in current reports</small></th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    </div>
+    <h3>Published reports</h3>
+    <div class="scroll">
+    <table class="log">
+      <thead><tr><th>Version</th><th>Reportable</th><th>Status</th><th>Time of incident</th><th>Tags</th></tr></thead>
+      <tbody id="log"></tbody>
+    </table>
+    </div>
+    <p class="sub" id="lognote"></p>
+    <div class="stepnav"><button id="prev">← Back</button><button id="next">Next →</button><span class="sub" id="counter"></span></div>
+  </div>
+</main>
+
+<script>
+// Each flow: the reports already published at the start, then steps.
+// A step may set working statuses (work), publish versions (pub), and name the state reached.
+// Tags, current reports and what a command sees are all worked out from the log, never typed.
+const flows = [
+  { name: '1 · Dismiss', intro: 'Not a big deal. A draft is never published, so a false positive is dismissed before any command sees it, and there is nothing to invalidate.',
+    systems: ['System 1'],
+    start: [{ rep: 'R1', sys: 'System 1', s: 'FMC', t: '08:00' }],
+    steps: [
+      { action: 'Start: System 1 has report R1 at FMC, 08:00', note: 'Nothing has happened yet.', node: 'valid' },
+      { action: 'Reporter records System 1 at NMC, 09:00', note: 'A draft (R2) is made. Only the working status moves. Nothing is published, so commands see nothing new.', node: 'draft', edge: 'record',
+        work: { 'System 1': 'NMC' } },
+      { action: 'It was a false positive: reporter dismisses R2 with a revert', note: 'The published reports never changed, so commands never saw the mistake. Without a revert, the working status would stay NMC.', node: 'dismissed', edge: 'dismiss',
+        work: { 'System 1': 'FMC' } },
+    ]},
+  { name: '2 · Submit', intro: 'The problem. Once a wrong report is published, invalidating it on its own drops the reportable back to its earlier status until the corrected report arrives. Commands see a status that was never true.',
+    systems: ['System 1'],
+    start: [{ rep: 'R1', sys: 'System 1', s: 'FMC', t: '08:00' }],
+    steps: [
+      { action: 'Start: System 1 has report R1 at FMC, 08:00', note: 'Nothing has happened yet.', node: 'valid' },
+      { action: 'Reporter records System 1 at NMC, 09:00', note: 'A draft (R2) is made. Only the working status moves.', node: 'draft', edge: 'record',
+        work: { 'System 1': 'NMC' } },
+      { action: 'Reporter fills in the report fields and submits R2', note: 'R2 v1 is published as R2\'s latest version, so it enters the current reports and every command sees NMC.', node: 'valid', edge: 'submit',
+        pub: [{ rep: 'R2', sys: 'System 1', s: 'NMC', t: '09:00' }] },
+      { action: 'Reporter learns System 1 was really PMC, and invalidates R2 on its own', note: 'R2 v2 is published, marked invalid, and becomes R2\'s latest version, so R2 leaves the current reports. Everything falls back to R1, not to R2 v1. R2 v1 stays on the record.', node: 'invalid', edge: 'confirm', via: 'invalidate',
+        gap: 'The gap: every command now sees FMC, but System 1 is really PMC. It lasts until the reporter submits the corrected report.',
+        work: { 'System 1': 'FMC' }, pub: [{ rep: 'R2', sys: 'System 1', s: 'NMC', t: '09:00', inv: true }] },
+      { action: 'Reporter records System 1 at PMC with the same time, 09:00, and submits the corrected report R3', note: 'As today, the correction keeps the time of incident. The gap closes, but only now.', node: 'valid', edge: 'submit', via: 'record',
+        work: { 'System 1': 'PMC' }, pub: [{ rep: 'R3', sys: 'System 1', s: 'PMC', t: '09:00' }] },
+    ]},
+  { name: '3 · Batch submit', intro: 'A bigger problem. A batch reports several reportables at once, but it is fixed one report at a time. When more than one report was wrong, each invalidation opens its own gap, and they stay open until every correction is in.',
+    systems: ['System 1', 'System 2', 'System 3'],
+    start: [{ rep: 'A1', sys: 'System 1', s: 'FMC', t: '08:00' }, { rep: 'A2', sys: 'System 2', s: 'FMC', t: '08:00' }, { rep: 'A3', sys: 'System 3', s: 'FMC', t: '08:00' }],
+    steps: [
+      { action: 'Start: Systems 1, 2 and 3 are all FMC', note: 'Nothing has happened yet.', node: 'valid' },
+      { action: 'Reporter batch-records all three at NMC, 11:00', note: 'One status change and one draft per reportable: D1, D2, D3. Nothing is published.', node: 'draft', edge: 'record',
+        work: { 'System 1': 'NMC', 'System 2': 'NMC', 'System 3': 'NMC' } },
+      { action: 'System 3 recovered: reporter dismisses D3 with a revert', note: 'As in the dismiss flow, no command saw it.', node: 'dismissed', edge: 'dismiss',
+        work: { 'System 3': 'FMC' } },
+      { action: 'Reporter batch-submits D1 and D2 with one set of report fields', note: 'Two separate reports, R1 and R2. The published reports don\'t group them.', node: 'valid', edge: 'submit',
+        pub: [{ rep: 'R1', sys: 'System 1', s: 'NMC', t: '11:00' }, { rep: 'R2', sys: 'System 2', s: 'NMC', t: '11:00' }] },
+      { action: 'Both were really only PMC: reporter invalidates R1', note: 'There is no batch invalidation, so the reporter goes one report at a time.', node: 'invalid', edge: 'confirm', via: 'invalidate',
+        gap: 'First gap: commands see System 1 at FMC, but it is really PMC.',
+        work: { 'System 1': 'FMC' }, pub: [{ rep: 'R1', sys: 'System 1', s: 'NMC', t: '11:00', inv: true }] },
+      { action: 'Reporter invalidates R2', note: 'The second invalidation.', node: 'invalid', edge: 'confirm', via: 'invalidate',
+        gap: 'Now two gaps: commands see Systems 1 and 2 at FMC, so the whole incident looks over, but both are really PMC.',
+        work: { 'System 2': 'FMC' }, pub: [{ rep: 'R2', sys: 'System 2', s: 'NMC', t: '11:00', inv: true }] },
+      { action: 'Reporter batch-records Systems 1 and 2 at PMC, 11:00, and submits the corrected reports R3 and R4', note: 'Both gaps close, but only once the last correction is in.', node: 'valid', edge: 'submit', via: 'record',
+        work: { 'System 1': 'PMC', 'System 2': 'PMC' }, pub: [{ rep: 'R3', sys: 'System 1', s: 'PMC', t: '11:00' }, { rep: 'R4', sys: 'System 2', s: 'PMC', t: '11:00' }] },
+    ]},
+  { name: '4 · Quick report', intro: 'Weirder yet. A quick report skips the draft, so there is no chance to dismiss it. When the time of incident itself is wrong, the correction can\'t reuse it, and today a reporter can\'t fix it at all.',
+    systems: ['System 1'],
+    start: [{ rep: 'R1', sys: 'System 1', s: 'FMC', t: '08:00' }],
+    steps: [
+      { action: 'Start: System 1 has report R1 at FMC, 08:00', note: 'Nothing has happened yet.', node: 'valid' },
+      { action: 'Reporter quick-reports System 1 at NMC, 10:15', note: 'No draft. R2 is published straight away, report state "submitted quick report". Working and reported status move together.', node: 'valid', edge: 'quick',
+        work: { 'System 1': 'NMC' }, pub: [{ rep: 'R2', sys: 'System 1', s: 'NMC', t: '10:15' }] },
+      { action: 'The time of incident should have been 09:40: reporter invalidates R2', note: 'Today, without invalidation, R2\'s later 10:15 would keep winning over any correction at 09:40.', node: 'invalid', edge: 'confirm', via: 'invalidate',
+        gap: 'The gap again: commands see FMC, although System 1 has really been NMC since 09:40.',
+        work: { 'System 1': 'FMC' }, pub: [{ rep: 'R2', sys: 'System 1', s: 'NMC', t: '10:15', inv: true }] },
+      { action: 'Reporter quick-reports System 1 at NMC, 09:40, as R3', note: 'R2 is out of the current reports, so R3 wins although its time is earlier. The gap closes.', node: 'valid', edge: 'quick',
+        work: { 'System 1': 'NMC' }, pub: [{ rep: 'R3', sys: 'System 1', s: 'NMC', t: '09:40' }] },
+    ]},
+  { name: '5 · Invalidate with replacement', intro: 'Closing the gap. The reporter invalidates the wrong report and submits the corrected one in a single step, so commands go straight from the wrong status to the right one. This works for every flow above.',
+    systems: ['System 1'],
+    start: [{ rep: 'R1', sys: 'System 1', s: 'FMC', t: '08:00' }],
+    steps: [
+      { action: 'Start: System 1 has report R1 at FMC, 08:00', note: 'Nothing has happened yet.', node: 'valid' },
+      { action: 'Reporter submits R2: System 1 at NMC, 09:00', note: 'R2 v1 is published and every command sees NMC.', node: 'valid', edge: 'submit', via: 'record',
+        work: { 'System 1': 'NMC' }, pub: [{ rep: 'R2', sys: 'System 1', s: 'NMC', t: '09:00' }] },
+      { action: 'Reporter learns System 1 was really PMC, chooses to invalidate R2 with a replacement, and fills in PMC, 09:00', note: 'Nothing is saved or published while they fill it in, so R2 still stands. Cancelling here leaves R2 as it is.', node: 'confirming', edge: 'invalidate' },
+      { action: 'Reporter confirms', note: 'R2 v2 (invalid) and the corrected report R3 are published in the same step, or neither is. Commands go straight from NMC to PMC and never see FMC. No gap.', node: 'invalid', edge: 'confirm',
+        work: { 'System 1': 'PMC' }, pub: [{ rep: 'R2', sys: 'System 1', s: 'NMC', t: '09:00', inv: true }, { rep: 'R3', sys: 'System 1', s: 'PMC', t: '09:00' }] },
+    ]},
+];
+
+// Replays a flow up to a step and works out every tag and status from the log.
+function stateAt(flow, upTo) {
+  const log = [], work = {};
+  const add = (v, step) => {
+    const n = log.filter(x => x.rep === v.rep).length + 1;
+    log.push(Object.assign({}, v, { ver: n, step, order: log.length }));
+  };
+  flow.start.forEach(v => { add(v, 0); work[v.sys] = v.s; });
+  for (let i = 1; i <= upTo; i++) {
+    const st = flow.steps[i];
+    (st.pub || []).forEach(v => add(v, i));
+    Object.assign(work, st.work || {});
+  }
+  const reps = [...new Set(log.map(v => v.rep))];
+  const latest = new Set(reps.map(r => log.filter(v => v.rep === r).at(-1)));
+  const current = [...latest].filter(v => !v.inv);
+  const firstOrder = r => log.find(v => v.rep === r).order;
+  const winner = {};
+  flow.systems.forEach(sys => {
+    const c = current.filter(v => v.sys === sys).sort((a, b) => a.t.localeCompare(b.t) || firstOrder(a.rep) - firstOrder(b.rep));
+    winner[sys] = c.at(-1) || null;
+  });
+  return { log, work, latest, current: new Set(current), winner };
+}
+
+let fi = 0, si = 0;
+const $ = id => document.getElementById(id);
+const chip = (v, note) => v ? `<span class="chip ${v}">${v}</span>${note ? `<span class="cellnote">${note}</span>` : ''}` : '<span class="none">none</span>';
+
+function render() {
+  const flow = flows[fi], step = flow.steps[si];
+  const now = stateAt(flow, si), before = si > 0 ? stateAt(flow, si - 1) : now;
+  $('tabs').querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', i === fi));
+  $('steps').innerHTML = flow.steps.map((_, i) => `<button aria-pressed="${i === si}" data-i="${i}">${i === 0 ? 'Start' : i}</button>`).join('');
+  $('steps').querySelectorAll('button').forEach(b => b.onclick = () => { si = +b.dataset.i; render(); });
+  $('intro').textContent = flow.intro;
+  $('action').textContent = step.action;
+  $('note').innerHTML = '';
+  $('note').textContent = step.note;
+  if (step.gap) $('note').insertAdjacentHTML('beforeend', `<div class="gap">${step.gap}</div>`);
+
+  $('rows').innerHTML = flow.systems.map(sys => {
+    const w = now.winner[sys], wb = before.winner[sys];
+    const cell = (val, prev, note) => `<td class="${si > 0 && val !== prev ? 'changed' : ''}">${chip(val, note)}</td>`;
+    const tag = w ? `${w.rep} v${w.ver} · ${w.t}` : '';
+    return `<tr><td>${sys}</td>${cell(now.work[sys], before.work[sys])}${cell(w && w.s, wb && wb.s)}${cell(w && w.s, wb && wb.s, tag)}</tr>`;
+  }).join('');
+
+  const seen = new Set(Object.values(now.winner).filter(Boolean));
+  $('log').innerHTML = now.log.map(v => {
+    const tags = (now.latest.has(v) ? '<span class="badge latest">latest</span>' : '')
+      + (v.inv ? '<span class="badge invalid">invalid</span>' : '')
+      + (now.current.has(v) ? '<span class="badge current">current</span>' : '')
+      + (seen.has(v) ? '<span class="badge sees">command sees</span>' : '');
+    const cls = v.step === si && si > 0 ? 'new' : now.latest.has(v) ? '' : 'old';
+    return `<tr class="${cls}"><td>${v.rep} v${v.ver}</td><td>${v.sys}</td><td>${chip(v.s)}</td><td>${v.t}</td><td>${tags}</td></tr>`;
+  }).join('');
+  const added = now.log.filter(v => v.step === si && si > 0).length;
+  $('lognote').textContent = added ? 'Highlighted: published at this step. Greyed: no longer the latest version of its report, but kept on the record.' : 'Nothing published at this step.';
+
+  document.querySelectorAll('.node').forEach(n => n.classList.toggle('active', n.id === 'n-' + step.node));
+  document.querySelectorAll('.edge').forEach(e => {
+    const on = e.id === 'e-' + step.edge || e.id === 'e-' + step.via;
+    e.classList.toggle('active', on);
+    e.querySelector('path').setAttribute('marker-end', on ? 'url(#arr-a)' : 'url(#arr)');
+  });
+  $('prev').disabled = si === 0;
+  $('next').disabled = si === flow.steps.length - 1;
+  $('counter').textContent = `Step ${si} of ${flow.steps.length - 1}`;
+}
+
+$('tabs').innerHTML = flows.map((f, i) => `<button data-i="${i}">${f.name}</button>`).join('');
+$('tabs').querySelectorAll('button').forEach(b => b.onclick = () => { fi = +b.dataset.i; si = 0; render(); });
+$('prev').onclick = () => { si--; render(); };
+$('next').onclick = () => { si++; render(); };
+document.addEventListener('keydown', e => {
+  const n = flows[fi].steps.length - 1;
+  if (e.key === 'ArrowRight' && si < n) { si++; render(); }
+  if (e.key === 'ArrowLeft' && si > 0) { si--; render(); }
+});
+render();
+</script>
+</body>
+</html>

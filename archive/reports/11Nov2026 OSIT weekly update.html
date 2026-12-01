@@ -1,0 +1,764 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report timing baseline</title>
+<style>
+  :root {
+    color-scheme: light;
+    --surface: #fcfcfb;
+    --surface-2: #f3f2ef;
+    --text-primary: #0b0b0b;
+    --text-secondary: #52514e;
+    --text-muted: #7a7974;
+    --grid: #e4e3df;
+    --axis: #b9b8b2;
+    --step1: #2a78d6;
+    --step2: #eb6834;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --surface: #1a1a19;
+      --surface-2: #242423;
+      --text-primary: #f0efec;
+      --text-secondary: #c3c2b7;
+      --text-muted: #8f8e86;
+      --grid: #33332f;
+      --axis: #55544f;
+      --step1: #3987e5;
+      --step2: #d95926;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --surface: #1a1a19;
+    --surface-2: #242423;
+    --text-primary: #f0efec;
+    --text-secondary: #c3c2b7;
+    --text-muted: #8f8e86;
+    --grid: #33332f;
+    --axis: #55544f;
+    --step1: #3987e5;
+    --step2: #d95926;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--surface);
+    color: var(--text-primary);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  main { max-width: 960px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  p { margin: 8px 0; color: var(--text-secondary); max-width: 72ch; }
+  .sub { color: var(--text-muted); font-size: 13px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; margin: 20px 0 8px; font-size: 13px; color: var(--text-secondary); }
+  .controls label { display: inline-flex; align-items: center; gap: 6px; }
+  select {
+    font: inherit; color: var(--text-primary); background: var(--surface-2);
+    border: 1px solid var(--grid); border-radius: 6px; padding: 4px 8px;
+  }
+  .legend { display: flex; flex-wrap: wrap; gap: 16px; margin: 8px 0 4px; font-size: 13px; color: var(--text-secondary); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+  .chart { width: 100%; display: block; }
+  svg text { font-family: inherit; }
+  .source { font-size: 13px; color: var(--text-muted); margin-top: 4px; max-width: 72ch; }
+  .tip {
+    position: fixed; pointer-events: none; z-index: 10;
+    background: var(--surface-2); color: var(--text-primary);
+    border: 1px solid var(--grid); border-radius: 6px;
+    padding: 8px 10px; font-size: 13px; line-height: 1.4;
+    box-shadow: 0 4px 16px rgba(0,0,0,.15); display: none; max-width: 280px;
+  }
+  .tip b { display: block; margin-bottom: 2px; }
+  details { margin-top: 12px; }
+  summary { cursor: pointer; color: var(--text-secondary); font-size: 13px; }
+  .table-wrap { overflow-x: auto; }
+  table { border-collapse: collapse; margin-top: 8px; font-size: 13px; width: 100%; }
+  th, td { text-align: left; padding: 4px 8px; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+  th { color: var(--text-secondary); font-weight: 600; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  .hit { fill: transparent; }
+  h2 { font-size: 17px; margin: 48px 0 4px; }
+  :root { --dot: #52514e; --wait: #6250d6; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --dot: #c3c2b7; --wait: #9085e9; } }
+  :root[data-theme="dark"] { --dot: #c3c2b7; --wait: #9085e9; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 8px; }
+  .tile { background: var(--surface-2); border-radius: 8px; padding: 12px 14px; }
+  .tile .v { font-size: 26px; font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .tile .k { font-size: 13px; color: var(--text-secondary); }
+  .note { background: var(--surface-2); border-radius: 8px; padding: 12px 16px; margin-top: 24px; }
+  .note p { color: var(--text-primary); margin: 0; }
+  .note ul { margin: 4px 0 0; padding-left: 20px; }
+  .note li { margin: 6px 0; color: var(--text-primary); max-width: 72ch; }
+  .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--grid); margin: 0 0 28px; overflow-x: auto; overflow-y: hidden; }
+  .tabs a {
+    padding: 8px 14px; font-size: 14px; color: var(--text-secondary); text-decoration: none;
+    border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap;
+  }
+  .tabs a[aria-selected="true"] { color: var(--text-primary); border-bottom-color: var(--step1); font-weight: 600; }
+  .panel[hidden] { display: none; }
+  .brief h2 { margin-top: 32px; }
+  .brief h2:first-of-type { margin-top: 8px; }
+  .brief ul { padding-left: 20px; margin: 8px 0; }
+  .brief li { margin: 10px 0; max-width: 72ch; color: var(--text-primary); }
+  .brief li p { margin: 4px 0 0; color: var(--text-secondary); }
+  .brief li.group { font-weight: 600; margin-top: 16px; }
+  .brief li.group > ul { font-weight: 400; margin-top: 4px; }
+  .brief li li { margin: 6px 0; }
+  .brief a { color: var(--step1); }
+</style>
+</head>
+<body>
+<main>
+  <nav class="tabs" role="tablist">
+    <a href="#update" id="tab-update" role="tab" aria-controls="panel-update" aria-selected="true">Progress, plans, problems</a>
+    <a href="#timing" id="tab-timing" role="tab" aria-controls="panel-timing" aria-selected="false">Report timing</a>
+  </nav>
+
+  <section id="panel-update" class="panel brief" role="tabpanel" aria-labelledby="tab-update">
+    <h1>OSIT: Progress, Plans, Problems</h1>
+
+    <h2>Progress</h2>
+    <ul>
+      <li class="group">Unit coverage
+        <ul>
+          <li>Expanding unit coverage remains our top priority, though we are waiting on units to provide their requirements.</li>
+          <li>In the meantime, we are deploying an internal templating tool (for S9ALA use only) that automates backend, frontend, and shared services setup, so we can build new unit pages in under a day once requirements arrive.</li>
+          <li>JP contacted 4 EWS about their reporting requirements.</li>
+        </ul>
+      </li>
+      <li class="group">Report timing
+        <ul>
+          <li>While coverage work waits on unit inputs, we are using this time to launch our experiment to reduce the delay between recording and submitting reports. (<a href="#timing-step2">Details in Report timing.</a>)</li>
+        </ul>
+      </li>
+    </ul>
+
+    <h2>Plans</h2>
+    <ul>
+      <li class="group">Unit coverage
+        <ul>
+          <li>Continue following up with units on their requirements. Once a unit completes them, JP and Shawn will update the tracking sheet and notify our team so we can build the page for review in under a day.</li>
+          <li>Coordinate with MD3/S3 to issue a tasker so 4 EWS and the other units under MD3 agree on a single set of statuses to monitor and report. That set gives us the requirements we need to build their pages.</li>
+          <li>Awaiting feedback from S7 on the Defense Readiness Reporting System (DRRS). We hope it holds the information we need for units' reporting.</li>
+        </ul>
+      </li>
+      <li class="group">New reporting
+        <ul>
+          <li>Work toward adding 2 SWS satellite status reporting for CSpOC. We will meet with JP to finalize requirements and add the work to our backlog. It will require updates to both OSIT and the OPSCAP Dashboard.</li>
+        </ul>
+      </li>
+      <li class="group">Report timing
+        <ul>
+          <li>Reach out to the units with the longest delays between an incident and recording it in OSIT. (<a href="#timing-talk">Details in Report timing.</a>)</li>
+          <li>Design a clear choice for reporters to either save a draft or submit the report as is. Removing Step 2 waiting time entirely could reduce the average time to reach commands by roughly 10 minutes across all units. Units that report infrequently drive most of this delay. We suspect open drafts are simply forgotten, which this research will test.</li>
+        </ul>
+      </li>
+    </ul>
+
+    <h2>Problems</h2>
+    <ul>
+      <li>None at this time.</li>
+      <li>For awareness, we are contacting units directly to ensure commands receive accurate, timely information to support decision-making.</li>
+    </ul>
+  </section>
+
+  <section id="panel-timing" class="panel" role="tabpanel" aria-labelledby="tab-timing" hidden>
+  <h1>How long units take to report</h1>
+  <p class="sub">Baseline from OSIT data. For each unit, this shows the typical (median) time each month, averaged across the months it reported.</p>
+
+  <p>Step 1 runs from the incident until it's recorded in OSIT. Step 2 runs from recorded to submitted. Publishing takes no measurable time, so submitted reports appear on commands' dashboards at once.</p>
+
+  <div class="controls">
+    <label>Command
+      <select id="cmd">
+        <option value="all">All</option>
+        <option value="CSpOC">CSpOC</option>
+        <option value="NSDC">NSDC</option>
+      </select>
+    </label>
+    <label>Time scale
+      <select id="cap">
+        <option value="900">15 minutes</option>
+        <option value="3600">1 hour</option>
+        <option value="7200" selected>2 hours</option>
+        <option value="86400">1 day</option>
+        <option value="604800">1 week</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="legend" aria-hidden="true">
+    <span><i class="sw" style="background:var(--step1)"></i>Step 1: Incident to recorded</span>
+    <span><i class="sw" style="background:var(--step2)"></i>Step 2: Recorded to submitted</span>
+  </div>
+  <svg id="chart" class="chart" role="img" aria-label="Stacked bars of each unit's typical Step 1 and Step 2 times, longest first"></svg>
+  <p class="source" id="source"></p>
+  <details>
+    <summary>Show as a table</summary>
+    <div class="table-wrap"><table id="table"></table></div>
+  </details>
+
+  <h2>Do units that report more report faster?</h2>
+  <p class="sub" id="corr-sub"></p>
+  <div class="legend" aria-hidden="true">
+    <span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="var(--dot)"/></svg>CSpOC</span>
+    <span><svg width="12" height="12"><rect x="1" y="1" width="10" height="10" rx="1.5" fill="var(--dot)"/></svg>NSDC</span>
+    <span><svg width="18" height="12"><line x1="0" y1="6" x2="18" y2="6" stroke="var(--text-muted)" stroke-width="1.5" stroke-dasharray="4 3"/></svg>Trend</span>
+  </div>
+  <svg id="scatter" class="chart" role="img" aria-label="Scatter plot of each unit's average reports a month against its typical total time, both on log scales"></svg>
+  <p class="source" id="corr-source"></p>
+
+  <h2>How long is the tail?</h2>
+  <p class="sub" id="tail-sub"></p>
+  <div class="legend" aria-hidden="true">
+    <span><i class="sw" style="background:var(--dot)"></i>Share of reports</span>
+    <span><i class="sw" style="background:var(--wait)"></i>Share of total waiting time</span>
+  </div>
+  <svg id="tail" class="chart" role="img" aria-label="Paired bars for each band of time: the share of reports and the share of total waiting time"></svg>
+  <p class="source">Waiting time is reports × time: the hours each month that commands' dashboards show a status that has already changed. Each unit's monthly reports are calculated using its typical time for both steps, so every report at a unit gets the same time.</p>
+
+  <div class="controls" style="margin-top:24px">
+    <label>If units slower than
+      <select id="thr">
+        <option value="1800">30 minutes</option>
+        <option value="3600">1 hour</option>
+        <option value="7200" selected>2 hours</option>
+        <option value="86400">1 day</option>
+      </select>
+      got down to it:
+    </label>
+  </div>
+  <div class="tiles" id="tiles"></div>
+  <p class="source" id="tiles-source"></p>
+
+  <h2 id="timing-step2">How close does the Step 2 experiment get us?</h2>
+  <p>To help reports go in sooner after a status change is recorded, this experiment shows reporters their unit's oldest waiting drafts at the top of the page. It is piloting at six units, with plans to roll out to all units. At best, it can take Step 2 time down to zero.</p>
+  <div class="controls">
+    <label>If Step 2 took zero time at:
+      <select id="s2scope">
+        <option value="all" selected>Every unit, once rolled out</option>
+        <option value="exp">The six pilot units</option>
+      </select>
+    </label>
+  </div>
+  <svg id="s2compare" class="chart" role="img" aria-label="Average time to reach commands: today, with Step 2 at zero, and if units slower than the threshold got down to it"></svg>
+  <div class="tiles" id="s2-tiles"></div>
+  <p class="sub" style="margin-top:20px" id="s2-sub"></p>
+  <svg id="s2chart" class="chart" role="img" aria-label="Bars of each unit's waiting time in Step 2, in hours a month, largest first"></svg>
+  <p class="source" id="s2-source"></p>
+
+  <h2 id="timing-talk">Who should we talk to next?</h2>
+  <p>The rest of the delay sits in Step 1: the time before a change is recorded. A long Step 1 means a report is entered hours or days after the incident and backdated to it. The data cannot explain why, so we need to speak with the units driving most of that time.</p>
+  <div class="controls">
+    <label>Highlight the units that make up:
+      <select id="talkshare">
+        <option value="0.8" selected>80%</option>
+        <option value="0.9">90%</option>
+        <option value="0.95">95%</option>
+      </select>
+      of Step 1 waiting time
+    </label>
+  </div>
+  <p class="sub" id="talk-sub"></p>
+  <svg id="talkchart" class="chart" role="img" aria-label="Bars of each unit's waiting time in Step 1, in hours a month, largest first, with the units to talk to first highlighted"></svg>
+  <p class="source">Waiting time in Step 1 is reports × Step 1 time, in hours a month. Each label shows the unit's hours and its share of the total.</p>
+
+  <div class="note">
+    <p><b>Questions for these units</b></p>
+    <ul>
+      <li><b>Is the status hard to work out?</b> If deciding the right status takes a while, OSIT can work it out from the unit's job aids, as it already does for some units.</li>
+      <li><b>Can they get into OSIT?</b> Issues might include accounts, permissions, waiting for an open SIPR terminal, or network outages. If so, we can raise it with whoever grants that access.</li>
+      <li><b>What happens between the call and recording?</b> Every unit calls the command first and records later, so the call alone doesn't explain the wait. What keeps these units from recording soon after they hang up?</li>
+      <li><b>Do they wait for the full story?</b> For example, waiting until the cause is known or the fault is fixed. Recording the status change right away and adding details later would get the update to commands sooner.</li>
+      <li><b>Something else?</b> Look into who records the change, what shift or hour it happens, and what other tasks they handle during an incident.</li>
+    </ul>
+  </div>
+  <p class="source" id="talk-hidden"></p>
+  </section>
+</main>
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+// Seconds. Each step is the unit's median that month, averaged across its months.
+// reports = average reports a month. 10 SOPS had no reports in the period.
+const UNITS = [
+  { unit: "5 SWS Det 2",                cmd: "CSpOC", reports: 3.0,   s1: 443019.0, s2: 575.5 },
+  { unit: "18 SDS",                     cmd: "NSDC",  reports: 7.0,   s1: 1.0,      s2: 255.0 },
+  { unit: "15 SPSS Det 1",              cmd: "NSDC",  reports: 31.8,  s1: 40.0,     s2: 59.0 },
+  { unit: "5 SWS Det 3",                cmd: "CSpOC", reports: 373.8, s1: 70.0,     s2: 51.6 },
+  { unit: "5 SWS Det 1",                cmd: "CSpOC", reports: 14.0,  s1: 2010.0,   s2: 1352.8 },
+  { unit: "4 SOPS",                     cmd: "CSpOC", reports: 5.3,   s1: 1974.0,   s2: 930.0 },
+  { unit: "7 SWS",                      cmd: "CSpOC", reports: 151.2, s1: 464.4,    s2: 166.0 },
+  { unit: "19 SDS (Suitland)",          cmd: "NSDC",  reports: 2.3,   s1: 7614.7,   s2: 441.0 },
+  { unit: "15 SPSS",                    cmd: "NSDC",  reports: 32.0,  s1: 169.4,    s2: 38.8 },
+  { unit: "6 SWS",                      cmd: "CSpOC", reports: 60.6,  s1: 569.4,    s2: 114.2 },
+  { unit: "15 SPSS Det 2",              cmd: "NSDC",  reports: 54.8,  s1: 503.0,    s2: 91.0 },
+  { unit: "19 SDS (Dahlgren)",          cmd: "NSDC",  reports: 9.6,   s1: 2831.6,   s2: 390.6 },
+  { unit: "13 SWS",                     cmd: "CSpOC", reports: 91.2,  s1: 303.0,    s2: 41.2 },
+  { unit: "1 SOPS",                     cmd: "NSDC",  reports: 9.8,   s1: 1315.8,   s2: 134.0 },
+  { unit: "22 SOPS",                    cmd: "CSpOC", reports: 128.8, s1: 1242.8,   s2: 125.6 },
+  { unit: "53 SOPS",                    cmd: "CSpOC", reports: 5.5,   s1: 5932.3,   s2: 271.5 },
+  { unit: "10 SWS",                     cmd: "CSpOC", reports: 128.4, s1: 272.6,    s2: 11.4 },
+  { unit: "2 SWS",                      cmd: "CSpOC", reports: 32.8,  s1: 3929.0,   s2: 160.0 },
+  { unit: "5 SWS Det 4",                cmd: "CSpOC", reports: 90.8,  s1: 7048.2,   s2: 178.2 },
+  { unit: "Cobra Dane (weapon system)", cmd: "CSpOC", reports: 122.4, s1: 396.0,    s2: 9.8 },
+  { unit: "11 SWS",                     cmd: "CSpOC", reports: 4.0,   s1: 5661.8,   s2: 252383.8 },
+  { unit: "12 SWS",                     cmd: "CSpOC", reports: 78.2,  s1: 50410.8,  s2: 157.4 },
+  { unit: "10 SOPS",                    cmd: "CSpOC", reports: null,  s1: null,     s2: null },
+  { unit: "Fylingdales (allied force)", cmd: "CSpOC", reports: 29.6,  s1: 5424.6,   s2: 0.0 },
+  { unit: "20 SPSS",                    cmd: "NSDC",  reports: 187.0, s1: 975.8,    s2: 0.0 },
+  { unit: "2 NWS",                      cmd: "CSpOC", reports: 39.0,  s1: 20.0,     s2: 0.0 },
+];
+
+const $ = id => document.getElementById(id);
+const NS = "http://www.w3.org/2000/svg";
+const tip = $("tip");
+
+function el(name, attrs, parent) {
+  const e = document.createElementNS(NS, name);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function text(parent, x, y, s, attrs = {}) {
+  const t = el("text", { x, y, "font-size": 12, fill: "var(--text-secondary)", ...attrs }, parent);
+  t.textContent = s;
+  return t;
+}
+const trim = v => (v < 10 ? v.toFixed(1).replace(/\.0$/, "") : String(Math.round(v)));
+function fmt(sec) {
+  if (sec == null) return "no reports";
+  if (sec < 60) return `${Math.round(sec)} s`;
+  const min = sec / 60;
+  if (min < 60) return `${trim(min)} min`;
+  const h = min / 60;
+  if (h < 24) return `${trim(h)} ${h === 1 ? "hour" : "hours"}`;
+  const d = h / 24;
+  return `${trim(d)} ${d === 1 ? "day" : "days"}`;
+}
+function tick(sec) {
+  if (sec === 0) return "0";
+  if (sec < 3600) return `${sec / 60} min`;
+  if (sec < 86400) return `${sec / 3600} h`;
+  return `${sec / 86400} d`;
+}
+function showTip(ev, html) {
+  tip.innerHTML = html; tip.style.display = "block";
+  const pad = 14, r = tip.getBoundingClientRect();
+  let x = ev.clientX + pad, y = ev.clientY + pad;
+  if (x + r.width > innerWidth - 8) x = ev.clientX - r.width - pad;
+  if (y + r.height > innerHeight - 8) y = ev.clientY - r.height - pad;
+  tip.style.left = x + "px"; tip.style.top = y + "px";
+}
+function hideTip() { tip.style.display = "none"; }
+// Rectangle with 4px rounded corners on the data end only.
+function endRounded(x, y, w, h, r) {
+  if (w <= 0) return "";
+  r = Math.min(r, w, h / 2);
+  return `M${x},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h - r}Q${x + w},${y + h} ${x + w - r},${y + h}H${x}Z`;
+}
+const total = d => d.s1 == null ? -1 : d.s1 + d.s2;
+
+const TICKS = {
+  900: [0, 300, 600, 900],
+  3600: [0, 900, 1800, 2700, 3600],
+  7200: [0, 1800, 3600, 5400, 7200],
+  86400: [0, 21600, 43200, 64800, 86400],
+  604800: [0, 86400, 172800, 259200, 345600, 432000, 518400, 604800],
+};
+
+function draw() {
+  const cmd = $("cmd").value;
+  const data = UNITS.filter(d => cmd === "all" || d.cmd === cmd).sort((a, b) => total(b) - total(a));
+  const svg = $("chart");
+  svg.innerHTML = "";
+  const W = svg.clientWidth || 900;
+  const narrow = W < 560;
+  const left = narrow ? 128 : 236, right = narrow ? 76 : 200, top = 8, rowH = 28, barH = 14;
+  const H = top + data.length * rowH + 28;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
+  const cap = +$("cap").value, plotW = W - left - right;
+  const x = v => left + Math.min(v, cap) / cap * plotW;
+
+  const ticks = TICKS[cap];
+  ticks.forEach((t, i) => {
+    el("line", { x1: x(t), x2: x(t), y1: top, y2: H - 24, stroke: "var(--grid)", "stroke-width": 1 }, svg);
+    if (!narrow || i === 0 || i === ticks.length - 1 || i === ticks.length >> 1)
+      text(svg, x(t), H - 8, tick(t), { "text-anchor": "middle", fill: "var(--text-muted)" });
+  });
+
+  data.forEach((d, i) => {
+    const y = top + i * rowH + (rowH - barH) / 2, cy = y + barH / 2;
+    text(svg, left - 10, cy + 4, d.unit, { "text-anchor": "end" });
+    if (!narrow) text(svg, 8, cy + 4, d.cmd, { fill: "var(--text-muted)", "font-size": 11 });
+    let label;
+    if (d.s1 == null) {
+      label = "no reports";
+      text(svg, left + 6, cy + 4, label, { fill: "var(--text-muted)" });
+    } else {
+      const t = d.s1 + d.s2, clipped = t > cap;
+      const x1 = x(d.s1), x2 = x(t);
+      if (x2 - x1 >= 1) {
+        el("rect", { x: left, y, width: Math.max(0, x1 - left - (x1 - left > 3 ? 2 : 0)), height: barH, fill: "var(--step1)" }, svg);
+        if (clipped) el("rect", { x: x1, y, width: x2 - x1, height: barH, fill: "var(--step2)" }, svg);
+        else el("path", { d: endRounded(x1, y, x2 - x1, barH, 4), fill: "var(--step2)" }, svg);
+      } else if (clipped) {
+        el("rect", { x: left, y, width: x1 - left, height: barH, fill: "var(--step1)" }, svg);
+      } else {
+        el("path", { d: endRounded(left, y, Math.max(1, x1 - left), barH, 4), fill: "var(--step1)" }, svg);
+      }
+      if (clipped) {
+        const bx = left + plotW;
+        el("path", { d: `M${bx - 10},${y + barH + 2}L${bx - 4},${y - 2}M${bx - 5},${y + barH + 2}L${bx + 1},${y - 2}`, stroke: "var(--surface)", "stroke-width": 3 }, svg);
+      }
+      label = narrow ? fmt(t) : `${fmt(t)}  (${fmt(d.s1)} + ${fmt(d.s2)})`;
+      text(svg, Math.min(x2, left + plotW) + 6, cy + 4, label, { fill: "var(--text-primary)" });
+    }
+    const hit = el("rect", { class: "hit", x: 0, y: top + i * rowH, width: W, height: rowH }, svg);
+    const html = d.s1 == null
+      ? `<b>${d.unit}</b>${d.cmd}<br>No reports in the period`
+      : `<b>${d.unit}</b>${d.cmd} · ${d.reports} reports a month<br>Step 1, incident to recorded: ${fmt(d.s1)}<br>Step 2, recorded to submitted: ${fmt(d.s2)}<br>Both steps: ${fmt(d.s1 + d.s2)}`;
+    hit.addEventListener("mousemove", e => showTip(e, html));
+    hit.addEventListener("mouseleave", hideTip);
+  });
+  el("line", { x1: left, x2: left, y1: top, y2: H - 24, stroke: "var(--axis)", "stroke-width": 1 }, svg);
+
+  const over = data.filter(d => d.s1 != null && d.s1 + d.s2 > cap).length;
+  $("source").textContent = `Longest first. Each label shows the combined time for both steps, followed by (Step 1 + Step 2). `
+    + (over ? `Bars that run past the selected scale are cut off, with the full time shown in the label. ` : "")
+    + `An average of monthly medians is not the median of all reports, and it still hides the slowest reports.`;
+
+  $("table").innerHTML =
+    `<tr><th>Unit</th><th>Command</th><th class="n">Reports a month</th><th class="n">Step 1</th><th class="n">Step 2</th><th class="n">Both steps</th></tr>` +
+    data.map(d => `<tr><td>${d.unit}</td><td>${d.cmd}</td><td class="n">${d.reports ?? "–"}</td><td class="n">${fmt(d.s1)}</td><td class="n">${d.s1 == null ? "–" : fmt(d.s2)}</td><td class="n">${d.s1 == null ? "–" : fmt(d.s1 + d.s2)}</td></tr>`).join("");
+}
+
+// ---- reports a month against total time ----
+function ranks(a) {
+  const idx = a.map((v, i) => [v, i]).sort((p, q) => p[0] - q[0]);
+  const r = new Array(a.length);
+  for (let i = 0; i < idx.length;) {
+    let j = i; while (j + 1 < idx.length && idx[j + 1][0] === idx[i][0]) j++;
+    for (let k = i; k <= j; k++) r[idx[k][1]] = (i + j) / 2 + 1;
+    i = j + 1;
+  }
+  return r;
+}
+function pearson(a, b) {
+  const ma = a.reduce((s, v) => s + v, 0) / a.length, mb = b.reduce((s, v) => s + v, 0) / b.length;
+  let n = 0, da = 0, db = 0;
+  a.forEach((v, i) => { n += (v - ma) * (b[i] - mb); da += (v - ma) ** 2; db += (b[i] - mb) ** 2; });
+  return { r: n / Math.sqrt(da * db), slope: n / da, ma, mb };
+}
+function strength(r) {
+  const a = Math.abs(r);
+  return a < 0.2 ? "almost no" : a < 0.4 ? "a weak" : a < 0.6 ? "a moderate" : a < 0.8 ? "a strong" : "a very strong";
+}
+const LABELLED = new Set(["5 SWS Det 2", "11 SWS", "12 SWS", "19 SDS (Suitland)", "5 SWS Det 3", "20 SPSS", "2 NWS", "5 SWS Det 1", "18 SDS", "Cobra Dane (weapon system)", "4 SOPS"]);
+
+function drawScatter() {
+  const cmd = $("cmd").value;
+  const data = UNITS.filter(d => d.s1 != null && (cmd === "all" || d.cmd === cmd))
+    .map(d => ({ ...d, t: Math.max(1, d.s1 + d.s2) }));
+  const svg = $("scatter");
+  svg.innerHTML = "";
+  const W = svg.clientWidth || 900;
+  const narrow = W < 560;
+  const left = narrow ? 52 : 64, right = narrow ? 16 : 120, top = 12, bottom = 40;
+  const H = narrow ? 360 : 440;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
+  const lg = Math.log10;
+  const xLo = 1, xHi = 1000, yLo = 10, yHi = 604800;
+  const x = v => left + (lg(v) - lg(xLo)) / (lg(xHi) - lg(xLo)) * (W - left - right);
+  const y = v => H - bottom - (lg(v) - lg(yLo)) / (lg(yHi) - lg(yLo)) * (H - top - bottom);
+
+  [1, 10, 100, 1000].forEach(v => {
+    el("line", { x1: x(v), x2: x(v), y1: top, y2: H - bottom, stroke: "var(--grid)", "stroke-width": 1 }, svg);
+    text(svg, x(v), H - bottom + 16, String(v), { "text-anchor": "middle", fill: "var(--text-muted)" });
+  });
+  text(svg, (left + W - right) / 2, H - 6, "Reports a month (log scale)", { "text-anchor": "middle", fill: "var(--text-muted)" });
+  const yl = text(svg, 0, 0, "Time to report (log scale)", { "text-anchor": "middle", fill: "var(--text-muted)" });
+  yl.setAttribute("transform", `translate(12 ${(top + H - bottom) / 2}) rotate(-90)`);
+  [[60, "1 min"], [600, "10 min"], [3600, "1 h"], [86400, "1 d"], [604800, "1 wk"]].forEach(([v, l]) => {
+    el("line", { x1: left, x2: W - right, y1: y(v), y2: y(v), stroke: "var(--grid)", "stroke-width": 1 }, svg);
+    text(svg, left - 8, y(v) + 4, l, { "text-anchor": "end", fill: "var(--text-muted)" });
+  });
+  el("line", { x1: left, x2: left, y1: top, y2: H - bottom, stroke: "var(--axis)", "stroke-width": 1 }, svg);
+  el("line", { x1: left, x2: W - right, y1: H - bottom, y2: H - bottom, stroke: "var(--axis)", "stroke-width": 1 }, svg);
+
+  const lx = data.map(d => lg(d.reports)), ly = data.map(d => lg(d.t));
+  const rho = pearson(ranks(data.map(d => d.reports)), ranks(data.map(d => d.t))).r;
+  const fit = pearson(lx, ly);
+  // trend line across the data's range
+  const xa = Math.min(...lx), xb = Math.max(...lx);
+  const yAt = v => 10 ** (fit.mb + fit.slope * (v - fit.ma));
+  el("line", { x1: x(10 ** xa), y1: y(yAt(xa)), x2: x(10 ** xb), y2: y(yAt(xb)), stroke: "var(--text-muted)", "stroke-width": 1.5, "stroke-dasharray": "4 3" }, svg);
+
+  data.forEach(d => {
+    const cx = x(d.reports), cy = y(d.t);
+    if (d.cmd === "NSDC") el("rect", { x: cx - 5, y: cy - 5, width: 10, height: 10, rx: 1.5, fill: "var(--dot)", stroke: "var(--surface)", "stroke-width": 2 }, svg);
+    else el("circle", { cx, cy, r: 5.5, fill: "var(--dot)", stroke: "var(--surface)", "stroke-width": 2 }, svg);
+    if (!narrow && LABELLED.has(d.unit)) {
+      const end = cx > W - right - 90;
+      if (d.unit === "19 SDS (Suitland)") { text(svg, cx - 4, cy - 10, d.unit, { "font-size": 11 }); }
+      else text(svg, end ? cx - 9 : cx + 9, cy + 4, d.unit.replace(" (weapon system)", ""), { "text-anchor": end ? "end" : "start", "font-size": 11 });
+    }
+    const hit = el("circle", { class: "hit", cx, cy, r: 12 }, svg);
+    const html = `<b>${d.unit}</b>${d.cmd}<br>${d.reports} reports a month<br>Both steps: ${fmt(d.s1 + d.s2)}`;
+    hit.addEventListener("mousemove", e => showTip(e, html));
+    hit.addEventListener("mouseleave", hideTip);
+  });
+
+  const dir = rho < 0 ? "units that report more often tend to report faster" : "units that report more often tend to report slower";
+  $("corr-sub").textContent = `${data.length} units. Rank correlation: ${rho.toFixed(2)} (${strength(rho)} correlation: ${dir}).`;
+  $("corr-source").textContent = "Rank correlation (Spearman) compares each unit's standing on both measures, so the few units that take days do not distort the trend. The trend line is fitted on log scales. A correlation does not show why: frequent reporters may be quicker from practice, or units with few reports may wait to confirm each one.";
+}
+
+// ---- distribution weighted by reports ----
+const BANDS = [
+  [0, 300, "Under 5 min"], [300, 900, "5–15 min"], [900, 1800, "15–30 min"], [1800, 3600, "30 min–1 h"],
+  [3600, 7200, "1–2 h"], [7200, 86400, "2 h–1 day"], [86400, Infinity, "Over 1 day"],
+];
+const pct = v => v > 0 && v < 0.05 ? "under 0.1%" : v >= 9.95 ? `${Math.round(v)}%` : `${v.toFixed(1).replace(/\.0$/, "")}%`;
+
+function tailData() {
+  const cmd = $("cmd").value;
+  return UNITS.filter(d => d.s1 != null && (cmd === "all" || d.cmd === cmd)).map(d => ({ ...d, t: d.s1 + d.s2 }));
+}
+
+function drawTail() {
+  const data = tailData();
+  const R = data.reduce((s, d) => s + d.reports, 0), Wt = data.reduce((s, d) => s + d.reports * d.t, 0);
+  const bands = BANDS.map(([a, b, l]) => {
+    const u = data.filter(d => d.t >= a && d.t < b);
+    return { l, units: u, r: 100 * u.reduce((s, d) => s + d.reports, 0) / R, w: 100 * u.reduce((s, d) => s + d.reports * d.t, 0) / Wt };
+  });
+  // report-weighted median
+  const sorted = [...data].sort((a, b) => a.t - b.t); let c = 0, med = 0;
+  for (const d of sorted) { c += d.reports; if (c >= R / 2) { med = d.t; break; } }
+  const slow = bands.slice(5), slowR = slow.reduce((s, b) => s + b.r, 0), slowW = slow.reduce((s, b) => s + b.w, 0);
+  $("tail-sub").textContent = `About ${Math.round(R).toLocaleString()} reports a month. Half reach commands within ${fmt(med)}, but the average is ${fmt(Wt / R)}. Units taking longer than 2 hours send only ${pct(slowR)} of reports, but account for ${pct(slowW)} of all waiting time.`;
+
+  const svg = $("tail");
+  svg.innerHTML = "";
+  const W = svg.clientWidth || 900;
+  const narrow = W < 560;
+  const left = 40, right = 8, top = 22, bottom = narrow ? 52 : 40, H = 300;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
+  const plotW = W - left - right, plotH = H - top - bottom;
+  const max = Math.max(60, Math.ceil(Math.max(...bands.map(b => Math.max(b.r, b.w))) / 20) * 20);
+  const y = v => top + plotH - v / max * plotH;
+  for (let t = 0; t <= max; t += 20) {
+    el("line", { x1: left, x2: W - right, y1: y(t), y2: y(t), stroke: "var(--grid)", "stroke-width": 1 }, svg);
+    text(svg, left - 6, y(t) + 4, `${t}%`, { "text-anchor": "end", fill: "var(--text-muted)" });
+  }
+  const groupW = plotW / bands.length, barW = Math.min(28, (groupW - 16) / 2);
+  bands.forEach((b, i) => {
+    const gx = left + i * groupW + groupW / 2;
+    [[b.r, "var(--dot)", -1], [b.w, "var(--wait)", 1]].forEach(([v, fill, side]) => {
+      const bx = side < 0 ? gx - barW - 1 : gx + 1, by = y(v), h = y(0) - by;
+      if (h > 0) {
+        const r = Math.min(4, h);
+        el("path", { d: `M${bx},${y(0)}V${by + r}Q${bx},${by} ${bx + r},${by}H${bx + barW - r}Q${bx + barW},${by} ${bx + barW},${by + r}V${y(0)}Z`, fill }, svg);
+      }
+      if (v > 0 && !narrow) text(svg, bx + barW / 2, by - 5, pct(v), { "text-anchor": "middle", fill: "var(--text-primary)", "font-size": 11 });
+    });
+    const lab = text(svg, gx, H - bottom + 16, b.l, { "text-anchor": "middle", fill: "var(--text-muted)", "font-size": narrow ? 10 : 12 });
+    if (narrow) lab.setAttribute("transform", `rotate(-30 ${gx} ${H - bottom + 16})`);
+    const hit = el("rect", { class: "hit", x: gx - groupW / 2, y: top, width: groupW, height: plotH }, svg);
+    const names = b.units.sort((p, q) => q.reports - p.reports).map(d => d.unit).join(", ") || "none";
+    const html = `<b>${b.l}</b>${b.units.length} units: ${names}<br>Share of reports: ${pct(b.r)}<br>Share of waiting time: ${pct(b.w)}`;
+    hit.addEventListener("mousemove", e => showTip(e, html));
+    hit.addEventListener("mouseleave", hideTip);
+  });
+  el("line", { x1: left, x2: W - right, y1: y(0), y2: y(0), stroke: "var(--axis)", "stroke-width": 1 }, svg);
+  drawScenario(data, R, Wt);
+}
+
+function drawScenario(data, R, Wt) {
+  const T = +$("thr").value;
+  const tail = data.filter(d => d.t > T);
+  const tr = tail.reduce((s, d) => s + d.reports, 0);
+  const saved = tail.reduce((s, d) => s + d.reports * (d.t - T), 0);
+  const tiles = [
+    [String(tail.length), `units to work with, of ${data.length}`],
+    [pct(100 * tr / R), "of reports affected"],
+    [pct(100 * saved / Wt), "less waiting time on commands' dashboards"],
+    [`${Math.round(Wt / R / 60)} → ${Math.round((Wt - saved) / R / 60)} min`, "average time to reach commands"],
+  ];
+  $("tiles").innerHTML = tiles.map(([v, k]) => `<div class="tile"><div class="v"${v.length > 10 ? ' style="font-size:20px"' : ""}>${v}</div><div class="k">${k}</div></div>`).join("");
+  $("tiles-source").textContent = tail.length
+    ? `Modeled units: ${tail.sort((a, b) => b.t - a.t).map(d => d.unit).join(", ")}. This assumes each unit gets down to the selected threshold and no further. It is a way to size the gain, not a target.`
+    : "No unit is slower than this threshold.";
+}
+
+// ---- the step 2 experiment, against the tail goal ----
+const EXPERIMENT = new Set(["11 SWS", "5 SWS Det 1", "4 SOPS", "5 SWS Det 3", "18 SDS", "15 SPSS Det 1"]);
+const thrLabel = () => $("thr").selectedOptions[0].textContent.trim();
+
+function drawStep2() {
+  const data = tailData();
+  const inScope = d => $("s2scope").value === "all" || EXPERIMENT.has(d.unit);
+  const R = data.reduce((s, d) => s + d.reports, 0);
+  const Wt = data.reduce((s, d) => s + d.reports * d.t, 0);
+  const S2 = data.filter(inScope).reduce((s, d) => s + d.reports * d.s2, 0);
+  const T = +$("thr").value;
+  const tailSaved = data.filter(d => d.t > T).reduce((s, d) => s + d.reports * (d.t - T), 0);
+  const today = Wt / R / 60, after = (Wt - S2) / R / 60, goal = (Wt - tailSaved) / R / 60;
+  const share = tailSaved > 0 ? 100 * S2 / tailSaved : 0;
+  const allS2 = data.reduce((s, d) => s + d.reports * d.s2, 0);
+  const rows = data.map(d => ({ ...d, w: d.reports * d.s2 })).filter(d => d.w > 0).sort((a, b) => b.w - a.w);
+
+  // average time: today, step 2 at nothing, tail solved
+  const cmp = $("s2compare");
+  cmp.innerHTML = "";
+  {
+    const W = cmp.clientWidth || 900, narrow = W < 560;
+    const left = narrow ? 128 : 236, right = 72, rowH = 34, barH = 16, top = 8;
+    const bars = [
+      ["Today", today, "var(--dot)"],
+      [$("s2scope").value === "all" ? "Step 2 at zero (every unit)" : "Step 2 at zero (six pilot units)", after, "var(--step2)"],
+      [`If units slower than ${thrLabel()} got down to it`, goal, "var(--wait)"],
+    ];
+    const H = top + bars.length * rowH + 4;
+    cmp.setAttribute("viewBox", `0 0 ${W} ${H}`); cmp.setAttribute("height", H);
+    const x = v => left + v / today * (W - left - right);
+    bars.forEach(([l, v, fill], i) => {
+      const y = top + i * rowH + (rowH - barH) / 2, cy = y + barH / 2;
+      const lab = text(cmp, left - 10, cy + 4, narrow ? l.replace(/ \(.*| got down.*/, "") : l, { "text-anchor": "end" });
+      el("path", { d: endRounded(left, y, Math.max(1, x(v) - left), barH, 4), fill }, cmp);
+      text(cmp, x(v) + 6, cy + 4, `${Math.round(v)} min`, { fill: "var(--text-primary)" });
+    });
+    el("line", { x1: left, x2: left, y1: top, y2: H - 4, stroke: "var(--axis)", "stroke-width": 1 }, cmp);
+  }
+
+  const tiles = [
+    [`${Math.round(today)} → ${Math.round(after)} min`, "average time to reach commands"],
+    [pct(share), `of the way to ${Math.round(goal)} min (the average if units slower than ${thrLabel()} reached it)`],
+    [`${Math.round(S2 / 3600).toLocaleString()} h`, "a month of out-of-date status removed"],
+  ];
+  $("s2-tiles").innerHTML = tiles.map(([v, k]) => `<div class="tile"><div class="v"${v.length > 10 ? ' style="font-size:20px"' : ""}>${v}</div><div class="k">${k}</div></div>`).join("");
+
+  const top1 = rows[0];
+  $("s2-sub").textContent = top1
+    ? `Waiting time in Step 2 by unit, in hours a month (reports × Step 2 time). Step 2 accounts for ${pct(100 * allS2 / Wt)} of all waiting time, and ${top1.unit} alone drives ${pct(100 * top1.w / allS2)} of it.`
+    : "No unit spends time in Step 2.";
+  const tailUnits = data.filter(d => d.t > T);
+  const fixed = tailUnits.filter(d => inScope(d) && d.s1 <= T).map(d => d.unit);
+  const notFixed = tailUnits.filter(d => !(inScope(d) && d.s1 <= T)).map(d => d.unit);
+  const words = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+  const list = a => a.length < 3 ? a.join(" and ") : `${a.slice(0, -1).join(", ")}, and ${a[a.length - 1]}`;
+  $("s2-source").textContent = `Of the ${words[tailUnits.length] ?? tailUnits.length} units slower than ${thrLabel()}, `
+    + (fixed.length ? `${list(fixed)} would drop below that mark from eliminating Step 2 alone. ` : "none would drop below that mark from eliminating Step 2 alone. ")
+    + (notFixed.length ? `${list(notFixed)} lose most of their time in Step 1, so bringing their times down requires recording changes sooner after an incident occurs. ` : "")
+    + "This models the most the experiment could achieve. In practice, Step 2 is where a reporter confirms a change before it goes out, and where a unit that wants a review would hold it.";
+
+  const svg = $("s2chart");
+  svg.innerHTML = "";
+  const W = svg.clientWidth || 900;
+  const narrow = W < 560;
+  const left = narrow ? 128 : 236, right = narrow ? 72 : 150, top2 = 8, rowH = 24, barH = 12;
+  const H = top2 + rows.length * rowH + 28;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
+  const max = rows.length ? rows[0].w / 3600 : 1, plotW = W - left - right;
+  const step = max > 200 ? 100 : max > 50 ? 25 : max > 10 ? 5 : 1;
+  const x = v => left + v / (Math.ceil(max / step) * step) * plotW;
+  for (let t = 0; t <= Math.ceil(max / step) * step; t += step) {
+    el("line", { x1: x(t), x2: x(t), y1: top2, y2: H - 24, stroke: "var(--grid)", "stroke-width": 1 }, svg);
+    text(svg, x(t), H - 8, `${t} h`, { "text-anchor": "middle", fill: "var(--text-muted)" });
+  }
+  rows.forEach((d, i) => {
+    const y = top2 + i * rowH + (rowH - barH) / 2, cy = y + barH / 2, h = d.w / 3600;
+    text(svg, left - 10, cy + 4, d.unit, { "text-anchor": "end" });
+    el("path", { d: endRounded(left, y, Math.max(1, x(h) - left), barH, 4), fill: inScope(d) ? "var(--step2)" : "var(--axis)" }, svg);
+    const lab = h >= 10 ? `${Math.round(h)} h` : h >= 1 ? `${h.toFixed(1)} h` : `${Math.round(h * 60)} min`;
+    text(svg, x(h) + 6, cy + 4, `${lab} · ${pct(100 * d.w / allS2)}${EXPERIMENT.has(d.unit) ? " · pilot" : ""}`, { fill: "var(--text-primary)" });
+    const hit = el("rect", { class: "hit", x: 0, y: top2 + i * rowH, width: W, height: rowH }, svg);
+    const html = `<b>${d.unit}</b>${EXPERIMENT.has(d.unit) ? "Pilot unit<br>" : ""}${d.reports} reports a month × ${fmt(d.s2)} in Step 2<br>${lab} a month · ${pct(100 * d.w / allS2)} of all Step 2 waiting<br>Without Step 2: ${fmt(d.t)} → ${fmt(d.s1)}`;
+    hit.addEventListener("mousemove", e => showTip(e, html));
+    hit.addEventListener("mouseleave", hideTip);
+  });
+  el("line", { x1: left, x2: left, y1: top2, y2: H - 24, stroke: "var(--axis)", "stroke-width": 1 }, svg);
+}
+
+// ---- who to talk to about Step 1 ----
+function drawTalk() {
+  const data = tailData();
+  const S1 = data.reduce((s, d) => s + d.reports * d.s1, 0);
+  const rows = data.map(d => ({ ...d, w: d.reports * d.s1 })).sort((a, b) => b.w - a.w);
+  const target = +$("talkshare").value;
+  let cum = 0, picked = 0;
+  rows.forEach(d => { const before = cum; cum += d.w / S1; d.cum = cum; d.pick = before < target; if (d.pick) picked++; });
+  const pickedRows = rows.filter(d => d.pick);
+  const pickedReports = pickedRows.reduce((s, d) => s + d.reports, 0), R = data.reduce((s, d) => s + d.reports, 0);
+  const words = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+  const list = a => a.length < 3 ? a.join(" and ") : `${a.slice(0, -1).join(", ")}, and ${a[a.length - 1]}`;
+  const cap1 = s => s.charAt(0).toUpperCase() + s.slice(1);
+  $("talk-sub").textContent = `${cap1(String(words[picked] ?? picked))} ${picked === 1 ? "unit holds" : "units hold"} ${pct(100 * pickedRows[pickedRows.length - 1].cum)} of all Step 1 waiting time: ${list(pickedRows.map(d => d.unit))}. Together they send ${pct(100 * pickedReports / R)} of reports.`;
+
+  const svg = $("talkchart");
+  svg.innerHTML = "";
+  const W = svg.clientWidth || 900;
+  const narrow = W < 560;
+  const left = narrow ? 128 : 236, right = narrow ? 72 : 190, top = 8, rowH = 24, barH = 12;
+  const shown = rows.filter(d => d.w > 0);
+  const H = top + shown.length * rowH + 28;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
+  const max = shown[0].w / 3600, plotW = W - left - right;
+  const step = max > 1000 ? 250 : max > 200 ? 100 : max > 50 ? 25 : 5;
+  const end = Math.ceil(max / step) * step;
+  const x = v => left + v / end * plotW;
+  for (let t = 0; t <= end; t += step) {
+    el("line", { x1: x(t), x2: x(t), y1: top, y2: H - 24, stroke: "var(--grid)", "stroke-width": 1 }, svg);
+    if (!narrow || t === 0 || t === end) text(svg, x(t), H - 8, `${t} h`, { "text-anchor": "middle", fill: "var(--text-muted)" });
+  }
+  shown.forEach((d, i) => {
+    const y = top + i * rowH + (rowH - barH) / 2, cy = y + barH / 2, h = d.w / 3600;
+    text(svg, left - 10, cy + 4, d.unit, { "text-anchor": "end", fill: d.pick ? "var(--text-primary)" : "var(--text-secondary)", "font-weight": d.pick ? 600 : 400 });
+    el("path", { d: endRounded(left, y, Math.max(1, x(h) - left), barH, 4), fill: d.pick ? "var(--step1)" : "var(--axis)" }, svg);
+    const lab = h >= 10 ? `${Math.round(h)} h` : h >= 1 ? `${h.toFixed(1)} h` : `${Math.round(h * 60)} min`;
+    text(svg, x(h) + 6, cy + 4, narrow ? lab : `${lab} · ${pct(100 * d.w / S1)}`, { fill: "var(--text-primary)" });
+    const hit = el("rect", { class: "hit", x: 0, y: top + i * rowH, width: W, height: rowH }, svg);
+    const html = `<b>${d.unit}</b>${d.cmd} · ${d.reports} reports a month<br>Step 1, typical: ${fmt(d.s1)}<br>${lab} a month of Step 1 waiting · ${pct(100 * d.w / S1)} of it`;
+    hit.addEventListener("mousemove", e => showTip(e, html));
+    hit.addEventListener("mouseleave", hideTip);
+  });
+  el("line", { x1: left, x2: left, y1: top, y2: H - 24, stroke: "var(--axis)", "stroke-width": 1 }, svg);
+
+  const quick = data.filter(d => d.s1 < 60).sort((a, b) => a.s1 - b.s1);
+  $("talk-hidden").textContent = quick.length
+    ? `Check the incident time: ${list(quick.map(d => `${d.unit} (${fmt(d.s1)})`))} record changes within a minute of the incident. Reporters may be entering the current time as the incident time, which would hide their actual Step 1 delay and make them look faster than they are.`
+    : "";
+}
+
+function drawAll() { draw(); drawScatter(); drawTail(); drawStep2(); drawTalk(); }
+$("talkshare").addEventListener("change", drawTalk);
+$("thr").addEventListener("change", () => { drawTail(); drawStep2(); });
+$("s2scope").addEventListener("change", drawStep2);
+$("cmd").addEventListener("change", drawAll);
+$("cap").addEventListener("change", draw);
+addEventListener("resize", () => { if (!$("panel-timing").hidden) drawAll(); });
+
+// ---- tabs ----
+function showTab() {
+  const h = location.hash.slice(1);
+  const timing = h.startsWith("timing");
+  $("panel-update").hidden = timing; $("panel-timing").hidden = !timing;
+  $("tab-update").setAttribute("aria-selected", String(!timing));
+  $("tab-timing").setAttribute("aria-selected", String(timing));
+  if (timing) {
+    drawAll();
+    const target = h !== "timing" && document.getElementById(h);
+    if (target) target.scrollIntoView(); else scrollTo(0, 0);
+  }
+}
+addEventListener("hashchange", showTab);
+showTab();
+</script>
+</body>
+</html>
