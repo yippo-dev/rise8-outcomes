@@ -3609,7 +3609,7 @@ The product outlives Rise8's part in it. Units keep publishing once, and command
 **26.V2 · Outcome reached**
 - **Given** Each problem's reported and fixed times (see Epic 24 and case 26.4), and reporters' count of reports sent by phone or email because the product went wrong, before handoff
 - **When** After handoff, over the sample period, we measure both again
-- **Then** The time from reported to fixed stays within the target the product owner sets, and reports by phone or email do not rise
+- **Then** The time from reported to fixed stays within the target the product team sets, and reports by phone or email do not rise
 - **If not** Extend the handover period for the kinds of problem that miss the target
 
 **26.V3 · A35**

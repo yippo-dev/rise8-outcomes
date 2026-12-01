@@ -76,7 +76,7 @@ Each epic has these parts:
 - **ETRO.** Estimated time to return operational: when the unit expects the capability to be restored.
 - **Draft.** A status report that has not been submitted: it has no submission values, such as who submitted it and when. It is never published, so subscribers never see it. It is the shell of a report, and it has no revisions: the reporter cannot save a change to it, only submit or dismiss it. Submitting it saves its first version, and later revisions of the report are versions. Dismissing is a soft delete, with a reason the reporter gives: the draft stays in the private dataset as it was, marked dismissed, because government data is not deleted. It is never published, so watch officers and other subscribers never see it. The unit's reporters see it on the unit page's Dismissed tab.
 - **Waiting period.** For certain reportables, the time the governing reporting instruction makes a unit wait after a status change before it may submit its report. Its length differs by reportable. The product does not enforce it, because reports are submitted long after it ends.
-- **Stale draft.** A draft that has waited unsubmitted for longer than the time the product owner sets.
+- **Stale draft.** A draft that has waited unsubmitted for longer than the time the product team sets and recommends to the product owner.
 - **Timing standard.** How soon after an incident a unit must report a status change to the command that has tactical control of it. It varies by reportable. The strictest is about 5 minutes, and some units' standards allow as long as 30 minutes. It applies only to that command, not to other subscribers. The unit meets it by calling the command. A report in the published dataset also counts as reported to the command, but not for the timing standard.
 - **Version.** One submitted state of a report. Submitting a draft saves the first version, and each correction or invalidation saves a new one. Every version is kept in the private dataset, mistakes included, and stays attached to the report's status change. Every version is published too, except those of an invalidated report. No version is ever changed, so operators cannot cover a mistake. The latest version is the report as subscribers see it.
 - **Submission time.** When the reporter submitted a version. A report's submission time is that of its first version, so a correction does not change it. It is also when the version was published, because submitting publishes it in the same step.
@@ -119,7 +119,7 @@ Each epic has these parts:
 - **Validation case.** One entry in an epic's validation signal: what we measure, how and when, the result that confirms a signal or an assumption, and what we do if it doesn't. Test cases check the output on fixtures before launch. Validation cases check with real data and real users whether the epic was worth building.
 - **Backlog item.** One piece of work in backlog.md or discovery.md. A discovery item, in discovery.md, settles whether an epic's problem is real, whether it can be built, or what it must do, and its result rescores the epic, closes an assumption, or gives a validation case its baseline. A delivery item, in backlog.md, builds one slice of a roadmap epic, or a change to a delivered one. A probe is a delivery item built to answer a discovery question. An upkeep item changes how the product is built, such as making its code simpler, but not what it does.
 - **Baseline.** A validation case's measure before the epic ships, taken by a backlog item from today's reporting or from the product's data, that its result after launch is compared with.
-- **Sample period.** The period over which a validation case counts. The product owner sets it.
+- **Sample period.** The period over which a validation case counts. The product team sets it and recommends it to the product owner.
 
 ---
 
@@ -241,7 +241,7 @@ Subscribers never see a status a reportable cannot have, or a time of incident i
 **10.V1 · Outcome reached**
 - **Given** The product's data
 - **When** After launch, over the sample period, we count the published reports that were later replaced or invalidated (see Epic 11). A report counts as replaced if a later report for the same reportable and time of incident replaced it. We work out their share of all published reports
-- **Then** The share is no higher than the target the product owner sets
+- **Then** The share is no higher than the target the product team sets
 - **If not** Read the replaced and invalidated reports to find which mistakes still get through. Add an epic to the roadmap for them
 
 Tested by a discovery item in discovery.md: Item 3, *Does the time of incident matter to the commands and other subscribers?* (A61, *commands need the current status, not the time of incident*, and A53, *the late reports are the ones commands need*). Epic 10 is delivered, so it has no *Problem is real* item. 10.V1 measures what reporters do directly.
@@ -310,7 +310,7 @@ The commands get fewer false alarms, so they can trust and act on each report th
 **7.V1 · Outcome reached**
 - **Given** The product's data, and reporters
 - **When** After launch, over the sample period, we count the dismissed drafts (see case 7.7). We also count the published reports that reporters say were false positives
-- **Then** Drafts are dismissed, and the share of published reports that were false positives is no higher than the target the product owner sets
+- **Then** Drafts are dismissed, and the share of published reports that were false positives is no higher than the target the product team sets
 - **If not** Ask reporters why false positives still get submitted, and add an epic to the roadmap for what they need
 
 **7.V2 · Outcome reached**
@@ -779,7 +779,7 @@ Subscribers get the status the unit's own rules give, with fewer mistakes. The r
 **44.V1 · Outcome reached**
 - **Given** The product's data: each status change of a reportable with a job aid, with its calculated status beside it (see case 44.2)
 - **When** After launch, over the sample period, we count the status changes whose status differs from their calculated status. We ask their reporters why
-- **Then** The share that differs is no larger than the target the product owner sets. Each difference was the reporter's judgement of mission conditions, not a rule that was out of date
+- **Then** The share that differs is no larger than the target the product team sets. Each difference was the reporter's judgement of mission conditions, not a rule that was out of date
 - **If not** Where a rule was out of date, change it with the unit. If reporters rarely report the calculated status for another reason, ask them why. Then ask the product owner whether the epic should stay
 
 Epic 44 is delivered, so it has no *Problem is real* item, and 44.V1 measures what reporters do directly.

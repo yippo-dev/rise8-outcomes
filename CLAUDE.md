@@ -94,7 +94,9 @@ file:
      its *If not* acts on what they do or asks the product owner whether the
      epic should stay.
    - Don't invent targets. A case compares with its baseline, or names the
-     target ("the target the product owner sets", "the sample period").
+     target ("the target the product team sets", "the sample period"). The
+     product team decides targets, times and sample periods, and recommends
+     them to the product owner.
 7. **Test cases.** A list of cases, each a bold line with its ID and state
    (`**7.3 · Failure**`), then a bullet each for **Given**, **When** and
    **Then**. Cover at least one **Success**, **Failure**, **Empty** and **In progress**
