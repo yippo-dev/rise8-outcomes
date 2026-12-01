@@ -30,7 +30,7 @@ We fix defects first, then build in the roadmap's order. A defect is an item tha
 
 **Item 108 — Change between training and operations mode, without a window I can't close** · Score 6.00
 - **Epic** Epic 42 — Train on the product before I report for real · **Kind** Delivery · **Blocked by** nothing
-- **Stake 4.** The vision's *up to date and accurate*, and *reach every unit*. A reporter stuck in training mode can't report for real, so their unit's published status goes out of date. A reporter stuck in operations mode can't train, so a joining unit's reporters learn on real reports that reach every subscriber.
+- **Stake 4.** The vision's *up to date and accurate*, and *mission relevant*. A reporter stuck in training mode can't report for real, so their unit's published status goes out of date. A reporter stuck in operations mode can't train, so a joining unit's reporters learn on real reports that reach every subscriber.
 - **Odds 3.** The product team ran into the defect itself on 15 October 2026. Every attempt to change mode, in either direction, was stopped.
 - **Effort 2.** Nobody yet knows what opens the [FS2] window, so the first step is to find it. Then we fix it and check the change both ways, on the NIPR copy and in Secret production.
 
@@ -88,48 +88,6 @@ We fix defects first, then build in the roadmap's order. A defect is an item tha
 - **Odds 2.** Epic 11's confidence is 80%.
 - **Effort 1.** Default each field of Item 128's form to the wrong report's value, using low-code tools. Add two automated tests and check it on Secret staging.
 
-**Item 91 — Spike and guide: get my unit's page generated from the template** · Score 2.67
-- **Epic** Epic 23 — Keep each unit's list of systems as data, not code · **Kind** Probe · **Blocked by** nothing
-- **Stake 4.** Without a page, a unit added as data can't report. So every unit Epic 32 adds needs a page built for it. The units already in the product move onto generated pages only once one has been generated. Tests A65, *a unit's page can be generated from its data*.
-- **Odds 2.** A65's uncertainty. The test squad's page already lists a unit's reportables from a layout group. But nobody knows what else it takes to produce a page for a new unit.
-- **Effort 3.** Five steps on the NIPR copy, which the engineers found: change the Create Function action to take a unit kept only in the new squadron type, and check it from every page that launches it; enter a placeholder unit's Functions in one layout group; produce its page; register the page in the OPSCAP / SYSCAP INPUT TOOL; and have a second team member follow the guide with a second placeholder unit.
-
-**Item 133 — See my unit's OPSCAP in the top half of its page and its SYSCAP in the bottom half** · Score 1.50
-- **Epic** Epic 23 — Keep each unit's list of systems as data, not code · **Kind** Delivery · **Blocked by** Item 91
-- **Stake 3.** Part of Epic 23. Each joining unit's reportables are entered once as what they are, so its page shows its OPSCAP and its SYSCAP apart. Later, its Functions can roll up into a Mission and its Systems can break into Subsystems, without anyone entering them again. It reaches no unit by itself.
-- **Odds 1.** Epic 23's confidence is 50%.
-- **Effort 2.** Move three Create actions to the new squadron type, as Item 91 does for Create Function. Default each reportable's type in the template. Split the generated page into an OPSCAP half and a SYSCAP half. Add each step to the guide, and check it on the NIPR copy.
-
-**Item 98 — See a demo of my unit's page and settle it in our first meeting** · Score 6.00
-- **Epic** Epic 32 — Get the status of every operational unit presented to or retained by my command · **Kind** Probe · **Blocked by** Item 91
-- **Stake 4.** Every unit that joins goes through this step. So what it learns changes how all of Epic 32's units join. Its page on the NIPR copy can be taken down again, so Stake is no more than Epic 32's complexity of 4. Tests A70, *one demonstration settles what a unit reports*, A68, *the remaining units can be added within quarters*, and A69, *a new unit can report with what the product does today*.
-- **Odds 3.** A70's uncertainty. Today a unit needs a meeting to ask what it reports, then a wait for what it sends afterwards, then a page built, then a second meeting to review it. Nobody has tried doing it in one meeting.
-- **Effort 2.** For the first unit: ask the unit what its page needs before its first meeting, and enter what it tells us as Functions in one layout group on the NIPR copy. Then produce the first demo page from Item 91's guide, and give one demonstration.
-
-**Item 96 — Report my unit's real status through the product** · Score 3.00
-- **Epic** Epic 32 — Get the status of every operational unit presented to or retained by my command · **Kind** Probe · **Blocked by** Item 98, Item 133
-- **Stake 3.** The reporters of the first newly onboarded unit get its generated page for real reporting. This is part of Epic 32. Whatever these reporters can't do changes what every later unit needs. Its users are that unit's reporters, not reporters at the units that already publish. The unit can be taken out again, so Stake is no more than Epic 32's complexity of 4. Tests A69, *a new unit can report with what the product does today*.
-- **Odds 2.** A69's uncertainty.
-- **Effort 2.** We add one unit in Secret production as data. It gets its generated page, what its demonstration settled and its real status levels. Then its reporters make their first real reports.
-
-**Item 90 — See each new unit's status on the OPSCAP dashboard** · Score 5.00
-- **Epic** Epic 32 — Get the status of every operational unit presented to or retained by my command · **Kind** Delivery · **Blocked by** Item 96
-- **Stake 5.** The whole of what Epic 32 is for: watch officers read the status of the operational units that don't publish yet on the OPSCAP dashboard, from the published dataset, instead of calling them.
-- **Odds 2.** Epic 32's confidence is 80%.
-- **Effort 2.** Checking each new unit's status shows on the OPSCAP dashboard on both Warp Core networks, and adding the unit, its command and its reporters' permissions to the data Item 91 creates, and retiring one, with Warp Core's own tools, and releasing it, with its page generated if Item 91 shows it can be, or built as unit pages are today if not.
-
-**Item 87 — Get a new reportable offered without waiting on an engineer** · Score 1.00
-- **Epic** Epic 23 — Keep each unit's list of systems as data, not code · **Kind** Delivery · **Blocked by** Item 90
-- **Stake 3.** Moves the units already in the product into data, so a change to any unit's reportables needs no engineer. It also keeps up to date the guide that a team taking over would use to maintain the data. It serves the vision's *up to date and accurate* and *adaptable*, but not *reach every unit*, because these units already publish. So Stake is less than Epic 23's Value. It waits until Item 90 has shown that joining units report from pages generated from their data, and is re-evaluated then.
-- **Odds 1.** Epic 23's confidence is 50%.
-- **Effort 3.** Moving each unit already in the product onto a page generated from its data. Units move one at a time, fewest reportables first, starting with 15 SPSS's one reportable. The move must not change what any unit lists or has reported. Each kind of change is added to the guide. A unit with many reportables can be much harder to move.
-
-**Item 89 — Read every report on Maven Top Secret, beside each unit's status** · Score 3.00
-- **Epic** Epic 32 — Get the status of every operational unit presented to or retained by my command · **Kind** Delivery · **Blocked by** nothing
-- **Stake 3.** It lets component commands on the TOP SECRET network, if any work there, read why a unit is down from its own report. This is part of Epic 32 (see A71, *MD3's component commands read on Maven Top Secret*). The rest of what it was for is done, because the published dataset already reaches Maven Secret without any developer work.
-- **Odds 2.** Epic 32's confidence is 80%.
-- **Effort 2.** First, check what reaches Maven Secret and Maven Top Secret. Only if the published dataset doesn't reach Maven Top Secret, connect it there with the platform's own tools. Nobody on the product team has done this on the TOP SECRET network.
-
 **Item 63 — See my stale drafts above the list** · Score 3.00
 - **Epic** Epic 27 — See the drafts I left waiting · **Kind** Probe · **Blocked by** nothing
 - **Stake 2.** The whole of Epic 27. The reporters of 11 SWS, 5 SWS Det 1, 4 SOPS, 5 SWS Det 3, 18 SDS and 15 SPSS Det 1 see it first. Epic 27 is deleted if few drafts were stale before it went live. Tests Problem is real.
@@ -160,17 +118,53 @@ We fix defects first, then build in the roadmap's order. A defect is an item tha
 - **Odds 3.** Only our belief.
 - **Effort 2.** Guidance on the draft built with low-code tools, and counts of requests for help before and after it goes live.
 
+**Item 89 — Read every report on Maven Top Secret, beside each unit's status** · Score 3.00
+- **Epic** Epic 32 — Get the status of every operational unit presented to or retained by my command · **Kind** Delivery · **Blocked by** nothing
+- **Stake 3.** It lets component commands on the TOP SECRET network, if any work there, read why a unit is down from its own report. This is part of Epic 32 (see A71, *MD3's component commands read on Maven Top Secret*). The rest of what it was for is done, because the published dataset already reaches Maven Secret without any developer work.
+- **Odds 2.** Epic 32's confidence is 80%.
+- **Effort 2.** First, check what reaches Maven Secret and Maven Top Secret. Only if the published dataset doesn't reach Maven Top Secret, connect it there with the platform's own tools. Nobody on the product team has done this on the TOP SECRET network.
+
+**Item 91 — Spike and guide: get my unit's page generated from the template** · Score 2.00
+- **Epic** Epic 23 — Keep each unit's list of systems as data, not code · **Kind** Probe · **Blocked by** nothing
+- **Stake 3.** Epic 23's Value. Without a page, a unit added as data can't report. So every unit Epic 32 adds needs a page built for it. The units already in the product move onto generated pages only once one has been generated. Tests A65, *a unit's page can be generated from its data*.
+- **Odds 2.** A65's uncertainty. The test squad's page already lists a unit's reportables from a layout group. But nobody knows what else it takes to produce a page for a new unit.
+- **Effort 3.** The engineers found five steps on the NIPR copy. First, change the Create Function action to take a unit kept only in the new squadron type, and check it from every page that launches it. Next, enter a placeholder unit's Functions in one layout group. Then produce its page. After that, register the page in the OPSCAP / SYSCAP INPUT TOOL. Last, have a second team member follow the guide with a second placeholder unit.
+
+**Item 98 — See a demo of my unit's page and settle it in our first meeting** · Score 6.00
+- **Epic** Epic 32 — Get the status of every operational unit presented to or retained by my command · **Kind** Probe · **Blocked by** Item 91
+- **Stake 4.** Every unit that joins goes through this step. So what it learns changes how all of Epic 32's units join. Its page on the NIPR copy can be taken down again, so Stake is no more than Epic 32's complexity of 4. Tests A70, *one demonstration settles what a unit reports*, A68, *the remaining units can be added within quarters*, and A69, *a new unit can report with what the product does today*.
+- **Odds 3.** A70's uncertainty. Today a unit needs a meeting to ask what it reports, then a wait for what it sends afterwards, then a page built, then a second meeting to review it. Nobody has tried doing it in one meeting.
+- **Effort 2.** For the first unit: ask the unit what its page needs before its first meeting, and enter what it tells us as Functions in one layout group on the NIPR copy. Then produce the first demo page from Item 91's guide, and give one demonstration.
+
+**Item 133 — See my unit's OPSCAP in the top half of its page and its SYSCAP in the bottom half** · Score 1.00
+- **Epic** Epic 23 — Keep each unit's list of systems as data, not code · **Kind** Delivery · **Blocked by** Item 91
+- **Stake 2.** Part of Epic 23, whose Value is 3. Each joining unit's reportables are entered once as what they are, so its page shows its OPSCAP and its SYSCAP apart. Later, its Functions can roll up into a Mission and its Systems can break into Subsystems, without anyone entering them again. It reaches no unit by itself.
+- **Odds 1.** Epic 23's confidence is 50%.
+- **Effort 2.** Move three Create actions to the new squadron type, as Item 91 does for Create Function. Default each reportable's type in the template. Split the generated page into an OPSCAP half and a SYSCAP half. Add each step to the guide, and check it on the NIPR copy.
+
+**Item 96 — Report my unit's real status through the product** · Score 3.00
+- **Epic** Epic 32 — Get the status of every operational unit presented to or retained by my command · **Kind** Probe · **Blocked by** Item 98, Item 133
+- **Stake 3.** The reporters of the first newly onboarded unit get its generated page for real reporting. This is part of Epic 32. Whatever these reporters can't do changes what every later unit needs. Its users are that unit's reporters, not reporters at the units that already publish. The unit can be taken out again, so Stake is no more than Epic 32's complexity of 4. Tests A69, *a new unit can report with what the product does today*.
+- **Odds 2.** A69's uncertainty.
+- **Effort 2.** We add one unit in Secret production as data. It gets its generated page, what its demonstration settled and its real status levels. Then its reporters make their first real reports.
+
+**Item 90 — See each new unit's status on the OPSCAP dashboard** · Score 4.00
+- **Epic** Epic 32 — Get the status of every operational unit presented to or retained by my command · **Kind** Delivery · **Blocked by** Item 96
+- **Stake 4.** The whole of what Epic 32 is for: watch officers read the status of the operational units that don't publish yet on the OPSCAP dashboard, from the published dataset, instead of calling them.
+- **Odds 2.** Epic 32's confidence is 80%.
+- **Effort 2.** Checking each new unit's status shows on the OPSCAP dashboard on both Warp Core networks, and adding the unit, its command and its reporters' permissions to the data Item 91 creates, and retiring one, with Warp Core's own tools, and releasing it, with its page generated if Item 91 shows it can be, or built as unit pages are today if not.
+
+**Item 87 — Get a new reportable offered without waiting on an engineer** · Score 0.67
+- **Epic** Epic 23 — Keep each unit's list of systems as data, not code · **Kind** Delivery · **Blocked by** Item 90
+- **Stake 2.** Part of Epic 23, whose Value is 3. It moves the units already in the product into data, so changing any unit's reportables needs no engineer. It also keeps the guide up to date that a team taking over would use to maintain the data. It serves the vision's *up to date and accurate* and *adaptable*, but adds no unit, because these units already publish. So Stake is less than Epic 23's Value. It waits until Item 90 has shown that joining units report from pages generated from their data. It is re-evaluated then.
+- **Odds 1.** Epic 23's confidence is 50%.
+- **Effort 3.** Move each unit already in the product onto a page generated from its data. Units move one at a time, fewest reportables first, starting with 15 SPSS's one reportable. The move must not change what any unit lists or has reported. Each kind of change is added to the guide. A unit with many reportables can be much harder to move.
+
 **Item 130 — Read only the reports that still stand from one published output** · Score 1.50
 - **Epic** Epic 49 — Read only the reports that still stand, without my command building a filter · **Kind** Delivery · **Blocked by** Item 103
 - **Stake 3.** The whole of Epic 49.
 - **Odds 1.** Epic 49's confidence is 50%.
 - **Effort 2.** We build the current reports as a view of the published reports with low-code tools, and check their fields match. Then we check they reach Maven Secret and Warp Core Top Secret, and tell subscribers' development teams with Item 103's notice.
-
-**Item 135 — Join my command's data to each EW squadron's systems by weapon system ID** · Score 1.50
-- **Epic** Epic 50 — Join my command's data to each published system by its weapon system ID · **Kind** Delivery · **Blocked by** Item 134, Item 96
-- **Stake 3.** The whole of Epic 50: the component field commands join each EWS reportable to their own data by its weapon system ID. Tests A55, *a field added on SECRET reaches TOP SECRET*.
-- **Odds 1.** Epic 50's confidence is 50%.
-- **Effort 2.** Enter each EWS reportable's weapon system ID as data, and publish it as one new field of the published reportables. Tell subscribers' development teams before release. Then check that it reaches Maven Secret and crosses the diode to Warp Core Top Secret.
 
 **Item 124 — Find every copy of the product's apps from one directory** · Score 2.00
 - **Epic** Epic 26 — Get the problems I report fixed after handoff · **Kind** Delivery · **Blocked by** nothing
@@ -195,6 +189,12 @@ We fix defects first, then build in the roadmap's order. A defect is an item tha
 - **Stake 1.** Without access, the team taking over can fix nothing once Rise8 leaves, but handoff is quarters away.
 - **Odds 2.** Epic 26's confidence is 80%.
 - **Effort 2.** Granting permissions, markings and notifications with Warp Core's and the identity service's own tools, once the team is named and Item 41 is done.
+
+**Item 135 — Join my command's data to each EW squadron's systems by weapon system ID** · Score 1.00
+- **Epic** Epic 50 — Join my command's data to each published system by its weapon system ID · **Kind** Delivery · **Blocked by** Item 134, Item 96
+- **Stake 2.** The whole of Epic 50: the component field commands join each EWS reportable to their own data by its weapon system ID. Tests A55, *a field added on SECRET reaches TOP SECRET*.
+- **Odds 1.** Epic 50's confidence is 50%.
+- **Effort 2.** Enter each EWS reportable's weapon system ID as data, and publish it as one new field of the published reportables. Tell subscribers' development teams before release. Then check that it reaches Maven Secret and crosses the diode to Warp Core Top Secret.
 
 **Item 51 — Report a problem with the unit and page it's about** · Score 2.00
 - **Epic** Epic 24 — Tell the team that runs the product when something is wrong · **Kind** Probe · **Blocked by** nothing
@@ -788,464 +788,6 @@ Copied from Epic 11. The epic owns them, so make any change there first.
 
 ---
 
-## Item 91 — Spike and guide: get my unit's page generated from the template
-
-**Epic** Epic 23 — Keep each unit's list of systems as data, not code · **Kind** Probe · **For** unit reporter · **Tests** A65, *a unit's page can be generated from its data* · **Covers** 23.3, 23.4, 23.7, 23.8, 23.9 · **Blocked by** nothing
-
-**As a** unit reporter in a unit joining the product, **I want** whoever on the product team adds my unit to produce my unit's page from the existing page pattern, **so that** I can report from the release that adds my unit, without waiting for someone to build a page for it.
-
-**Context**
-A unit reports from its unit page. Today the product team adds each unit in the product's code and builds its page. So every unit, and every change to one, needs an engineer. The product team already has a pattern for a unit page: the test squad's overview page. Its sections list the unit's reportables, with batch submission. They take them from groups of reportables in the data, called layout groups. That proves part of A65: a page can be produced from data. We don't know yet what else it needs, or whether another member of the product team can produce one without help.
-
-The engineers have found the one thing in the way. The product's data is part way through moving units from a legacy squadron type, [FS] Squadron, to a new one, [FS2] Squadron. A joining unit is added only as an [FS2] Squadron. The Create Function action adds a reportable to a unit, but it still asks for an [FS] Squadron. Yet the createFunction function behind it already takes an [FS2] Squadron, stores its ID and links the new reportable to it. So a joining unit can't be given reportables without a legacy copy of it. The OPSCAP / SYSCAP INPUT TOOL is the page where a reporter picks their unit and reaches its unit page. It already finds a unit through layout group, then reportable, then [FS2] Squadron, so it needs no change. It opens a unit's page by name, so the page must be registered under the unit's [FS2] abbreviation.
-
-The product's data keeps reportables as five types: missions, functions, systems, subsystems and components. To keep the spike small, this slice enters every reportable of a joining unit as a Function. The engineers chose that type by default. The slice puts all of a unit's Functions in one layout group, and one section of the unit's page lists that group. The test squad's page splits its Functions across three layout groups. This page doesn't. Item 133, *See my unit's OPSCAP in the top half of its page and its SYSCAP in the bottom half*, then enters each reportable as its own type and lists the unit's OPSCAP above its SYSCAP.
-
-This slice is a spike and a guide, in five steps. The spike uses a placeholder unit, Test Squad 2, on the copy of the product on NIPR. Test Squad 2 is a fixture, not the outcome. It may stay as one, as the test squad does. What counts is what the spike teaches about producing a page, and the guide that writes it down. With that guide, another member of the product team can produce a unit page without help. Step 1 comes first. Steps 2 and 3 can then run side by side. Step 4 needs both, and step 5 closes the slice. The units already in the product keep their built pages and the legacy squadron type. So nothing they report through is touched while it is tried.
-
-Item 98, *See a demo of my unit's page and settle it in our first meeting*, waits for this slice. It builds the first joining unit's demo page from this slice's guide. Item 96, *Report my unit's real status through the product*, gets it usable in Secret production. Item 90, *See each new unit's status on the OPSCAP dashboard*, adds the next units the same way, to see whether it scales. Item 87, *Get a new reportable offered without waiting on an engineer*, starts once Item 90 has shown that joining units report from generated pages. It then moves the units already in the product into data and onto generated pages, fewest reportables first. It also adds to the guide each kind of change it makes possible. The product team builds whatever the pattern can't do as pages are built today. So Epic 32, *Get the status of every operational unit presented to or retained by my command*, goes ahead either way.
-
-**We ship**
-- **Step 1, give an [FS2]-only unit reportables.** The Create Function action's squadron parameter takes an [FS2] Squadron instead of an [FS] Squadron. Where Warp Core allows, the action and the parameter keep their identity. If the type can't be changed in place, a new [FS2] parameter is bound to the createFunction function's existing squadron input. The [FS] parameter is retired once the new one is checked. The createFunction function, at version 3.1.6, is not changed. The change is checked from every page that launches Create Function, and directly in Foundry. A Function created for Test Squad 2 stores its [FS2] ID and links to it. The units already in the product still create and edit their Functions the same way. The page may need an edit, status or reporting path that still asks for an [FS] Squadron. Any such path is recorded as a blocker for this slice or for the follow-on named under *Out of scope*.
-- **Step 2, Test Squad 2's Functions in one layout group.** The product team uses the changed Create Function action to enter placeholder Functions for Test Squad 2. It enters enough to test several rows, their order, empty values and status. Each has placeholder status levels, a classification, a display name and a sort order, and a name that is plainly not operational. The team creates one layout group, TEST_SQUAD_2_FUNCTIONS, with the marking approved for the prototype. It uses the existing Add Function to Layout Group action to add every Test Squad 2 Function to it, and no Function of another unit. No mission, system, subsystem or component is created.
-- **Step 3, the page.** On the NIPR copy, the product team creates a Test Squad 2 folder beside the test squad's content folder. It also creates a page clearly labelled as a prototype, reusing the test squad page's controls where that saves work. The page has one section, sourced from TEST_SQUAD_2_FUNCTIONS. That section lists every Function in the group in the order its data gives (sort order, then display name). It has no subgroups and no hand filtering, and shows an empty state when the group holds none. The page has no mission, system, subsystem or component section, and no other unit's Function appears on it.
-- **Step 4, reach the page from the OPSCAP / SYSCAP INPUT TOOL.** The page is registered in the NIPR copy's OPSCAP / SYSCAP INPUT TOOL under a name that matches Test Squad 2's [FS2] abbreviation exactly. The tool offers Test Squad 2 through TEST_SQUAD_2_FUNCTIONS, with no change to how it picks units. Picking Test Squad 2 opens the page. The default unit, a refresh and permissions behave as they do for other units. The pages of the units already in the product still open.
-- **Step 5, the checks and the guide.** On the NIPR copy, a placeholder status change is recorded, submitted and corrected from the page. It reaches the copy's published dataset once. Each test case below is checked. A Function left out of TEST_SQUAD_2_FUNCTIONS is left off the page, and appears once added. So the guide names layout group membership as a step in adding and keeping a unit. Then a second member of the product team follows the guide alone with a second placeholder unit. The guide is fixed wherever they got stuck.
-- The page lists the unit's Functions with the status levels each allows. So its reporters can report from the release that adds the unit, with no page built for it. The real status levels are classified and are entered only in Secret production. The NIPR copy and the tests use placeholder levels.
-- The product team enters and changes the unit's data with Warp Core's own data tools, with no code change. Each change still reaches reporters through a release. Only the product team holds edit rights on the data. A change by anyone else is refused.
-- Saving a reportable without status levels or a classification is refused, and the missing value is named. If the data tools can't refuse it yet, the spike records that as a gap in Epic 23.
-- Changing the order of a unit's reportables changes nothing else: drafts and reports are unchanged, and the order is not published.
-- Like every unit page, the page asks the shared identity service for unit permission. It shows each reportable only to users allowed to see its classification (see Epic 6, *Change only the units I have permission for*, and Epic 9, *Show each reportable only to people cleared for it*). It keeps the permission, data scope and developer mode behaviour that the shared reporting controls need.
-- The guide is written for a member of the product team who hasn't produced a unit page. It says what to gather about a unit, then gives each step in order: the Functions to create through Create Function, the one layout group and adding every Function to it, permissions and markings, producing the page, registering it in the OPSCAP / SYSCAP INPUT TOOL, the checks before release, and how to take it down again. It says that a unit's Functions go in exactly one layout group. It separates what a member of the product team can do, what needs a platform administrator, and what still needs an engineer. A team taking over would maintain the data from it.
-- The slice's result lists everything the spike found, with no classified value: every input, legacy [FS] dependency, hand step, permission, marking and ordering rule, each fix for a problem met, and each missing capability.
-- The units already in the product stay in code with their built pages, so the slice can be taken down again without touching them.
-- It is built with Warp Core's low-code tools.
-
-**Out of scope**
-- Building the first joining unit's demo page and showing it to the unit: Item 98.
-- Adding a unit in Secret production, with its command and its reporters' permissions: Item 96 for the first unit, Item 90 for the rest.
-- Moving the units already in the product into data and onto generated pages: Item 87.
-- A form for people outside the product team: Epic 38, *Add my unit's reportables without the product team*.
-- Entering a joining unit's reportables as missions, systems or subsystems, and listing its OPSCAP and its SYSCAP in two halves of the page: Item 133.
-- Entering a joining unit's reportables as components, or showing only some of them: nothing.
-- Changing how the OPSCAP / SYSCAP INPUT TOOL picks a unit or opens its page: nothing, unless the spike shows a page registered for each unit can't scale.
-- Moving Create Mission, Create System and Create Subsystem to [FS2] Squadron: Item 133.
-- Moving Create Component and the product team's resource management pages to [FS2] Squadron, and retiring [FS] Squadron: Item 100, *Get my joining unit's changes made from one squadron type*, using the list of [FS] dependencies this slice records. This slice removes nothing legacy.
-
-**Test cases**
-Copied from Epic 23. The epic owns them, so a change is made there first.
-
-**23.3 · Failure**
-- **Given** A reportable for Unit C without status levels or a classification (one case each)
-- **When** The product team saves it in the data
-- **Then** Saving is refused and the missing value is named. Nothing new is offered to the reporter
-
-**23.4 · Failure**
-- **Given** A user who is not on the product team
-- **When** They try to change Unit C's reportables in the data
-- **Then** The change is refused, and Unit C's page is unchanged
-
-**23.7 · Empty**
-- **Given** Unit B has no reportables
-- **When** The product team opens Unit B in the data
-- **Then** Unit B holds no reportables, and its page lists none
-
-**23.9 · Success**
-- **Given** Unit C's page lists System 5 above System 6, and the reporter has a draft for System 5 waiting
-- **When** The product team moves System 6 above System 5 in the data, and releases the change
-- **Then** Unit C's page lists System 6 above System 5. The draft and every report are unchanged, and nothing in the published dataset changes
-
-**23.8 · Success**
-- **Given** Unit C is added in the data with System 5, which allows FMC and NMC, and the change is released
-- **When** A reporter with unit permission for Unit C opens the product
-- **Then** Unit C has a unit page, generated from its data, listing System 5, and they can record a status change of it
-
-**We believe** a member of the product team can produce a unit page for a unit added only as an [FS2] Squadron, with every control a unit page offers. They would produce it from the unit's Functions, one layout group holding them all, and the guide. They would use Warp Core's low-code tools, and no engineer would build a page or change the OPSCAP / SYSCAP INPUT TOOL (see A65). The test squad's page already lists a unit's reportables from layout groups, with batch submission. The open part is whether anything else needs an engineer.
-
-**To find out** while building it, the product team enters Test Squad 2 as data on the copy of the product on NIPR. It produces Test Squad 2's page. It records, submits and corrects a status change from that page, as case 23.8 asserts. It records every input, legacy dependency and hand step the page needed. Then another member of the product team, who hasn't produced a unit page, follows the guide alone to produce a second placeholder unit's page. They note where they got stuck.
-
-**We'll know** when three things are true. A reporter records, submits and corrects a status change from the produced page, as they do from a page built for their unit. The page lists every Function the unit has and no other. The second team member produces a page from the guide without help. Then close A65 as confirmed for units whose reportables are entered as Functions, and Item 90 creates each later unit's page from the guide.
-
-**If not** the page can't do something a unit page must do, or can't be kept listing every Function the unit has, or needs an engineer. If so, record what, add the work to Epic 23, and build that part as pages are built today. If nothing usable can be produced, close A65 as disproved. Take the generated page out of Epic 23 and raise its complexity, and ask the product team what building a page takes. Items 98, 96 and 90 then build each joining unit's page as pages are built today. Item 87 moves the units already in the product into data behind their built pages. Epic 32 is rescored only if building a page is harder than it is today. If the second team member can't produce a page from the guide alone, fix the guide where they got stuck, and try again.
-
-**Done when**
-- An automated test for each case above, citing its ID, fails against a stub and passes against the product.
-- On the NIPR copy, Create Function creates a Function for an [FS2]-only unit, and the Function stores its [FS2] ID and links to it. The units already in the product still create and edit their Functions the same way.
-- On the NIPR copy, Test Squad 2 is offered in the OPSCAP / SYSCAP INPUT TOOL, and its page lists exactly the Functions it has. A status change recorded, submitted and corrected from the page reaches the copy's published dataset once.
-- The item's result lists every input, legacy [FS] dependency and hand step the page needs, and what it can't do yet, with no classified value.
-- Another member of the product team has produced a second placeholder unit's page from the guide alone, or the points where they needed help are recorded as gaps in Epic 23.
-- Epic 23's *Problem* no longer says a unit added as data has nowhere to report from.
-
----
-
-## Item 133 — See my unit's OPSCAP in the top half of its page and its SYSCAP in the bottom half
-
-**Epic** Epic 23 — Keep each unit's list of systems as data, not code · **Kind** Delivery · **For** unit reporter · **Covers** 23.12–23.17 · **Blocked by** Item 91, *Spike and guide: get my unit's page generated from the template*
-
-**As a** unit reporter in a unit joining the product, **I want** each of my unit's reportables entered as the type it is, with its OPSCAP in the top half of my unit's page and its SYSCAP in the bottom half, **so that** I report my unit's OPSCAP and its SYSCAP each from its own part of the page.
-
-**Context**
-Item 91 produces a joining unit's page from the template. To keep the spike small, it enters every reportable as a Function and lists them all in one section. The product's data keeps reportables as five types: Missions, Functions, Systems, Subsystems and Components. On 10 November 2026 the product team decided that the template should describe each reportable as one of four of these types. An OPSCAP reportable is a Mission or a Function. A SYSCAP reportable is a System or a Subsystem (see *Reportable type* in spec.md's glossary). When the unit doesn't say which, an OPSCAP reportable is a Function and a SYSCAP reportable is a System. The product team chose these middle types because they map cleanly to what units report. They also leave room to roll Functions up into a Mission, or break a System into Subsystems, when someone needs it. Neither change means entering the reportable again. The unit page then lists the unit's OPSCAP in its top half and its SYSCAP in its bottom half.
-
-A joining unit is added only as an [FS2] Squadron. But the engineers found that the Create Mission, Create System and Create Subsystem actions still ask for the legacy [FS] Squadron. So this slice moves those three actions to [FS2] Squadron, as Item 91 does for Create Function. Item 100, *Get my joining unit's changes made from one squadron type*, covers the rest: Create Component, the resource management pages and retiring the legacy type.
-
-Item 96, *Report my unit's real status through the product*, waits for this slice. That way, the first joining unit enters Secret production with each reportable's type. Nothing has to be entered again once its reporters report. Item 98, *See a demo of my unit's page and settle it in our first meeting*, can go ahead before this slice, because the NIPR copy can be changed again. Item 87, *Get a new reportable offered without waiting on an engineer*, later moves the units already in the product onto generated pages, and so onto this layout.
-
-**We ship**
-- The template takes each reportable as OPSCAP or SYSCAP. For an OPSCAP reportable it offers Mission or Function, and it is a Function unless the product team picks Mission. For a SYSCAP reportable it offers System or Subsystem, and it is a System unless the product team picks Subsystem. Component is not offered.
-- The Create Mission, Create System and Create Subsystem actions take an [FS2] Squadron instead of an [FS] Squadron, as Item 91 does for Create Function. Each is checked from every page that launches it, and directly in Foundry. A reportable created for a placeholder unit stores its [FS2] ID and links to it. The units already in the product still create and edit their reportables the same way.
-- If a reportable doesn't say whether it is OPSCAP or SYSCAP, saving it is refused. The refusal names the missing value, as it does for a missing status level or classification.
-- The generated unit page has two halves. The top half, labelled OPSCAP, lists all the unit's OPSCAP reportables, Missions and Functions together, in the order its data gives. The bottom half, labelled SYSCAP, lists all its SYSCAP reportables, Systems and Subsystems together, in the order its data gives. A half with no reportables says the unit has none. Each reportable appears in exactly one half, and no other unit's reportable appears. The engineers choose how each half reads its reportables, such as one layout group for each half. The guide says how.
-- Changing a reportable from one type to the other within OPSCAP, or within SYSCAP, leaves it in its half at its place. Its drafts and reports are unchanged.
-- Item 91's guide says how to choose each reportable's type, gives the defaults, and says which half lists each type.
-- Like every unit page, the page asks the shared identity service for unit permission. It shows each reportable only to users allowed to see its classification (see Epic 6, *Change only the units I have permission for*, and Epic 9, *Show each reportable only to people cleared for it*). Only the product team holds edit rights on the data.
-- It is built with Warp Core's low-code tools. The units already in the product keep their built pages, so the slice can be taken down again without touching them.
-
-**Out of scope**
-- Showing Functions under the Mission they serve, or Subsystems under their System: nothing yet. Each half lists its reportables without nesting. Starting from the middle types leaves room for it once a unit or reader needs it.
-- Giving a joining unit Components: nothing.
-- Moving Create Component and the resource management pages to [FS2] Squadron, and retiring the legacy type: Item 100.
-- Moving the units already in the product onto generated pages: Item 87.
-- Publishing a reportable's type: nothing. This slice adds no field to the published dataset.
-- A weapon system ID on each reportable: Item 135, *Join my command's data to each EW squadron's systems by weapon system ID*.
-
-**Test cases**
-Copied from Epic 23. The epic owns them, so a change is made there first.
-
-**23.12 · Success**
-- **Given** The product team enters Capability 1 for Unit C as OPSCAP and System 5 as SYSCAP, and gives neither a type
-- **When** They save them in the data
-- **Then** Capability 1 is a Function and System 5 is a System
-
-**23.13 · Success**
-- **Given** Unit C has Mission 1 and Function 1, which are OPSCAP, and System 5 and Subsystem 1, which are SYSCAP, and the change is released
-- **When** A reporter with unit permission for Unit C opens its page
-- **Then** The top half, labelled OPSCAP, lists Mission 1 and Function 1. The bottom half, labelled SYSCAP, lists System 5 and Subsystem 1. Each half lists its reportables in the order the data gives, and the reporter can record a status change of each
-
-**23.14 · Failure**
-- **Given** A reportable for Unit C that is neither OPSCAP nor SYSCAP
-- **When** The product team saves it in the data
-- **Then** Saving is refused and the missing value is named. Nothing new is offered to the reporter
-
-**23.15 · Empty**
-- **Given** Unit C has SYSCAP reportables but no OPSCAP reportable, or OPSCAP reportables but no SYSCAP reportable (one case each)
-- **When** A reporter with unit permission for Unit C opens its page
-- **Then** The empty half says Unit C has none, and the other half lists its reportables
-
-**23.16 · In progress**
-- **Given** The reporter has a draft for System 5 waiting
-- **When** The product team changes System 5 from a System to a Subsystem, and releases the change
-- **Then** System 5 is still listed in the bottom half, at its place. The draft and every report are unchanged
-
-**23.17 · Reverted**
-- **Given** The product team changed System 5 from a System to a Subsystem, and System 5 has published reports
-- **When** They change it back to a System, and release the change
-- **Then** System 5 is a System again, in the bottom half at its place. Its reports are unchanged
-
-**Done when**
-- An automated test for each case above, citing its ID, fails against a stub and passes against the product.
-- On the NIPR copy, Create Mission, Create System and Create Subsystem each create a reportable for an [FS2]-only unit. Each reportable stores its [FS2] ID and links to it. The units already in the product still create and edit their reportables the same way.
-- On the NIPR copy, a placeholder unit's page lists its OPSCAP in its top half and its SYSCAP in its bottom half, with a reportable of each of the four types. A status change recorded and submitted from each half reaches the copy's published dataset once.
-- A member of the product team who hasn't done it before enters a reportable of each type using only the guide.
-- The glossary's *Reportable type* no longer says it is not yet delivered for joining units.
-
----
-
-## Item 98 — See a demo of my unit's page and settle it in our first meeting
-
-**Epic** Epic 32 — Get the status of every operational unit presented to or retained by my command · **Kind** Probe · **For** unit reporter · **Tests** A70, *one demonstration settles what a unit reports*, A68, *the remaining units can be added within quarters*, and A69, *a new unit can report with what the product does today* · **Covers** no new case. Epic 23's case 23.9, *the unit page lists reportables in their order*, asserts that the page lists reportables in the order the unit's data gives. Epic 1's case 1.1, *a submitted report appears in the published dataset once*, asserts that the example reports reach the NIPR copy's published dataset · **Blocked by** Item 91
-
-**As a** unit reporter at an operational unit joining the product, **I want** to see my unit's own page, with its reportables in our order, and try reporting on it in our first meeting with the product team, **so that** we settle what my unit reports in one session, instead of a meeting, a wait and a second meeting to review.
-
-**Context**
-This is the demonstration, not real reporting. It runs on the NIPR copy with placeholder status levels and example reports. Its aim is to settle in one meeting what the unit's page must hold. Real reporting in Secret production is Item 96, *Report my unit's real status through the product*.
-
-The first unit is 4 EWS, one of MD3's units. The product team first met it remotely on 30 October 2026. It meets the unit in person on 5 or 9 November 2026. If Item 91's guide isn't ready by then, the product team uses that meeting to gather what 4 EWS's page needs. The demonstration then follows in a second meeting.
-
-About 20 of CFC's roughly 35 operational units publish through the product. The product owner wants every operational unit presented to or retained by a command to publish, starting with MD3's units. Today, joining takes several meetings. In a first meeting, the product team asks the unit what it reports. If the unit doesn't have the answer to hand, it tells the product team afterwards. The product team then builds the unit's page. A second meeting reviews the page and gathers feedback. Each step waits on the one before. So each unit sits through several meetings before its reporters can try the product. This slice gathers what the page needs before the first meeting, and makes that meeting the demonstration. The unit sees its own page on the NIPR copy of the product. The product team records and submits example status changes and reports on it while the unit watches. The product team fixes what is wrong there and then. In the same session, the team and the unit's reporters learn what takes the unit from a page it can see, to one it can report from, to one it values and chooses to use. This slice builds the first demo page by following the guide from Item 91, *Spike and guide: get my unit's page generated from the template*. It waits for Item 91 because a joining unit can't be given reportables until Item 91 changes the action that adds them. As the guide says, the product team enters what the unit tells it as Functions in one layout group, and produces the unit's page from them. What this slice learns about producing a page goes into the guide. Whatever the page can't do for the unit, the product team builds the way unit pages are built today. NIPR lacks Warp Core Secret's markings. So the NIPR copy records a reportable's dissemination control but can't fully enforce it. Item 96, *Report my unit's real status through the product*, then adds the unit in Secret production, where its reporters report real status. Item 90, *See each new unit's status on the OPSCAP dashboard*, brings each later unit through the same demonstration.
-
-**We ship**
-- Before the unit's first meeting, the product team asks it for its job aids and reporting requirements, and for what its page needs. The page needs each of the unit's reportables and the unit's reporters. For each reportable, it needs whether it is OPSCAP or SYSCAP, its type if the unit knows it, its classification and dissemination control, the status levels it allows and its place in the unit's list. The product team reads the job aids on SIPR, because their rules may be classified. It builds the demo page from them before the meeting.
-- If the unit sends nothing beforehand, the first meeting becomes a working session. There, the product team gathers what the page needs, builds the page on the NIPR copy and then demonstrates it. In the meeting, we ask for anything else the unit can't tell us beforehand. The unit only tells us what its page holds. It reports no status to the product team, and the examples in the meeting are never real status data.
-- Only what the unit confirms may go on NIPR goes on the NIPR copy. The product team replaces anything classified, such as the real status levels, with the placeholder it roughly matches: FMC, PMC, NMC or Standby. Item 96 enters the real value, and only in Secret production.
-- The product team enters the unit and its reportables as data on the NIPR copy, from what the unit told it. It enters each reportable as the guide says at the time. That is either a Function in one layout group or, once Item 133, *See my unit's OPSCAP in the top half of its page and its SYSCAP in the bottom half*, is done, the reportable's type, with the unit's OPSCAP above its SYSCAP. The product team follows Item 91's guide to produce the first demo page from that data. The page lists its reportables in the unit's order, each with the status levels it allows (see Epic 23, *Keep each unit's list of systems as data, not code*). The unit's data records each reportable's classification and dissemination control, though the NIPR copy can't fully enforce it.
-- In the meeting, the product team shows the unit its page. It records and submits example status changes and reports on the page while the unit watches. Reporters who have a Warp Core account get unit permission for the unit on the NIPR copy during the meeting. They then try the page themselves. The examples are never real status data.
-- The unit may say something is wrong, such as the order of its reportables, a reportable's status levels or a missing reportable. Where it can, the product team fixes this on the NIPR copy during the meeting. It records the rest for Item 96. Anything the unit needs that the product doesn't do goes into an epic first, with a delivery item.
-- For the unit, the product team records the date of each step from first contact to the demonstration, and how many meetings it took.
-- The product team builds nothing new in the product, and it can take the unit off the NIPR copy again.
-
-**Out of scope**
-- Adding the unit in Secret production with its real status levels, and its reporters' real reports: Item 96.
-- Each unit after the first: Item 90, once this slice shows the demonstration works.
-- Enforcing a reportable's dissemination control in full on the NIPR copy: nothing, because NIPR lacks Warp Core Secret's markings. Item 96 enforces it in Secret production.
-- Finding everything needed to produce a unit page, and the guide to it: Item 91.
-
-**Test cases**
-None of its own. Epic 23's case 23.9 asserts that the unit page lists reportables in the order the unit's data gives. Epic 1's case 1.1 asserts that each example report appears in the published dataset once.
-
-**We believe** a unit can tell us, before its first meeting, what its reportables are and who its reporters are. For each reportable, that means its classification and dissemination control, status levels and order. We believe the unit can then settle these in one demonstration of its page. So it reaches its reporters with fewer meetings and less waiting than today (see A70). We think this because the product already works this way for about 20 units and the two commands they report to. Each unit's page is built from its reportables, with their classification and dissemination control. We also believe its reportables are of kinds the product already offers (see A69). And we believe units joining this way can all be added within the product owner's plan of months to quarters (see A68). The product team estimates that building a unit's page from the template takes less than a day. Most of the time goes on gathering requirements, training reporters and meetings with the unit. So MD3's units take about two months from November 2026.
-
-**To find out** the product team works with 4 EWS, the first unit to join. It records whether the unit sent its job aids and reporting requirements beforehand. 4 EWS's reporting requirements are the special instructions (SPINS) of the component commands its crews deploy under. Each command sets its own required report fields in its SPINS. So the product team gets the current SPINS from those commands. It compares their required fields with the product's report fields. It also records what the unit could and couldn't tell it before the meeting. It records the date of each step from first contact to the demonstration, and later to the unit's first report in Secret production. The published dataset records that report's submission time, as Epic 1's case 1.1 asserts. In the demonstration, the product team notes what the unit changed. It asks the unit's reporters what they could and couldn't do. It also asks what else must be settled before they report through the product. The product team then uses its own records to compare the number of meetings and days with those of the units it has met so far.
-
-**We'll know** when the unit settles what it reports in the demonstration, with no further meeting to review its page. Its reporters must also name nothing the product can't do. Then close A70 as confirmed, and Item 90 brings every later unit through the same demonstration. If its reportables needed nothing new, close A69 as confirmed. If, at the pace this unit took, the roughly 15 units fit the product owner's plan, close A68 as confirmed.
-
-**If not** if the unit can't tell us what its page needs before the meeting, ask it what stops it. Then decide with the product owner what we can actually collect from a unit and configure as the input that generates its page. Or decide whether generating a page from that input is viable at all. If the demonstration still leaves a second meeting, close A70 as disproved and record what the second meeting settled. Ask the product owner whether each unit should keep that meeting. If the unit needs something the product doesn't offer, close A69 as disproved for that need. Add the need to Epic 32 or a new epic, with a delivery item. If one unit's pace doesn't fit the plan, close A68 as disproved and rescore Epic 32's complexity. Then raise the work on the step that took longest, such as building the page from the template.
-
-**Done when**
-- The first unit has had its demonstration on the NIPR copy, on a demo page produced from Item 91's guide. The page lists its reportables in its order, with example status changes and reports recorded and submitted on it.
-- The item's result records what the unit told us, what it changed in the demonstration, the date of each step, the count of meetings and its reporters' answers, with no classified value.
-
----
-
-## Item 96 — Report my unit's real status through the product
-
-**Epic** Epic 32 — Get the status of every operational unit presented to or retained by my command · **Kind** Probe · **For** unit reporter at the newly onboarded unit · **Tests** A69, *a new unit can report with what the product does today* · **Covers** no new case. Epic 23's case 23.8, *a unit added as data gets a generated page*, asserts the page generated from the unit's data. Epic 1's case 1.1, *a submitted report appears in the published dataset once*, asserts that the reports this slice counts reach the published dataset · **Blocked by** Item 98, Item 133, *See my unit's OPSCAP in the top half of its page and its SYSCAP in the bottom half*
-
-**As a** unit reporter at the first operational unit newly onboarded to the product, **I want** my unit and its reportables in the product on a page generated from its data, and I want to report a real status change through it, **so that** I find out whether it does what my commands need and can tell the product team what is missing.
-
-**Context**
-This is real reporting, not the demonstration. It runs in Secret production with the real status levels. The unit's own reporters submit real status to find out whether the product does what the unit's commands need. Its users are the reporters at the newly onboarded unit, who have never reported through the product. They are not the reporters at the roughly 20 units that already publish. Item 97, *How do reporters feel about reporting through the product?*, covers how reporters at those units feel about the product. Item 98, *See a demo of my unit's page and settle it in our first meeting*, is the demonstration on the NIPR copy that settles the unit's page first.
-
-About 20 of CFC's roughly 35 operational units publish through the product. The product owner wants every operational unit presented to or retained by a command to publish. The plan is to make one unit demoable, then iterate until it is valuable to its commands. Then come the next units, starting with MD3's. Item 98, *See a demo of my unit's page and settle it in our first meeting*, shows the first unit its page on the NIPR copy of the product. There, the unit settles its reporters and its reportables, with their status levels, classification and order. Item 91, *Spike and guide: get my unit's page generated from the template*, finds what the template needs to generate a unit's page and writes the guide to it. This slice adds the first unit to Secret production as data, using what its demonstration settled. That data generates the unit's page. The slice then gives the product to the unit's reporters for real reporting. The aim is to make the generated page usable and learn what reporters can and can't do. Item 133, *See my unit's OPSCAP in the top half of its page and its SYSCAP in the bottom half*, comes first. So the unit enters Secret production with each reportable's type, and its page lists its OPSCAP above its SYSCAP. Then nothing has to be entered again once its reporters report. Next, Item 90, *See each new unit's status on the OPSCAP dashboard*, adds the next units the same way to see whether it scales. Item 87, *Get a new reportable offered without waiting on an engineer*, moves the units already in the product into data, fewest reportables first.
-
-**We ship**
-- The product team adds the unit from Item 98's demonstration as data. Each reportable keeps the type, classification, status levels and order the demonstration settled. That data generates the unit's page, as Item 91 does on the NIPR copy. If Item 91 shows a page can't be generated, the product team builds the unit's page the way unit pages are built today. The demonstration used placeholders for the real status levels. The real levels are entered here, only in Secret production. It reaches reporters through a release.
-- The unit's command with tactical control is recorded, as it is for units today. The activity dashboard then shows the unit's activity under that command (see Epic 31, *Keep reports reaching my command's network*).
-- The unit's reporters get unit permission from the shared identity service, like every reporter (see Epic 6, *Change only the units I have permission for*). Each reportable is shown only to users allowed to see its classification (see Epic 9, *Show each reportable only to people cleared for it*).
-- The reporters named in the demonstration record and submit real status changes through the product.
-- Nothing new is built for the unit. If its reporters need something the product doesn't do, it goes into an epic first, with a delivery item.
-- It is built with Warp Core's low-code tools. The unit can be taken out again, and its reports stay in the published dataset.
-
-**Out of scope**
-- Settling the unit's reportables and reporters, and its demonstration on the NIPR copy: Item 98.
-- The units after the first, and recording each unit's command in the data: Item 90.
-- Finding what the template needs, and the guide to creating a unit page from it: Item 91.
-- Moving the units already in the product into data: Item 87.
-- Getting the unit's reports to Maven Top Secret: Item 89. They reach Maven Secret with no work from developers.
-
-**Test cases**
-None of its own. Epic 1's case 1.1 asserts that each report the unit submits appears in the published dataset once.
-
-**We believe** a unit joining the product can report its OPSCAP and SYSCAP to its commands with what the product does today (see A69).
-
-**To find out** the product records each report the unit submits in the published dataset, with its reporter and submission time. Over the sample period after the unit is added in Secret production, we count the unit's reports there. We also ask its reporters, and only its reporters, what they could and couldn't do to report to their commands. We ask whether they still sent its status any other way.
-
-**We'll know** when the unit's reporters submit its status changes through the product and name nothing they can't do. Close A69 as confirmed: the unit is usable on its generated page, and Item 90 adds the next units.
-
-**If not** close A69 as disproved for what they name. Add each missing need to Epic 32 or a new epic with a delivery item. Iterate the first unit until it is valuable to its commands before adding the next.
-
-**Done when**
-- In Secret production, the unit's reporters have submitted reports through the product. Each report appears in the published dataset once. The unit's activity shows under its command on the activity dashboard.
-- The item's result records the reporters' answers and the count of the unit's reports.
-
----
-
-## Item 90 — See each new unit's status on the OPSCAP dashboard
-
-**Epic** Epic 32 — Get the status of every operational unit presented to or retained by my command · **Kind** Delivery · **For** watch officer · **Covers** 32.1–32.5, 32.13 · **Blocked by** Item 96
-
-**As a** watch officer, **I want** each operational unit presented to or retained by my command to show at its reported status on the OPSCAP dashboard, from the published dataset, **so that** I read its status there instead of calling the unit.
-
-**Context**
-Today the OPSCAP dashboard shows only the units that already publish. So a watch officer gets every other unit's status second-hand. The product team runs the dashboard on Warp Core Secret and Warp Core Top Secret. It serves readers who need CFC's units' status and nothing more, and it reads the published dataset. This slice adds to the dashboard the operational units that don't publish yet, after the first. Each unit publishes, and its status shows on the dashboard beside the units already there. Commands such as CSpOC and NSDC need more than CFC's status to decide. So they build their own products on the published dataset. MD3's component commands build theirs on Maven, but the dashboard isn't on Maven. That is because each instance of the platform would need its own install, and every change would be made by hand in each (see *What subscribers build* in spec.md, and A72, *readers who need only CFC's status read it on the OPSCAP dashboard*). Their reports reach Maven Secret with no work from developers. Item 89, *Read every report on Maven Top Secret, beside each unit's status*, gets them to Maven Top Secret.
-
-A unit must be in the product before it can publish. Item 91, *Spike and guide: get my unit's page generated from the template*, keeps a joining unit as data, with a page generated from that data. Item 91 also writes the guide that this slice follows to create each unit's page. Item 96, *Report my unit's real status through the product*, makes the first joining unit usable that way in Secret production. This slice adds the next units the same way, to see whether the approach scales. It adds a whole unit as data, with the command that has tactical control of it and its reporters' permissions. It also retires a unit that stops reporting. Before the product team adds a unit, the unit settles its reportables and reporters in a demonstration of its page on the NIPR copy of the product. Item 98, *See a demo of my unit's page and settle it in our first meeting*, does this for the first unit. The product team then adds the unit with what it settled there. Units join in the order that Item 56, *Which operational units, and which of their statuses, does each command need?*, gives. MD3's units come first: the electronic warfare units that CFC is presenting to component commands. 3 and 5 SOPS are out of scope for now, because of their classification. Item 87, *Get a new reportable offered without waiting on an engineer*, moves the units already in the product into data, starting with those that have the fewest reportables.
-
-**We ship**
-- Once the unit publishes, its reportables show at their reported status on the OPSCAP dashboard on Warp Core Secret and on Warp Core Top Secret, beside the units already there. Each reportable shows only to users allowed to see it (see Epic 9, *Show each reportable only to people cleared for it*). If the dashboard doesn't pick up a new unit from the published dataset on its own, the product team adds it there in the same release.
-- The product team adds a unit and its reportables as data, with Warp Core's own data tools. This needs no code change. The unit still reaches reporters through a release. Only the product team can edit the data. A unit that anyone else adds is refused.
-- The same data records the command with tactical control of the unit. The activity dashboard reads this to show the unit's activity under that command (see Epic 31, *Keep reports reaching my command's network*). This includes the first unit's command, which Item 96 recorded the way commands are recorded today. The tests use placeholder commands.
-- The unit's reporters report from its unit page. If Item 91 shows that a page can be generated from the unit's data, the page is generated that way (see A65, *a unit's page can be generated from its data*). If it can't, the product team builds the page, as unit pages are built today.
-- The unit's reporters get unit permission from the shared identity service, as every reporter does. A user without it sees the unit's page as read-only, and is told to ask its unit administrators for it (see Epic 6, *Change only the units I have permission for*).
-- A unit added with no reportables lists none, and no status change can be recorded for it.
-- A retired unit is no longer offered for new status changes. Its reports stay in its history and in the published dataset.
-- It is built with Warp Core's low-code tools.
-
-**Out of scope**
-- Getting the unit's reports to Maven Top Secret: Item 89. They reach Maven Secret with no work from developers.
-- The OPSCAP dashboard on Maven: nothing. The component commands there read the published dataset in their own products (see *What subscribers build* in spec.md). Item 56 asks whether a command that needs only CFC's status reads only on Maven.
-- Which units to add first: Item 56.
-- 3 and 5 SOPS: nothing. They are out of scope for now, because their classification keeps their status out of the product.
-- The first unit: Item 96.
-- Moving the units already in the product into data: Item 87.
-- How a unit's demonstration on the NIPR copy is run: Item 98.
-
-**Test cases**
-Copied from Epic 32. The epic owns them, so a change is made there first.
-
-**32.1 · Success**
-- **Given** Unit C is not in the product. Command 1 has tactical control of it, and it has System 5, which allows FMC and NMC
-- **When** The product team adds Unit C with System 5 and Command 1, and a reporter with unit permission for Unit C records and submits a status change of System 5
-- **Then** The report appears in the published dataset, and each network's activity dashboard shows Unit C's activity under Command 1
-
-**32.2 · Failure**
-- **Given** A user who is not on the product team
-- **When** They try to add a unit in the data
-- **Then** No change is offered, and a unit added anyway is refused
-
-**32.3 · In progress**
-- **Given** Unit C has been added, and a user has no unit permission for it yet
-- **When** They open Unit C's page
-- **Then** The page is read-only. Its title ends "(View Only)", and its banner says they may not change Unit C's data and that Unit C's unit administrators can give them unit permission
-
-**32.4 · Empty**
-- **Given** Unit C has been added with no reportables
-- **When** A reporter with unit permission for Unit C opens its page
-- **Then** No reportables are listed, and no status change can be recorded
-
-**32.5 · Reverted**
-- **Given** Unit C has published reports, and it stops reporting through the product
-- **When** The product team retires Unit C
-- **Then** Unit C is no longer offered for new status changes. Its reports stay in its history and in the published dataset
-
-**32.13 · Success**
-- **Given** Unit C has been added, and has published a report for System 5 at NMC
-- **When** A user allowed to see System 5 opens the OPSCAP dashboard on Warp Core Secret or Warp Core Top Secret (one case each)
-- **Then** They see Unit C with System 5 at NMC, beside the units already there
-
-**Done when**
-- An automated test for each case above, citing its ID, fails against a stub and passes against the product.
-- On the NIPR copy, the product team adds and retires a placeholder unit. In Secret production, it adds the next unit Item 56 names, and a reporter with unit permission submits a report. Once it is released, the report shows at its status on the OPSCAP dashboard on Warp Core Secret and Warp Core Top Secret, read from the published dataset. The report also shows on each network's activity dashboard under its command.
-- Epic 32's *Problem* no longer says the product team adds each unit in code.
-
----
-
-## Item 87 — Get a new reportable offered without waiting on an engineer
-
-**Epic** Epic 23 — Keep each unit's list of systems as data, not code · **Kind** Delivery · **For** unit reporter · **Covers** 23.1, 23.2, 23.5, 23.6, 23.10, 23.11 · **Blocked by** Item 90
-
-**As a** unit reporter, **I want** the product to offer me a reportable my unit gains, or a change to the status levels a reportable allows, once the product team adds and releases it, without waiting on an engineer, **so that** I report it through the product instead of by phone or email.
-
-**Context**
-What each unit already in the product reports is set partly in the product's code: its reportables, their status levels and classification. Its unit page is built for it too. So every change needs an engineer and a release, and has taken the product team a few days. Until the change is made, the reporter reports the reportable the old way, and subscribers don't find it in the published dataset. Item 91, *Spike and guide: get my unit's page generated from the template*, keeps a joining unit as data and generates its page from that data. Item 96, *Report my unit's real status through the product*, makes the first joining unit usable that way in Secret production. Item 90, *See each new unit's status on the OPSCAP dashboard*, adds the next units the same way. This slice moves each unit already in the product into the same data and onto a page generated from it. That way, the product team makes each change with Warp Core's own data tools. A page generated from the template already reads its unit's reportables from the data. So moving a unit onto one may be all this slice needs, and the rest of what it ships may come with it. Those units already publish, so moving them is worth doing only once it is proven on joining units. So this slice waits until Item 90 has shown that joining units report from pages generated from their data. The slice is then re-evaluated: what is left to build, and which units to move. The changes stay with the product team for now. Only its members hold edit rights on the data, so the product team uses the data tools and the guide itself first. Nobody outside the team makes the changes until the product owner names someone and that person's command agrees to make them. No command has agreed yet (see Epic 38, *Add my unit's reportables without the product team*). The product runs on the NIPR copy and in Warp Core Secret, so the move, the data tools and the guide work on both. Running the product on the TOP SECRET network is a separate epic, Epic 41, *Report my unit's status on the TOP SECRET network*. If the product is handed to another team, that team maintains the data from the guide Item 91 writes. So this slice adds to that guide each kind of change it makes possible, and keeps the guide correct as the units move. Moving a page can be very hard for some units. So units move one at a time, fewest reportables first, starting with 15 SPSS, which has one reportable. A unit whose page would cost more to move than to keep keeps its built page. So does every unit if Item 91 shows a page can't be generated. That built page reads its reportables from the data instead. This slice is the rest of Epic 23. Item 62, *What does a reportable missing from the product cost?*, takes the baseline for what a missing reportable costs before this slice launches.
-
-**We ship**
-- Each unit already in the product moves into the data Item 91 keeps, on the NIPR copy and in Secret production. That data holds the unit's reportables, each with its status levels, classification and place in the unit's list. The unit's page is then generated from that data, as a joining unit's is. Units move one at a time, fewest reportables first. Each is checked on the NIPR copy and released before the next. The real status levels are entered only in Secret production. The NIPR copy and the tests use placeholder levels.
-- The move leaves each unit's page listing the same reportables, in the same order, with the same status levels. Its drafts, history and reports are unchanged, and nothing in the published dataset changes.
-- Every part of the product that offers, records or hides a reportable reads it from the data (see Epic 9, *Show each reportable only to people cleared for it*, and Epic 10, *Record a status change*).
-- The product team adds, changes and retires a unit's reportables with Warp Core's own data tools, with no code change. It follows the rules Item 91 sets on the data. Each change still reaches reporters through a release. Only members of the product team hold edit rights on the data.
-- Changing a reportable's classification, with its dissemination control, also changes the classification of each of its earlier status changes. So who may see them changes too. Each report keeps the classification its reporter gave it.
-- A retired reportable is no longer offered for new status changes. Its reports stay in the unit's history and in the published dataset.
-- Adding a reportable leaves the drafts already waiting unchanged.
-- A unit whose page is too hard to move keeps its built page, and so does every unit if Item 91 shows a page can't be generated. That built page reads its reportables from the data.
-- The guide from Item 91 says how to move a unit already in the product into the data. It also says how to add a reportable, change its status levels, change its classification and retire it. So another member of the product team, or a team taking over, makes each change from the guide alone. Whatever this slice changes about adding a unit, it also changes in the guide.
-- It is built with Warp Core's low-code tools.
-
-**Out of scope**
-- Generating a page from a unit's data, the rules the data keeps, and the guide's first version: Item 91.
-- Edit rights for anyone outside the product team: nothing until the product owner names them, then Epic 38.
-- Adding a whole unit and the command with tactical control of it: Epic 32, in Item 90.
-- A form for people outside the product team: Epic 38.
-- Running the product, with its unit data and generated pages, on the TOP SECRET network: Epic 41.
-- Measuring what a missing reportable costs: Item 62.
-
-**Test cases**
-Copied from Epic 23. The epic owns them, so a change is made there first.
-
-**23.1 · Success**
-- **Given** Unit A gains System 4, which allows FMC and NMC
-- **When** The product team adds System 4 to Unit A, with its status levels and classification, in the data, releases the change, and the reporter then records a status change
-- **Then** System 4 is offered, with only FMC and NMC, and no code was changed
-
-**23.2 · Success**
-- **Given** System 1 no longer allows PMC
-- **When** The product team removes PMC from System 1 in the data
-- **Then** PMC is no longer offered for System 1. Its earlier PMC reports are unchanged
-
-**23.5 · In progress**
-- **Given** The reporter has a draft for System 1 waiting
-- **When** The product team adds System 4 to Unit A
-- **Then** The draft is unchanged, and System 4 is offered for the next status change
-
-**23.6 · Reverted**
-- **Given** System 4 has published reports
-- **When** The product team retires it
-- **Then** System 4 is no longer offered for new status changes. Its reports stay in Unit A's history and in the published dataset
-
-**23.10 · Success**
-- **Given** Unit A is in the product's code, with a page built for it listing System 1 above System 2, a draft for System 1 waiting, and published reports
-- **When** The product team moves Unit A into the data, and releases the change
-- **Then** Unit A's page is generated from its data, and lists System 1 above System 2, with the status levels each allowed before. The draft, the history and every report are unchanged, and nothing in the published dataset changes
-
-**23.11 · Success**
-- **Given** System 1 is classified SECRET with the NOFORN caveat, and has earlier status changes and published reports, one of them classified lower than System 1
-- **When** The product team changes System 1's classification to SECRET with the REL TO FVEY caveat in the data, and releases the change
-- **Then** System 1 and each of its earlier status changes show SECRET with the REL TO FVEY caveat. Each report keeps the classification its reporter gave it
-
-**Done when**
-- An automated test for each case above, citing its ID, fails against a stub and passes against the product.
-- No unit, reportable, status level or classification is left in the product's code.
-- On the NIPR copy and in Secret production, each unit's page, generated or built, lists what it listed before the move. In Secret production, the product team uses Warp Core's own data tools to add a reportable to the test squad, remove a status level and retire a reportable. Each is offered or withdrawn once released, with no code change.
-- A member of the product team who hasn't made these changes before makes each kind of change on the test squad from the guide alone. The guide is fixed wherever they got stuck.
-- Epic 23's *Problem* no longer says what a unit reports is set partly in code.
-
----
-
-## Item 89 — Read every report on Maven Top Secret, beside each unit's status
-
-**Epic** Epic 32 — Get the status of every operational unit presented to or retained by my command · **Kind** Delivery · **For** watch officer · **Covers** 32.6–32.12 · **Blocked by** nothing
-
-**As a** watch officer at a component command that works on the TOP SECRET network, **I want** every published report, with its report fields and earlier versions, to reach Maven Top Secret beside each reportable's reported status, **so that** my command's products there can use the unit's own report to show why a unit's reportable is down, when it will be back and what is being done.
-
-**Context**
-Maven is the joint force's instance of the platform. The component commands that MD3's units are presented to build their products there. Maven has one instance on SIPR, Maven Secret, and one on the TOP SECRET network, Maven Top Secret. The published dataset, including both its published reportables and its published reports, already reaches Maven Secret with no work from developers. The latest reports of that sync put it at about 5 seconds. Nobody has checked whether it reaches Maven Top Secret. The published dataset already crosses the diode to Warp Core Top Secret. So Maven Top Secret could take it from there, as Maven Secret takes it from Warp Core Secret. Some of MD3's component commands may read unit status on Maven Top Secret, but none has said so yet (see A71, *MD3's component commands read on Maven Top Secret*, which Item 56, *Which operational units, and which of their statuses, does each command need?*, asks). Maven and Warp Core are both Palantir Foundry. So each report's classification controls who sees it on Maven, as it does on Warp Core Secret. This means the slice is mostly a check. On Maven Secret, the product team confirms what already arrives against the cases. On Maven Top Secret, the team checks whether the published dataset arrives, and connects it only if it doesn't. Item 90, *See each new unit's status on the OPSCAP dashboard*, adds the units. Item 83, *Where does the component command learn why a unit is down?*, takes up where the component command learns this today, before Epic 32 launches.
-
-**We ship**
-- Every version of every published report reaches Maven Top Secret, as it already does on Maven Secret. Each version arrives with its report fields, beside the published reportables, and the latest version is marked. The fields are the same as in Warp Core Secret. No field is added, renamed or removed.
-- Each report reaches Maven Top Secret with its own classification and the classification of its status change. On either network, Maven shows a reportable, its status changes and each report only to users allowed to see them, as on Warp Core Secret (see Epic 9, *Show each reportable only to people cleared for it*).
-- Only published reports reach Maven. A draft never does.
-- If the published dataset already reaches Maven Top Secret, the team builds nothing and the slice is the check. If it doesn't, the team connects it with the platform's own tools.
-
-**Out of scope**
-- Getting the published dataset to Maven Secret: nothing to do, because it already arrives with no work from developers.
-- Going from a reportable's status to its report and earlier versions in a component command's own products: theirs to build (see *What subscribers build* in spec.md).
-- Adding the units the component commands need: Item 90.
-
-**Test cases**
-Copied from Epic 32. The epic owns them, so make any change there first.
-
-**32.6 · Success**
-- **Given** Unit A has published a report for System 1 at NMC with every required report field
-- **When** A subscriber on Maven Secret or Maven Top Secret (one case each) reads the published dataset
-- **Then** They see System 1 at NMC, and the report with its status reason, mission impact, actions taken, ETRO and submission time, the same as on Warp Core Secret
-
-**32.7 · Success**
-- **Given** A report of Unit A has been corrected twice
-- **When** A subscriber on Maven Secret or Maven Top Secret (one case each) reads it
-- **Then** All three versions are there in order, and the latest is marked as the one subscribers see
-
-**32.8 · Success**
-- **Given** Unit A published two reports for System 1 with the same time of incident, and the second one's status change was recorded later
-- **When** A subscriber on Maven Secret or Maven Top Secret (one case each) reads the published dataset
-- **Then** Both reports are there, and System 1's reported status comes from the one recorded later
-
-**32.9 · Failure**
-- **Given** A user on Maven Secret or Maven Top Secret (one case each) is not allowed to see System 3's classification, and System 3's reports have its classification
-- **When** They read the published dataset there
-- **Then** System 3, its status changes and its reports are not shown
-
-**32.10 · Failure**
-- **Given** A report for System 3 is classified lower than System 3, and a user on Maven Secret or Maven Top Secret (one case each) is allowed to see only the report's classification
-- **When** They read the published dataset there
-- **Then** They see its report fields but not System 3 or its status change
-
-**32.11 · In progress**
-- **Given** Unit A has a draft for System 2 waiting
-- **When** A subscriber on Maven Secret or Maven Top Secret (one case each) reads the published dataset
-- **Then** Nothing of the draft is there, and System 2's reported status comes from its last published report
-
-**32.12 · Empty**
-- **Given** Unit B has never reported
-- **When** A subscriber on Maven Secret or Maven Top Secret (one case each) reads Unit B's reports
-- **Then** They find none, and no error
-
-**Done when**
-- An automated test for each case above, citing its ID, fails against a stub and passes against the product.
-- On Maven Secret and on Maven Top Secret, the product team reads the test squad's reports and sees every version, with the latest marked. A user not allowed to see a reportable's classification sees neither the reportable nor its reports.
-- The *Maven* entry in the spec.md glossary no longer says nobody has checked whether the published dataset reaches Maven Top Secret.
-
----
-
 ## Item 63 — See my stale drafts above the list
 
 **Epic** Epic 27 — See the drafts I left waiting · **Kind** Probe · **For** unit reporter · **Covers** 27.1–27.9 · **Blocked by** nothing · **Tests** Problem is real
@@ -1555,6 +1097,464 @@ Copied from Epic 18. The epic owns them, so make any change there first.
 
 ---
 
+## Item 89 — Read every report on Maven Top Secret, beside each unit's status
+
+**Epic** Epic 32 — Get the status of every operational unit presented to or retained by my command · **Kind** Delivery · **For** watch officer · **Covers** 32.6–32.12 · **Blocked by** nothing
+
+**As a** watch officer at a component command that works on the TOP SECRET network, **I want** every published report, with its report fields and earlier versions, to reach Maven Top Secret beside each reportable's reported status, **so that** my command's products there can use the unit's own report to show why a unit's reportable is down, when it will be back and what is being done.
+
+**Context**
+Maven is the joint force's instance of the platform. The component commands that MD3's units are presented to build their products there. Maven has one instance on SIPR, Maven Secret, and one on the TOP SECRET network, Maven Top Secret. The published dataset, including both its published reportables and its published reports, already reaches Maven Secret with no work from developers. The latest reports of that sync put it at about 5 seconds. Nobody has checked whether it reaches Maven Top Secret. The published dataset already crosses the diode to Warp Core Top Secret. So Maven Top Secret could take it from there, as Maven Secret takes it from Warp Core Secret. Some of MD3's component commands may read unit status on Maven Top Secret, but none has said so yet (see A71, *MD3's component commands read on Maven Top Secret*, which Item 56, *Which operational units, and which of their statuses, does each command need?*, asks). Maven and Warp Core are both Palantir Foundry. So each report's classification controls who sees it on Maven, as it does on Warp Core Secret. This means the slice is mostly a check. On Maven Secret, the product team confirms what already arrives against the cases. On Maven Top Secret, the team checks whether the published dataset arrives, and connects it only if it doesn't. Item 90, *See each new unit's status on the OPSCAP dashboard*, adds the units. Item 83, *Where does the component command learn why a unit is down?*, takes up where the component command learns this today, before Epic 32 launches.
+
+**We ship**
+- Every version of every published report reaches Maven Top Secret, as it already does on Maven Secret. Each version arrives with its report fields, beside the published reportables, and the latest version is marked. The fields are the same as in Warp Core Secret. No field is added, renamed or removed.
+- Each report reaches Maven Top Secret with its own classification and the classification of its status change. On either network, Maven shows a reportable, its status changes and each report only to users allowed to see them, as on Warp Core Secret (see Epic 9, *Show each reportable only to people cleared for it*).
+- Only published reports reach Maven. A draft never does.
+- If the published dataset already reaches Maven Top Secret, the team builds nothing and the slice is the check. If it doesn't, the team connects it with the platform's own tools.
+
+**Out of scope**
+- Getting the published dataset to Maven Secret: nothing to do, because it already arrives with no work from developers.
+- Going from a reportable's status to its report and earlier versions in a component command's own products: theirs to build (see *What subscribers build* in spec.md).
+- Adding the units the component commands need: Item 90.
+
+**Test cases**
+Copied from Epic 32. The epic owns them, so make any change there first.
+
+**32.6 · Success**
+- **Given** Unit A has published a report for System 1 at NMC with every required report field
+- **When** A subscriber on Maven Secret or Maven Top Secret (one case each) reads the published dataset
+- **Then** They see System 1 at NMC, and the report with its status reason, mission impact, actions taken, ETRO and submission time, the same as on Warp Core Secret
+
+**32.7 · Success**
+- **Given** A report of Unit A has been corrected twice
+- **When** A subscriber on Maven Secret or Maven Top Secret (one case each) reads it
+- **Then** All three versions are there in order, and the latest is marked as the one subscribers see
+
+**32.8 · Success**
+- **Given** Unit A published two reports for System 1 with the same time of incident, and the second one's status change was recorded later
+- **When** A subscriber on Maven Secret or Maven Top Secret (one case each) reads the published dataset
+- **Then** Both reports are there, and System 1's reported status comes from the one recorded later
+
+**32.9 · Failure**
+- **Given** A user on Maven Secret or Maven Top Secret (one case each) is not allowed to see System 3's classification, and System 3's reports have its classification
+- **When** They read the published dataset there
+- **Then** System 3, its status changes and its reports are not shown
+
+**32.10 · Failure**
+- **Given** A report for System 3 is classified lower than System 3, and a user on Maven Secret or Maven Top Secret (one case each) is allowed to see only the report's classification
+- **When** They read the published dataset there
+- **Then** They see its report fields but not System 3 or its status change
+
+**32.11 · In progress**
+- **Given** Unit A has a draft for System 2 waiting
+- **When** A subscriber on Maven Secret or Maven Top Secret (one case each) reads the published dataset
+- **Then** Nothing of the draft is there, and System 2's reported status comes from its last published report
+
+**32.12 · Empty**
+- **Given** Unit B has never reported
+- **When** A subscriber on Maven Secret or Maven Top Secret (one case each) reads Unit B's reports
+- **Then** They find none, and no error
+
+**Done when**
+- An automated test for each case above, citing its ID, fails against a stub and passes against the product.
+- On Maven Secret and on Maven Top Secret, the product team reads the test squad's reports and sees every version, with the latest marked. A user not allowed to see a reportable's classification sees neither the reportable nor its reports.
+- The *Maven* entry in the spec.md glossary no longer says nobody has checked whether the published dataset reaches Maven Top Secret.
+
+---
+
+## Item 91 — Spike and guide: get my unit's page generated from the template
+
+**Epic** Epic 23 — Keep each unit's list of systems as data, not code · **Kind** Probe · **For** unit reporter · **Tests** A65, *a unit's page can be generated from its data* · **Covers** 23.3, 23.4, 23.7, 23.8, 23.9 · **Blocked by** nothing
+
+**As a** unit reporter in a unit joining the product, **I want** whoever on the product team adds my unit to produce my unit's page from the existing page pattern, **so that** I can report from the release that adds my unit, without waiting for someone to build a page for it.
+
+**Context**
+A unit reports from its unit page. Today the product team adds each unit in the product's code and builds its page. So every unit, and every change to one, needs an engineer. The product team already has a pattern for a unit page: the test squad's overview page. Its sections list the unit's reportables, with batch submission. They take them from groups of reportables in the data, called layout groups. That proves part of A65: a page can be produced from data. We don't know yet what else it needs, or whether another member of the product team can produce one without help.
+
+The engineers have found the one thing in the way. The product's data is part way through moving units from a legacy squadron type, [FS] Squadron, to a new one, [FS2] Squadron. A joining unit is added only as an [FS2] Squadron. The Create Function action adds a reportable to a unit, but it still asks for an [FS] Squadron. Yet the createFunction function behind it already takes an [FS2] Squadron, stores its ID and links the new reportable to it. So a joining unit can't be given reportables without a legacy copy of it. The OPSCAP / SYSCAP INPUT TOOL is the page where a reporter picks their unit and reaches its unit page. It already finds a unit through layout group, then reportable, then [FS2] Squadron, so it needs no change. It opens a unit's page by name, so the page must be registered under the unit's [FS2] abbreviation.
+
+The product's data keeps reportables as five types: missions, functions, systems, subsystems and components. To keep the spike small, this slice enters every reportable of a joining unit as a Function. The engineers chose that type by default. The slice puts all of a unit's Functions in one layout group, and one section of the unit's page lists that group. The test squad's page splits its Functions across three layout groups. This page doesn't. Item 133, *See my unit's OPSCAP in the top half of its page and its SYSCAP in the bottom half*, then enters each reportable as its own type and lists the unit's OPSCAP above its SYSCAP.
+
+This slice is a spike and a guide, in five steps. The spike uses a placeholder unit, Test Squad 2, on the copy of the product on NIPR. Test Squad 2 is a fixture, not the outcome. It may stay as one, as the test squad does. What counts is what the spike teaches about producing a page, and the guide that writes it down. With that guide, another member of the product team can produce a unit page without help. Step 1 comes first. Steps 2 and 3 can then run side by side. Step 4 needs both, and step 5 closes the slice. The units already in the product keep their built pages and the legacy squadron type. So nothing they report through is touched while it is tried.
+
+Item 98, *See a demo of my unit's page and settle it in our first meeting*, waits for this slice. It builds the first joining unit's demo page from this slice's guide. Item 96, *Report my unit's real status through the product*, gets it usable in Secret production. Item 90, *See each new unit's status on the OPSCAP dashboard*, adds the next units the same way, to see whether it scales. Item 87, *Get a new reportable offered without waiting on an engineer*, starts once Item 90 has shown that joining units report from generated pages. It then moves the units already in the product into data and onto generated pages, fewest reportables first. It also adds to the guide each kind of change it makes possible. The product team builds whatever the pattern can't do as pages are built today. So Epic 32, *Get the status of every operational unit presented to or retained by my command*, goes ahead either way.
+
+**We ship**
+- **Step 1, give an [FS2]-only unit reportables.** The Create Function action's squadron parameter takes an [FS2] Squadron instead of an [FS] Squadron. Where Warp Core allows, the action and the parameter keep their identity. If the type can't be changed in place, a new [FS2] parameter is bound to the createFunction function's existing squadron input. The [FS] parameter is retired once the new one is checked. The createFunction function, at version 3.1.6, is not changed. The change is checked from every page that launches Create Function, and directly in Foundry. A Function created for Test Squad 2 stores its [FS2] ID and links to it. The units already in the product still create and edit their Functions the same way. The page may need an edit, status or reporting path that still asks for an [FS] Squadron. Any such path is recorded as a blocker for this slice or for the follow-on named under *Out of scope*.
+- **Step 2, Test Squad 2's Functions in one layout group.** The product team uses the changed Create Function action to enter placeholder Functions for Test Squad 2. It enters enough to test several rows, their order, empty values and status. Each has placeholder status levels, a classification, a display name and a sort order, and a name that is plainly not operational. The team creates one layout group, TEST_SQUAD_2_FUNCTIONS, with the marking approved for the prototype. It uses the existing Add Function to Layout Group action to add every Test Squad 2 Function to it, and no Function of another unit. No mission, system, subsystem or component is created.
+- **Step 3, the page.** On the NIPR copy, the product team creates a Test Squad 2 folder beside the test squad's content folder. It also creates a page clearly labelled as a prototype, reusing the test squad page's controls where that saves work. The page has one section, sourced from TEST_SQUAD_2_FUNCTIONS. That section lists every Function in the group in the order its data gives (sort order, then display name). It has no subgroups and no hand filtering, and shows an empty state when the group holds none. The page has no mission, system, subsystem or component section, and no other unit's Function appears on it.
+- **Step 4, reach the page from the OPSCAP / SYSCAP INPUT TOOL.** The page is registered in the NIPR copy's OPSCAP / SYSCAP INPUT TOOL under a name that matches Test Squad 2's [FS2] abbreviation exactly. The tool offers Test Squad 2 through TEST_SQUAD_2_FUNCTIONS, with no change to how it picks units. Picking Test Squad 2 opens the page. The default unit, a refresh and permissions behave as they do for other units. The pages of the units already in the product still open.
+- **Step 5, the checks and the guide.** On the NIPR copy, a placeholder status change is recorded, submitted and corrected from the page. It reaches the copy's published dataset once. Each test case below is checked. A Function left out of TEST_SQUAD_2_FUNCTIONS is left off the page, and appears once added. So the guide names layout group membership as a step in adding and keeping a unit. Then a second member of the product team follows the guide alone with a second placeholder unit. The guide is fixed wherever they got stuck.
+- The page lists the unit's Functions with the status levels each allows. So its reporters can report from the release that adds the unit, with no page built for it. The real status levels are classified and are entered only in Secret production. The NIPR copy and the tests use placeholder levels.
+- The product team enters and changes the unit's data with Warp Core's own data tools, with no code change. Each change still reaches reporters through a release. Only the product team holds edit rights on the data. A change by anyone else is refused.
+- Saving a reportable without status levels or a classification is refused, and the missing value is named. If the data tools can't refuse it yet, the spike records that as a gap in Epic 23.
+- Changing the order of a unit's reportables changes nothing else: drafts and reports are unchanged, and the order is not published.
+- Like every unit page, the page asks the shared identity service for unit permission. It shows each reportable only to users allowed to see its classification (see Epic 6, *Change only the units I have permission for*, and Epic 9, *Show each reportable only to people cleared for it*). It keeps the permission, data scope and developer mode behaviour that the shared reporting controls need.
+- The guide is written for a member of the product team who hasn't produced a unit page. It says what to gather about a unit, then gives each step in order: the Functions to create through Create Function, the one layout group and adding every Function to it, permissions and markings, producing the page, registering it in the OPSCAP / SYSCAP INPUT TOOL, the checks before release, and how to take it down again. It says that a unit's Functions go in exactly one layout group. It separates what a member of the product team can do, what needs a platform administrator, and what still needs an engineer. A team taking over would maintain the data from it.
+- The slice's result lists everything the spike found, with no classified value: every input, legacy [FS] dependency, hand step, permission, marking and ordering rule, each fix for a problem met, and each missing capability.
+- The units already in the product stay in code with their built pages, so the slice can be taken down again without touching them.
+- It is built with Warp Core's low-code tools.
+
+**Out of scope**
+- Building the first joining unit's demo page and showing it to the unit: Item 98.
+- Adding a unit in Secret production, with its command and its reporters' permissions: Item 96 for the first unit, Item 90 for the rest.
+- Moving the units already in the product into data and onto generated pages: Item 87.
+- A form for people outside the product team: Epic 38, *Add my unit's reportables without the product team*.
+- Entering a joining unit's reportables as missions, systems or subsystems, and listing its OPSCAP and its SYSCAP in two halves of the page: Item 133.
+- Entering a joining unit's reportables as components, or showing only some of them: nothing.
+- Changing how the OPSCAP / SYSCAP INPUT TOOL picks a unit or opens its page: nothing, unless the spike shows a page registered for each unit can't scale.
+- Moving Create Mission, Create System and Create Subsystem to [FS2] Squadron: Item 133.
+- Moving Create Component and the product team's resource management pages to [FS2] Squadron, and retiring [FS] Squadron: Item 100, *Get my joining unit's changes made from one squadron type*, using the list of [FS] dependencies this slice records. This slice removes nothing legacy.
+
+**Test cases**
+Copied from Epic 23. The epic owns them, so a change is made there first.
+
+**23.3 · Failure**
+- **Given** A reportable for Unit C without status levels or a classification (one case each)
+- **When** The product team saves it in the data
+- **Then** Saving is refused and the missing value is named. Nothing new is offered to the reporter
+
+**23.4 · Failure**
+- **Given** A user who is not on the product team
+- **When** They try to change Unit C's reportables in the data
+- **Then** The change is refused, and Unit C's page is unchanged
+
+**23.7 · Empty**
+- **Given** Unit B has no reportables
+- **When** The product team opens Unit B in the data
+- **Then** Unit B holds no reportables, and its page lists none
+
+**23.9 · Success**
+- **Given** Unit C's page lists System 5 above System 6, and the reporter has a draft for System 5 waiting
+- **When** The product team moves System 6 above System 5 in the data, and releases the change
+- **Then** Unit C's page lists System 6 above System 5. The draft and every report are unchanged, and nothing in the published dataset changes
+
+**23.8 · Success**
+- **Given** Unit C is added in the data with System 5, which allows FMC and NMC, and the change is released
+- **When** A reporter with unit permission for Unit C opens the product
+- **Then** Unit C has a unit page, generated from its data, listing System 5, and they can record a status change of it
+
+**We believe** a member of the product team can produce a unit page for a unit added only as an [FS2] Squadron, with every control a unit page offers. They would produce it from the unit's Functions, one layout group holding them all, and the guide. They would use Warp Core's low-code tools, and no engineer would build a page or change the OPSCAP / SYSCAP INPUT TOOL (see A65). The test squad's page already lists a unit's reportables from layout groups, with batch submission. The open part is whether anything else needs an engineer.
+
+**To find out** while building it, the product team enters Test Squad 2 as data on the copy of the product on NIPR. It produces Test Squad 2's page. It records, submits and corrects a status change from that page, as case 23.8 asserts. It records every input, legacy dependency and hand step the page needed. Then another member of the product team, who hasn't produced a unit page, follows the guide alone to produce a second placeholder unit's page. They note where they got stuck.
+
+**We'll know** when three things are true. A reporter records, submits and corrects a status change from the produced page, as they do from a page built for their unit. The page lists every Function the unit has and no other. The second team member produces a page from the guide without help. Then close A65 as confirmed for units whose reportables are entered as Functions, and Item 90 creates each later unit's page from the guide.
+
+**If not** the page can't do something a unit page must do, or can't be kept listing every Function the unit has, or needs an engineer. If so, record what, add the work to Epic 23, and build that part as pages are built today. If nothing usable can be produced, close A65 as disproved. Take the generated page out of Epic 23 and raise its complexity, and ask the product team what building a page takes. Items 98, 96 and 90 then build each joining unit's page as pages are built today. Item 87 moves the units already in the product into data behind their built pages. Epic 32 is rescored only if building a page is harder than it is today. If the second team member can't produce a page from the guide alone, fix the guide where they got stuck, and try again.
+
+**Done when**
+- An automated test for each case above, citing its ID, fails against a stub and passes against the product.
+- On the NIPR copy, Create Function creates a Function for an [FS2]-only unit, and the Function stores its [FS2] ID and links to it. The units already in the product still create and edit their Functions the same way.
+- On the NIPR copy, Test Squad 2 is offered in the OPSCAP / SYSCAP INPUT TOOL, and its page lists exactly the Functions it has. A status change recorded, submitted and corrected from the page reaches the copy's published dataset once.
+- The item's result lists every input, legacy [FS] dependency and hand step the page needs, and what it can't do yet, with no classified value.
+- Another member of the product team has produced a second placeholder unit's page from the guide alone, or the points where they needed help are recorded as gaps in Epic 23.
+- Epic 23's *Problem* no longer says a unit added as data has nowhere to report from.
+
+---
+
+## Item 98 — See a demo of my unit's page and settle it in our first meeting
+
+**Epic** Epic 32 — Get the status of every operational unit presented to or retained by my command · **Kind** Probe · **For** unit reporter · **Tests** A70, *one demonstration settles what a unit reports*, A68, *the remaining units can be added within quarters*, and A69, *a new unit can report with what the product does today* · **Covers** no new case. Epic 23's case 23.9, *the unit page lists reportables in their order*, asserts that the page lists reportables in the order the unit's data gives. Epic 1's case 1.1, *a submitted report appears in the published dataset once*, asserts that the example reports reach the NIPR copy's published dataset · **Blocked by** Item 91
+
+**As a** unit reporter at an operational unit joining the product, **I want** to see my unit's own page, with its reportables in our order, and try reporting on it in our first meeting with the product team, **so that** we settle what my unit reports in one session, instead of a meeting, a wait and a second meeting to review.
+
+**Context**
+This is the demonstration, not real reporting. It runs on the NIPR copy with placeholder status levels and example reports. Its aim is to settle in one meeting what the unit's page must hold. Real reporting in Secret production is Item 96, *Report my unit's real status through the product*.
+
+The first unit is 4 EWS, one of MD3's units. The product team first met it remotely on 30 October 2026. It meets the unit in person on 5 or 9 November 2026. If Item 91's guide isn't ready by then, the product team uses that meeting to gather what 4 EWS's page needs. The demonstration then follows in a second meeting.
+
+About 20 of CFC's roughly 35 operational units publish through the product. The product owner wants every operational unit presented to or retained by a command to publish, starting with MD3's units. Today, joining takes several meetings. In a first meeting, the product team asks the unit what it reports. If the unit doesn't have the answer to hand, it tells the product team afterwards. The product team then builds the unit's page. A second meeting reviews the page and gathers feedback. Each step waits on the one before. So each unit sits through several meetings before its reporters can try the product. This slice gathers what the page needs before the first meeting, and makes that meeting the demonstration. The unit sees its own page on the NIPR copy of the product. The product team records and submits example status changes and reports on it while the unit watches. The product team fixes what is wrong there and then. In the same session, the team and the unit's reporters learn what takes the unit from a page it can see, to one it can report from, to one it values and chooses to use. This slice builds the first demo page by following the guide from Item 91, *Spike and guide: get my unit's page generated from the template*. It waits for Item 91 because a joining unit can't be given reportables until Item 91 changes the action that adds them. As the guide says, the product team enters what the unit tells it as Functions in one layout group, and produces the unit's page from them. What this slice learns about producing a page goes into the guide. Whatever the page can't do for the unit, the product team builds the way unit pages are built today. NIPR lacks Warp Core Secret's markings. So the NIPR copy records a reportable's dissemination control but can't fully enforce it. Item 96, *Report my unit's real status through the product*, then adds the unit in Secret production, where its reporters report real status. Item 90, *See each new unit's status on the OPSCAP dashboard*, brings each later unit through the same demonstration.
+
+**We ship**
+- Before the unit's first meeting, the product team asks it for its job aids and reporting requirements, and for what its page needs. The page needs each of the unit's reportables and the unit's reporters. For each reportable, it needs whether it is OPSCAP or SYSCAP, its type if the unit knows it, its classification and dissemination control, the status levels it allows and its place in the unit's list. The product team reads the job aids on SIPR, because their rules may be classified. It builds the demo page from them before the meeting.
+- If the unit sends nothing beforehand, the first meeting becomes a working session. There, the product team gathers what the page needs, builds the page on the NIPR copy and then demonstrates it. In the meeting, we ask for anything else the unit can't tell us beforehand. The unit only tells us what its page holds. It reports no status to the product team, and the examples in the meeting are never real status data.
+- Only what the unit confirms may go on NIPR goes on the NIPR copy. The product team replaces anything classified, such as the real status levels, with the placeholder it roughly matches: FMC, PMC, NMC or Standby. Item 96 enters the real value, and only in Secret production.
+- The product team enters the unit and its reportables as data on the NIPR copy, from what the unit told it. It enters each reportable as the guide says at the time. That is either a Function in one layout group or, once Item 133, *See my unit's OPSCAP in the top half of its page and its SYSCAP in the bottom half*, is done, the reportable's type, with the unit's OPSCAP above its SYSCAP. The product team follows Item 91's guide to produce the first demo page from that data. The page lists its reportables in the unit's order, each with the status levels it allows (see Epic 23, *Keep each unit's list of systems as data, not code*). The unit's data records each reportable's classification and dissemination control, though the NIPR copy can't fully enforce it.
+- In the meeting, the product team shows the unit its page. It records and submits example status changes and reports on the page while the unit watches. Reporters who have a Warp Core account get unit permission for the unit on the NIPR copy during the meeting. They then try the page themselves. The examples are never real status data.
+- The unit may say something is wrong, such as the order of its reportables, a reportable's status levels or a missing reportable. Where it can, the product team fixes this on the NIPR copy during the meeting. It records the rest for Item 96. Anything the unit needs that the product doesn't do goes into an epic first, with a delivery item.
+- For the unit, the product team records the date of each step from first contact to the demonstration, and how many meetings it took.
+- The product team builds nothing new in the product, and it can take the unit off the NIPR copy again.
+
+**Out of scope**
+- Adding the unit in Secret production with its real status levels, and its reporters' real reports: Item 96.
+- Each unit after the first: Item 90, once this slice shows the demonstration works.
+- Enforcing a reportable's dissemination control in full on the NIPR copy: nothing, because NIPR lacks Warp Core Secret's markings. Item 96 enforces it in Secret production.
+- Finding everything needed to produce a unit page, and the guide to it: Item 91.
+
+**Test cases**
+None of its own. Epic 23's case 23.9 asserts that the unit page lists reportables in the order the unit's data gives. Epic 1's case 1.1 asserts that each example report appears in the published dataset once.
+
+**We believe** a unit can tell us, before its first meeting, what its reportables are and who its reporters are. For each reportable, that means its classification and dissemination control, status levels and order. We believe the unit can then settle these in one demonstration of its page. So it reaches its reporters with fewer meetings and less waiting than today (see A70). We think this because the product already works this way for about 20 units and the two commands they report to. Each unit's page is built from its reportables, with their classification and dissemination control. We also believe its reportables are of kinds the product already offers (see A69). And we believe units joining this way can all be added within the product owner's plan of months to quarters (see A68). The product team estimates that building a unit's page from the template takes less than a day. Most of the time goes on gathering requirements, training reporters and meetings with the unit. So MD3's units take about two months from November 2026.
+
+**To find out** the product team works with 4 EWS, the first unit to join. It records whether the unit sent its job aids and reporting requirements beforehand. 4 EWS's reporting requirements are the special instructions (SPINS) of the component commands its crews deploy under. Each command sets its own required report fields in its SPINS. So the product team gets the current SPINS from those commands. It compares their required fields with the product's report fields. It also records what the unit could and couldn't tell it before the meeting. It records the date of each step from first contact to the demonstration, and later to the unit's first report in Secret production. The published dataset records that report's submission time, as Epic 1's case 1.1 asserts. In the demonstration, the product team notes what the unit changed. It asks the unit's reporters what they could and couldn't do. It also asks what else must be settled before they report through the product. The product team then uses its own records to compare the number of meetings and days with those of the units it has met so far.
+
+**We'll know** when the unit settles what it reports in the demonstration, with no further meeting to review its page. Its reporters must also name nothing the product can't do. Then close A70 as confirmed, and Item 90 brings every later unit through the same demonstration. If its reportables needed nothing new, close A69 as confirmed. If, at the pace this unit took, the roughly 15 units fit the product owner's plan, close A68 as confirmed.
+
+**If not** if the unit can't tell us what its page needs before the meeting, ask it what stops it. Then decide with the product owner what we can actually collect from a unit and configure as the input that generates its page. Or decide whether generating a page from that input is viable at all. If the demonstration still leaves a second meeting, close A70 as disproved and record what the second meeting settled. Ask the product owner whether each unit should keep that meeting. If the unit needs something the product doesn't offer, close A69 as disproved for that need. Add the need to Epic 32 or a new epic, with a delivery item. If one unit's pace doesn't fit the plan, close A68 as disproved and rescore Epic 32's complexity. Then raise the work on the step that took longest, such as building the page from the template.
+
+**Done when**
+- The first unit has had its demonstration on the NIPR copy, on a demo page produced from Item 91's guide. The page lists its reportables in its order, with example status changes and reports recorded and submitted on it.
+- The item's result records what the unit told us, what it changed in the demonstration, the date of each step, the count of meetings and its reporters' answers, with no classified value.
+
+---
+
+## Item 133 — See my unit's OPSCAP in the top half of its page and its SYSCAP in the bottom half
+
+**Epic** Epic 23 — Keep each unit's list of systems as data, not code · **Kind** Delivery · **For** unit reporter · **Covers** 23.12–23.17 · **Blocked by** Item 91, *Spike and guide: get my unit's page generated from the template*
+
+**As a** unit reporter in a unit joining the product, **I want** each of my unit's reportables entered as the type it is, with its OPSCAP in the top half of my unit's page and its SYSCAP in the bottom half, **so that** I report my unit's OPSCAP and its SYSCAP each from its own part of the page.
+
+**Context**
+Item 91 produces a joining unit's page from the template. To keep the spike small, it enters every reportable as a Function and lists them all in one section. The product's data keeps reportables as five types: Missions, Functions, Systems, Subsystems and Components. On 10 November 2026 the product team decided that the template should describe each reportable as one of four of these types. An OPSCAP reportable is a Mission or a Function. A SYSCAP reportable is a System or a Subsystem (see *Reportable type* in spec.md's glossary). When the unit doesn't say which, an OPSCAP reportable is a Function and a SYSCAP reportable is a System. The product team chose these middle types because they map cleanly to what units report. They also leave room to roll Functions up into a Mission, or break a System into Subsystems, when someone needs it. Neither change means entering the reportable again. The unit page then lists the unit's OPSCAP in its top half and its SYSCAP in its bottom half.
+
+A joining unit is added only as an [FS2] Squadron. But the engineers found that the Create Mission, Create System and Create Subsystem actions still ask for the legacy [FS] Squadron. So this slice moves those three actions to [FS2] Squadron, as Item 91 does for Create Function. Item 100, *Get my joining unit's changes made from one squadron type*, covers the rest: Create Component, the resource management pages and retiring the legacy type.
+
+Item 96, *Report my unit's real status through the product*, waits for this slice. That way, the first joining unit enters Secret production with each reportable's type. Nothing has to be entered again once its reporters report. Item 98, *See a demo of my unit's page and settle it in our first meeting*, can go ahead before this slice, because the NIPR copy can be changed again. Item 87, *Get a new reportable offered without waiting on an engineer*, later moves the units already in the product onto generated pages, and so onto this layout.
+
+**We ship**
+- The template takes each reportable as OPSCAP or SYSCAP. For an OPSCAP reportable it offers Mission or Function, and it is a Function unless the product team picks Mission. For a SYSCAP reportable it offers System or Subsystem, and it is a System unless the product team picks Subsystem. Component is not offered.
+- The Create Mission, Create System and Create Subsystem actions take an [FS2] Squadron instead of an [FS] Squadron, as Item 91 does for Create Function. Each is checked from every page that launches it, and directly in Foundry. A reportable created for a placeholder unit stores its [FS2] ID and links to it. The units already in the product still create and edit their reportables the same way.
+- If a reportable doesn't say whether it is OPSCAP or SYSCAP, saving it is refused. The refusal names the missing value, as it does for a missing status level or classification.
+- The generated unit page has two halves. The top half, labelled OPSCAP, lists all the unit's OPSCAP reportables, Missions and Functions together, in the order its data gives. The bottom half, labelled SYSCAP, lists all its SYSCAP reportables, Systems and Subsystems together, in the order its data gives. A half with no reportables says the unit has none. Each reportable appears in exactly one half, and no other unit's reportable appears. The engineers choose how each half reads its reportables, such as one layout group for each half. The guide says how.
+- Changing a reportable from one type to the other within OPSCAP, or within SYSCAP, leaves it in its half at its place. Its drafts and reports are unchanged.
+- Item 91's guide says how to choose each reportable's type, gives the defaults, and says which half lists each type.
+- Like every unit page, the page asks the shared identity service for unit permission. It shows each reportable only to users allowed to see its classification (see Epic 6, *Change only the units I have permission for*, and Epic 9, *Show each reportable only to people cleared for it*). Only the product team holds edit rights on the data.
+- It is built with Warp Core's low-code tools. The units already in the product keep their built pages, so the slice can be taken down again without touching them.
+
+**Out of scope**
+- Showing Functions under the Mission they serve, or Subsystems under their System: nothing yet. Each half lists its reportables without nesting. Starting from the middle types leaves room for it once a unit or reader needs it.
+- Giving a joining unit Components: nothing.
+- Moving Create Component and the resource management pages to [FS2] Squadron, and retiring the legacy type: Item 100.
+- Moving the units already in the product onto generated pages: Item 87.
+- Publishing a reportable's type: nothing. This slice adds no field to the published dataset.
+- A weapon system ID on each reportable: Item 135, *Join my command's data to each EW squadron's systems by weapon system ID*.
+
+**Test cases**
+Copied from Epic 23. The epic owns them, so a change is made there first.
+
+**23.12 · Success**
+- **Given** The product team enters Capability 1 for Unit C as OPSCAP and System 5 as SYSCAP, and gives neither a type
+- **When** They save them in the data
+- **Then** Capability 1 is a Function and System 5 is a System
+
+**23.13 · Success**
+- **Given** Unit C has Mission 1 and Function 1, which are OPSCAP, and System 5 and Subsystem 1, which are SYSCAP, and the change is released
+- **When** A reporter with unit permission for Unit C opens its page
+- **Then** The top half, labelled OPSCAP, lists Mission 1 and Function 1. The bottom half, labelled SYSCAP, lists System 5 and Subsystem 1. Each half lists its reportables in the order the data gives, and the reporter can record a status change of each
+
+**23.14 · Failure**
+- **Given** A reportable for Unit C that is neither OPSCAP nor SYSCAP
+- **When** The product team saves it in the data
+- **Then** Saving is refused and the missing value is named. Nothing new is offered to the reporter
+
+**23.15 · Empty**
+- **Given** Unit C has SYSCAP reportables but no OPSCAP reportable, or OPSCAP reportables but no SYSCAP reportable (one case each)
+- **When** A reporter with unit permission for Unit C opens its page
+- **Then** The empty half says Unit C has none, and the other half lists its reportables
+
+**23.16 · In progress**
+- **Given** The reporter has a draft for System 5 waiting
+- **When** The product team changes System 5 from a System to a Subsystem, and releases the change
+- **Then** System 5 is still listed in the bottom half, at its place. The draft and every report are unchanged
+
+**23.17 · Reverted**
+- **Given** The product team changed System 5 from a System to a Subsystem, and System 5 has published reports
+- **When** They change it back to a System, and release the change
+- **Then** System 5 is a System again, in the bottom half at its place. Its reports are unchanged
+
+**Done when**
+- An automated test for each case above, citing its ID, fails against a stub and passes against the product.
+- On the NIPR copy, Create Mission, Create System and Create Subsystem each create a reportable for an [FS2]-only unit. Each reportable stores its [FS2] ID and links to it. The units already in the product still create and edit their reportables the same way.
+- On the NIPR copy, a placeholder unit's page lists its OPSCAP in its top half and its SYSCAP in its bottom half, with a reportable of each of the four types. A status change recorded and submitted from each half reaches the copy's published dataset once.
+- A member of the product team who hasn't done it before enters a reportable of each type using only the guide.
+- The glossary's *Reportable type* no longer says it is not yet delivered for joining units.
+
+---
+
+## Item 96 — Report my unit's real status through the product
+
+**Epic** Epic 32 — Get the status of every operational unit presented to or retained by my command · **Kind** Probe · **For** unit reporter at the newly onboarded unit · **Tests** A69, *a new unit can report with what the product does today* · **Covers** no new case. Epic 23's case 23.8, *a unit added as data gets a generated page*, asserts the page generated from the unit's data. Epic 1's case 1.1, *a submitted report appears in the published dataset once*, asserts that the reports this slice counts reach the published dataset · **Blocked by** Item 98, Item 133, *See my unit's OPSCAP in the top half of its page and its SYSCAP in the bottom half*
+
+**As a** unit reporter at the first operational unit newly onboarded to the product, **I want** my unit and its reportables in the product on a page generated from its data, and I want to report a real status change through it, **so that** I find out whether it does what my commands need and can tell the product team what is missing.
+
+**Context**
+This is real reporting, not the demonstration. It runs in Secret production with the real status levels. The unit's own reporters submit real status to find out whether the product does what the unit's commands need. Its users are the reporters at the newly onboarded unit, who have never reported through the product. They are not the reporters at the roughly 20 units that already publish. Item 97, *How do reporters feel about reporting through the product?*, covers how reporters at those units feel about the product. Item 98, *See a demo of my unit's page and settle it in our first meeting*, is the demonstration on the NIPR copy that settles the unit's page first.
+
+About 20 of CFC's roughly 35 operational units publish through the product. The product owner wants every operational unit presented to or retained by a command to publish. The plan is to make one unit demoable, then iterate until it is valuable to its commands. Then come the next units, starting with MD3's. Item 98, *See a demo of my unit's page and settle it in our first meeting*, shows the first unit its page on the NIPR copy of the product. There, the unit settles its reporters and its reportables, with their status levels, classification and order. Item 91, *Spike and guide: get my unit's page generated from the template*, finds what the template needs to generate a unit's page and writes the guide to it. This slice adds the first unit to Secret production as data, using what its demonstration settled. That data generates the unit's page. The slice then gives the product to the unit's reporters for real reporting. The aim is to make the generated page usable and learn what reporters can and can't do. Item 133, *See my unit's OPSCAP in the top half of its page and its SYSCAP in the bottom half*, comes first. So the unit enters Secret production with each reportable's type, and its page lists its OPSCAP above its SYSCAP. Then nothing has to be entered again once its reporters report. Next, Item 90, *See each new unit's status on the OPSCAP dashboard*, adds the next units the same way to see whether it scales. Item 87, *Get a new reportable offered without waiting on an engineer*, moves the units already in the product into data, fewest reportables first.
+
+**We ship**
+- The product team adds the unit from Item 98's demonstration as data. Each reportable keeps the type, classification, status levels and order the demonstration settled. That data generates the unit's page, as Item 91 does on the NIPR copy. If Item 91 shows a page can't be generated, the product team builds the unit's page the way unit pages are built today. The demonstration used placeholders for the real status levels. The real levels are entered here, only in Secret production. It reaches reporters through a release.
+- The unit's command with tactical control is recorded, as it is for units today. The activity dashboard then shows the unit's activity under that command (see Epic 31, *Keep reports reaching my command's network*).
+- The unit's reporters get unit permission from the shared identity service, like every reporter (see Epic 6, *Change only the units I have permission for*). Each reportable is shown only to users allowed to see its classification (see Epic 9, *Show each reportable only to people cleared for it*).
+- The reporters named in the demonstration record and submit real status changes through the product.
+- Nothing new is built for the unit. If its reporters need something the product doesn't do, it goes into an epic first, with a delivery item.
+- It is built with Warp Core's low-code tools. The unit can be taken out again, and its reports stay in the published dataset.
+
+**Out of scope**
+- Settling the unit's reportables and reporters, and its demonstration on the NIPR copy: Item 98.
+- The units after the first, and recording each unit's command in the data: Item 90.
+- Finding what the template needs, and the guide to creating a unit page from it: Item 91.
+- Moving the units already in the product into data: Item 87.
+- Getting the unit's reports to Maven Top Secret: Item 89. They reach Maven Secret with no work from developers.
+
+**Test cases**
+None of its own. Epic 1's case 1.1 asserts that each report the unit submits appears in the published dataset once.
+
+**We believe** a unit joining the product can report its OPSCAP and SYSCAP to its commands with what the product does today (see A69).
+
+**To find out** the product records each report the unit submits in the published dataset, with its reporter and submission time. Over the sample period after the unit is added in Secret production, we count the unit's reports there. We also ask its reporters, and only its reporters, what they could and couldn't do to report to their commands. We ask whether they still sent its status any other way.
+
+**We'll know** when the unit's reporters submit its status changes through the product and name nothing they can't do. Close A69 as confirmed: the unit is usable on its generated page, and Item 90 adds the next units.
+
+**If not** close A69 as disproved for what they name. Add each missing need to Epic 32 or a new epic with a delivery item. Iterate the first unit until it is valuable to its commands before adding the next.
+
+**Done when**
+- In Secret production, the unit's reporters have submitted reports through the product. Each report appears in the published dataset once. The unit's activity shows under its command on the activity dashboard.
+- The item's result records the reporters' answers and the count of the unit's reports.
+
+---
+
+## Item 90 — See each new unit's status on the OPSCAP dashboard
+
+**Epic** Epic 32 — Get the status of every operational unit presented to or retained by my command · **Kind** Delivery · **For** watch officer · **Covers** 32.1–32.5, 32.13 · **Blocked by** Item 96
+
+**As a** watch officer, **I want** each operational unit presented to or retained by my command to show at its reported status on the OPSCAP dashboard, from the published dataset, **so that** I read its status there instead of calling the unit.
+
+**Context**
+Today the OPSCAP dashboard shows only the units that already publish. So a watch officer gets every other unit's status second-hand. The product team runs the dashboard on Warp Core Secret and Warp Core Top Secret. It serves readers who need CFC's units' status and nothing more, and it reads the published dataset. This slice adds to the dashboard the operational units that don't publish yet, after the first. Each unit publishes, and its status shows on the dashboard beside the units already there. Commands such as CSpOC and NSDC need more than CFC's status to decide. So they build their own products on the published dataset. MD3's component commands build theirs on Maven, but the dashboard isn't on Maven. That is because each instance of the platform would need its own install, and every change would be made by hand in each (see *What subscribers build* in spec.md, and A72, *readers who need only CFC's status read it on the OPSCAP dashboard*). Their reports reach Maven Secret with no work from developers. Item 89, *Read every report on Maven Top Secret, beside each unit's status*, gets them to Maven Top Secret.
+
+A unit must be in the product before it can publish. Item 91, *Spike and guide: get my unit's page generated from the template*, keeps a joining unit as data, with a page generated from that data. Item 91 also writes the guide that this slice follows to create each unit's page. Item 96, *Report my unit's real status through the product*, makes the first joining unit usable that way in Secret production. This slice adds the next units the same way, to see whether the approach scales. It adds a whole unit as data, with the command that has tactical control of it and its reporters' permissions. It also retires a unit that stops reporting. Before the product team adds a unit, the unit settles its reportables and reporters in a demonstration of its page on the NIPR copy of the product. Item 98, *See a demo of my unit's page and settle it in our first meeting*, does this for the first unit. The product team then adds the unit with what it settled there. Units join in the order that Item 56, *Which operational units, and which of their statuses, does each command need?*, gives. MD3's units come first: the electronic warfare units that CFC is presenting to component commands. 3 and 5 SOPS are out of scope for now, because of their classification. Item 87, *Get a new reportable offered without waiting on an engineer*, moves the units already in the product into data, starting with those that have the fewest reportables.
+
+**We ship**
+- Once the unit publishes, its reportables show at their reported status on the OPSCAP dashboard on Warp Core Secret and on Warp Core Top Secret, beside the units already there. Each reportable shows only to users allowed to see it (see Epic 9, *Show each reportable only to people cleared for it*). If the dashboard doesn't pick up a new unit from the published dataset on its own, the product team adds it there in the same release.
+- The product team adds a unit and its reportables as data, with Warp Core's own data tools. This needs no code change. The unit still reaches reporters through a release. Only the product team can edit the data. A unit that anyone else adds is refused.
+- The same data records the command with tactical control of the unit. The activity dashboard reads this to show the unit's activity under that command (see Epic 31, *Keep reports reaching my command's network*). This includes the first unit's command, which Item 96 recorded the way commands are recorded today. The tests use placeholder commands.
+- The unit's reporters report from its unit page. If Item 91 shows that a page can be generated from the unit's data, the page is generated that way (see A65, *a unit's page can be generated from its data*). If it can't, the product team builds the page, as unit pages are built today.
+- The unit's reporters get unit permission from the shared identity service, as every reporter does. A user without it sees the unit's page as read-only, and is told to ask its unit administrators for it (see Epic 6, *Change only the units I have permission for*).
+- A unit added with no reportables lists none, and no status change can be recorded for it.
+- A retired unit is no longer offered for new status changes. Its reports stay in its history and in the published dataset.
+- It is built with Warp Core's low-code tools.
+
+**Out of scope**
+- Getting the unit's reports to Maven Top Secret: Item 89. They reach Maven Secret with no work from developers.
+- The OPSCAP dashboard on Maven: nothing. The component commands there read the published dataset in their own products (see *What subscribers build* in spec.md). Item 56 asks whether a command that needs only CFC's status reads only on Maven.
+- Which units to add first: Item 56.
+- 3 and 5 SOPS: nothing. They are out of scope for now, because their classification keeps their status out of the product.
+- The first unit: Item 96.
+- Moving the units already in the product into data: Item 87.
+- How a unit's demonstration on the NIPR copy is run: Item 98.
+
+**Test cases**
+Copied from Epic 32. The epic owns them, so a change is made there first.
+
+**32.1 · Success**
+- **Given** Unit C is not in the product. Command 1 has tactical control of it, and it has System 5, which allows FMC and NMC
+- **When** The product team adds Unit C with System 5 and Command 1, and a reporter with unit permission for Unit C records and submits a status change of System 5
+- **Then** The report appears in the published dataset, and each network's activity dashboard shows Unit C's activity under Command 1
+
+**32.2 · Failure**
+- **Given** A user who is not on the product team
+- **When** They try to add a unit in the data
+- **Then** No change is offered, and a unit added anyway is refused
+
+**32.3 · In progress**
+- **Given** Unit C has been added, and a user has no unit permission for it yet
+- **When** They open Unit C's page
+- **Then** The page is read-only. Its title ends "(View Only)", and its banner says they may not change Unit C's data and that Unit C's unit administrators can give them unit permission
+
+**32.4 · Empty**
+- **Given** Unit C has been added with no reportables
+- **When** A reporter with unit permission for Unit C opens its page
+- **Then** No reportables are listed, and no status change can be recorded
+
+**32.5 · Reverted**
+- **Given** Unit C has published reports, and it stops reporting through the product
+- **When** The product team retires Unit C
+- **Then** Unit C is no longer offered for new status changes. Its reports stay in its history and in the published dataset
+
+**32.13 · Success**
+- **Given** Unit C has been added, and has published a report for System 5 at NMC
+- **When** A user allowed to see System 5 opens the OPSCAP dashboard on Warp Core Secret or Warp Core Top Secret (one case each)
+- **Then** They see Unit C with System 5 at NMC, beside the units already there
+
+**Done when**
+- An automated test for each case above, citing its ID, fails against a stub and passes against the product.
+- On the NIPR copy, the product team adds and retires a placeholder unit. In Secret production, it adds the next unit Item 56 names, and a reporter with unit permission submits a report. Once it is released, the report shows at its status on the OPSCAP dashboard on Warp Core Secret and Warp Core Top Secret, read from the published dataset. The report also shows on each network's activity dashboard under its command.
+- Epic 32's *Problem* no longer says the product team adds each unit in code.
+
+---
+
+## Item 87 — Get a new reportable offered without waiting on an engineer
+
+**Epic** Epic 23 — Keep each unit's list of systems as data, not code · **Kind** Delivery · **For** unit reporter · **Covers** 23.1, 23.2, 23.5, 23.6, 23.10, 23.11 · **Blocked by** Item 90
+
+**As a** unit reporter, **I want** the product to offer me a reportable my unit gains, or a change to the status levels a reportable allows, once the product team adds and releases it, without waiting on an engineer, **so that** I report it through the product instead of by phone or email.
+
+**Context**
+What each unit already in the product reports is set partly in the product's code: its reportables, their status levels and classification. Its unit page is built for it too. So every change needs an engineer and a release, and has taken the product team a few days. Until the change is made, the reporter reports the reportable the old way, and subscribers don't find it in the published dataset. Item 91, *Spike and guide: get my unit's page generated from the template*, keeps a joining unit as data and generates its page from that data. Item 96, *Report my unit's real status through the product*, makes the first joining unit usable that way in Secret production. Item 90, *See each new unit's status on the OPSCAP dashboard*, adds the next units the same way. This slice moves each unit already in the product into the same data and onto a page generated from it. That way, the product team makes each change with Warp Core's own data tools. A page generated from the template already reads its unit's reportables from the data. So moving a unit onto one may be all this slice needs, and the rest of what it ships may come with it. Those units already publish, so moving them is worth doing only once it is proven on joining units. So this slice waits until Item 90 has shown that joining units report from pages generated from their data. The slice is then re-evaluated: what is left to build, and which units to move. The changes stay with the product team for now. Only its members hold edit rights on the data, so the product team uses the data tools and the guide itself first. Nobody outside the team makes the changes until the product owner names someone and that person's command agrees to make them. No command has agreed yet (see Epic 38, *Add my unit's reportables without the product team*). The product runs on the NIPR copy and in Warp Core Secret, so the move, the data tools and the guide work on both. Running the product on the TOP SECRET network is a separate epic, Epic 41, *Report my unit's status on the TOP SECRET network*. If the product is handed to another team, that team maintains the data from the guide Item 91 writes. So this slice adds to that guide each kind of change it makes possible, and keeps the guide correct as the units move. Moving a page can be very hard for some units. So units move one at a time, fewest reportables first, starting with 15 SPSS, which has one reportable. A unit whose page would cost more to move than to keep keeps its built page. So does every unit if Item 91 shows a page can't be generated. That built page reads its reportables from the data instead. This slice is the rest of Epic 23. Item 62, *What does a reportable missing from the product cost?*, takes the baseline for what a missing reportable costs before this slice launches.
+
+**We ship**
+- Each unit already in the product moves into the data Item 91 keeps, on the NIPR copy and in Secret production. That data holds the unit's reportables, each with its status levels, classification and place in the unit's list. The unit's page is then generated from that data, as a joining unit's is. Units move one at a time, fewest reportables first. Each is checked on the NIPR copy and released before the next. The real status levels are entered only in Secret production. The NIPR copy and the tests use placeholder levels.
+- The move leaves each unit's page listing the same reportables, in the same order, with the same status levels. Its drafts, history and reports are unchanged, and nothing in the published dataset changes.
+- Every part of the product that offers, records or hides a reportable reads it from the data (see Epic 9, *Show each reportable only to people cleared for it*, and Epic 10, *Record a status change*).
+- The product team adds, changes and retires a unit's reportables with Warp Core's own data tools, with no code change. It follows the rules Item 91 sets on the data. Each change still reaches reporters through a release. Only members of the product team hold edit rights on the data.
+- Changing a reportable's classification, with its dissemination control, also changes the classification of each of its earlier status changes. So who may see them changes too. Each report keeps the classification its reporter gave it.
+- A retired reportable is no longer offered for new status changes. Its reports stay in the unit's history and in the published dataset.
+- Adding a reportable leaves the drafts already waiting unchanged.
+- A unit whose page is too hard to move keeps its built page, and so does every unit if Item 91 shows a page can't be generated. That built page reads its reportables from the data.
+- The guide from Item 91 says how to move a unit already in the product into the data. It also says how to add a reportable, change its status levels, change its classification and retire it. So another member of the product team, or a team taking over, makes each change from the guide alone. Whatever this slice changes about adding a unit, it also changes in the guide.
+- It is built with Warp Core's low-code tools.
+
+**Out of scope**
+- Generating a page from a unit's data, the rules the data keeps, and the guide's first version: Item 91.
+- Edit rights for anyone outside the product team: nothing until the product owner names them, then Epic 38.
+- Adding a whole unit and the command with tactical control of it: Epic 32, in Item 90.
+- A form for people outside the product team: Epic 38.
+- Running the product, with its unit data and generated pages, on the TOP SECRET network: Epic 41.
+- Measuring what a missing reportable costs: Item 62.
+
+**Test cases**
+Copied from Epic 23. The epic owns them, so a change is made there first.
+
+**23.1 · Success**
+- **Given** Unit A gains System 4, which allows FMC and NMC
+- **When** The product team adds System 4 to Unit A, with its status levels and classification, in the data, releases the change, and the reporter then records a status change
+- **Then** System 4 is offered, with only FMC and NMC, and no code was changed
+
+**23.2 · Success**
+- **Given** System 1 no longer allows PMC
+- **When** The product team removes PMC from System 1 in the data
+- **Then** PMC is no longer offered for System 1. Its earlier PMC reports are unchanged
+
+**23.5 · In progress**
+- **Given** The reporter has a draft for System 1 waiting
+- **When** The product team adds System 4 to Unit A
+- **Then** The draft is unchanged, and System 4 is offered for the next status change
+
+**23.6 · Reverted**
+- **Given** System 4 has published reports
+- **When** The product team retires it
+- **Then** System 4 is no longer offered for new status changes. Its reports stay in Unit A's history and in the published dataset
+
+**23.10 · Success**
+- **Given** Unit A is in the product's code, with a page built for it listing System 1 above System 2, a draft for System 1 waiting, and published reports
+- **When** The product team moves Unit A into the data, and releases the change
+- **Then** Unit A's page is generated from its data, and lists System 1 above System 2, with the status levels each allowed before. The draft, the history and every report are unchanged, and nothing in the published dataset changes
+
+**23.11 · Success**
+- **Given** System 1 is classified SECRET with the NOFORN caveat, and has earlier status changes and published reports, one of them classified lower than System 1
+- **When** The product team changes System 1's classification to SECRET with the REL TO FVEY caveat in the data, and releases the change
+- **Then** System 1 and each of its earlier status changes show SECRET with the REL TO FVEY caveat. Each report keeps the classification its reporter gave it
+
+**Done when**
+- An automated test for each case above, citing its ID, fails against a stub and passes against the product.
+- No unit, reportable, status level or classification is left in the product's code.
+- On the NIPR copy and in Secret production, each unit's page, generated or built, lists what it listed before the move. In Secret production, the product team uses Warp Core's own data tools to add a reportable to the test squad, remove a status level and retire a reportable. Each is offered or withdrawn once released, with no code change.
+- A member of the product team who hasn't made these changes before makes each kind of change on the test squad from the guide alone. The guide is fixed wherever they got stuck.
+- Epic 23's *Problem* no longer says what a unit reports is set partly in code.
+
+---
+
 ## Item 130 — Read only the reports that still stand from one published output
 
 **Epic** Epic 49 — Read only the reports that still stand, without my command building a filter · **Kind** Delivery · **For** watch officer · **Covers** 49.1–49.9 · **Blocked by** Item 103, *Invalidate a report whose status change was wrong*
@@ -1634,71 +1634,6 @@ Copied from Epic 49. The epic owns them, so make any change there first.
 - The current reports arrive in Maven Secret and in Warp Core Top Secret, with the same fields. The item's result records this beside A55, *a field added on SECRET reaches TOP SECRET*.
 - Before release, each subscriber the product owner named confirms that its development team has been told about the current reports. The item's result records who was told and when.
 - The glossary's *Published dataset* entry says the current reports are not yet delivered. That is no longer true, so the words are removed.
-
----
-
-## Item 135 — Join my command's data to each EW squadron's systems by weapon system ID
-
-**Epic** Epic 50 — Join my command's data to each published system by its weapon system ID · **Kind** Delivery · **For** watch officer at a component field command · **Covers** 50.1–50.6 · **Blocked by** Item 134, *Would component field commands join the published reportables to their data by weapon system ID?*, Item 96, *Report my unit's real status through the product*
-
-**As a** watch officer at a component field command, **I want** each published reportable of the electronic warfare squadrons (EWS) presented to my command to carry its weapon system ID, **so that** my command's products show its status beside our own data on that weapon system, without our developers matching each reportable by hand.
-
-**Context**
-The published reportables give each system's name, its unit and its reported status. A subscriber that holds its own data on the same weapon systems matches each reportable to that data by hand. CSpOC and NSDC have already done so. The component field commands that MD3's EWS are presented to haven't. They start reading the published dataset on Maven as those units join. This slice adds a weapon system ID to the published reportables and tries it first on the EWS. Once subscribers build on the field, it can't be taken back. So Item 134 first asks those commands whether they would join on it, and which list the IDs come from. Item 96 adds the first EWS, 4 EWS, in Secret production. Item 90, *See each new unit's status on the OPSCAP dashboard*, adds the next ones. Each EWS gets its IDs as it joins. Item 133, *See my unit's OPSCAP in the top half of its page and its SYSCAP in the bottom half*, gives each reportable its type. A reportable's weapon system ID doesn't depend on its type.
-
-**We ship**
-- The product team uses Warp Core's own data tools to enter each EWS reportable's weapon system ID as data. The IDs come from the list Item 134 names. The team enters real IDs only in Secret production, because they may be sensitive. The NIPR copy and the tests use placeholder IDs, such as WS-1. Each EWS that joins later gets its IDs in the release that adds it.
-- Several reportables, at one unit or at several, may share one ID.
-- The ID is published as a new field of the published reportables. If a reportable has no ID, the field is empty. The field reaches Maven Secret with no work from developers. It must also cross the diode to Warp Core Top Secret, where NSDC reads the published reportables (see A55, *a field added on SECRET reaches TOP SECRET*).
-- Before the field is released, the product team describes it to the development team of each subscriber that reads the published reportables. The team starts with the component field commands Item 134 asked, then CSpOC and NSDC.
-- A user sees the ID only if they are allowed to see the reportable's classification (see Epic 9, *Show each reportable only to people cleared for it*).
-- Only the product team holds edit rights on the data. Each change reaches subscribers through a release.
-- It is built with Warp Core's low-code tools.
-
-**Out of scope**
-- Weapon system IDs for units other than the EWS: nothing yet, until a subscriber asks for them.
-- Each system's site and location: Epic 46, *See where each system is, by the name my command gives it*. What each system is: Epic 47, *Know what each system is and why it matters*.
-- A reportable's type: Item 133.
-- The join in each command's products: nothing, because subscribers build it themselves (see *What subscribers build* in spec.md).
-
-**Test cases**
-Copied from Epic 50. The epic owns them, so a change is made there first.
-
-**50.1 · Success**
-- **Given** System 5 of Unit C has the weapon system ID WS-1
-- **When** A subscriber reads the published reportables
-- **Then** System 5 carries WS-1, beside its reported status
-
-**50.2 · Success**
-- **Given** System 5 of Unit C and System 6 of Unit D both have the weapon system ID WS-1
-- **When** A subscriber reads the published reportables
-- **Then** Both carry WS-1, each beside its own unit and reported status
-
-**50.3 · Failure**
-- **Given** A user is not allowed to see System 3's classification
-- **When** They read the published reportables
-- **Then** System 3's weapon system ID is not shown
-
-**50.4 · Empty**
-- **Given** System 7 has no weapon system ID
-- **When** A subscriber reads the published reportables
-- **Then** System 7's weapon system ID field is empty, and nothing is filled in for it
-
-**50.5 · In progress**
-- **Given** The product team has changed System 5's weapon system ID in Secret staging, and not yet released it
-- **When** A subscriber reads the published reportables in Secret production
-- **Then** System 5 carries its earlier weapon system ID
-
-**50.6 · Reverted**
-- **Given** System 5 carries a weapon system ID
-- **When** The product team clears it and releases the change
-- **Then** System 5's weapon system ID field is empty, and its name and reported status are unchanged
-
-**Done when**
-- An automated test for each case above, citing its ID, fails against a stub and passes against the product.
-- In Secret production, every reportable of each EWS in the product carries its weapon system ID in the published reportables. The field reaches Maven Secret and Warp Core Top Secret. NSDC's published reportables keep arriving there with their reported status. The item's result records this for A55.
-- Each subscriber development team that reads the published reportables was told about the field before it was released.
-- The glossary's *Weapon system ID* no longer says it is not yet delivered.
 
 ---
 
@@ -1856,6 +1791,71 @@ Copied from Epic 26. The epic owns these cases, so make any change there first.
 **Done when**
 - An automated test for 26.8 cites its ID and runs for a placeholder team on the copy of the product on NIPR. It fails against a stub that withholds one permission, marking or notification, and passes against the product.
 - In Secret production, each named member of the team taking over opens a unit page, sees every reportable they are cleared for, and receives a test problem notification.
+
+---
+
+## Item 135 — Join my command's data to each EW squadron's systems by weapon system ID
+
+**Epic** Epic 50 — Join my command's data to each published system by its weapon system ID · **Kind** Delivery · **For** watch officer at a component field command · **Covers** 50.1–50.6 · **Blocked by** Item 134, *Would component field commands join the published reportables to their data by weapon system ID?*, Item 96, *Report my unit's real status through the product*
+
+**As a** watch officer at a component field command, **I want** each published reportable of the electronic warfare squadrons (EWS) presented to my command to carry its weapon system ID, **so that** my command's products show its status beside our own data on that weapon system, without our developers matching each reportable by hand.
+
+**Context**
+The published reportables give each system's name, its unit and its reported status. A subscriber that holds its own data on the same weapon systems matches each reportable to that data by hand. CSpOC and NSDC have already done so. The component field commands that MD3's EWS are presented to haven't. They start reading the published dataset on Maven as those units join. This slice adds a weapon system ID to the published reportables and tries it first on the EWS. Once subscribers build on the field, it can't be taken back. So Item 134 first asks those commands whether they would join on it, and which list the IDs come from. Item 96 adds the first EWS, 4 EWS, in Secret production. Item 90, *See each new unit's status on the OPSCAP dashboard*, adds the next ones. Each EWS gets its IDs as it joins. Item 133, *See my unit's OPSCAP in the top half of its page and its SYSCAP in the bottom half*, gives each reportable its type. A reportable's weapon system ID doesn't depend on its type.
+
+**We ship**
+- The product team uses Warp Core's own data tools to enter each EWS reportable's weapon system ID as data. The IDs come from the list Item 134 names. The team enters real IDs only in Secret production, because they may be sensitive. The NIPR copy and the tests use placeholder IDs, such as WS-1. Each EWS that joins later gets its IDs in the release that adds it.
+- Several reportables, at one unit or at several, may share one ID.
+- The ID is published as a new field of the published reportables. If a reportable has no ID, the field is empty. The field reaches Maven Secret with no work from developers. It must also cross the diode to Warp Core Top Secret, where NSDC reads the published reportables (see A55, *a field added on SECRET reaches TOP SECRET*).
+- Before the field is released, the product team describes it to the development team of each subscriber that reads the published reportables. The team starts with the component field commands Item 134 asked, then CSpOC and NSDC.
+- A user sees the ID only if they are allowed to see the reportable's classification (see Epic 9, *Show each reportable only to people cleared for it*).
+- Only the product team holds edit rights on the data. Each change reaches subscribers through a release.
+- It is built with Warp Core's low-code tools.
+
+**Out of scope**
+- Weapon system IDs for units other than the EWS: nothing yet, until a subscriber asks for them.
+- Each system's site and location: Epic 46, *See where each system is, by the name my command gives it*. What each system is: Epic 47, *Know what each system is and why it matters*.
+- A reportable's type: Item 133.
+- The join in each command's products: nothing, because subscribers build it themselves (see *What subscribers build* in spec.md).
+
+**Test cases**
+Copied from Epic 50. The epic owns them, so a change is made there first.
+
+**50.1 · Success**
+- **Given** System 5 of Unit C has the weapon system ID WS-1
+- **When** A subscriber reads the published reportables
+- **Then** System 5 carries WS-1, beside its reported status
+
+**50.2 · Success**
+- **Given** System 5 of Unit C and System 6 of Unit D both have the weapon system ID WS-1
+- **When** A subscriber reads the published reportables
+- **Then** Both carry WS-1, each beside its own unit and reported status
+
+**50.3 · Failure**
+- **Given** A user is not allowed to see System 3's classification
+- **When** They read the published reportables
+- **Then** System 3's weapon system ID is not shown
+
+**50.4 · Empty**
+- **Given** System 7 has no weapon system ID
+- **When** A subscriber reads the published reportables
+- **Then** System 7's weapon system ID field is empty, and nothing is filled in for it
+
+**50.5 · In progress**
+- **Given** The product team has changed System 5's weapon system ID in Secret staging, and not yet released it
+- **When** A subscriber reads the published reportables in Secret production
+- **Then** System 5 carries its earlier weapon system ID
+
+**50.6 · Reverted**
+- **Given** System 5 carries a weapon system ID
+- **When** The product team clears it and releases the change
+- **Then** System 5's weapon system ID field is empty, and its name and reported status are unchanged
+
+**Done when**
+- An automated test for each case above, citing its ID, fails against a stub and passes against the product.
+- In Secret production, every reportable of each EWS in the product carries its weapon system ID in the published reportables. The field reaches Maven Secret and Warp Core Top Secret. NSDC's published reportables keep arriving there with their reported status. The item's result records this for A55.
+- Each subscriber development team that reads the published reportables was told about the field before it was released.
+- The glossary's *Weapon system ID* no longer says it is not yet delivered.
 
 ---
 
@@ -2490,7 +2490,7 @@ This section lists every epic not yet delivered, in rank order. Each epic shows 
 
 ## Epic priority
 
-Score = (Value × Confidence) ÷ Complexity, and epics are listed highest first. Value (1–5) is how far the epic moves the vision in spec.md, and for how many users. The product owner has put the vision's parts in order. The highest part an epic moves caps its Value: *reach every unit* at 5, *up to date and accurate* at 4, *mission relevant* at 3 and *adaptable* at 2. An epic that moves none of them directly scores 1, however useful it is to someone. Confidence (50%, 80% or 100%) is how sure we are of the other two numbers. It stays at 50% while the problem is only our belief. Complexity (1–5) is how hard or risky the epic is to build.
+Score = (Value × Confidence) ÷ Complexity. Epics are listed highest first. Value (1–4) is how far the epic moves the vision in spec.md, and for how many users. The product owner has put the vision's parts in order. The highest part an epic moves caps its Value: *up to date and accurate* at 4, *mission relevant* at 3 and *adaptable* at 2. An epic that moves none of them directly scores 1, however useful it is to someone. Confidence (50%, 80% or 100%) is how sure we are of the other two numbers. It stays at 50% while the problem is only our belief. Complexity (1–5) is how hard or risky the epic is to build.
 
 Leadership is exploring handing the product to another team. That team would change it only with Warp Core's low-code tools (see A29, *the team taking over uses only low-code tools*). The handoff is likely but not decided, and the product owner expects it to be quarters away. So Complexity also counts anything an epic needs beyond those tools, because nobody could maintain it after a handoff. Who maintains the product in the long run is an open question for leadership: Rise8, another team or the commands themselves. The options brief sets out this question. The scores below are not yet judged against each option.
 
@@ -2499,25 +2499,15 @@ Leadership is exploring handing the product to another team. That team would cha
 - **Confidence 80%.** In October 2026 the product's data held about 600 reports that shared their reportable and time of incident with another report. The product team reads these as reporters fixing a mistake. This is usage data, and it shows wrong statuses. On 3 November 2026 5 SWS Det 1's crew told us they submit duplicate reports to replace a stale one. They also asked to cancel a report. Nobody knows how often the reportable or time of incident is wrong. spec.md described this epic as delivered, but the product has never had it.
 - **Complexity 2.** The product saves a last version of the report, marked invalid, in the private dataset. The published dataset leaves the report out. Reported status skips it. Both use parts the product already has. The published dataset gains no field, so subscribers and the OPSCAP dashboard need no change. Invalidating a report and submitting its replacement in one step publishes both together, in one Action (Item 128). Starting the replacement from the wrong report's values only fills in that Action's form (Item 137).
 
-**Epic 23 — Keep each unit's list of systems as data, not code** · Score 1.25
-- **Value 5.** The vision's *reach every unit*, and *adaptable*. Keeping units and reportables as data lets the roughly 15 operational units that don't publish yet join without an engineer for each. They join through Epic 32, *Get the status of every operational unit presented to or retained by my command*. Mission Delta 3's (MD3's) units come first, so they are its first real test. A unit's reportables also change less than once a quarter, usually as a batch when it moves to a new command's tactical control. Today each change needs an engineer, because what a unit reports is partly in code. Once they are data, a change still goes out in a release. But it needs no engineer, whoever maintains the product, Rise8 included (see the options brief). Addresses A29, *the team taking over uses only low-code tools*, A63, *every data change can be made with the platform's own tools*, and A65, *a unit's page can be generated from its data*.
-- **Confidence 50%.** The product owner confirms the Value. Every operational unit that doesn't publish yet must be added, each with its reportables and a page to report from. Epic 32 adds them. A template already generates a unit page, with batch submission, from a list of a unit's reportables. But we don't know what else it needs, or whether its page does everything a built page does (see A65). We won't know until Item 91, *Spike and guide: get my unit's page generated from the template*, a probe, tries it. We also don't know what a missing reportable costs (see Item 62, *What does a reportable missing from the product cost?*). And nobody has yet made every kind of change with Warp Core's data tools alone (see A63).
-- **Complexity 2.** Units and reportables move from code into data, edited with Warp Core's own data tools. Epics 9 and 10, *Show each reportable only to people cleared for it* and *Record a status change*, then read that data. It is more than configuration. A unit reports from its own unit page, so a unit added as data needs a page generated from its data. A template already generates one from a list of reportables, but the product team doesn't yet know what else it needs (see A65). The form for people outside the product team is Epic 38, *Add my unit's reportables without the product team*, and it could be very hard. Restricted reportables need someone cleared for them (see A30, *the team taking over is cleared for every reportable*). Nobody knows how hard the page is. But the score stays at 2 because Item 91 is a clear stopping point. If the template can't generate a usable page, we stop there, and the units already in the product keep their pages.
-
-**Epic 32 — Get the status of every operational unit presented to or retained by my command** · Score 1.00
-- **Value 5.** The vision's *reach every unit*, then *up to date and accurate* and *mission relevant*. About 20 of CFC's roughly 35 operational units publish today. On 6 October 2026 the product owner said that every operational unit presented to or retained by a command must publish. Each unit that joins reports once, instead of to every command that asks. Its commands read its status, and why each reportable is down, from its own report. They no longer rely on second-hand status that may be late or wrong. MD3's units join first. They are the electronic warfare units CFC is presenting to component commands. The component commands read the reports on Maven. The published dataset already reaches Maven on SIPR. On 30 September 2026 a component command told us two things. Its products show only that a unit's system is down, and it learns why second-hand. Its new operations cell updates its status page on Maven by hand from each status email. Addresses A42, *units can be onboarded without Rise8*, A58, *presented units report once their component command can read them*, A59, *a component command builds its own view of the reports*, A60, *readers know what each status level means*, A67, *reporters keep using the product they report through*, A68, *the remaining units can be added within quarters*, A69, *a new unit can report with what the product does today*, A70, *one demonstration settles what a unit reports*, A71, *MD3's component commands read on Maven Top Secret*, A80, *publishing doesn't bypass a command's escalation*, and A81, *each unit has one command with tactical control*.
-- **Confidence 80%.** On 6 October 2026 the product owner confirmed that every operational unit presented to or retained by a command must publish. MD3's units are presented to component commands, and those commands get the units' status second-hand today. Two staffs at one of those commands confirmed this. How fast units can be added is still only our belief (see A68). So is whether each unit can report with what the product does today (see A69). Item 56, *Which operational units, and which of their statuses, does each command need?*, is still gathering that answer. Item 83, *Where does the component command learn why a unit is down?*, is still finding out where the component commands learn this today.
-- **Complexity 4.** About 15 units, each with its own reportables, command, reporters' permissions and page. Once Epic 23, *Keep each unit's list of systems as data, not code*, keeps units as data, adding each unit is a data change. Its page is generated from its data if Epic 23's probe shows that works (see A65, *a unit's page can be generated from its data*). If not, the product team builds the page, as it builds every unit's page today. Most of the epic rests on Epic 23, so Epic 23 comes first. Meanwhile, each unit's reportables and reporters are gathered before its first meeting. They are settled in a demonstration of its page on the copy of the product on NIPR (see Item 98, *See a demo of my unit's page and settle it in our first meeting*, and A70, *one demonstration settles what a unit reports*). The first unit's demo page is made by following the guide from Item 91, *Spike and guide: get my unit's page generated from the template*. So the first unit waits for that spike. The units already in the product move into data only after the joining units. Some units may need a kind of reportable the product doesn't offer (see A69). Nobody has timed adding a unit (see A68). The published dataset already reaches Maven Secret with no work from developers. Reaching Maven Top Secret adds no field. But nobody has checked whether the dataset arrives there, or connected it if not (see Item 89, *Read every report on Maven Top Secret, beside each unit's status*). Maven and Warp Core Secret are both Palantir Foundry. So each report's classification controls who sees it on Maven, as it does on Warp Core Secret (see Epic 9, *Show each reportable only to people cleared for it*, in spec.md).
-
 **Epic 27 — See the drafts I left waiting** · Score 1.00
 - **Value 2.** The vision's *up to date and accurate*, but only for the drafts that wait. In the product's data from March to July 2026, the typical draft was submitted within about 2 minutes of its status change. Nearly all the wait came before the change was recorded. This epic doesn't touch that wait (see A50, *the call comes first*, tested for Epic 20, *Get a draft from a system's own status*). But for some units, most of the time before a report reaches the commands passes between the draft and its submission. These units are 11 SWS, 5 SWS Det 1, 4 SOPS, 5 SWS Det 3, 18 SDS and 15 SPSS Det 1. So these units see the view first. The drafts that wait hours or days may still be reports a command needed sooner (see A53, *the late reports are the ones commands need*). Each one leaves stakeholders with an old status and a reason to ask the unit for their own copy (see A37, *stakeholders stop asking for their own copy*). Addresses A53 and A74, *quick units gain from the stale-draft view*.
 - **Confidence 50%.** The product owner confirms that old drafts sink under newer ones in a list that can be collapsed. The product's data shows most drafts don't wait. How many do wait, and whether they wait because they are buried, is only our belief. On 3 November 2026 5 SWS Det 1's crew, one of the six units, said it doesn't make sense that drafts aren't sent out. So some reporters may leave a draft because they think recording the change sent it. It stays our belief until Item 63, *See my stale drafts above the list*, a probe, shows them to reporters and counts what happens. Once the probe has its list of late reports, 27.V3 covers whether commands needed them sooner.
 - **Complexity 1.** An oldest-first view of stale drafts and a count on the unit page, with no notifications. Only a feature flag's group sees it. Warp Core's low-code tools give this without code, and it can be taken down again. That makes it a cheap test of the problem.
 
 **Epic 29 — Default my report's classification to its reportable's** · Score 1.00
-- **Value 2.** The vision's *reach every unit*, a little. A subscriber allowed to see only a report's classification gets its text but not its status change. It affects only reports classified lower than their reportable. We believe these are rare mistakes. Addresses A77, *a unit's reportables share one classification*.
+- **Value 2.** The vision's *up to date and accurate*, a little. A subscriber allowed to see only a report's classification gets its text but not its status change. It affects only reports classified lower than their reportable. We believe these are rare mistakes. Addresses A77, *a unit's reportables share one classification*.
 - **Confidence 50%.** Nobody knows why a report would be classified lower on purpose. Item 64, *Have my report's classification start at its reportable's*, a probe, ships the default. It counts those reports before and after the default.
-- **Complexity 1.** The draft's report classification defaults to its reportable's, and a check tests whether the selected reportables share one classification. Both fit within Warp Core's low-code tools and can be taken down again.
+- **Complexity 1.** The draft's report classification defaults to its reportable's. A check tests whether the selected reportables share one classification. Both fit within Warp Core's low-code tools and can be taken down again.
 
 **Epic 21 — Say why I invalidated a report** · Score 1.00
 - **Value 2.** The vision's *up to date and accurate*, a little. A subscriber who sees a report marked invalid can't tell why, or which status is right. It serves only reporters who invalidate a report, which should be rare. It saves them calls from subscribers. Addresses A25, *invalidating needs no reason*, and A55, *a field added on SECRET reaches TOP SECRET*.
@@ -2529,20 +2519,25 @@ Leadership is exploring handing the product to another team. That team would cha
 - **Confidence 50%.** Problem unconfirmed. Epic 7 is live, so Item 73, *Be told how to fix a locked draft field*, a probe, ships the guidance and counts requests for help before and after it.
 - **Complexity 1.** Guidance and a warning on top of the dismiss and record actions that Epics 7 and 10, *Hold a status change until it's confirmed* and *Record a status change*, already give.
 
+**Epic 32 — Get the status of every operational unit presented to or retained by my command** · Score 0.80
+- **Value 4.** The vision's *up to date and accurate*, then *mission relevant*. A unit is worth adding when a command needs its status for its mission. About 20 of CFC's roughly 35 operational units publish today. On 6 October 2026 the product owner said that every operational unit presented to or retained by a command must publish. Each unit that joins reports once, instead of to every command that asks. Its commands read its status, and why each reportable is down, from its own report. They no longer rely on second-hand status that may be late or wrong. MD3's units join first. They are the electronic warfare units CFC is presenting to component commands. The component commands read the reports on Maven. The published dataset already reaches Maven on SIPR. On 30 September 2026 a component command told us two things. Its products show only that a unit's system is down, and it learns why second-hand. Its new operations cell updates its status page on Maven by hand from each status email. Addresses A42, *units can be onboarded without Rise8*, A58, *presented units report once their component command can read them*, A59, *a component command builds its own view of the reports*, A60, *readers know what each status level means*, A67, *reporters keep using the product they report through*, A68, *the remaining units can be added within quarters*, A69, *a new unit can report with what the product does today*, A70, *one demonstration settles what a unit reports*, A71, *MD3's component commands read on Maven Top Secret*, A80, *publishing doesn't bypass a command's escalation*, and A81, *each unit has one command with tactical control*.
+- **Confidence 80%.** On 6 October 2026 the product owner confirmed that every operational unit presented to or retained by a command must publish. MD3's units are presented to component commands, and those commands get the units' status second-hand today. Two staffs at one of those commands confirmed this. How fast units can be added is still only our belief (see A68). So is whether each unit can report with what the product does today (see A69). Item 56, *Which operational units, and which of their statuses, does each command need?*, is still gathering that answer. Item 83, *Where does the component command learn why a unit is down?*, is still finding out where the component commands learn this today.
+- **Complexity 4.** About 15 units, each with its own reportables, command, reporters' permissions and page. Once Epic 23, *Keep each unit's list of systems as data, not code*, keeps units as data, adding each unit is a data change. Its page is generated from its data if Epic 23's probe shows that works (see A65, *a unit's page can be generated from its data*). If not, the product team builds the page, as it builds every unit's page today. Most of the epic rests on Epic 23, so Epic 23 comes first. Meanwhile, each unit's reportables and reporters are gathered before its first meeting. They are settled in a demonstration of its page on the copy of the product on NIPR (see Item 98, *See a demo of my unit's page and settle it in our first meeting*, and A70, *one demonstration settles what a unit reports*). The first unit's demo page is made by following the guide from Item 91, *Spike and guide: get my unit's page generated from the template*. So the first unit waits for that spike. The units already in the product move into data only after the joining units. Some units may need a kind of reportable the product doesn't offer (see A69). Nobody has timed adding a unit (see A68). The published dataset already reaches Maven Secret with no work from developers. Reaching Maven Top Secret adds no field. But nobody has checked whether the dataset arrives there, or connected it if not (see Item 89, *Read every report on Maven Top Secret, beside each unit's status*). Maven and Warp Core Secret are both Palantir Foundry. So each report's classification controls who sees it on Maven, as it does on Warp Core Secret (see Epic 9, *Show each reportable only to people cleared for it*, in spec.md).
+
 **Epic 46 — See where each system is, by the name my command gives it** · Score 0.80
 - **Value 3.** The vision's *mission relevant*. CSpOC thinks of its forces by site and platform, and units call it by site name. But the published dataset is arranged by unit, and says nothing about where a system is. So CSpOC can't put published status on its map, and its developer matches units' systems to sites by hand. On 14 October 2026 that developer asked for each system's location in the published data. On 3 November 2026 the Palantir developer who built OPS 360 for CSpOC said the same. He also supported the common operating picture of SPACECOM's J3. He renamed at least 70% of the published reportables by hand to names CSpOC's users know. He also turned site names into map points by hand. It serves the watch officers of CSpOC, of SPACECOM's J3 and of any command that reads status on a map. Addresses A55, *a field added on SECRET reaches TOP SECRET*.
 - **Confidence 80%.** Two developers who built two commands' views both match the published reportables to names and places by hand. Neither found a shared record of sites to use instead. Watch officers haven't been asked. We still don't know whether the product should publish the site and location. They may instead already be held as shared records on Maven that the published reportables could point to. Nor do we know at what classification a location may be published (see Item 111, *Which site is each system, and is it the product's to publish where it is?*).
 - **Complexity 3.** Two fields on the published reportables. Their values are kept only in Secret production, as status levels are. The product team sets them as data, so the epic waits on Epic 23, *Keep each unit's list of systems as data, not code*. The fields can't be taken back once subscribers build on them. They must also cross the diode to Warp Core Top Secret (see A55). Where a satellite is comes from other sources, not from the unit, so the epic doesn't publish it.
 
+**Epic 23 — Keep each unit's list of systems as data, not code** · Score 0.75
+- **Value 3.** The vision's *mission relevant*, and *adaptable*. Roughly 15 operational units don't publish yet. Once a command needs their status for its mission, keeping units and reportables as data lets them join without an engineer for each. They join through Epic 32, *Get the status of every operational unit presented to or retained by my command*. Mission Delta 3's (MD3's) units come first, so they are its first real test. A unit's reportables also change less than once a quarter, usually as a batch when it moves to a new command's tactical control. Today each change needs an engineer, because what a unit reports is partly in code. Once they are data, a change still goes out in a release. But it needs no engineer, whoever maintains the product, Rise8 included (see the options brief). Addresses A29, *the team taking over uses only low-code tools*, A63, *every data change can be made with the platform's own tools*, and A65, *a unit's page can be generated from its data*.
+- **Confidence 50%.** The product owner confirms the Value. Every operational unit that doesn't publish yet must be added, each with its reportables and a page to report from. Epic 32 adds them. A template already generates a unit page, with batch submission, from a list of a unit's reportables. But we don't know what else it needs, or whether its page does everything a built page does (see A65). We won't know until Item 91, *Spike and guide: get my unit's page generated from the template*, a probe, tries it. We also don't know what a missing reportable costs (see Item 62, *What does a reportable missing from the product cost?*). And nobody has yet made every kind of change with Warp Core's data tools alone (see A63).
+- **Complexity 2.** Units and reportables move from code into data, which people edit with Warp Core's own data tools. Epics 9 and 10, *Show each reportable only to people cleared for it* and *Record a status change*, then read that data. It is more than configuration. A unit reports from its own unit page, so a unit added as data needs a page generated from its data. A template already generates one from a list of reportables, but the product team doesn't yet know what else it needs (see A65). The form for people outside the product team is Epic 38, *Add my unit's reportables without the product team*, and it could be very hard. Restricted reportables need someone cleared for them (see A30, *the team taking over is cleared for every reportable*). Nobody knows how hard the page is. But the score stays at 2 because Item 91 is a clear stopping point. If the template can't generate a usable page, we stop there, and the units already in the product keep their pages.
+
 **Epic 49 — Read only the reports that still stand, without my command building a filter** · Score 0.75
 - **Value 3.** The vision's *up to date and accurate*. Once Epic 11, *Invalidate a report whose status change was wrong*, is released, every command whose product reads the published reports shows an invalidated report as current. This lasts until that command's development team builds a filter. It serves the watch officers at each such command, each time a report is invalidated. The product's data suggests mistakes are common (see Epic 11). Addresses A82, *commands repoint without remapping*, and A55, *a field added on SECRET reaches TOP SECRET*.
 - **Confidence 50%.** Our belief. Nobody has asked which subscribers' products read the published reports, or how they pick the reports they show (see Item 129, *Which commands' products would show an invalidated report as current?*). On the TOP SECRET network, NSDC reads only the published reportables (see A55).
 - **Complexity 2.** A view of the published reports, with the same fields, built with low-code tools. But it is a new output that subscribers will build on, so it can't be changed or removed once released. It must reach Maven Secret and cross the diode to Warp Core Top Secret (see A55). It depends on Epic 11's invalid field, from Item 103, *Invalidate a report whose status change was wrong*.
-
-**Epic 50 — Join my command's data to each published system by its weapon system ID** · Score 0.75
-- **Value 3.** The vision's *reach every unit*. MD3's electronic warfare squadrons (EWS) are presented to component field commands. Those commands read the units' status in their own products, from the published dataset, beside their own data. It is held below the cap of 5 because it helps only subscribers that haven't yet matched the published reportables to their own data. CSpOC and NSDC already have. It serves the watch officers of each of those component field commands, on every EWS reportable. Addresses A83, *component field commands key their data on weapon system ID*, and A55, *a field added on SECRET reaches TOP SECRET*.
-- **Confidence 50%.** Only the product team's belief. No component field command has said how it would join the published reportables to its own data. None has said whether that data carries a weapon system ID (see A83 and Item 134, *Would component field commands join the published reportables to their data by weapon system ID?*).
-- **Complexity 2.** One field on the published reportables, set as data on the EWS. The EWS join the product as data anyway (see Epic 23, *Keep each unit's list of systems as data, not code*). But the field can't be taken back once subscribers build on it, so it waits for Item 134. It must also cross the diode to Warp Core Top Secret (see A55).
 
 **Epic 45 — See a unit's planned maintenance beside its status** · Score 0.60
 - **Value 3.** The vision's *mission relevant*. A command with tactical control approves and deconflicts units' planned maintenance. It decides on three things: each unit's reported status, the maintenance coming up and its own special instructions. The published dataset holds only the first. On 14 October 2026 CSpOC's combat development team lead called the schedule the biggest piece missing from it. A component command's operations cell asked for maintenance windows on 30 September 2026. On 3 November 2026 5 SWS Det 1's crew raised systems going into maintenance mode as part of what it reports. It serves the watch officers of every command that approves maintenance, each time a unit plans some. Addresses A75, *a unit will record its planned maintenance once, in the product*, and A55, *a field added on SECRET reaches TOP SECRET*.
@@ -2564,6 +2559,11 @@ Leadership is exploring handing the product to another team. That team would cha
 - **Confidence 50%.** One developer asked, and he isn't a watch officer. We don't know whether watch officers already know what each system is, or whom they ask (see Item 126, *Do watch officers need to know what each system is, and where do they learn it today?*).
 - **Complexity 3.** One field on the published reportables, kept only in Secret production because it may be sensitive. The product team sets it as data, so the epic waits on Epic 23, *Keep each unit's list of systems as data, not code*. The field can't be taken back once subscribers build on it, and it must cross the diode to Warp Core Top Secret (see A55). Each unit must help write its reportables' descriptions.
 
+**Epic 50 — Join my command's data to each published system by its weapon system ID** · Score 0.50
+- **Value 2.** The vision's *mission relevant*. MD3's electronic warfare squadrons (EWS) are presented to component field commands. Those commands read the units' status in their own products, from the published dataset, beside their own data. It is held below the cap of 3 because it helps only subscribers that haven't yet matched the published reportables to their own data. CSpOC and NSDC already have. It serves the watch officers of each of those component field commands, on every EWS reportable. Addresses A83, *component field commands key their data on weapon system ID*, and A55, *a field added on SECRET reaches TOP SECRET*.
+- **Confidence 50%.** Only the product team's belief. No component field command has said how it would join the published reportables to its own data. None has said whether that data carries a weapon system ID (see A83 and Item 134, *Would component field commands join the published reportables to their data by weapon system ID?*).
+- **Complexity 2.** One field on the published reportables, set as data on the EWS. The EWS join the product as data anyway (see Epic 23, *Keep each unit's list of systems as data, not code*). But the field can't be taken back once subscribers build on it, so it waits for Item 134. It must also cross the diode to Warp Core Top Secret (see A55).
+
 **Epic 24 — Tell the team that runs the product when something is wrong** · Score 0.50
 - **Value 1.** The vision's *adaptable*, a little, which comes last. The feedback tool already lets reporters reach the product team, and they used it when submitting broke. It already records each problem with its reporter and time. What is left is recording the unit and page, which saves the product team a question. Most of the value is in problems reaching the product team at all. When submitting broke, they waited days to be seen (see A39, *the product team sees in-app notifications in time*). After handoff, which is quarters away, reporters may not know who to reach (see A32, *reporters know how to reach the product team*). It is also how faults in recording a status change reach the product team, because recording is not monitored (see Epic 30, *Get a failed submission fixed without reporting it*, in spec.md). Showing the reporter what became of a problem is its own outcome, Epic 39, *Know my problem is being worked on*. Addresses A32, A39 and A40, *the product team needs the unit and page of each problem*.
 - **Confidence 50%.** Whether the product team needs the unit and page is only our belief (see A40), and the problem after handoff is unconfirmed. Item 51, *Report a problem with the unit and page it's about*, records them as a probe and counts how often the product team uses them.
@@ -2584,11 +2584,6 @@ Leadership is exploring handing the product to another team. That team would cha
 - **Confidence 50%.** We don't know who would use the link, or why (see Item 17, *Does any subscriber need to see which reports share an incident?*), or whether SYSCAP reportables belong to OPSCAP ones (see A24).
 - **Complexity 3.** A link between status changes, published with each report, on a model of reportables that changes if A24 is false.
 
-**Epic 41 — Report my unit's status on the TOP SECRET network** · Score 0.30
-- **Value 3.** The vision's *reach every unit*, but only if some units can't report what they need to on SIPR. That is only our belief (see Item 99, *Which units need to report on the TOP SECRET network, and why?*). It is held below the cap of 5 until Item 99 says how many units it reaches.
-- **Confidence 50%.** The product team expects the product will need to run on the TOP SECRET network, but nobody has said which units would report there, or why.
-- **Complexity 5.** The whole product, including its unit data, pages and published dataset, runs on a second network. On that network, nothing comes back down the diode. So its reports must stay apart from those that cross the diode from SIPR. It builds on Epic 23, *Keep each unit's list of systems as data, not code*, so a unit there is added as data.
-
 **Epic 48 — See that my command has my report** · Score 0.30
 - **Value 3.** The vision's *up to date and accurate*. Commands require a unit to get acknowledgement that its report was received. A call gives it at once, and the product doesn't. So reporters call first and enter the report in the product later. On 3 November 2026 5 SWS Det 1's crew told us a call is faster than the product, and it gets them acknowledgement. If the product showed the command's acknowledgement, the report could reach the published dataset as soon as the command hears of it. It is held below the cap of 4 because it helps only at units whose commands would accept an acknowledgement in their product in place of the call. Addresses A50, *the call comes first*.
 - **Confidence 50%.** One unit told us. No command has been asked whether it would accept an acknowledgement in its product instead of the call (see Item 127, *Would a command accept an acknowledgement in its product instead of the call?*).
@@ -2603,6 +2598,11 @@ Leadership is exploring handing the product to another team. That team would cha
 - **Value 1.** None of the vision directly. It helps the reporter time the call to the command with tactical control. That call goes by phone, not through the published dataset, so the dataset gets neither more up to date nor further-reaching. We believe reporters record a status change only after that call (see A50, *the call comes first*). If so, no draft exists while they time it, so it helps nobody. Addresses A50.
 - **Confidence 50%.** Problem unconfirmed. The reporting instruction sets a waiting period for some reportables. But reports are submitted long after it ends, so showing the time left in it would help nobody.
 - **Complexity 2.** One elapsed time per draft, from the product's clock. But keeping it up to date without a reload may need a custom widget beyond the low-code tools.
+
+**Epic 41 — Report my unit's status on the TOP SECRET network** · Score 0.20
+- **Value 2.** The vision's *mission relevant*, but only if some units can't report what they need to on SIPR. That is only our belief (see Item 99, *Which units need to report on the TOP SECRET network, and why?*). It is held below the cap of 3 until Item 99 says how many units it reaches, and whether their commands need them.
+- **Confidence 50%.** The product team expects the product will need to run on the TOP SECRET network, but nobody has said which units would report there, or why.
+- **Complexity 5.** The whole product, including its unit data, pages and published dataset, runs on a second network. On that network, nothing comes back down the diode. So its reports must stay apart from those that cross the diode from SIPR. It builds on Epic 23, *Keep each unit's list of systems as data, not code*, so a unit there is added as data.
 
 ---
 
@@ -2733,271 +2733,6 @@ Epic 11 has no discovery item, because the product's data already shows the prob
 - **Given** Unit A published System 1 at NMC with an ETRO, but System 1 was really at FMC
 - **When** The reporter invalidates it with a replacement, changes only the status to FMC, and confirms
 - **Then** The replacement is published at FMC with no ETRO, and every other report field keeps the wrong report's value
-
----
-
-## Epic 23 — Keep each unit's list of systems as data, not code
-
-**As a** unit reporter, **I want** a new reportable for my unit, or a change to the status levels a reportable allows, to reach the product without waiting on an engineer, **so that** I report it through the product instead of by phone or email.
-
-**Problem**
-A unit's reportables change over time: it takes on a new system, retires one, or the command with tactical control of the unit changes the status levels a reportable allows. The product team has made every such change so far, so it knows they come less than once a quarter, usually as a batch when a unit moves to a new command's tactical control, because each command has its own levels. Each has taken it a few days to reach the product, because what a unit reports is set partly in the product's code, so every change needs an engineer and a release. Kept as data, a change still needs a release, but no engineer. A unit also reports from its own unit page, so a unit added only as data would have nowhere to report from until a page is built for it (see A65, *a unit's page can be generated from its data*). Until it is made, the reporter cannot report the new reportable through the product and reports it the old way, and subscribers reading the published dataset don't find it there. Whoever maintains the product, a change that needs code waits longest, and if the product is handed to a team that doesn't write code (see A29, *the team taking over uses only low-code tools*), it could wait until an engineer is found. A restricted reportable also needs someone cleared for its classification to add it (see A30, *the team taking over is cleared for every reportable*). The changes are rare, but we haven't confirmed with the product owner or users which of them must reach the product, or what a missing reportable costs in the meantime.
-
-**Output**
-- Units, their reportables, and each reportable's status levels, classification and place in its unit's list are kept as data, not in code. This data is kept in Warp Core Secret and in the copy of the product on NIPR. Each reportable is OPSCAP or SYSCAP, and has a type. An OPSCAP reportable is a Mission or a Function. A SYSCAP reportable is a System or a Subsystem. When the unit doesn't say which, it is a Function or a System (see *Reportable type* in spec.md's glossary). The real status levels are classified and are entered only in Secret production.
-- The unit page lists a unit's OPSCAP reportables in its top half and its SYSCAP reportables in its bottom half. Each half follows the order its data gives. So a unit's order is changed like the rest of its data. The order is not published.
-- The product team adds, changes and retires these with Warp Core's own data tools, with no code change. Each change still reaches reporters through a release. Only members of the product team hold edit rights on the data. No command has agreed to use the tools or the guide yet. So the product team uses them itself before anyone at a command does. Epic 38, *Add my unit's reportables without the product team*, covers a form that lets people outside the product team, named by the product owner, make the same changes. Epic 41, *Report my unit's status on the TOP SECRET network*, covers running the product on the TOP SECRET network.
-- The data refuses a reportable without status levels, a classification, or whether it is OPSCAP or SYSCAP.
-- A unit added as data gets a unit page generated from its data. So its reporters can report from the release that adds it, without anyone building a page for it. This is tried on joining units first. Once joining units are shown to report from generated pages, the units already in the product move into the data and onto generated pages. They move one at a time, fewest reportables first, because a unit with many reportables can be much harder to move. After the move, each unit's page lists what it listed before, and its drafts and reports are unchanged. A unit whose page is too hard to move keeps its built page, which reads its reportables from the data.
-- A retired reportable is no longer offered for new status changes. Its reports stay in the history and the published dataset.
-- Changing a reportable's classification, with its dissemination control, also changes the classification of each of its earlier status changes. Each report keeps the classification its reporter gave it.
-- A guide, written with Warp Core's own tools, says how to add a unit and generate its page. It also says how to make each kind of change to the unit's data. So another member of the product team, or a team taking over, makes each change from the guide alone. The guide changes whenever the way a change is made changes.
-
-**User outcome**
-The reporter reports a new reportable through the product from the release that adds it, instead of reporting it the old way until an engineer changes the code.
-
-**Impact**
-The product keeps matching the units it serves, whoever maintains it, so the published dataset stays the one place subscribers find unit status.
-
-**Validation signal**
-
-**23.V1 · Outcome reached**
-- **Given** The baseline from Item 62, *What does a reportable missing from the product cost?*, and the reportables added as data
-- **When** After launch, over the sample period, we ask reporters whether they reported any reportable outside the product because the product did not have it yet
-- **Then** Fewer were reported outside the product than in the baseline, and none of the changes the product owner says must reach the product were
-- **If not** Ask the product team what slowed the change, and change the epic
-
-**23.V2 · A29, *the team taking over uses only low-code tools***
-- **Given** The team taking over, once the product owner names it, before handoff
-- **When** They add a reportable to the test squad with Warp Core's own data tools and their own permissions
-- **Then** They add it without code or help. Close A29 as confirmed
-- **If not** Close A29 as disproved, and give them the permissions or tools they lack before handoff (see Epic 26, *Get the problems I report fixed after handoff*), or the form from Epic 38
-
-**23.V3 · A63, *every data change can be made with the platform's own tools***
-- **Given** The product team and the test squad, once units and reportables are data
-- **When** They make one change of each kind on the test squad with Warp Core's own data tools: add a reportable, remove a status level, change a classification, and retire a reportable
-- **Then** Every change is made without code. Close A63 as confirmed
-- **If not** Close A63 as disproved, and move whatever still needs code into data under this epic's Output
-
-Tested by a discovery item in discovery.md: Item 62 (Problem is real). A65 is tested by a probe, Item 91, *Spike and guide: get my unit's page generated from the template*. A30, *the team taking over is cleared for every reportable*, is answered for Epic 26, *Get the problems I report fixed after handoff*, by Item 41, *Is the team taking over cleared for every reportable?*
-
-**Test cases**
-
-**23.1 · Success**
-- **Given** Unit A gains System 4, which allows FMC and NMC
-- **When** The product team adds System 4 to Unit A, with its status levels and classification, in the data, releases the change, and the reporter then records a status change
-- **Then** System 4 is offered, with only FMC and NMC, and no code was changed
-
-**23.2 · Success**
-- **Given** System 1 no longer allows PMC
-- **When** The product team removes PMC from System 1 in the data
-- **Then** PMC is no longer offered for System 1. Its earlier PMC reports are unchanged
-
-**23.3 · Failure**
-- **Given** A reportable for Unit C without status levels or a classification (one case each)
-- **When** The product team saves it in the data
-- **Then** Saving is refused and the missing value is named. Nothing new is offered to the reporter
-
-**23.4 · Failure**
-- **Given** A user who is not on the product team
-- **When** They try to change Unit C's reportables in the data
-- **Then** The change is refused, and Unit C's page is unchanged
-
-**23.5 · In progress**
-- **Given** The reporter has a draft for System 1 waiting
-- **When** The product team adds System 4 to Unit A
-- **Then** The draft is unchanged, and System 4 is offered for the next status change
-
-**23.6 · Reverted**
-- **Given** System 4 has published reports
-- **When** The product team retires it
-- **Then** System 4 is no longer offered for new status changes. Its reports stay in Unit A's history and in the published dataset
-
-**23.7 · Empty**
-- **Given** Unit B has no reportables
-- **When** The product team opens Unit B in the data
-- **Then** Unit B holds no reportables, and its page lists none
-
-**23.9 · Success**
-- **Given** Unit C's page lists System 5 above System 6, and the reporter has a draft for System 5 waiting
-- **When** The product team moves System 6 above System 5 in the data, and releases the change
-- **Then** Unit C's page lists System 6 above System 5. The draft and every report are unchanged, and nothing in the published dataset changes
-
-**23.8 · Success**
-- **Given** Unit C is added in the data with System 5, which allows FMC and NMC, and the change is released
-- **When** A reporter with unit permission for Unit C opens the product
-- **Then** Unit C has a unit page, generated from its data, listing System 5, and they can record a status change of it
-
-**23.10 · Success**
-- **Given** Unit A is in the product's code, with a page built for it listing System 1 above System 2, a draft for System 1 waiting, and published reports
-- **When** The product team moves Unit A into the data, and releases the change
-- **Then** Unit A's page is generated from its data, and lists System 1 above System 2, with the status levels each allowed before. The draft, the history and every report are unchanged, and nothing in the published dataset changes
-
-**23.11 · Success**
-- **Given** System 1 is classified SECRET with the NOFORN caveat, and has earlier status changes and published reports, one of them classified lower than System 1
-- **When** The product team changes System 1's classification to SECRET with the REL TO FVEY caveat in the data, and releases the change
-- **Then** System 1 and each of its earlier status changes show SECRET with the REL TO FVEY caveat. Each report keeps the classification its reporter gave it
-
-**23.12 · Success**
-- **Given** The product team enters Capability 1 for Unit C as OPSCAP and System 5 as SYSCAP, and gives neither a type
-- **When** They save them in the data
-- **Then** Capability 1 is a Function and System 5 is a System
-
-**23.13 · Success**
-- **Given** Unit C has Mission 1 and Function 1, which are OPSCAP, and System 5 and Subsystem 1, which are SYSCAP, and the change is released
-- **When** A reporter with unit permission for Unit C opens its page
-- **Then** The top half, labelled OPSCAP, lists Mission 1 and Function 1. The bottom half, labelled SYSCAP, lists System 5 and Subsystem 1. Each half lists its reportables in the order the data gives, and the reporter can record a status change of each
-
-**23.14 · Failure**
-- **Given** A reportable for Unit C that is neither OPSCAP nor SYSCAP
-- **When** The product team saves it in the data
-- **Then** Saving is refused and the missing value is named. Nothing new is offered to the reporter
-
-**23.15 · Empty**
-- **Given** Unit C has SYSCAP reportables but no OPSCAP reportable, or OPSCAP reportables but no SYSCAP reportable (one case each)
-- **When** A reporter with unit permission for Unit C opens its page
-- **Then** The empty half says Unit C has none, and the other half lists its reportables
-
-**23.16 · In progress**
-- **Given** The reporter has a draft for System 5 waiting
-- **When** The product team changes System 5 from a System to a Subsystem, and releases the change
-- **Then** System 5 is still listed in the bottom half, at its place. The draft and every report are unchanged
-
-**23.17 · Reverted**
-- **Given** The product team changed System 5 from a System to a Subsystem, and System 5 has published reports
-- **When** They change it back to a System, and release the change
-- **Then** System 5 is a System again, in the bottom half at its place. Its reports are unchanged
-
----
-
-## Epic 32 — Get the status of every operational unit presented to or retained by my command
-
-**As a** watch officer at a command that CFC's operational units are presented to or retained by, **I want** every one of those units to publish its status through the product, and its published reports to reach the platform where my command builds its products, **so that** I read their status, and why each reportable is down, in my command's products instead of relying on second-hand reporting.
-
-**Problem**
-About 20 of CFC's roughly 35 operational units publish their status through the product. On 6 October 2026, the product owner told us the product must reach every operational unit that is presented to a command or retained by one. Until a unit publishes, the commands it is presented to or retained by get its status second-hand. They get it from CSpOC, other commands' reporting, other people and other commands' pages. That status may be out of date or disagree with what the unit reported. Also, every command that needs a unit's status asks the unit for it. Late or wrong status is worse than none, because commands decide on it. Mission Delta 3's (MD3's) units are CFC's electronic warfare units. They are being presented to component commands and are the first to join. Today the product team adds each unit in the product's code. That won't keep pace with about 15 units joining (see A68, *the remaining units can be added within quarters*). Joining also takes several meetings. In a first meeting, the product team asks a unit what it reports. Afterwards, the unit tells the product team what it didn't have to hand. The product team then builds the unit's page, and a second meeting reviews it (see A70, *one demonstration settles what a unit reports*). A joining unit may also need to report something the product doesn't offer yet (see A69, *a new unit can report with what the product does today*). Which units, and which of their statuses, each command needs is still being gathered.
-
-4 EWS, the first of MD3's units the product team met, told us three things on 30 October 2026. First, each component command sets the report fields it requires in its special instructions (SPINS), so the fields differ from command to command (see A69). 4 EWS's crews deploy to different areas, under different component commands (see A81, *each unit has one command with tactical control*). Second, today a crew discusses a change with an analyst at the command, by phone or chat. The analyst decides whether the change goes up to the general now, later or not at all. That friction is deliberate, so leadership doesn't read a change without its context (see A80, *publishing doesn't bypass a command's escalation*). Third, its crews will keep posting changes on Chat Surfer, a chat tool, until their commands read the published dataset. So at first, reporting through the product is an extra step for crews who are already short of time (see A58, *presented units report once their component command can read them*).
-
-The component commands build their products on Maven, the joint force's instance of the platform. The combatant commands build theirs there too. Maven has one instance on SIPR, Maven Secret, and one on the TOP SECRET network, Maven Top Secret. The component commands' products show that a unit's reportable is down, but not why. SPACEFOR-NORTH, one of the component commands, told us this on 30 September 2026. It said it would rather read the status from the source. Its staff pull unit status from many places, including chat, three times a week to brief their commander. A new operations cell with a small staff updates its status page on Maven by hand from each status email. Each command with tactical control sets its own status levels. So a reader who sees only a status level, or the colour their own products give it, may also not know what it means (see A60, *readers know what each status level means*). The published reports already hold why a reportable is at its status, what that means for the mission, what the unit is doing about it, and the ETRO. They also hold every earlier version. The whole published dataset, both its published reportables and its published reports, already reaches Maven Secret with no work from developers. By the latest reports of that sync, it takes about 5 seconds. Some of MD3's component commands may also read unit status on Maven Top Secret (see A71, *MD3's component commands read on Maven Top Secret*). Nobody has checked whether the published dataset reaches it. Where SPACEFOR-NORTH learns today why a unit is down is being gathered (see Item 83, *Where does the component command learn why a unit is down?*). MD3's units also want to know their component command can read what it needs before they report through the product (see A58, *presented units report once their component command can read them*).
-
-**Output**
-- Before its first meeting, each operational unit that doesn't publish yet sends the product team its job aids and reporting requirements. From them, the unit tells the product team its reportables and who its reporters are. For each reportable, it gives the classification and dissemination control, status levels and place in the unit's list. In that meeting, the unit sees its own page on the copy of the product on NIPR. If a unit sends nothing beforehand, the first meeting becomes a working session instead. During it, the product team gathers what the page needs and builds the page on the NIPR copy. Example status changes and reports are recorded and submitted on it. Reporters who have a Warp Core account try it, and the product team fixes what is wrong there and then. NIPR lacks Warp Core Secret's markings. So the dissemination control is recorded there but can't be fully enforced, and a placeholder stands in for anything classified, such as the real status levels.
-- The product team then adds each unit to the product with what its demonstration settled. First it adds one unit, and that unit's reporters try it out. Then it adds the rest in two phases, in the order the commands need them. First come the units presented to a component field command: MD3's 4, 5, 16 and 76 EWS, 23 EWS once it is confirmed that it reports directly too, and Delta 7's 77 SURS. Then come the cyber and ISR squadrons, which are retained for internal operations rather than presented to a command. The product team adds each unit as data (see Epic 23, *Keep each unit's list of systems as data, not code*), using Warp Core's own data tools, with no code change. So Epic 23 is tried on the joining units before the units already in the product move into data. Each unit still reaches reporters through a release.
-- The same data records the command with tactical control of the unit. The activity dashboard needs this to roll the unit's activity up to the command (see Epic 31, *Keep reports reaching my command's network*, in spec.md).
-- The unit's reporters report from its unit page. Epic 23 generates the page from the unit's data if it can (see A65, *a unit's page can be generated from its data*). If it can't, the product team builds the page the way it builds every unit's page today, so the units don't wait on it. Reporters get unit permission from the shared identity service, as every reporter does (see Epic 6, *Change only the units I have permission for*, in spec.md).
-- Once a unit publishes, its status shows on the OPSCAP dashboard on Warp Core Secret and on Warp Core Top Secret, beside the units already there. This serves readers who need only CFC's units' status. The dashboard isn't installed on Maven, because each instance would need its own install. Every change would also have to be made by hand in each (see *What subscribers build* in spec.md, and A72, *readers who need only CFC's status read it on the OPSCAP dashboard*).
-- A unit that stops reporting through the product is retired. It is no longer offered for new status changes, and its reports stay in its history and in the published dataset.
-- Every published report reaches Maven Secret and Maven Top Secret, beside the published reportables. Every version arrives with its report fields, and the latest version is marked. The fields are the same as in Warp Core Secret: none is added, renamed or removed. The reports already reach Maven Secret with no work from developers. So the product team checks whether they reach Maven Top Secret, and connects them only if they don't.
-- Each report reaches Maven, on either network, with its own classification and its status change's classification. Maven shows a reportable, its status changes and each report only to users allowed to see them, as on Warp Core Secret (see Epic 9, *Show each reportable only to people cleared for it*, in spec.md).
-- Each command builds its own way, in its own products, to go from a reportable's status to its report and earlier versions (see *What subscribers build* in spec.md, and A59, *a component command builds its own view of the reports*).
-
-**User outcome**
-The watch officer reads the status of every operational unit presented to or retained by their command. They read it in their command's products, or on the OPSCAP dashboard if CFC's status is all they need. The unit's own report tells them why a reportable is down and when it will be back. They no longer rely on second-hand reporting and other commands' pages.
-
-**Impact**
-Every command plans and tasks on each operational unit's own account of its status. Every other subscriber reads that same account. Each unit reports once instead of to every command that asks. Because units are added as data, the published dataset can keep growing the same way, even where a unit's page must still be built.
-
-**Validation signal**
-
-**32.V1 · Outcome reached**
-- **Given** The baseline from Item 56, *Which operational units, and which of their statuses, does each command need?*
-- **When** After each unit launches, over the sample period, we check the published dataset to see which units named by the commands publish. We ask the same watch officers how they get those units' status
-- **Then** Every named unit publishes, and the watch officers get its status from their products instead of second-hand
-- **If not** Ask the watch officers and the units what still stops them, and change the epic
-
-**32.V2 · A42**
-- **Given** Units added after launch, and the members of the product team who added them
-- **When** After each unit is added, we ask whoever added it whether they needed Rise8. We ask the unit's reporters whether they needed Rise8 to submit their first report
-- **Then** Neither did. Close A42 as confirmed
-- **If not** Close A42 as disproved, and add to the epic what they needed from Rise8, such as a guide for a new unit's reporters
-
-**32.V3 · Outcome reached**
-- **Given** The baseline from Item 83: where SPACEFOR-NORTH's products got unit status and its reasons before launch, from the pages its staff shared
-- **When** After launch, over the sample period, we ask its watch officers where they learned why each MD3 unit's reportable was down. We check its products' sources again
-- **Then** They learned it from the published reports, not from second-hand reporting or other commands' pages
-- **If not** Ask them what the published reports leave out, and add an epic to the roadmap for it, or rescore Epic 37, *See which part of a system is broken*
-
-**32.V4 · A58**
-- **Given** The units added, named by the product owner, and their reports in the published dataset
-- **When** Over the sample period after each unit launches, we count its reports in the published dataset. We ask its reporters whether they sent its status any other way
-- **Then** Each unit reports its status through the product. Close A58 as confirmed
-- **If not** Close A58 as disproved, ask the units what else their commands need before they switch, and rescore the epic
-
-**32.V5 · Outcome reached**
-- **Given** The baseline from Item 56, from the commands' watch officers: how up to date and accurate each command's status of each named unit was before the unit published, and whether it was enough to decide on
-- **When** Over the sample period after each unit launches, we ask the same watch officers the same questions about its published status
-- **Then** They find its published status at least as up to date and accurate as before, and enough to decide on
-- **If not** Ask them what is late, wrong or missing, and add an epic to the roadmap for it, or rescore the one that covers it, such as Epic 20, *Get a draft from a system's own status*
-
-Discovery items in discovery.md test this epic: Item 56 (Problem is real, A71, A72, A80, A81), Item 83 (Problem is real, A59, A60) and Item 97, *How do reporters feel about reporting through the product?* (A67, *reporters keep using the product they report through*). Two probes test the rest: Item 98, *See a demo of my unit's page and settle it in our first meeting* (A70, A68, A69), and Item 96, *Report my unit's real status through the product* (A69). A probe tests A65 for Epic 23: Item 91, *Spike and guide: get my unit's page generated from the template*.
-
-**Test cases**
-
-**32.1 · Success**
-- **Given** Unit C is not in the product. Command 1 has tactical control of it, and it has System 5, which allows FMC and NMC
-- **When** The product team adds Unit C with System 5 and Command 1, and a reporter with unit permission for Unit C records and submits a status change of System 5
-- **Then** The report appears in the published dataset, and each network's activity dashboard shows Unit C's activity under Command 1
-
-**32.2 · Failure**
-- **Given** A user who is not on the product team
-- **When** They try to add a unit in the data
-- **Then** No change is offered, and a unit added anyway is refused
-
-**32.3 · In progress**
-- **Given** Unit C has been added, and a user has no unit permission for it yet
-- **When** They open Unit C's page
-- **Then** The page is read-only. Its title ends "(View Only)", and its banner says they may not change Unit C's data and that Unit C's unit administrators can give them unit permission
-
-**32.4 · Empty**
-- **Given** Unit C has been added with no reportables
-- **When** A reporter with unit permission for Unit C opens its page
-- **Then** No reportables are listed, and no status change can be recorded
-
-**32.5 · Reverted**
-- **Given** Unit C has published reports, and it stops reporting through the product
-- **When** The product team retires Unit C
-- **Then** Unit C is no longer offered for new status changes. Its reports stay in its history and in the published dataset
-
-**32.6 · Success**
-- **Given** Unit A has published a report for System 1 at NMC with every required report field
-- **When** A subscriber on Maven Secret or Maven Top Secret (one case each) reads the published dataset
-- **Then** They see System 1 at NMC, and the report with its status reason, mission impact, actions taken, ETRO and submission time, the same as on Warp Core Secret
-
-**32.7 · Success**
-- **Given** A report of Unit A has been corrected twice
-- **When** A subscriber on Maven Secret or Maven Top Secret (one case each) reads it
-- **Then** All three versions are there in order, and the latest is marked as the one subscribers see
-
-**32.8 · Success**
-- **Given** Unit A published two reports for System 1 with the same time of incident, and the second one's status change was recorded later
-- **When** A subscriber on Maven Secret or Maven Top Secret (one case each) reads the published dataset
-- **Then** Both reports are there, and System 1's reported status comes from the one recorded later
-
-**32.9 · Failure**
-- **Given** A user on Maven Secret or Maven Top Secret (one case each) is not allowed to see System 3's classification, and System 3's reports have its classification
-- **When** They read the published dataset there
-- **Then** System 3, its status changes and its reports are not shown
-
-**32.10 · Failure**
-- **Given** A report for System 3 is classified lower than System 3, and a user on Maven Secret or Maven Top Secret (one case each) is allowed to see only the report's classification
-- **When** They read the published dataset there
-- **Then** They see its report fields but not System 3 or its status change
-
-**32.11 · In progress**
-- **Given** Unit A has a draft for System 2 waiting
-- **When** A subscriber on Maven Secret or Maven Top Secret (one case each) reads the published dataset
-- **Then** Nothing of the draft is there, and System 2's reported status comes from its last published report
-
-**32.12 · Empty**
-- **Given** Unit B has never reported
-- **When** A subscriber on Maven Secret or Maven Top Secret (one case each) reads Unit B's reports
-- **Then** They find none, and no error
-
-**32.13 · Success**
-- **Given** Unit C has been added, and has published a report for System 5 at NMC
-- **When** A user allowed to see System 5 opens the OPSCAP dashboard on Warp Core Secret or Warp Core Top Secret (one case each)
-- **Then** They see Unit C with System 5 at NMC, beside the units already there
 
 ---
 
@@ -3297,6 +3032,137 @@ Tested in backlog.md by Item 73, a probe that ships the output and takes the bas
 
 ---
 
+## Epic 32 — Get the status of every operational unit presented to or retained by my command
+
+**As a** watch officer at a command that CFC's operational units are presented to or retained by, **I want** every one of those units to publish its status through the product, and its published reports to reach the platform where my command builds its products, **so that** I read their status, and why each reportable is down, in my command's products instead of relying on second-hand reporting.
+
+**Problem**
+About 20 of CFC's roughly 35 operational units publish their status through the product. On 6 October 2026, the product owner told us the product must reach every operational unit that is presented to a command or retained by one. Until a unit publishes, the commands it is presented to or retained by get its status second-hand. They get it from CSpOC, other commands' reporting, other people and other commands' pages. That status may be out of date or disagree with what the unit reported. Also, every command that needs a unit's status asks the unit for it. Late or wrong status is worse than none, because commands decide on it. Mission Delta 3's (MD3's) units are CFC's electronic warfare units. They are being presented to component commands and are the first to join. Today the product team adds each unit in the product's code. That won't keep pace with about 15 units joining (see A68, *the remaining units can be added within quarters*). Joining also takes several meetings. In a first meeting, the product team asks a unit what it reports. Afterwards, the unit tells the product team what it didn't have to hand. The product team then builds the unit's page, and a second meeting reviews it (see A70, *one demonstration settles what a unit reports*). A joining unit may also need to report something the product doesn't offer yet (see A69, *a new unit can report with what the product does today*). Which units, and which of their statuses, each command needs is still being gathered.
+
+4 EWS, the first of MD3's units the product team met, told us three things on 30 October 2026. First, each component command sets the report fields it requires in its special instructions (SPINS), so the fields differ from command to command (see A69). 4 EWS's crews deploy to different areas, under different component commands (see A81, *each unit has one command with tactical control*). Second, today a crew discusses a change with an analyst at the command, by phone or chat. The analyst decides whether the change goes up to the general now, later or not at all. That friction is deliberate, so leadership doesn't read a change without its context (see A80, *publishing doesn't bypass a command's escalation*). Third, its crews will keep posting changes on Chat Surfer, a chat tool, until their commands read the published dataset. So at first, reporting through the product is an extra step for crews who are already short of time (see A58, *presented units report once their component command can read them*).
+
+The component commands build their products on Maven, the joint force's instance of the platform. The combatant commands build theirs there too. Maven has one instance on SIPR, Maven Secret, and one on the TOP SECRET network, Maven Top Secret. The component commands' products show that a unit's reportable is down, but not why. SPACEFOR-NORTH, one of the component commands, told us this on 30 September 2026. It said it would rather read the status from the source. Its staff pull unit status from many places, including chat, three times a week to brief their commander. A new operations cell with a small staff updates its status page on Maven by hand from each status email. Each command with tactical control sets its own status levels. So a reader who sees only a status level, or the colour their own products give it, may also not know what it means (see A60, *readers know what each status level means*). The published reports already hold why a reportable is at its status, what that means for the mission, what the unit is doing about it, and the ETRO. They also hold every earlier version. The whole published dataset, both its published reportables and its published reports, already reaches Maven Secret with no work from developers. By the latest reports of that sync, it takes about 5 seconds. Some of MD3's component commands may also read unit status on Maven Top Secret (see A71, *MD3's component commands read on Maven Top Secret*). Nobody has checked whether the published dataset reaches it. Where SPACEFOR-NORTH learns today why a unit is down is being gathered (see Item 83, *Where does the component command learn why a unit is down?*). MD3's units also want to know their component command can read what it needs before they report through the product (see A58, *presented units report once their component command can read them*).
+
+**Output**
+- Before its first meeting, each operational unit that doesn't publish yet sends the product team its job aids and reporting requirements. From them, the unit tells the product team its reportables and who its reporters are. For each reportable, it gives the classification and dissemination control, status levels and place in the unit's list. In that meeting, the unit sees its own page on the copy of the product on NIPR. If a unit sends nothing beforehand, the first meeting becomes a working session instead. During it, the product team gathers what the page needs and builds the page on the NIPR copy. Example status changes and reports are recorded and submitted on it. Reporters who have a Warp Core account try it, and the product team fixes what is wrong there and then. NIPR lacks Warp Core Secret's markings. So the dissemination control is recorded there but can't be fully enforced, and a placeholder stands in for anything classified, such as the real status levels.
+- The product team then adds each unit to the product with what its demonstration settled. First it adds one unit, and that unit's reporters try it out. Then it adds the rest in two phases, in the order the commands need them. First come the units presented to a component field command: MD3's 4, 5, 16 and 76 EWS, 23 EWS once it is confirmed that it reports directly too, and Delta 7's 77 SURS. Then come the cyber and ISR squadrons, which are retained for internal operations rather than presented to a command. The product team adds each unit as data (see Epic 23, *Keep each unit's list of systems as data, not code*), using Warp Core's own data tools, with no code change. So Epic 23 is tried on the joining units before the units already in the product move into data. Each unit still reaches reporters through a release.
+- The same data records the command with tactical control of the unit. The activity dashboard needs this to roll the unit's activity up to the command (see Epic 31, *Keep reports reaching my command's network*, in spec.md).
+- The unit's reporters report from its unit page. Epic 23 generates the page from the unit's data if it can (see A65, *a unit's page can be generated from its data*). If it can't, the product team builds the page the way it builds every unit's page today, so the units don't wait on it. Reporters get unit permission from the shared identity service, as every reporter does (see Epic 6, *Change only the units I have permission for*, in spec.md).
+- Once a unit publishes, its status shows on the OPSCAP dashboard on Warp Core Secret and on Warp Core Top Secret, beside the units already there. This serves readers who need only CFC's units' status. The dashboard isn't installed on Maven, because each instance would need its own install. Every change would also have to be made by hand in each (see *What subscribers build* in spec.md, and A72, *readers who need only CFC's status read it on the OPSCAP dashboard*).
+- A unit that stops reporting through the product is retired. It is no longer offered for new status changes, and its reports stay in its history and in the published dataset.
+- Every published report reaches Maven Secret and Maven Top Secret, beside the published reportables. Every version arrives with its report fields, and the latest version is marked. The fields are the same as in Warp Core Secret: none is added, renamed or removed. The reports already reach Maven Secret with no work from developers. So the product team checks whether they reach Maven Top Secret, and connects them only if they don't.
+- Each report reaches Maven, on either network, with its own classification and its status change's classification. Maven shows a reportable, its status changes and each report only to users allowed to see them, as on Warp Core Secret (see Epic 9, *Show each reportable only to people cleared for it*, in spec.md).
+- Each command builds its own way, in its own products, to go from a reportable's status to its report and earlier versions (see *What subscribers build* in spec.md, and A59, *a component command builds its own view of the reports*).
+
+**User outcome**
+The watch officer reads the status of every operational unit presented to or retained by their command. They read it in their command's products, or on the OPSCAP dashboard if CFC's status is all they need. The unit's own report tells them why a reportable is down and when it will be back. They no longer rely on second-hand reporting and other commands' pages.
+
+**Impact**
+Every command plans and tasks on each operational unit's own account of its status. Every other subscriber reads that same account. Each unit reports once instead of to every command that asks. Because units are added as data, the published dataset can keep growing the same way, even where a unit's page must still be built.
+
+**Validation signal**
+
+**32.V1 · Outcome reached**
+- **Given** The baseline from Item 56, *Which operational units, and which of their statuses, does each command need?*
+- **When** After each unit launches, over the sample period, we check the published dataset to see which units named by the commands publish. We ask the same watch officers how they get those units' status
+- **Then** Every named unit publishes, and the watch officers get its status from their products instead of second-hand
+- **If not** Ask the watch officers and the units what still stops them, and change the epic
+
+**32.V2 · A42**
+- **Given** Units added after launch, and the members of the product team who added them
+- **When** After each unit is added, we ask whoever added it whether they needed Rise8. We ask the unit's reporters whether they needed Rise8 to submit their first report
+- **Then** Neither did. Close A42 as confirmed
+- **If not** Close A42 as disproved, and add to the epic what they needed from Rise8, such as a guide for a new unit's reporters
+
+**32.V3 · Outcome reached**
+- **Given** The baseline from Item 83: where SPACEFOR-NORTH's products got unit status and its reasons before launch, from the pages its staff shared
+- **When** After launch, over the sample period, we ask its watch officers where they learned why each MD3 unit's reportable was down. We check its products' sources again
+- **Then** They learned it from the published reports, not from second-hand reporting or other commands' pages
+- **If not** Ask them what the published reports leave out, and add an epic to the roadmap for it, or rescore Epic 37, *See which part of a system is broken*
+
+**32.V4 · A58**
+- **Given** The units added, named by the product owner, and their reports in the published dataset
+- **When** Over the sample period after each unit launches, we count its reports in the published dataset. We ask its reporters whether they sent its status any other way
+- **Then** Each unit reports its status through the product. Close A58 as confirmed
+- **If not** Close A58 as disproved, ask the units what else their commands need before they switch, and rescore the epic
+
+**32.V5 · Outcome reached**
+- **Given** The baseline from Item 56, from the commands' watch officers: how up to date and accurate each command's status of each named unit was before the unit published, and whether it was enough to decide on
+- **When** Over the sample period after each unit launches, we ask the same watch officers the same questions about its published status
+- **Then** They find its published status at least as up to date and accurate as before, and enough to decide on
+- **If not** Ask them what is late, wrong or missing, and add an epic to the roadmap for it, or rescore the one that covers it, such as Epic 20, *Get a draft from a system's own status*
+
+Discovery items in discovery.md test this epic: Item 56 (Problem is real, A71, A72, A80, A81), Item 83 (Problem is real, A59, A60) and Item 97, *How do reporters feel about reporting through the product?* (A67, *reporters keep using the product they report through*). Two probes test the rest: Item 98, *See a demo of my unit's page and settle it in our first meeting* (A70, A68, A69), and Item 96, *Report my unit's real status through the product* (A69). A probe tests A65 for Epic 23: Item 91, *Spike and guide: get my unit's page generated from the template*.
+
+**Test cases**
+
+**32.1 · Success**
+- **Given** Unit C is not in the product. Command 1 has tactical control of it, and it has System 5, which allows FMC and NMC
+- **When** The product team adds Unit C with System 5 and Command 1, and a reporter with unit permission for Unit C records and submits a status change of System 5
+- **Then** The report appears in the published dataset, and each network's activity dashboard shows Unit C's activity under Command 1
+
+**32.2 · Failure**
+- **Given** A user who is not on the product team
+- **When** They try to add a unit in the data
+- **Then** No change is offered, and a unit added anyway is refused
+
+**32.3 · In progress**
+- **Given** Unit C has been added, and a user has no unit permission for it yet
+- **When** They open Unit C's page
+- **Then** The page is read-only. Its title ends "(View Only)", and its banner says they may not change Unit C's data and that Unit C's unit administrators can give them unit permission
+
+**32.4 · Empty**
+- **Given** Unit C has been added with no reportables
+- **When** A reporter with unit permission for Unit C opens its page
+- **Then** No reportables are listed, and no status change can be recorded
+
+**32.5 · Reverted**
+- **Given** Unit C has published reports, and it stops reporting through the product
+- **When** The product team retires Unit C
+- **Then** Unit C is no longer offered for new status changes. Its reports stay in its history and in the published dataset
+
+**32.6 · Success**
+- **Given** Unit A has published a report for System 1 at NMC with every required report field
+- **When** A subscriber on Maven Secret or Maven Top Secret (one case each) reads the published dataset
+- **Then** They see System 1 at NMC, and the report with its status reason, mission impact, actions taken, ETRO and submission time, the same as on Warp Core Secret
+
+**32.7 · Success**
+- **Given** A report of Unit A has been corrected twice
+- **When** A subscriber on Maven Secret or Maven Top Secret (one case each) reads it
+- **Then** All three versions are there in order, and the latest is marked as the one subscribers see
+
+**32.8 · Success**
+- **Given** Unit A published two reports for System 1 with the same time of incident, and the second one's status change was recorded later
+- **When** A subscriber on Maven Secret or Maven Top Secret (one case each) reads the published dataset
+- **Then** Both reports are there, and System 1's reported status comes from the one recorded later
+
+**32.9 · Failure**
+- **Given** A user on Maven Secret or Maven Top Secret (one case each) is not allowed to see System 3's classification, and System 3's reports have its classification
+- **When** They read the published dataset there
+- **Then** System 3, its status changes and its reports are not shown
+
+**32.10 · Failure**
+- **Given** A report for System 3 is classified lower than System 3, and a user on Maven Secret or Maven Top Secret (one case each) is allowed to see only the report's classification
+- **When** They read the published dataset there
+- **Then** They see its report fields but not System 3 or its status change
+
+**32.11 · In progress**
+- **Given** Unit A has a draft for System 2 waiting
+- **When** A subscriber on Maven Secret or Maven Top Secret (one case each) reads the published dataset
+- **Then** Nothing of the draft is there, and System 2's reported status comes from its last published report
+
+**32.12 · Empty**
+- **Given** Unit B has never reported
+- **When** A subscriber on Maven Secret or Maven Top Secret (one case each) reads Unit B's reports
+- **Then** They find none, and no error
+
+**32.13 · Success**
+- **Given** Unit C has been added, and has published a report for System 5 at NMC
+- **When** A user allowed to see System 5 opens the OPSCAP dashboard on Warp Core Secret or Warp Core Top Secret (one case each)
+- **Then** They see Unit C with System 5 at NMC, beside the units already there
+
+---
+
 ## Epic 46 — See where each system is, by the name my command gives it
 
 **As a** watch officer at a command such as CSpOC, **I want** each published reportable to give its site or platform name and where it is on the ground, **so that** I see its status at its place on my command's own map.
@@ -3358,6 +3224,140 @@ Tested by a discovery item in discovery.md: Item 111 (Problem is real). A55 wait
 - **Given** A user is not allowed to see System 3's classification
 - **When** They read the published reportables
 - **Then** System 3's site and location are not shown
+
+---
+
+## Epic 23 — Keep each unit's list of systems as data, not code
+
+**As a** unit reporter, **I want** a new reportable for my unit, or a change to the status levels a reportable allows, to reach the product without waiting on an engineer, **so that** I report it through the product instead of by phone or email.
+
+**Problem**
+A unit's reportables change over time: it takes on a new system, retires one, or the command with tactical control of the unit changes the status levels a reportable allows. The product team has made every such change so far, so it knows they come less than once a quarter, usually as a batch when a unit moves to a new command's tactical control, because each command has its own levels. Each has taken it a few days to reach the product, because what a unit reports is set partly in the product's code, so every change needs an engineer and a release. Kept as data, a change still needs a release, but no engineer. A unit also reports from its own unit page, so a unit added only as data would have nowhere to report from until a page is built for it (see A65, *a unit's page can be generated from its data*). Until it is made, the reporter cannot report the new reportable through the product and reports it the old way, and subscribers reading the published dataset don't find it there. Whoever maintains the product, a change that needs code waits longest, and if the product is handed to a team that doesn't write code (see A29, *the team taking over uses only low-code tools*), it could wait until an engineer is found. A restricted reportable also needs someone cleared for its classification to add it (see A30, *the team taking over is cleared for every reportable*). The changes are rare, but we haven't confirmed with the product owner or users which of them must reach the product, or what a missing reportable costs in the meantime.
+
+**Output**
+- Units, their reportables, and each reportable's status levels, classification and place in its unit's list are kept as data, not in code. This data is kept in Warp Core Secret and in the copy of the product on NIPR. Each reportable is OPSCAP or SYSCAP, and has a type. An OPSCAP reportable is a Mission or a Function. A SYSCAP reportable is a System or a Subsystem. When the unit doesn't say which, it is a Function or a System (see *Reportable type* in spec.md's glossary). The real status levels are classified and are entered only in Secret production.
+- The unit page lists a unit's OPSCAP reportables in its top half and its SYSCAP reportables in its bottom half. Each half follows the order its data gives. So a unit's order is changed like the rest of its data. The order is not published.
+- The product team adds, changes and retires these with Warp Core's own data tools, with no code change. Each change still reaches reporters through a release. Only members of the product team hold edit rights on the data. No command has agreed to use the tools or the guide yet. So the product team uses them itself before anyone at a command does. Epic 38, *Add my unit's reportables without the product team*, covers a form that lets people outside the product team, named by the product owner, make the same changes. Epic 41, *Report my unit's status on the TOP SECRET network*, covers running the product on the TOP SECRET network.
+- The data refuses a reportable without status levels, a classification, or whether it is OPSCAP or SYSCAP.
+- A unit added as data gets a unit page generated from its data. So its reporters can report from the release that adds it, without anyone building a page for it. This is tried on joining units first. Once joining units are shown to report from generated pages, the units already in the product move into the data and onto generated pages. They move one at a time, fewest reportables first, because a unit with many reportables can be much harder to move. After the move, each unit's page lists what it listed before, and its drafts and reports are unchanged. A unit whose page is too hard to move keeps its built page, which reads its reportables from the data.
+- A retired reportable is no longer offered for new status changes. Its reports stay in the history and the published dataset.
+- Changing a reportable's classification, with its dissemination control, also changes the classification of each of its earlier status changes. Each report keeps the classification its reporter gave it.
+- A guide, written with Warp Core's own tools, says how to add a unit and generate its page. It also says how to make each kind of change to the unit's data. So another member of the product team, or a team taking over, makes each change from the guide alone. The guide changes whenever the way a change is made changes.
+
+**User outcome**
+The reporter reports a new reportable through the product from the release that adds it, instead of reporting it the old way until an engineer changes the code.
+
+**Impact**
+The product keeps matching the units it serves, whoever maintains it, so the published dataset stays the one place subscribers find unit status.
+
+**Validation signal**
+
+**23.V1 · Outcome reached**
+- **Given** The baseline from Item 62, *What does a reportable missing from the product cost?*, and the reportables added as data
+- **When** After launch, over the sample period, we ask reporters whether they reported any reportable outside the product because the product did not have it yet
+- **Then** Fewer were reported outside the product than in the baseline, and none of the changes the product owner says must reach the product were
+- **If not** Ask the product team what slowed the change, and change the epic
+
+**23.V2 · A29, *the team taking over uses only low-code tools***
+- **Given** The team taking over, once the product owner names it, before handoff
+- **When** They add a reportable to the test squad with Warp Core's own data tools and their own permissions
+- **Then** They add it without code or help. Close A29 as confirmed
+- **If not** Close A29 as disproved, and give them the permissions or tools they lack before handoff (see Epic 26, *Get the problems I report fixed after handoff*), or the form from Epic 38
+
+**23.V3 · A63, *every data change can be made with the platform's own tools***
+- **Given** The product team and the test squad, once units and reportables are data
+- **When** They make one change of each kind on the test squad with Warp Core's own data tools: add a reportable, remove a status level, change a classification, and retire a reportable
+- **Then** Every change is made without code. Close A63 as confirmed
+- **If not** Close A63 as disproved, and move whatever still needs code into data under this epic's Output
+
+Tested by a discovery item in discovery.md: Item 62 (Problem is real). A65 is tested by a probe, Item 91, *Spike and guide: get my unit's page generated from the template*. A30, *the team taking over is cleared for every reportable*, is answered for Epic 26, *Get the problems I report fixed after handoff*, by Item 41, *Is the team taking over cleared for every reportable?*
+
+**Test cases**
+
+**23.1 · Success**
+- **Given** Unit A gains System 4, which allows FMC and NMC
+- **When** The product team adds System 4 to Unit A, with its status levels and classification, in the data, releases the change, and the reporter then records a status change
+- **Then** System 4 is offered, with only FMC and NMC, and no code was changed
+
+**23.2 · Success**
+- **Given** System 1 no longer allows PMC
+- **When** The product team removes PMC from System 1 in the data
+- **Then** PMC is no longer offered for System 1. Its earlier PMC reports are unchanged
+
+**23.3 · Failure**
+- **Given** A reportable for Unit C without status levels or a classification (one case each)
+- **When** The product team saves it in the data
+- **Then** Saving is refused and the missing value is named. Nothing new is offered to the reporter
+
+**23.4 · Failure**
+- **Given** A user who is not on the product team
+- **When** They try to change Unit C's reportables in the data
+- **Then** The change is refused, and Unit C's page is unchanged
+
+**23.5 · In progress**
+- **Given** The reporter has a draft for System 1 waiting
+- **When** The product team adds System 4 to Unit A
+- **Then** The draft is unchanged, and System 4 is offered for the next status change
+
+**23.6 · Reverted**
+- **Given** System 4 has published reports
+- **When** The product team retires it
+- **Then** System 4 is no longer offered for new status changes. Its reports stay in Unit A's history and in the published dataset
+
+**23.7 · Empty**
+- **Given** Unit B has no reportables
+- **When** The product team opens Unit B in the data
+- **Then** Unit B holds no reportables, and its page lists none
+
+**23.9 · Success**
+- **Given** Unit C's page lists System 5 above System 6, and the reporter has a draft for System 5 waiting
+- **When** The product team moves System 6 above System 5 in the data, and releases the change
+- **Then** Unit C's page lists System 6 above System 5. The draft and every report are unchanged, and nothing in the published dataset changes
+
+**23.8 · Success**
+- **Given** Unit C is added in the data with System 5, which allows FMC and NMC, and the change is released
+- **When** A reporter with unit permission for Unit C opens the product
+- **Then** Unit C has a unit page, generated from its data, listing System 5, and they can record a status change of it
+
+**23.10 · Success**
+- **Given** Unit A is in the product's code, with a page built for it listing System 1 above System 2, a draft for System 1 waiting, and published reports
+- **When** The product team moves Unit A into the data, and releases the change
+- **Then** Unit A's page is generated from its data, and lists System 1 above System 2, with the status levels each allowed before. The draft, the history and every report are unchanged, and nothing in the published dataset changes
+
+**23.11 · Success**
+- **Given** System 1 is classified SECRET with the NOFORN caveat, and has earlier status changes and published reports, one of them classified lower than System 1
+- **When** The product team changes System 1's classification to SECRET with the REL TO FVEY caveat in the data, and releases the change
+- **Then** System 1 and each of its earlier status changes show SECRET with the REL TO FVEY caveat. Each report keeps the classification its reporter gave it
+
+**23.12 · Success**
+- **Given** The product team enters Capability 1 for Unit C as OPSCAP and System 5 as SYSCAP, and gives neither a type
+- **When** They save them in the data
+- **Then** Capability 1 is a Function and System 5 is a System
+
+**23.13 · Success**
+- **Given** Unit C has Mission 1 and Function 1, which are OPSCAP, and System 5 and Subsystem 1, which are SYSCAP, and the change is released
+- **When** A reporter with unit permission for Unit C opens its page
+- **Then** The top half, labelled OPSCAP, lists Mission 1 and Function 1. The bottom half, labelled SYSCAP, lists System 5 and Subsystem 1. Each half lists its reportables in the order the data gives, and the reporter can record a status change of each
+
+**23.14 · Failure**
+- **Given** A reportable for Unit C that is neither OPSCAP nor SYSCAP
+- **When** The product team saves it in the data
+- **Then** Saving is refused and the missing value is named. Nothing new is offered to the reporter
+
+**23.15 · Empty**
+- **Given** Unit C has SYSCAP reportables but no OPSCAP reportable, or OPSCAP reportables but no SYSCAP reportable (one case each)
+- **When** A reporter with unit permission for Unit C opens its page
+- **Then** The empty half says Unit C has none, and the other half lists its reportables
+
+**23.16 · In progress**
+- **Given** The reporter has a draft for System 5 waiting
+- **When** The product team changes System 5 from a System to a Subsystem, and releases the change
+- **Then** System 5 is still listed in the bottom half, at its place. The draft and every report are unchanged
+
+**23.17 · Reverted**
+- **Given** The product team changed System 5 from a System to a Subsystem, and System 5 has published reports
+- **When** They change it back to a System, and release the change
+- **Then** System 5 is a System again, in the bottom half at its place. Its reports are unchanged
 
 ---
 
@@ -3446,70 +3446,6 @@ Item 129, *Which commands' products would show an invalidated report as current?
 - **Given** Unit A has report R2 in the current reports, and the reporter chose to invalidate it
 - **When** The reporter cancels before confirming
 - **Then** R2 is still in the current reports, at its latest version
-
----
-
-## Epic 50 — Join my command's data to each published system by its weapon system ID
-
-**As a** watch officer at a component field command, **I want** each published reportable to carry the ID of the weapon system it belongs to, **so that** my command's products show its status beside our own data on that weapon system, without our developers matching each reportable by hand.
-
-**Problem**
-The published reportables name each system the way its unit names it. If a command's products hold other data on the same weapon systems, the command has to match each published reportable to its own records by hand. CSpOC and NSDC have already done that work. On 3 November 2026 the Palantir developer who built OPS 360 for CSpOC told us he renamed at least 70% of the published reportables by hand (see Epic 46, *See where each system is, by the name my command gives it*). MD3's electronic warfare squadrons (EWS) are presented to component field commands that haven't done this work yet. Those commands start to read the published dataset on Maven as those units join (see Epic 32, *Get the status of every operational unit presented to or retained by my command*). The product team believes a weapon system ID would tell them what each reportable is, in general. They could then join it to their own data without a mapping of their own (see A83, *component field commands key their data on weapon system ID*). No component field command has told us so yet.
-
-**Output**
-- A reportable may carry a weapon system ID (see *Weapon system ID* in spec.md's glossary). Several reportables may share one, at one unit or at several. The product team keeps it in the product's configuration in Secret production, with the reportable's status levels, because it may be sensitive. It has the reportable's classification.
-- It is published as a new field of the published reportables. Like every field of the published dataset, it reaches Maven Secret with no work from developers. The component field commands build there. It must also cross the diode to Warp Core Top Secret (see A55, *a field added on SECRET reaches TOP SECRET*). If a reportable has no weapon system ID, the field is empty.
-- Before the field is released, the product team describes it to the development team of each subscriber that reads the published reportables. They start with the component field commands.
-- A user sees it only if they are allowed to see the reportable's classification (see Epic 9, *Show each reportable only to people cleared for it*, in spec.md).
-- The product team sets it as data, with Warp Core's own tools (see Epic 23, *Keep each unit's list of systems as data, not code*). It is tried first on the EWS joining the product, starting with 4 EWS. This is because their component field commands still have to match the published reportables to their data.
-
-**User outcome**
-The watch officer sees each EWS reportable's published status in their command's products, beside their own data on its weapon system. Their developers join the two by the weapon system ID instead of matching each reportable by hand.
-
-**Impact**
-Component field commands use the published dataset in their own products as soon as their units publish. They don't first have to pay the cost of matching it to their data. Each EWS's status then reaches them from its one report.
-
-**Validation signal**
-
-**50.V1 · Outcome reached**
-- **Given** The baseline from Item 134, taken before launch: how the component field commands that MD3's EWS are presented to match the published reportables to their own data, and how many they match by hand
-- **When** After launch, over the sample period, we ask those commands' development teams how they join the published reportables to their data. We ask their watch officers whether their products show each EWS's status beside it
-- **Then** They join by the weapon system ID, with no mapping of their own for the reportables that carry one
-- **If not** Ask them what stops them. If they keep their own mapping, ask the product owner whether the epic should stay
-
-Tested by a discovery item in discovery.md: Item 134, *Would component field commands join the published reportables to their data by weapon system ID?* (Problem is real, A83). Item 135, *Join my command's data to each EW squadron's systems by weapon system ID*, delivers the epic and tests A55.
-
-**Test cases**
-
-**50.1 · Success**
-- **Given** System 5 of Unit C has the weapon system ID WS-1
-- **When** A subscriber reads the published reportables
-- **Then** System 5 carries WS-1, beside its reported status
-
-**50.2 · Success**
-- **Given** System 5 of Unit C and System 6 of Unit D both have the weapon system ID WS-1
-- **When** A subscriber reads the published reportables
-- **Then** Both carry WS-1, each beside its own unit and reported status
-
-**50.3 · Failure**
-- **Given** A user is not allowed to see System 3's classification
-- **When** They read the published reportables
-- **Then** System 3's weapon system ID is not shown
-
-**50.4 · Empty**
-- **Given** System 7 has no weapon system ID
-- **When** A subscriber reads the published reportables
-- **Then** System 7's weapon system ID field is empty, and nothing is filled in for it
-
-**50.5 · In progress**
-- **Given** The product team has changed System 5's weapon system ID in Secret staging, and not yet released it
-- **When** A subscriber reads the published reportables in Secret production
-- **Then** System 5 carries its earlier weapon system ID
-
-**50.6 · Reverted**
-- **Given** System 5 carries a weapon system ID
-- **When** The product team clears it and releases the change
-- **Then** System 5's weapon system ID field is empty, and its name and reported status are unchanged
 
 ---
 
@@ -3607,7 +3543,7 @@ The product outlives Rise8's part in it. Units keep publishing once, and command
 - **If not** Shorten the handover period, and rescore the epic
 
 **26.V2 · Outcome reached**
-- **Given** Each problem's reported and fixed times (see Epic 24 and case 26.4), and reporters' count of reports sent by phone or email because the product went wrong, before handoff
+- **Given** Before handoff: when each problem was reported and fixed (see Epic 24 and case 26.4), and how many reports reporters sent by phone or email because the product went wrong
 - **When** After handoff, over the sample period, we measure both again
 - **Then** The time from reported to fixed stays within the target the product team sets, and reports by phone or email do not rise
 - **If not** Extend the handover period for the kinds of problem that miss the target
@@ -3803,6 +3739,70 @@ Tested by a discovery item in discovery.md: Item 126 (Problem is real). A55 wait
 - **Given** System 1 carries a description
 - **When** The product team clears it and releases the change
 - **Then** System 1's description field is empty, and its name and reported status are unchanged
+
+---
+
+## Epic 50 — Join my command's data to each published system by its weapon system ID
+
+**As a** watch officer at a component field command, **I want** each published reportable to carry the ID of the weapon system it belongs to, **so that** my command's products show its status beside our own data on that weapon system, without our developers matching each reportable by hand.
+
+**Problem**
+The published reportables name each system the way its unit names it. If a command's products hold other data on the same weapon systems, the command has to match each published reportable to its own records by hand. CSpOC and NSDC have already done that work. On 3 November 2026 the Palantir developer who built OPS 360 for CSpOC told us he renamed at least 70% of the published reportables by hand (see Epic 46, *See where each system is, by the name my command gives it*). MD3's electronic warfare squadrons (EWS) are presented to component field commands that haven't done this work yet. Those commands start to read the published dataset on Maven as those units join (see Epic 32, *Get the status of every operational unit presented to or retained by my command*). The product team believes a weapon system ID would tell them what each reportable is, in general. They could then join it to their own data without a mapping of their own (see A83, *component field commands key their data on weapon system ID*). No component field command has told us so yet.
+
+**Output**
+- A reportable may carry a weapon system ID (see *Weapon system ID* in spec.md's glossary). Several reportables may share one, at one unit or at several. The product team keeps it in the product's configuration in Secret production, with the reportable's status levels, because it may be sensitive. It has the reportable's classification.
+- It is published as a new field of the published reportables. Like every field of the published dataset, it reaches Maven Secret with no work from developers. The component field commands build there. It must also cross the diode to Warp Core Top Secret (see A55, *a field added on SECRET reaches TOP SECRET*). If a reportable has no weapon system ID, the field is empty.
+- Before the field is released, the product team describes it to the development team of each subscriber that reads the published reportables. They start with the component field commands.
+- A user sees it only if they are allowed to see the reportable's classification (see Epic 9, *Show each reportable only to people cleared for it*, in spec.md).
+- The product team sets it as data, with Warp Core's own tools (see Epic 23, *Keep each unit's list of systems as data, not code*). It is tried first on the EWS joining the product, starting with 4 EWS. This is because their component field commands still have to match the published reportables to their data.
+
+**User outcome**
+The watch officer sees each EWS reportable's published status in their command's products, beside their own data on its weapon system. Their developers join the two by the weapon system ID instead of matching each reportable by hand.
+
+**Impact**
+Component field commands use the published dataset in their own products as soon as their units publish. They don't first have to pay the cost of matching it to their data. Each EWS's status then reaches them from its one report.
+
+**Validation signal**
+
+**50.V1 · Outcome reached**
+- **Given** The baseline from Item 134, taken before launch: how the component field commands that MD3's EWS are presented to match the published reportables to their own data, and how many they match by hand
+- **When** After launch, over the sample period, we ask those commands' development teams how they join the published reportables to their data. We ask their watch officers whether their products show each EWS's status beside it
+- **Then** They join by the weapon system ID, with no mapping of their own for the reportables that carry one
+- **If not** Ask them what stops them. If they keep their own mapping, ask the product owner whether the epic should stay
+
+Tested by a discovery item in discovery.md: Item 134, *Would component field commands join the published reportables to their data by weapon system ID?* (Problem is real, A83). Item 135, *Join my command's data to each EW squadron's systems by weapon system ID*, delivers the epic and tests A55.
+
+**Test cases**
+
+**50.1 · Success**
+- **Given** System 5 of Unit C has the weapon system ID WS-1
+- **When** A subscriber reads the published reportables
+- **Then** System 5 carries WS-1, beside its reported status
+
+**50.2 · Success**
+- **Given** System 5 of Unit C and System 6 of Unit D both have the weapon system ID WS-1
+- **When** A subscriber reads the published reportables
+- **Then** Both carry WS-1, each beside its own unit and reported status
+
+**50.3 · Failure**
+- **Given** A user is not allowed to see System 3's classification
+- **When** They read the published reportables
+- **Then** System 3's weapon system ID is not shown
+
+**50.4 · Empty**
+- **Given** System 7 has no weapon system ID
+- **When** A subscriber reads the published reportables
+- **Then** System 7's weapon system ID field is empty, and nothing is filled in for it
+
+**50.5 · In progress**
+- **Given** The product team has changed System 5's weapon system ID in Secret staging, and not yet released it
+- **When** A subscriber reads the published reportables in Secret production
+- **Then** System 5 carries its earlier weapon system ID
+
+**50.6 · Reverted**
+- **Given** System 5 carries a weapon system ID
+- **When** The product team clears it and releases the change
+- **Then** System 5's weapon system ID field is empty, and its name and reported status are unchanged
 
 ---
 
@@ -4061,59 +4061,6 @@ Tested by a discovery item in discovery.md: Item 17 (Problem is real). A24, *a u
 
 ---
 
-## Epic 41 — Report my unit's status on the TOP SECRET network
-
-**As a** unit reporter at a unit that needs to report on the TOP SECRET network, **I want** to report my unit's status in the product there, **so that** subscribers on that network read it in the published dataset instead of getting it by phone or email.
-
-**Problem**
-The product runs only on SIPR. The diode carries its published dataset up to the TOP SECRET network, and nothing comes back down. Some units must report a status on the TOP SECRET network, such as a unit whose reportable is classified above SECRET. These units can't report that status through the product. So they report it the old way, and subscribers don't find it in the published dataset. The product team expects the product will need to run there. But we haven't confirmed with the product owner or any unit which units would report there, or why (see Item 99, *Which units need to report on the TOP SECRET network, and why?*). The product team had expected 3 and 5 SOPS to be the first. These units work in a special access program. But they are out of scope for now, because of their classification.
-
-**Output**
-- The product runs on Warp Core Top Secret, with its unit pages, drafts, reports and unit data. Unit data is kept as data, as in Epic 23, *Keep each unit's list of systems as data, not code*. The guide from Epic 23 says how to make each change there.
-- A reporter with unit permission records and submits status changes there, as on Warp Core Secret. The product publishes each report to the published dataset on Warp Core Top Secret. There, each report sits beside the reports that cross the diode from SIPR, so subscribers read both together. Nothing goes down to SIPR.
-- Each report keeps its classification. It is shown only to users allowed to see it (see Epic 9, *Show each reportable only to people cleared for it*, in spec.md).
-- Built with Warp Core's low-code tools.
-
-**User outcome**
-The reporter reports their unit's status on the TOP SECRET network through the product, instead of by phone or email.
-
-**Impact**
-Subscribers on the TOP SECRET network read every unit's status in one published dataset, including units that can't report on SIPR.
-
-**Validation signal**
-
-**41.V1 · Outcome reached**
-- **Given** The baseline from Item 99, *Which units need to report on the TOP SECRET network, and why?*, and the reports submitted on Warp Core Top Secret, from the product's data
-- **When** After launch, over the sample period, we count those reports. We also ask the units' reporters whether they reported any status there outside the product
-- **Then** The units Item 99 named report through the product, and fewer statuses are reported outside it than in the baseline
-- **If not** Ask the reporters what stopped them, and change the epic. Or ask the product owner whether the epic should stay
-
-Tested by a discovery item in discovery.md: Item 99 (Problem is real).
-
-**Test cases**
-
-**41.1 · Success**
-- **Given** Unit D reports on the TOP SECRET network, with System 7, and the reporter has unit permission for Unit D
-- **When** They record a status change of System 7 to NMC on Warp Core Top Secret and submit the report
-- **Then** The report is in the published dataset on Warp Core Top Secret at NMC, and not on Warp Core Secret
-
-**41.2 · Failure**
-- **Given** A user without unit permission for Unit D
-- **When** They try to record a status change of System 7 on Warp Core Top Secret
-- **Then** It is refused, and nothing is recorded
-
-**41.3 · Empty**
-- **Given** Unit D has no reportables on Warp Core Top Secret
-- **When** The reporter opens Unit D's page there
-- **Then** It lists no reportables
-
-**41.4 · In progress**
-- **Given** The reporter has a draft for System 7 waiting on Warp Core Top Secret
-- **When** A subscriber reads the published dataset there
-- **Then** System 7 shows its last published status, not the draft's
-
----
-
 ## Epic 48 — See that my command has my report
 
 **As a** unit reporter, **I want** to see when the command with tactical control has acknowledged my published report, **so that** I can report through the product without also calling to get the acknowledgement.
@@ -4302,6 +4249,59 @@ Tested by a discovery item in discovery.md: Item 44, *Why are reports submitted 
 
 ---
 
+
+## Epic 41 — Report my unit's status on the TOP SECRET network
+
+**As a** unit reporter at a unit that needs to report on the TOP SECRET network, **I want** to report my unit's status in the product there, **so that** subscribers on that network read it in the published dataset instead of getting it by phone or email.
+
+**Problem**
+The product runs only on SIPR. The diode carries its published dataset up to the TOP SECRET network, and nothing comes back down. Some units must report a status on the TOP SECRET network, such as a unit whose reportable is classified above SECRET. These units can't report that status through the product. So they report it the old way, and subscribers don't find it in the published dataset. The product team expects the product will need to run there. But we haven't confirmed with the product owner or any unit which units would report there, or why (see Item 99, *Which units need to report on the TOP SECRET network, and why?*). The product team had expected 3 and 5 SOPS to be the first. These units work in a special access program. But they are out of scope for now, because of their classification.
+
+**Output**
+- The product runs on Warp Core Top Secret, with its unit pages, drafts, reports and unit data. Unit data is kept as data, as in Epic 23, *Keep each unit's list of systems as data, not code*. The guide from Epic 23 says how to make each change there.
+- A reporter with unit permission records and submits status changes there, as on Warp Core Secret. The product publishes each report to the published dataset on Warp Core Top Secret. There, each report sits beside the reports that cross the diode from SIPR, so subscribers read both together. Nothing goes down to SIPR.
+- Each report keeps its classification. It is shown only to users allowed to see it (see Epic 9, *Show each reportable only to people cleared for it*, in spec.md).
+- Built with Warp Core's low-code tools.
+
+**User outcome**
+The reporter reports their unit's status on the TOP SECRET network through the product, instead of by phone or email.
+
+**Impact**
+Subscribers on the TOP SECRET network read every unit's status in one published dataset, including units that can't report on SIPR.
+
+**Validation signal**
+
+**41.V1 · Outcome reached**
+- **Given** The baseline from Item 99, *Which units need to report on the TOP SECRET network, and why?*, and the reports submitted on Warp Core Top Secret, from the product's data
+- **When** After launch, over the sample period, we count those reports. We also ask the units' reporters whether they reported any status there outside the product
+- **Then** The units Item 99 named report through the product, and fewer statuses are reported outside it than in the baseline
+- **If not** Ask the reporters what stopped them, and change the epic. Or ask the product owner whether the epic should stay
+
+Tested by a discovery item in discovery.md: Item 99 (Problem is real).
+
+**Test cases**
+
+**41.1 · Success**
+- **Given** Unit D reports on the TOP SECRET network, with System 7, and the reporter has unit permission for Unit D
+- **When** They record a status change of System 7 to NMC on Warp Core Top Secret and submit the report
+- **Then** The report is in the published dataset on Warp Core Top Secret at NMC, and not on Warp Core Secret
+
+**41.2 · Failure**
+- **Given** A user without unit permission for Unit D
+- **When** They try to record a status change of System 7 on Warp Core Top Secret
+- **Then** It is refused, and nothing is recorded
+
+**41.3 · Empty**
+- **Given** Unit D has no reportables on Warp Core Top Secret
+- **When** The reporter opens Unit D's page there
+- **Then** It lists no reportables
+
+**41.4 · In progress**
+- **Given** The reporter has a draft for System 7 waiting on Warp Core Top Secret
+- **When** A subscriber reads the published dataset there
+- **Then** System 7 shows its last published status, not the draft's
+
+---
 # Open assumptions
 
 This section lists the open assumptions and risks that the product team can act on. Each one names the item that tests it. If the test needs the running product, it names the epic whose validation case tests it instead. That item's or epic's priority counts the assumption. We don't list a belief that nothing tests. Each assumption starts with a bold line that gives its ID, its name and its priority. Other parts quote the name after the ID. A bullet follows for each field below.

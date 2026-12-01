@@ -440,10 +440,9 @@ leave a part empty. If we need nothing, *Helps* says so.
   stakeholders, so they name no item, assumption or case ID, and say what
   each assumption is in words instead.
 - **Serve the vision.** spec.md's *Vision* says what the product is for, in
-  four parts. Every epic moves at least one of them, or says in its
+  three parts. Every epic moves at least one of them, or says in its
   *Value* entry that it moves none directly and scores low for it. Only the
-  product owner and leadership change the vision. Until the customer has
-  agreed it, it is marked as proposed in spec.md and in every report.
+  product owner and leadership change the vision.
 - **Write epics only for work we do.** Subscribers' own development teams
   build their dashboards and products on the published dataset. A problem they
   solve with their own tools gets no epic here, even when the problem is real.
@@ -512,13 +511,13 @@ score (`**Epic 33 — <title>** · Score 3.00`), then a bullet each for
 that number. The epics follow it in the list's order (see *Group delivered
 epics by theme*), so the list is the only place the ranking is decided.
 
-- **Value (1–5).** Reach and impact together, judged against spec.md's
+- **Value (1–4).** Reach and impact together, judged against spec.md's
   *Vision*: how many users it helps, how often, and how far it moves the
   product toward each part of the vision, including the risk it removes
   from the open assumptions it addresses. The vision's parts are in priority
-  order, so the highest-ranked part an epic moves caps its Value: *reach
-  every unit* up to 5, *up to date and accurate* up to 4, *mission relevant*
-  up to 3 and *adaptable* up to 2. An epic that moves no part of the vision
+  order, so the highest-ranked part an epic moves caps its Value: *up to
+  date and accurate* up to 4, *mission relevant* up to 3 and *adaptable*
+  up to 2. An epic that moves no part of the vision
   directly scores 1, however useful it is to someone.
 - **Confidence (50%, 80% or 100%).** How sure we are of the Value and
   Complexity. 100% when users or the product owner have confirmed the problem

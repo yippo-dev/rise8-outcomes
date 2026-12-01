@@ -10,16 +10,13 @@ This spec describes the product as delivered. It also covers any change to it th
 
 ## Vision
 
-Proposed by the product team, and not yet agreed with S9LA, the government customer. Until S9LA confirms or changes it, the roadmap is ranked against it as written.
+A unit publishes its status once, and it reaches every command, stakeholder and system that needs it. Built that way, the published dataset becomes the enterprise's source of unit status. Data is worth only as much as it supports decisions, so status that is out of date or wrong does harm rather than good. Every epic is ranked by how far it moves the product toward that, in three parts. The parts are in this order, and an epic that moves an earlier part ranks above one that moves only a later part:
 
-A unit publishes its status once, and it reaches every command, stakeholder and system that needs it, without anyone asking the unit's reporter for another call, email or chat beyond the call the timing standard needs. Built that way, the published dataset becomes the enterprise's source of unit status. Data is worth only as much as it supports decisions, so status that is out of date or wrong does harm rather than good. Every epic is ranked by how far it moves the product toward that, in four parts. On 6 October 2026 the product owner put the parts in this order, and an epic that moves an earlier part ranks above one that moves only a later part:
-
-- **Reach every unit.** Every operational CFC unit presented to or retained by a command publishes its status through the product, and every subscriber reads the same report from the published dataset in their own products, wherever Warp Core data can go, so nobody needs a copy of their own. About 20 of the roughly 35 operational units publish today, and the product owner's goal is all of them, over months to quarters.
-- **Up to date and accurate.** As reach needs them, the published status is current and right. A report that reaches the dataset days or weeks after the incident, or that names the wrong reportable, status or time, leaves every subscriber deciding on a status that isn't true, and gives them a reason to call the unit.
-- **Mission relevant.** Commands and reporters find in it the units and reportables they need to plan, task, brief and report, so it supports their decisions and they choose to use it.
+- **Up to date and accurate.** The published status is current and right. A report that reaches the dataset days or weeks after the incident, or that names the wrong reportable, status or time, leaves every subscriber deciding on a status that isn't true.
+- **Mission relevant.** Commands and reporters find in it the units and reportables they need to plan, task, brief and report, so it supports their decisions and they choose to use it. A unit publishes through the product when a command needs its status for its mission, and every subscriber reads the same report from the published dataset in their own products, wherever Warp Core data can go. Reaching a unit no command needs adds nothing. About 20 of the roughly 35 operational units publish today.
 - **Adaptable.** New units and reportables are added, and kept up to date, by people the product owner names, without S9LA having to add each one, and the product keeps working after handoff, which the product owner expects to be quarters away.
 
-What the enterprise dataset is ultimately for, beyond these four parts, is for leadership to set. Until they do, these four parts decide the ranking.
+What the enterprise dataset is ultimately for, beyond these three parts, is for leadership to set. Until they do, these three parts decide the ranking.
 
 ## What subscribers build
 
@@ -310,7 +307,7 @@ The commands get fewer false alarms, so they can trust and act on each report th
 **7.V1 · Outcome reached**
 - **Given** The product's data, and reporters
 - **When** After launch, over the sample period, we count the dismissed drafts (see case 7.7). We also count the published reports that reporters say were false positives
-- **Then** Drafts are dismissed, and the share of published reports that were false positives is no higher than the target the product team sets
+- **Then** Drafts are dismissed. The share of published reports that were false positives is no higher than the target the product team sets
 - **If not** Ask reporters why false positives still get submitted, and add an epic to the roadmap for what they need
 
 **7.V2 · Outcome reached**
@@ -778,7 +775,7 @@ Subscribers get the status the unit's own rules give, with fewer mistakes. The r
 
 **44.V1 · Outcome reached**
 - **Given** The product's data: each status change of a reportable with a job aid, with its calculated status beside it (see case 44.2)
-- **When** After launch, over the sample period, we count the status changes whose status differs from their calculated status. We ask their reporters why
+- **When** After launch, over the sample period, we count the status changes that differ from their calculated status. We ask their reporters why
 - **Then** The share that differs is no larger than the target the product team sets. Each difference was the reporter's judgement of mission conditions, not a rule that was out of date
 - **If not** Where a rule was out of date, change it with the unit. If reporters rarely report the calculated status for another reason, ask them why. Then ask the product owner whether the epic should stay
 
