@@ -14,9 +14,8 @@ This is the vision we propose, and we'd like to agree it with S9ALA's leadership
 
 ## Plans
 
-- **Deploy two changes on 1 December at 1000 MT.** Each starts work toward an outcome:
-  - **A template that builds a joining unit's page.** Today an engineer builds each new unit's page by hand. The template should let units join faster. It moves *reach every unit*.
-  - **Make reports left unsubmitted easy to see.** Reporters told us they didn't realise some of their reports were never submitted, so those reports reached nobody. We plan to test new ways of reporting later. For now we're stopping the bleeding with a cheap change that shows reporters, much more clearly than today, that they still have reports to submit. It moves *up to date and accurate*.
+- **Deploy a template that builds a joining unit's page, on 1 December at 1000 MT.** Today an engineer builds each new unit's page by hand. The template should let units join faster. It moves *reach every unit*.
+- **In the same deployment, make reports left unsubmitted easy to see.** Reporters told us they didn't realise some of their reports were never submitted, so those reports reached nobody. We plan to test new ways of reporting later. For now we're stopping the bleeding with a cheap change that shows reporters, much more clearly than today, that they still have reports to submit. It moves *up to date and accurate*.
 - **Pull the list of reporters for the survey.** The data sits in many separate tables on SIPR, and they are hard to search together. It's like having to look up a person in several different address books every time. In the long term we'll publish one combined copy, like a single address book, so it is easy to analyse. It moves *mission relevant*.
 - **Talk with units about reporting in one step.** Today the standard way to send an OPSCAP / SYSCAP report takes two forms. We'll ask some units whether one form would work for them, and what risk it carries, before changing anything. It moves *up to date and accurate*.
 
@@ -34,4 +33,4 @@ The records exist on SIPR, but getting at them is slow, because each question me
 
 ### Reporting in one step
 
-This is for your awareness, and no decision is needed yet. A reporter now fills in two forms to send one report. Fewer steps could get reports in sooner. But the second form may be where reporters check their report before it goes to the commands, so we'll ask units what they would lose before we test it.
+This is for your awareness, and no decision is needed yet. A reporter now fills in two forms to send one report. Fewer steps could get reports in sooner. We'll ask units what one form would change for them, and what could go wrong, before we test it.
