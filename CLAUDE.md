@@ -13,8 +13,8 @@ products. The epics in spec.md come first. Code follows them.
 | [spec.md](spec.md) | the vision, users, glossary, and the delivered epics with their test cases: the product as it is, plus any change a delivery item is building. Read it first |
 | [backlog.md](backlog.md) | the product team's working document, in three parts (see *Backlog layout*): • *Items*, the open slices we build, in one list, in priority order: the delivery stories and probes that build roadmap epics or change delivered ones, and upkeep that changes how the product is built but not what it does<br>• *Roadmap epics*, the epics not yet delivered, including those being delivered, in the same format as spec.md's, ranked by score with the reasons for each number. Untested until their delivery starts<br>• *Open assumptions*, the open assumptions and risks that items or epics' validation cases test, scored by priority |
 | [discovery.md](discovery.md) | the open discovery items in one list, in priority order: the questions that settle whether an epic's problem is real, whether it can be built and what it must do (see *Discovery items*). Kept apart so backlog.md shows only what we build |
-| archive/ | what is finished, so the working files don't keep growing: [done-items.md](archive/done-items.md) for done and withdrawn items, [closed-assumptions.md](archive/closed-assumptions.md) for closed assumptions, archive/reports/ for leadership reports once sent |
-| reports/ | leadership reports not yet sent, one file per reporting period, and any brief sent with one (see *Leadership reports*) |
+| archive/ | what is finished, so the working files don't keep growing: [done-items.md](archive/done-items.md) for done and withdrawn items, [closed-assumptions.md](archive/closed-assumptions.md) for closed assumptions, archive/reports/ for older leadership reports |
+| reports/ | leadership reports, one HTML page per reporting period, and any brief that goes with one (see *Leadership reports*) |
 | cfc-unit-reach-map.tsv | part of the spec: every CFC unit the product must reach, or has ruled out, one row per entity (a system or anything else the unit may report) once they are known: its delta, the command it is presented to or retained by, whether it publishes today, and each entity's group, whether it is a reportable or only monitored, its classification, dissemination control and status levels, so units can be grouped into onboarding phases. Units already in the product are phase 0. Its second row explains each column. Kept up to date as we deliver, like spec.md. A classified entity name or status level is never entered here, only a placeholder |
 | README.md | how a person sets up and runs the repo, once there is code |
 | scripts/ | tools for working on the documents, such as simplify_docs.py, which rewrites changed paragraphs in plainer language and records what it has done in .simplify-state.json |
@@ -352,13 +352,13 @@ survives the copy:
 
 ## Leadership reports
 
-Each reporting period gets one file in reports/, named for its last day
-(`reports/2026-10-05-leadership-report.md`), headed with the period's first
-and last dates. Once it is sent, mark its status as sent and move it to
-archive/reports/. A brief that goes with a report, such as one setting out
-the options for a decision leadership must make, is its own file in
-reports/, named for the same day, written by the report's rules, and moves
-to archive/reports/ with it. Leadership never sees this repo, so a report names no epic,
+Each reporting period gets one HTML page in reports/, named for its last
+day (`reports/2026-12-01-leadership-report.html`), headed with the period's
+first and last dates. Nobody tracks whether a report was sent: a report
+has no status, and stays in reports/. A brief that goes with a report,
+such as one setting out the options for a decision leadership must make,
+is its own HTML page in reports/, named for the same day and written by the
+report's rules. Leadership never sees this repo, so a report names no epic,
 item, assumption or case ID, and never mentions spec.md, the roadmap, the
 backlog or any other document. It says what happened in plain words. Its
 "we" is S9LA, whose team includes the people writing the report, so it
@@ -400,12 +400,12 @@ hold the rest. Helps in detail lists the smaller recommendations for
 leadership to confirm when they have time, so every decision is still
 listed but only the few that matter most ask for their time now.
 
-Keep the open report up to date as we go. A commit that finishes, starts,
-stops or finds something the report would say updates the report in the
-same commit, so it is ready to send at any time. *Progress in detail*
-opens with what happened to each of the last report's plans: done, under
-way, carried over or stopped, and why. Never send a report with an empty
-part. If we need nothing, *Helps* says so.
+Keep the latest report in reports/ up to date as we go. A commit that
+finishes, starts, stops or finds something the report would say updates
+the report in the same commit, so it is ready to send at any time.
+*Progress in detail* opens with what happened to each of the previous
+report's plans: done, under way, carried over or stopped, and why. Never
+leave a part empty. If we need nothing, *Helps* says so.
 
 ## Writing rules
 
@@ -654,7 +654,7 @@ to unblock other work, and to ask first only what a slice can't answer.
 7. **Update the README** only when something a person types or sees changes,
    and run every command you put in it.
 8. **Clean up every document before committing**: spec.md,
-   cfc-unit-reach-map.tsv, backlog.md, discovery.md, the open report in reports/, archive/, README.md, this file, and the tests'
+   cfc-unit-reach-map.tsv, backlog.md, discovery.md, the latest report in reports/, archive/, README.md, this file, and the tests'
    names, docstrings and comments. Archived rows are history: fix a broken
    link in them, but never rewrite their result.
    - Grep all of them for the terms the change touched, and fix every sentence

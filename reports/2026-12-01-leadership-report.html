@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leadership report, 1 December 2026</title>
+<style>
+  :root {
+    color-scheme: light;
+    --surface: #fcfcfb;
+    --surface-2: #f3f2ef;
+    --text-primary: #0b0b0b;
+    --text-secondary: #52514e;
+    --text-muted: #7a7974;
+    --grid: #e4e3df;
+    --accent: #2a78d6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --surface: #1a1a19;
+      --surface-2: #242423;
+      --text-primary: #f0efec;
+      --text-secondary: #c3c2b7;
+      --text-muted: #8f8e86;
+      --grid: #33332f;
+      --accent: #3987e5;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --surface: #1a1a19;
+    --surface-2: #242423;
+    --text-primary: #f0efec;
+    --text-secondary: #c3c2b7;
+    --text-muted: #8f8e86;
+    --grid: #33332f;
+    --accent: #3987e5;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--surface);
+    color: var(--text-primary);
+    font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  h2 { font-size: 18px; margin: 32px 0 8px; }
+  h3 { font-size: 15px; margin: 20px 0 4px; }
+  p, li { color: var(--text-secondary); }
+  p { margin: 8px 0; }
+  strong { color: var(--text-primary); }
+  ul { padding-left: 20px; margin: 8px 0; }
+  li { margin: 6px 0; }
+  .meta { color: var(--text-muted); font-size: 13px; }
+  .vision {
+    background: var(--surface-2);
+    border-left: 3px solid var(--accent);
+    border-radius: 4px;
+    padding: 12px 16px;
+    margin-top: 24px;
+  }
+  .vision h2 { margin-top: 0; }
+  .tag { color: var(--text-muted); font-style: italic; }
+  hr { border: 0; border-top: 1px solid var(--grid); margin: 40px 0 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>OPSCAP / SYSCAP Status Reporting: Leadership Report</h1>
+  <p class="meta"><strong>Period:</strong> 24 November – 1 December 2026 ·<strong>From:</strong> Rise8 product team</p>
+
+  <section class="vision">
+    <h2>Our proposed vision</h2>
+    <p>This is the vision we propose, and we'd like to agree it with S9ALA's leadership. Every operational unit presented to or retained by a command publishes its status once, and every command, stakeholder and system that needs it reads the same report in its own products, without calling the unit. That status has to be up to date and accurate, matter enough to commands and units that they choose to use it, and keep working as units are added and the product is handed over.</p>
+  </section>
+
+  <h2>Progress</h2>
+  <ul>
+    <li><strong>We confirmed the product's own user records on SIPR can drive our reporter survey.</strong> They show who reports for each unit today. So the survey goes only to people still in those units who report, not to operators who have moved on or who rarely report. <span class="tag">Moves: mission relevant.</span></li>
+  </ul>
+
+  <h2>Plans</h2>
+  <ul>
+    <li><strong>Deploy a template that builds a joining unit's page, on 1 December at 1000 MT.</strong> Today an engineer builds each new unit's page by hand. The template should let units join faster. <span class="tag">Moves: reach every unit.</span></li>
+    <li><strong>In the same deployment, make reports left unsubmitted easy to see.</strong> Reporters told us they didn't realise some of their reports were never submitted, so those reports reached nobody. We plan to test new ways of reporting later. For now we're stopping the bleeding with a cheap change that shows reporters, much more clearly than today, that they still have reports to submit. <span class="tag">Moves: up to date and accurate.</span></li>
+    <li><strong>Pull the list of reporters for the survey.</strong> The data sits in many separate tables on SIPR, and they are hard to search together. It's like having to look up a person in several different address books every time. In the long term we'll publish one combined copy, like a single address book, so it is easy to analyse. <span class="tag">Moves: mission relevant.</span></li>
+    <li><strong>Talk with units about reporting in one step.</strong> Today the standard way to send an OPSCAP / SYSCAP report takes two forms. We'll ask some units whether one form would work for them, and what risk it carries, before changing anything. <span class="tag">Moves: up to date and accurate.</span></li>
+  </ul>
+
+  <h2>Helps</h2>
+  <ul>
+    <li><strong>Should we still prioritise coverage and the road show?</strong> At our onsite it came out as one of the roadmap items with the least impact on force capability. We'd like to know whether you still want it ahead of other work.</li>
+  </ul>
+
+  <hr>
+
+  <h2>Plans in detail</h2>
+  <h3>Pulling the list of reporters for the survey</h3>
+  <p>The records exist on SIPR, but getting at them is slow, because each question means joining several tables by hand. We'll pull the list we need for this survey from them now. Then we'll publish one combined copy of the data, so the next survey, or anyone analysing who reports, starts from a single table.</p>
+  <h3>Reporting in one step</h3>
+  <p>This is for your awareness, and no decision is needed yet. A reporter now fills in two forms to send one report. Fewer steps could get reports in sooner. We'll ask units what one form would change for them, and what could go wrong, before we test it.</p>
+</main>
+</body>
+</html>
