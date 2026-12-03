@@ -100,6 +100,12 @@ We fix defects first, then build in the roadmap's order. A defect is an item tha
 - **Odds 1.** Epic 27's confidence is 50%.
 - **Effort 1.** One Quiver dashboard over records the product already keeps, built with low-code tools. Plus two automated tests.
 
+**Item 139 — Get asked why my unit's reports are slow** · Score 2.00
+- **Epic** Epic 27 — See the drafts I left waiting · **Kind** Delivery · **Blocked by** nothing
+- **Stake 2.** It changes nothing a reporter sees. But it shows the product team who to ask about late reports, as 27.V1 and Item 63 need. It also gives Item 44's survey of the slowest units its list of reporters. Today that list is joined by hand. Epic 27's Value is 2.
+- **Odds 1.** Epic 27's confidence is 50%.
+- **Effort 1.** One Quiver dashboard over records the product already keeps, joined to Warp Core's directory and built with low-code tools. Plus four automated tests.
+
 **Item 106 — See my stale drafts above the list, whatever my unit** · Score 0.40
 - **Epic** Epic 27 — See the drafts I left waiting · **Kind** Delivery · **Blocked by** Item 63, Item 113
 - **Stake 2.** The whole of Epic 27, for every unit's reporters rather than six units'.
@@ -279,6 +285,12 @@ We fix defects first, then build in the roadmap's order. A defect is an item tha
 - **Stake 2.** The vision's *adaptable* only: it reaches no new unit and changes nothing a reporter sees. Units sit in two squadron types. While they do, nobody can open a joining unit kept only as [FS2] Squadron in the resource management pages. So each change to it takes manual steps in Foundry, and a team taking over inherits both types.
 - **Odds 2.** The engineers found the legacy type already blocking one change, to Create Function. They name four more actions and the resource management pages that still read it. But nobody has counted how much the rest slows changes.
 - **Effort 3.** Move Create Component and the resource management pages to [FS2] Squadron, because Item 133 moves the other three Create actions. Reconcile every link between the two types. Retire the legacy type only after every part that read it passes, on the NIPR copy and in Secret production.
+
+**Item 140 — Get questions about how I report answered without waiting on an engineer** · Score 1.33
+- **Epic** Epic 27 — See the drafts I left waiting · **Kind** Upkeep · **Blocked by** Item 113, Item 139
+- **Stake 2.** The vision's *adaptable* only: it changes nothing a reporter sees. The product keeps separate tables of who recorded, submitted, corrected and dismissed what. So each new question about how units report needs an engineer to join them. The survey's reporter list needs this now. One combined dataset lets anyone on the product team, and later the team taking over, answer such questions themselves.
+- **Odds 2.** The product team is joining the tables by hand for the survey, and Items 113 and 139 each join them again. But nobody has counted how often this slows the team.
+- **Effort 3.** Join the records into one dataset and describe each column. Move the stale-draft and reporter dashboards onto it, so their cases still pass unchanged. Check that a team member who isn't an engineer can answer a new question with it.
 
 **Item 122 — Keep my unit permission when the shared identity service moves to version 2.1** · Score 0.80
 - **Epic** Epic 6 — Change only the units I have permission for · **Kind** Upkeep · **Blocked by** Item 123
@@ -810,6 +822,7 @@ When someone records a status change, the product drafts a report (see Epic 7, *
 **Out of scope**
 - Showing stale drafts to other units' reporters: Item 106, *See my stale drafts above the list, whatever my unit*, does this once 27.V1, 27.V2 and 27.V4 have their counts.
 - Showing the product team each unit's time from status change to submitted report, week by week: Item 113, *Get the stale-draft view judged by how soon my reports go in*.
+- Listing who reported for each unit, so the product team can ask why a draft waited: Item 139, *Get asked why my unit's reports are slow*.
 - Opening the list of drafts when a status change drafts a report: nothing. It was first asked for so the reporter would see the new draft. On 29 October 2026 the engineers found it would be hard to build, so it was taken out. A collapsed list still shows how many drafts are stale.
 - Setting a different stale time for each unit: nothing for now. The product owner expects to need it one day, but not for this rollout.
 - Notifying anyone of a stale draft: we build nothing for this, because flagging overdue status is for subscribers to build (see *What subscribers build* in spec.md).
@@ -887,7 +900,7 @@ Unless a case says otherwise, the user is in the feature flag's group.
 **As a** unit reporter at one of the six units that see stale drafts first, **I want** the product team to see, by unit and week, the time from recording each status change to submitting its report, **so that** the view reaches every unit only if it gets reports like mine submitted sooner.
 
 **Context**
-Item 63, *See my stale drafts above the list*, shows stale drafts to a feature flag's group: the reporters of 11 SWS, 5 SWS Det 1, 4 SOPS, 5 SWS Det 3, 18 SDS and 15 SPSS Det 1. Four of these units are slow in total and two are quick. But at all six, a report spends most of its time to reach the commands between the draft and its submission. The product already records when each status change was recorded and when each report was submitted (Epic 6's case 6.1, *each allowed change is recorded with the user and when*). But nothing shows those times week by week. The March to July figures were monthly medians taken by hand. This slice adds the stale-draft dashboard. With it, the product team can see whether that time falls at the six units once the view is live. They can compare it with the weeks before and with the units outside the group. 27.V5, *Outcome reached*, and 27.V4, A74, *quick units gain from the stale-draft view*, read it. Item 106, *See my stale drafts above the list, whatever my unit*, decides from them whether every unit gets the view. The product team already keeps a product portfolio dashboard in Quiver, Foundry's tool for analysis and dashboards. The new dashboard sits beside it, as the status email dashboard does (see Epic 43, *Send my report by email without retyping it*).
+Item 63, *See my stale drafts above the list*, shows stale drafts to a feature flag's group. The group is the reporters of 11 SWS, 5 SWS Det 1, 4 SOPS, 5 SWS Det 3, 18 SDS and 15 SPSS Det 1. Four of these units are slow in total and two are quick. But at all six, most of the time a report takes to reach the commands falls between the draft and its submission. The product already records when each status change was recorded and when each report was submitted (Epic 6's case 6.1, *each allowed change is recorded with the user and when*). But nothing shows those times week by week. The March to July figures were monthly medians taken by hand. Item 63 went live for the six units on 1 December 2026. So reporters have the view, but nothing yet measures what it changes. This slice adds the stale-draft dashboard. With it, the product team can see whether that time falls at the six units once the view is live. They can compare it with the weeks before and with the units outside the group. 27.V5, *Outcome reached*, and 27.V4, A74, *quick units gain from the stale-draft view*, read it. Item 106, *See my stale drafts above the list, whatever my unit*, uses them to decide whether every unit gets the view. The product team already keeps a product portfolio dashboard in Quiver, Foundry's tool for analysis and dashboards. The new dashboard sits beside it, as the status email dashboard does (see Epic 43, *Send my report by email without retyping it*).
 
 **We ship**
 - A Quiver dashboard beside the product team's product portfolio dashboard. For each unit and each week, it shows how many reports were submitted and the typical (median) time from recording each one's status change to first submitting its report.
@@ -901,6 +914,8 @@ Item 63, *See my stale drafts above the list*, shows stale drafts to a feature f
 - Counting the reports submitted after their draft became stale, and the drafts stale on a given day, for 27.V1 and 27.V2: nothing, because Item 63 and Item 106 count them from the product's data.
 - The time from the incident to recording the status change: nothing, because the view doesn't change it. Item 44, *Why are reports submitted days to months after the incident?*, asks why it is long.
 - Showing these times to reporters: nothing, because neither Epic 27 nor the glossary asks for it.
+- Listing who reported for each unit: Item 139, *Get asked why my unit's reports are slow*.
+- Reading the dashboard from one combined dataset of the product's records: Item 140, *Get questions about how I report answered without waiting on an engineer*.
 
 **Test cases**
 Copied from Epic 27. The epic owns them, so a change is made there first.
@@ -919,6 +934,61 @@ Copied from Epic 27. The epic owns them, so a change is made there first.
 - Automated tests citing cases 27.11 and 27.12 fail against a stub and pass against the product. Cases 27.1 to 27.9 still pass.
 - In Secret production, the dashboard shows each of the six units' weeks before Item 63 went live, so 27.V4 and 27.V5 have their baselines.
 - In Secret production, a product team member records a status change on the test squad and submits its report. The test squad's count for that week goes up by one, under the units outside the group. The published dataset is unchanged.
+
+---
+
+## Item 139 — Get asked why my unit's reports are slow
+
+**Epic** Epic 27 — See the drafts I left waiting · **Kind** Delivery · **For** unit reporter · **Covers** 27.13, 27.14, 27.15, 27.16 · **Blocked by** nothing
+
+**As a** unit reporter at a unit whose reports reach the commands slowly, **I want** the product team to find me from what I recorded and submitted, **so that** they ask me, not someone who has moved on, why my unit's reports wait, and fix what slows us.
+
+**Context**
+Item 63, *See my stale drafts above the list*, went live for six units on 1 December 2026. Its 27.V1, *Outcome reached*, asks the reporter of each late report why it waited. Separately, the product team is sending a survey to the units with the longest time from the time of incident to submission. The survey asks what holds reports up. Examples are access to the network, deciding whether a change is reportable, or gathering what the report needs. It answers Item 44, *Why are reports submitted days to months after the incident?*. Both need to know who reports for each slow unit today. The product already records who recorded each status change, who submitted each report, and when (Epic 6's case 6.1, *each allowed change is recorded with the user and when*). But those records sit in separate tables. So today an engineer joins them by hand each time the list is needed. Some users have entered an email address in Warp Core's directory. For the rest, the product team looks up the name in Outlook. This slice adds the reporter dashboard to the product team's dashboards in Quiver, Foundry's tool for analysis and dashboards. Item 113, *Get the stale-draft view judged by how soon my reports go in*, builds the stale-draft dashboard beside it. Item 140, *Get questions about how I report answered without waiting on an engineer*, later moves both onto one combined dataset.
+
+**We ship**
+- A Quiver dashboard beside the product team's product portfolio dashboard. The product team picks a period. For that period, it lists each unit that recorded a status change, slowest first. Each unit shows the typical (median) time from the time of incident to first submitting each report.
+- A report counts once, at its first submission, so a correction doesn't count again. A unit whose drafts are all still waiting has no typical time. It is listed after every unit that has one.
+- Under each unit, it lists each user who recorded a status change or submitted a report for that unit in the period. It shows how many they recorded or submitted, and the date of the last. A user who last did either before the period isn't listed. So the list holds today's reporters, not everyone with unit permission.
+- Each user shows their email address where Warp Core's directory holds one. Otherwise it shows only their name, for the product team to look up in Outlook.
+- It shows no reportable, status or report text, only units, users, counts, dates and times.
+- Only the product team can open it, because it names reporters. Nothing is published, so subscribers see no change, and reporters see their unit page as today. Real names and email addresses stay in production, never in the repo. The tests use placeholder users.
+- It uses only Warp Core's low-code tools, so the product team can keep it working after handoff.
+
+**Out of scope**
+- Sending the survey, or asking the reporters why their reports waited: nothing, because the product team does this from the list, for Item 44 and 27.V1.
+- Picking which units are slow enough to survey: nothing, because the product team decides from the dashboard's times.
+- The time from recording a status change to submitting its report, week by week, for the units with the stale-draft view and the rest: Item 113.
+- Joining the product's records into one dataset that the product team can analyse without an engineer: Item 140.
+- Showing the list to anyone outside the product team, such as the team taking over: Item 67, *Give the team taking over the access it needs*.
+
+**Test cases**
+Copied from Epic 27. The epic owns them, so a change is made there first.
+
+**27.13 · Success**
+- **Given** In the period, Unit A's reports took a typical 3 hours from the time of incident to first submission, and Unit B's 10 minutes. User 1 and User 2 submitted Unit A's reports. Warp Core's directory holds an email address for User 1 and none for User 2
+- **When** The product team opens the reporter dashboard for that period
+- **Then** It lists Unit A above Unit B, each with its typical time. Under Unit A it lists User 1 with their email address and User 2 with their name only, each with how many status changes and reports they recorded or submitted, and the date of their last
+
+**27.14 · Failure**
+- **Given** User 3 has unit permission for Unit A, but last recorded a status change for it before the period
+- **When** The product team opens the reporter dashboard for that period
+- **Then** User 3 isn't listed under Unit A
+
+**27.15 · Empty**
+- **Given** Unit C recorded no status change in the period
+- **When** The product team opens the reporter dashboard for that period
+- **Then** Unit C isn't listed
+
+**27.16 · In progress**
+- **Given** In the period, User 5 recorded Unit D's only status change, and its draft is still waiting
+- **When** The product team opens the reporter dashboard for that period
+- **Then** It lists Unit D after every unit with a typical time, with no typical time of its own, and lists User 5 under it
+
+**Done when**
+- Automated tests citing cases 27.13 to 27.16 fail against a stub and pass against the product. Cases 27.1 to 27.12 still pass.
+- In Secret production, a product team member records and submits a status change on the test squad. For a period that includes today, the dashboard lists the test squad with them under it, and their count and last date match. The published dataset is unchanged.
+- In Secret production, the dashboard's list for the survey's units matches the list the product team joined by hand for the same period. Any difference is explained before the survey uses the dashboard's list.
 
 ---
 
@@ -2451,6 +2521,41 @@ None of its own. Every test case in spec.md, and Epic 23's, still passes, unchan
 
 ---
 
+## Item 140 — Get questions about how I report answered without waiting on an engineer
+
+**Epic** Epic 27 — See the drafts I left waiting · **Kind** Upkeep · **For** unit reporter · **Covers** no new case: Epic 27's cases 27.11 to 27.16 still pass, unchanged · **Blocked by** Item 113, *Get the stale-draft view judged by how soon my reports go in*, Item 139, *Get asked why my unit's reports are slow*
+
+**As a** unit reporter, **I want** the product team to answer its own questions about how units report, **so that** what it learns about my reporting doesn't wait on an engineer.
+
+**Context**
+The product keeps a record of each status change, draft and report. It records who recorded, submitted, corrected or dismissed each one, and when (Epic 6's case 6.1, *each allowed change is recorded with the user and when*). The unit and the command with tactical control of it are in other tables. Users' names and email addresses are in Warp Core's directory. So every question about how units report starts with an engineer joining these by hand. The survey's reporter list does that now. The March to July 2026 figures were also taken by hand. Item 113 builds the stale-draft dashboard and Item 139 builds the reporter dashboard. Each one joins the same tables again. This slice joins them once, into one dataset. The product team reads it in Quiver or Contour, Foundry's tools for analysis. Anyone on the product team, engineer or not, can then build their own analysis on it. This slice also moves both dashboards onto the dataset, so every question is answered from the same joins. It is part of what the team taking over inherits, so they can keep measuring the product after handoff.
+
+**We ship**
+- One dataset in Warp Core Secret production, with one row per draft. Each row holds its unit, the command with tactical control of the unit, and its reportable. It also holds the time of incident and when the status change was recorded. It holds who recorded it, whether and when its report was first submitted, corrected or dismissed, and by whom. Each user shows their name, and their email address where Warp Core's directory holds one.
+- Each column has a short description in Foundry, so someone who isn't an engineer can tell what it means and build their own analysis.
+- Each row keeps the classification of its reportable. So a person sees only the rows they are cleared for (see Epic 9, *Show each reportable only to people cleared for it*).
+- Only the product team can open it, because it names reporters. It is never published, so no field is added to the published dataset and subscribers see no change.
+- The stale-draft dashboard and the reporter dashboard read from it instead of joining the tables themselves. They show what they showed before.
+- It updates when the product's records do, so it is never older than the dashboards that read it.
+- No behaviour is added or removed: every reporter reports and every subscriber reads as before.
+- It is built with Warp Core's low-code tools only, so the product team can keep it working after handoff.
+
+**Out of scope**
+- The status email record and its dashboard: Item 101, *Get asked about the status emails I draft*, builds them separately. They move onto this dataset only once Item 101 is done, through an upkeep item of their own.
+- Giving the team taking over access to it: Item 67, *Give the team taking over the access it needs*.
+- Showing it to S9ALA's leadership or to subscribers: nothing, because it names reporters and only the product team needs it.
+- New dashboards on it: nothing. Each one comes with the epic and item whose validation case needs it.
+
+**Test cases**
+None of its own. Epic 27's cases 27.11 to 27.16 still pass, unchanged.
+
+**Done when**
+- The full suite passes unchanged on the NIPR copy before and after both dashboards move onto the dataset, and again in Secret production.
+- In Secret production, each dashboard shows the same counts and times for the same period before and after the move.
+- In Secret production, a product team member who isn't an engineer answers a question the dashboards don't answer, such as how many reports each command's units submitted last month. They answer it from the dataset in Quiver or Contour, with no help from an engineer.
+
+---
+
 ## Item 122 — Keep my unit permission when the shared identity service moves to version 2.1
 
 **Epic** Epic 6 — Change only the units I have permission for · **Kind** Upkeep · **For** unit reporter · **Covers** no new case: every test case of Epic 6 still passes, unchanged · **Blocked by** Item 123, *Keep my permissions working on each copy of the product while changes are tried*
@@ -2749,6 +2854,7 @@ The timing standard is met once the reporter has called the command with tactica
 - The product shows or counts only drafts the user may see (see Epic 9, *Show each reportable only to people cleared for it*).
 - A feature flag shows it only to the users in its group. The group starts with the reporters of 11 SWS, 5 SWS Det 1, 4 SOPS, 5 SWS Det 3, 18 SDS and 15 SPSS Det 1. Reporters at other units join only once the validation cases have their counts and the product owner agrees.
 - The stale-draft dashboard sits in Quiver beside the product team's product portfolio dashboard. It shows the product team each unit's reports by week: how many were submitted, and the typical time from recording each status change to first submitting its report. It covers every week in the product's data. It shows the units in the feature flag's group apart from the rest. Only the product team can open it.
+- The reporter dashboard sits beside it in Quiver, so the product team can ask the reporters of late reports why they waited. The product team picks a period. For that period, it lists each unit that recorded a status change, slowest first. Each unit shows its typical time from the time of incident to first submitting each report. Under each unit, it lists each user who recorded a status change or submitted a report for it in that period. Each user shows how many they recorded or submitted and the date of the last. It shows their email address where Warp Core's directory holds one, and otherwise only their name. Only the product team can open it.
 
 **User outcome**
 The reporter submits or dismisses each draft soon after the call, instead of letting old drafts pile up under newer ones.
@@ -2788,7 +2894,7 @@ The published dataset shows each unit's reported status. So stakeholders other t
 - **Then** The group units' typical time is shorter than in the baseline, by more than any change at the units outside the group
 - **If not** Ask the group units' reporters what keeps their drafts waiting, and change the epic before the view reaches other units' reporters
 
-Item 63 in backlog.md tests this epic. It is a probe that ships the output and takes the baselines (Problem is real). Item 113, *Get the stale-draft view judged by how soon my reports go in*, builds the dashboard that 27.V4 and 27.V5 read. Once Item 63 is live, Item 106, *See my stale drafts above the list, whatever my unit*, measures 27.V1, 27.V2, 27.V4 and 27.V5. If they pass, Item 106 shows the view to every reporter. 27.V1 counts each late report, not a share on time, because one late report may be the one a command needed (see A53).
+Item 63 in backlog.md tests this epic. It is a probe that ships the output and takes the baselines (Problem is real). Item 113, *Get the stale-draft view judged by how soon my reports go in*, builds the dashboard that 27.V4 and 27.V5 read. Once Item 63 is live, Item 106, *See my stale drafts above the list, whatever my unit*, measures 27.V1, 27.V2, 27.V4 and 27.V5. If they pass, Item 106 shows the view to every reporter. Item 139, *Get asked why my unit's reports are slow*, builds the reporter dashboard, so the product team can find and ask the reporters that 27.V1 names. 27.V1 counts each late report, not a share on time, because one late report may be the one a command needed (see A53).
 
 **Test cases**
 
@@ -2853,6 +2959,26 @@ Unless a case says otherwise, the user is in the feature flag's group.
 - **Given** In one week, Unit A has a report first submitted 3 minutes after its status change and corrected later, a draft not yet submitted, and a dismissed draft
 - **When** The product team opens the stale-draft dashboard
 - **Then** It shows Unit A that week with 1 report and a typical time of 3 minutes. The correction, the waiting draft and the dismissed draft aren't counted
+
+**27.13 · Success**
+- **Given** In the period, Unit A's reports took a typical 3 hours from the time of incident to first submission, and Unit B's 10 minutes. User 1 and User 2 submitted Unit A's reports. Warp Core's directory holds an email address for User 1 and none for User 2
+- **When** The product team opens the reporter dashboard for that period
+- **Then** It lists Unit A above Unit B, each with its typical time. Under Unit A it lists User 1 with their email address and User 2 with their name only, each with how many status changes and reports they recorded or submitted, and the date of their last
+
+**27.14 · Failure**
+- **Given** User 3 has unit permission for Unit A, but last recorded a status change for it before the period
+- **When** The product team opens the reporter dashboard for that period
+- **Then** User 3 isn't listed under Unit A
+
+**27.15 · Empty**
+- **Given** Unit C recorded no status change in the period
+- **When** The product team opens the reporter dashboard for that period
+- **Then** Unit C isn't listed
+
+**27.16 · In progress**
+- **Given** In the period, User 5 recorded Unit D's only status change, and its draft is still waiting
+- **When** The product team opens the reporter dashboard for that period
+- **Then** It lists Unit D after every unit with a typical time, with no typical time of its own, and lists User 5 under it
 
 ---
 
