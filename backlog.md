@@ -58,6 +58,12 @@ We fix defects first, then build in the roadmap's order. A defect is an item tha
 - **Odds 3.** Yi Liu saw the banner on NIPR Dev on 29 October 2026. The outage it describes is over, and its contact has left the team.
 - **Effort 1.** Remove one banner from each copy of FS2 Self Service with low-code tools, then check each copy by hand.
 
+**Item 141 — See which view of my unit's reportables I'm in** · Score 6.00
+- **Epic** Epic 28 — Report an incident's status changes together · **Kind** Delivery · **Blocked by** nothing
+- **Stake 2.** The vision's *up to date and accurate*. On a unit with multiselect enabled, the *Card View* and *Multi Select* buttons look the same whichever view is open. So a reporter can't tell from the buttons which view they are in, or why they can or can't select several reportables. Nothing wrong is published.
+- **Odds 3.** Yi Liu saw it in the product on 9 December 2026. Epic 28 now says the page marks the open view.
+- **Effort 1.** Mark the open view, using low-code tools. Add one automated test.
+
 **Item 118 — Get the right working status back when I dismiss a draft with a revert** · Score 4.50
 - **Epic** Epic 7 — Hold a status change until it's confirmed · **Kind** Delivery · **Blocked by** nothing
 - **Stake 3.** The vision's *up to date and accurate*. When another draft for the same reportable is waiting, a revert sets the working status to the reported status. So the unit page shows a status that nobody recorded last. A job aid counts the working status, so a reportable that depends on it may get the wrong calculated status (see Epic 44, *See the status my job aid gives a reportable*). Reporters repair it by hand: they record the right status and dismiss it without a revert. Nothing wrong is published.
@@ -514,6 +520,38 @@ None of its own, because the spec says nothing about the banner. Every test case
 **Done when**
 - Every test case of Epic 6 still passes, unchanged.
 - In every copy of FS2 Self Service, on each network and in each environment, a member of the product team opens the panel and sees no outage banner. A unit administrator can still add a member to their unit's group.
+
+---
+
+## Item 141 — See which view of my unit's reportables I'm in
+
+**Epic** Epic 28 — Report an incident's status changes together · **Kind** Delivery · **For** unit reporter · **Covers** 28.11 · **Blocked by** nothing
+
+**As a** unit reporter, **I want** the unit page to mark which view of its reportables I have open, **so that** I know whether I can select several reportables before I start.
+
+**Context**
+This is a defect. On a unit with multiselect enabled, the unit page offers two views of its reportables, *Card View* and *Multi Select*. Only *Multi Select* lets the reporter select several reportables or drafts (see Epic 28). On 9 December 2026, Yi Liu saw that the two buttons look the same whichever view is open. So the reporter can tell which view they are in only from the reportables below the buttons. Epic 28 now says the page marks the open view. Case 28.11 is new and fails today. The same fault on the history tabs is Item 120, *See which tab of my unit's reports I'm reading*.
+
+**We ship**
+- On every unit page with multiselect enabled, the page marks the open view, *Card View* or *Multi Select*, and only that one. The mark moves when the reporter switches view.
+- The views, their names and what each shows are unchanged. A unit without multiselect enabled still shows *Card View* only.
+- We build it with Warp Core's low-code tools, because a team taking over would change it only with those tools (see A29, *the team taking over uses only low-code tools*).
+
+**Out of scope**
+- Which view opens first when the page loads: nothing, because Epic 28 doesn't say.
+- Showing which reportables are selected in *Multi Select*: nothing yet, because Epic 28 doesn't say how.
+
+**Test cases**
+Copied from Epic 28 in test-cases.csv. Make any change there first. Unless a case says otherwise, every case of Epic 28 assumes that Unit A has multiselect enabled and the reporter is in the Multi Select view.
+
+**28.11 · Success · The open reportables view is marked**
+- **Given** The reporter has Unit A's page open in Card View
+- **When** They switch to Multi Select, then back to Card View
+- **Then** Each time, the view they switched to is marked as open and the other is not
+
+**Done when**
+- An automated test for case 28.11, citing its ID, fails against a stub and passes against the product. The rest of Epic 28's cases that pass today still pass.
+- On the test squad in Secret production, a reporter switches between the two views and can tell which one is open.
 
 ---
 

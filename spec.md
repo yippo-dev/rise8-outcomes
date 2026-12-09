@@ -348,7 +348,7 @@ One incident can change several reportables at once, often to the same status at
 - The reporter may select several drafts, fill in the report fields once for all of them, and submit them at once. Every report gets the same report field values. Each is published as its own report (see Epic 1, *Report once, reach every subscriber*). The reports differ only in their reportable.
 - The reporter may also select several reportables, then record their status changes and submit their reports in one go. They choose one status and one time of incident, and fill in the report fields once. The page shows only the statuses that every selected reportable allows. The time of incident cannot be in the future. Every required report field must be filled in. Each reportable gets its own status change, with its own classification, and its own report. Each report is published on its own with the same status, time of incident and report field values. No draft is ever made.
 - The published dataset does not group the reports. Subscribers see each one on its own (see Epic 19, *Link a status change to the change that caused it*).
-- Selecting several reportables or drafts is offered only on a unit with multiselect enabled.
+- On a unit with multiselect enabled, the unit page offers two views of its reportables: *Card View* and *Multi Select*. The reporter switches between them. *Multi Select* puts a checkbox on each reportable. It is the only view in which the reporter may select several reportables or drafts. The page marks the view that is open. A unit without multiselect enabled shows *Card View* only.
 - Only a user with unit permission for the unit may record or submit them (see Epic 6, *Change only the units I have permission for*).
 
 **User outcome**
