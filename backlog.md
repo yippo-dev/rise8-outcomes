@@ -689,7 +689,7 @@ Copied from Epics 11, 5 and 12 in test-cases.csv. Make any change there first.
 - **Then** Neither is offered, and the report is unchanged
 
 **11.6 · Empty · A reportable whose only report is invalidated returns to FMC**
-- **Given** System 8 of Unit A has only ever had one report, at NMC, and it has been invalidated
+- **Given** System 8 of Unit A has no valid report. The reporter publishes it at NMC, then invalidates that report
 - **When** Its reported status is worked out
 - **Then** System 8's reported status is FMC, and nothing shows the invalidated NMC as current
 
@@ -724,7 +724,7 @@ Copied from Epics 11, 5 and 12 in test-cases.csv. Make any change there first.
 - **Then** Unit B's page offers no option to invalidate. The product checks unit permission when the invalidation is made and refuses it. The report is unchanged and still counts toward reported status
 
 **11.11 · Success · Invalidating restores the working status**
-- **Given** System 1 of Unit A is at FMC (case 11.13). The reporter publishes it at NMC, so its working status and reported status are both NMC
+- **Given** System 1 of Unit A is at FMC (case 11.13). The reporter publishes it at NMC with a time of incident a few minutes ago, so its working status and reported status are both NMC
 - **When** The reporter invalidates the NMC report
 - **Then** System 1's working status and reported status are both FMC
 
@@ -765,12 +765,12 @@ Item 103 builds invalidation on its own. After it, a reporter fixes a wrong repo
 Copied from Epic 11 in test-cases.csv. Make any change there first.
 
 **11.12 · Success · Invalidated with a replacement in one step**
-- **Given** System 1 of Unit A is at FMC (case 11.11). The reporter publishes it at NMC with a time of incident of 09:00, but System 1 was really at PMC
+- **Given** System 1 of Unit A is at FMC (case 11.11). The reporter publishes it at NMC with a time of incident a few minutes ago, but System 1 was really at PMC
 - **When** The reporter invalidates the NMC report and, in the same step, records System 1 at PMC with the same time of incident and submits its report
 - **Then** The invalid version and the PMC report are published together. System 1's reported status goes from NMC to PMC without ever being FMC, and its working status is PMC
 
 **11.13 · Success · Invalidate and report the right system in one step**
-- **Given** System 1 and System 2 of Unit A are at FMC (case 28.8). System 2 changes to NMC, but the reporter publishes System 1 at NMC instead
+- **Given** System 1 and System 2 of Unit A are at FMC (case 28.8). System 2 changes to NMC, but the reporter publishes System 1 at NMC instead, with a time of incident a few minutes ago
 - **When** The reporter invalidates the System 1 report and, in the same step, records System 2 at NMC and submits its report
 - **Then** Both are published together. System 1's reported status is FMC and System 2's is NMC
 

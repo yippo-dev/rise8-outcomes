@@ -154,6 +154,9 @@ file:
      such as a status that returns to FMC after the case that reported
      NMC. Both must run in the same releases: P0 and P1 together, or the
      same P2 or P3. Empty for a case whose *Given* the tester sets up.
+     A chain ends with its reportables back where it started and no
+     drafts waiting, and a report step uses a time of incident a few
+     minutes ago rather than a fixed time, so the next run starts clean.
    - **Automated**, *End-to-end* when Epic 34's end-to-end tests run the
      case, so a passing run spares it a manual test.
    - **Precondition**, what every case of the epic assumes, when the epic
