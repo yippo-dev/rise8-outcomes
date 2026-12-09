@@ -6,7 +6,7 @@ Combat Forces Command (CFC) units report their operational capability (OPSCAP) a
 
 The product changes that. A unit publishes its status once, to the published dataset in Warp Core Secret. Commands and other stakeholders read it in their own products. The dataset can go anywhere Warp Core data can go, and anyone cleared to see it may use it. So publishing never needs to know who has tactical control of a unit or who else wants its status. Only the activity dashboard uses which command has tactical control of each unit. It uses this to roll unit activity up to that command (see Epic 31, *Keep reports reaching my command's network*). For now the unit also still calls the command with tactical control, to meet the timing standard. So the product does not yet replace phone, email or chat. An authority above the government customer decides whether a published report may one day meet the timing standard. The customer is pursuing this. It is not product work, so this spec has no epic for it.
 
-This spec describes the product as delivered. It also covers any change to it that a delivery item in backlog.md is building. It says who sends and receives those reports, and what gets in their way today. For each epic, it says what problem it solves and why that's worth solving. It also says how we'll know it changed what users do (its validation signal). How we know the output works is in each epic's test cases, in test-cases.md.
+This spec describes the product as delivered. It also covers any change to it that a delivery item in backlog.md is building. It says who sends and receives those reports, and what gets in their way today. For each epic, it says what problem it solves and why that's worth solving. It also says how we'll know it changed what users do (its validation signal). Each epic's test cases, in test-cases.csv, say how we know the output works.
 
 ## Vision
 
@@ -45,8 +45,8 @@ Each epic has these parts:
 - **Output.** What we build and ship.
 - **User outcome.** How the user's behaviour or ability changes once they use the output.
 - **Impact.** The mission result.
-- **Validation signal.** Validation cases that say how we measure two things: whether the user outcome is reached, and whether each assumption that needs the running product holds. They also say what result confirms it and what we do if it doesn't. The signal then names the discovery items in discovery.md. These measure, without the running product, whether the problem is real and whether each other assumption holds.
-- **Test cases.** The single check that the output works. It gives inputs and expected results for the success, failure, empty and in-progress states. It also covers the reverted state when something can be undone. The cases are in test-cases.md, under the epic's number and title.
+- **Validation signal.** Validation cases that say how we measure two things: whether the user outcome is reached, and whether each assumption that needs the running product holds. They also say what result confirms it and what we do if it doesn't. The signal then names the discovery items in discovery.md. These items measure whether the problem is real and whether each other assumption holds. They do this without the running product.
+- **Test cases.** The single check that the output works. It gives inputs and expected results for the success, failure, empty and in-progress states. It also covers the reverted state when something can be undone. Each case is one row in test-cases.csv. The row also gives the priority and journey a tester uses to plan a release.
 
 ## Glossary
 
@@ -159,7 +159,7 @@ Tested by discovery items: none. The product owner asked for training mode, and 
 
 **Test cases**
 
-In test-cases.md, under *Epic 42 — Train on the product before I report for real*.
+In test-cases.csv, under Epic 42.
 
 ---
 
@@ -202,7 +202,7 @@ Tested by a discovery item in discovery.md: Item 3, *Does the time of incident m
 
 **Test cases**
 
-In test-cases.md, under *Epic 10 — Record a status change*.
+In test-cases.csv, under Epic 10.
 
 ---
 
@@ -249,7 +249,7 @@ Epic 7 is delivered, so it has no *Problem is real* item. 7.V1 measures what rep
 
 **Test cases**
 
-In test-cases.md, under *Epic 7 — Hold a status change until it's confirmed*.
+In test-cases.csv, under Epic 7.
 
 ---
 
@@ -295,7 +295,7 @@ Tested by a discovery item in discovery.md: Item 6 (Problem is real). We keep It
 
 **Test cases**
 
-In test-cases.md, under *Epic 1 — Report once, reach every subscriber*.
+In test-cases.csv, under Epic 1.
 
 ---
 
@@ -332,7 +332,7 @@ Epic 8 is delivered, so it has no *Problem is real* item. 8.V1 measures what rep
 
 **Test cases**
 
-In test-cases.md, under *Epic 8 — Correct a report I got wrong*.
+In test-cases.csv, under Epic 8.
 
 ---
 
@@ -370,7 +370,7 @@ Discovery items in discovery.md test this: Item 60, *What is left when submittin
 
 **Test cases**
 
-In test-cases.md, under *Epic 28 — Report an incident's status changes together*.
+In test-cases.csv, under Epic 28.
 
 ---
 
@@ -420,7 +420,7 @@ Tested by discovery items: none. Epic 43 was in use before anyone measured its p
 
 **Test cases**
 
-In test-cases.md, under *Epic 43 — Send my report by email without retyping it*.
+In test-cases.csv, under Epic 43.
 
 ---
 
@@ -457,7 +457,7 @@ Epic 44 is delivered, so it has no *Problem is real* item, and 44.V1 measures wh
 
 **Test cases**
 
-In test-cases.md, under *Epic 44 — See the status my job aid gives a reportable*.
+In test-cases.csv, under Epic 44.
 
 ---
 
@@ -505,7 +505,7 @@ Epic 6 is delivered, so it has no *Problem is real* item. 6.V1 measures what use
 
 **Test cases**
 
-In test-cases.md, under *Epic 6 — Change only the units I have permission for*.
+In test-cases.csv, under Epic 6.
 
 ---
 
@@ -539,7 +539,7 @@ Epic 9 is delivered, so it has no *Problem is real* item. 9.V1 measures what rep
 
 **Test cases**
 
-In test-cases.md, under *Epic 9 — Show each reportable only to people cleared for it*.
+In test-cases.csv, under Epic 9.
 
 ---
 
@@ -584,7 +584,7 @@ Tested by discovery items: none. Item 57, *Does the order release what the two u
 
 **Test cases**
 
-In test-cases.md, under *Epic 33 — See 2 NWS's status now it is released to allies*.
+In test-cases.csv, under Epic 33.
 
 ---
 
@@ -625,7 +625,7 @@ Tested by discovery items: none. Epic 5 was in use before anyone measured its pr
 
 **Test cases**
 
-In test-cases.md, under *Epic 5 — Look back at what was reported*.
+In test-cases.csv, under Epic 5.
 
 ---
 
@@ -658,7 +658,7 @@ Tested by discovery items: none. Epic 12 was in use before anyone measured its p
 
 **Test cases**
 
-In test-cases.md, under *Epic 12 — See every version of a report*.
+In test-cases.csv, under Epic 12.
 
 ---
 
@@ -702,7 +702,7 @@ The epic has no open discovery items. CSpOC built its own view on Maven from the
 
 **Test cases**
 
-In test-cases.md, under *Epic 40 — Open the OPSCAP dashboard at the tab I need*.
+In test-cases.csv, under Epic 40.
 
 ---
 
@@ -751,7 +751,7 @@ Tested by discovery items: none. Epic 30 was in use before its problem was measu
 
 **Test cases**
 
-In test-cases.md, under *Epic 30 — Get a failed submission fixed without reporting it*.
+In test-cases.csv, under Epic 30.
 
 ---
 
@@ -787,7 +787,7 @@ Tested by discovery items: none. Epic 31 was in use before its problem was measu
 
 **Test cases**
 
-In test-cases.md, under *Epic 31 — Keep reports reaching my command's network*.
+In test-cases.csv, under Epic 31.
 
 ---
 
@@ -829,4 +829,4 @@ Tested by discovery items in discovery.md: Item 59, *Can the end-to-end tests ru
 
 **Test cases**
 
-In test-cases.md, under *Epic 34 — Get changes to the product without waiting on manual testing*.
+In test-cases.csv, under Epic 34.

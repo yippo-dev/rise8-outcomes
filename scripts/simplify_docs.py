@@ -31,7 +31,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 STATE_FILE = ROOT / ".simplify-state.json"
-DEFAULT_FILES = ["backlog.md", "discovery.md", "spec.md", "test-cases.md"]
+DEFAULT_FILES = ["backlog.md", "discovery.md", "spec.md"]
 KEEP_SECTIONS = {"## Vision", "## Glossary"}
 MODEL = "claude-opus-5-5"
 

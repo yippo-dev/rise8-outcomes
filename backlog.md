@@ -1,6 +1,6 @@
 # Backlog
 
-This is the product team's working document for what we build. It keeps everything in one place, so the team can work through it from top to bottom. It has three parts. *Items* ranks every open slice we build and holds each one. *Roadmap epics* ranks every epic not yet delivered and gives the reasons behind each score. It also holds each epic with its validation cases. Each epic's test cases are in test-cases.md. *Open assumptions* holds the beliefs and risks that the items, the discovery items and the validation cases test. Some questions about the epics are still open: whether a problem is real, whether an epic can be built and what it must do. These are discovery items in discovery.md. spec.md describes what the product already does, and its glossary defines the terms used here. Done and withdrawn items are in archive/done-items.md. Closed assumptions are in archive/closed-assumptions.md.
+This is the product team's working document for what we build. It keeps everything in one place, so the team can work through it from top to bottom. It has three parts. *Items* ranks every open slice we build and holds each one. *Roadmap epics* ranks every epic not yet delivered and gives the reasons behind each score. It also holds each epic with its validation cases. Each epic's test cases are in test-cases.csv. *Open assumptions* holds the beliefs and risks that the items, the discovery items and the validation cases test. Some questions about the epics are still open: whether a problem is real, whether an epic can be built and what it must do. These are discovery items in discovery.md. spec.md describes what the product already does, and its glossary defines the terms used here. Done and withdrawn items are in archive/done-items.md. Closed assumptions are in archive/closed-assumptions.md.
 
 The document has no links or tables, so it pastes into Palantir Foundry. To find an epic, item or assumption, search for its ID exactly as written, such as "Epic 7", "Item 15" or "A19". You can also jump to its heading in the outline. If an item isn't here, it is a discovery item in discovery.md. Assumptions have no heading of their own, so search for them under *Open assumptions*.
 
@@ -324,7 +324,7 @@ When the product shows a unit page, it asks the shared identity service whether 
 - One path through each workflow: nothing, because Item 77 built it before this item.
 
 **Test cases**
-Copied from Epic 6 in test-cases.md. Make any change there first.
+Copied from Epic 6 in test-cases.csv. Make any change there first.
 
 **6.3 · Failure · Changes to a unit without permission are hidden and refused**
 - **Given** The user has unit permission for Unit A only
@@ -364,7 +364,7 @@ The product has two modes (see Epic 42). In training mode, nothing a reporter re
 - Moving the rest of the product off [FS] Squadron: Item 100.
 
 **Test cases**
-Copied from Epic 42 in test-cases.md. Make any change there first.
+Copied from Epic 42 in test-cases.csv. Make any change there first.
 
 **42.8 · Success · A confirmed mode change takes effect**
 - **Given** A reporter on Unit A's page, in operations mode or in training mode (one case each)
@@ -404,7 +404,7 @@ A reporter can record several status changes and submit their reports in one go 
 - A new alert on the activity dashboard: nothing, because it already shows each command's activity (see Epic 31).
 
 **Test cases**
-Copied from Epic 30 in test-cases.md. Make any change there first.
+Copied from Epic 30 in test-cases.csv. Make any change there first.
 
 **30.1 · Success · The product team notified of a failed submission, on its own or with other drafts**
 - **Given** Every required report field filled in for System 1 of Unit A
@@ -446,7 +446,7 @@ This is a defect. A reporter drafts a status email from a submitted report, and 
 - We do nothing yet about what the ETRO field holds or about the ETRO Time field, because the spec doesn't describe them. The product team is settling this with the regression cards.
 
 **Test cases**
-Copied from Epic 43 in test-cases.md. Make any change there first.
+Copied from Epic 43 in test-cases.csv. Make any change there first.
 
 **43.9 · Empty · A status email without an ETRO**
 - **Given** Unit A published a report of System 1 at FMC, so it has no ETRO
@@ -477,7 +477,7 @@ This is a defect. On the unit page, the *Reportable Events* panel has three tabs
 - Which tab opens first when the page loads: nothing, because neither Epic 5 nor Epic 7 says.
 
 **Test cases**
-Copied from Epic 5 in test-cases.md. Make any change there first.
+Copied from Epic 5 in test-cases.csv. Make any change there first.
 
 **5.8 · Success · The open history tab is marked**
 - **Given** The reporter has Unit A's page open
@@ -538,7 +538,7 @@ This is a defect. When a reporter dismisses a draft, they choose whether to reve
 - The wording of the warning beside the revert choice: nothing, because neither Epic 7 nor the glossary describes it.
 
 **Test cases**
-Copied from Epic 7 in test-cases.md. Make any change there first.
+Copied from Epic 7 in test-cases.csv. Make any change there first.
 
 **7.13 · Reverted · Reverting one of two waiting drafts leaves the other's status**
 - **Given** System 1 of Unit A has a reported status of FMC. The reporter records a status change to NMC, then one to PMC with a later time of incident, and both drafts wait
@@ -577,7 +577,7 @@ This is a defect. A reporter may submit a report whose time of incident is earli
 - Telling reporters in What's new that the popup is gone: nothing, unless the product owner asks for it.
 
 **Test cases**
-Copied from Epic 10 in test-cases.md. Make any change there first.
+Copied from Epic 10 in test-cases.csv. Make any change there first.
 
 **10.5 · Success · An earlier time of incident is accepted without interruption**
 - **Given** System 1 of Unit A has a published report at NMC with a time of incident of 10:00
@@ -597,7 +597,7 @@ Copied from Epic 10 in test-cases.md. Make any change there first.
 
 ## Item 103 — Invalidate a report whose status change was wrong
 
-**Epic** Epic 11 — Invalidate a report whose status change was wrong · **Kind** Delivery · **For** unit reporter · **Covers** 11.1–11.11; Epic 5's case 5.6, *an invalidated report stays in the history, marked invalid*; and Epic 12's case 12.2, *the invalidation is listed as the latest version* · **Blocked by** Item 118, *Get the right working status back when I dismiss a draft with a revert*
+**Epic** Epic 11 — Invalidate a report whose status change was wrong · **Kind** Delivery · **For** unit reporter · **Covers** 11.1–11.11, with 11.4 for an invalidation on its own; Epic 5's case 5.6, *an invalidated report stays in the history, marked invalid*; and Epic 12's case 12.2, *the invalidation is listed as the latest version* · **Blocked by** Item 118, *Get the right working status back when I dismiss a draft with a revert*
 
 **As a** unit reporter, **I want** to invalidate a published report whose reportable, status or time of incident is wrong, **so that** subscribers stop acting on a status that was never true.
 
@@ -624,7 +624,7 @@ spec.md described invalidation as delivered, but the product has never had it. T
 - An end-to-end test of invalidating: nothing, because Epic 34, *Get changes to the product without waiting on manual testing*, doesn't cover it.
 
 **Test cases**
-Copied from Epics 11, 5 and 12 in test-cases.md. Make any change there first.
+Copied from Epics 11, 5 and 12 in test-cases.csv. Make any change there first.
 
 **11.1 · Success · Invalidate a report made against the wrong system**
 - **Given** Unit A published System 1 at NMC, but it was System 2 that changed. System 1's previous report was FMC
@@ -642,7 +642,7 @@ Copied from Epics 11, 5 and 12 in test-cases.md. Make any change there first.
 - **Then** System 1's reported status is PMC. The NMC report stays on the unit page, marked invalid, and is gone from the published reports
 
 **11.4 · Reverted · A cancelled invalidation saves nothing**
-- **Given** The reporter has chosen to invalidate a report but not confirmed
+- **Given** The reporter has chosen to invalidate a report, on its own or with a replacement they have filled in (one case each), but not confirmed
 - **When** They cancel
 - **Then** Nothing is saved or published, and the report still counts toward reported status
 
@@ -701,7 +701,7 @@ Copied from Epics 11, 5 and 12 in test-cases.md. Make any change there first.
 
 ## Item 128 — Invalidate a wrong report and submit its replacement in one step
 
-**Epic** Epic 11 — Invalidate a report whose status change was wrong · **Kind** Delivery · **For** unit reporter · **Covers** 11.12–11.16 · **Blocked by** Item 103, *Invalidate a report whose status change was wrong*
+**Epic** Epic 11 — Invalidate a report whose status change was wrong · **Kind** Delivery · **For** unit reporter · **Covers** 11.12–11.14, 11.16, and 11.4 for an invalidation with a replacement · **Blocked by** Item 103, *Invalidate a report whose status change was wrong*
 
 **As a** unit reporter, **I want** to invalidate a wrong report and submit the right one in one step, **so that** subscribers never see my reportable fall back to an earlier status in between.
 
@@ -725,7 +725,7 @@ Item 103 builds invalidation on its own. After it, a reporter fixes a wrong repo
 - An end-to-end test of invalidating with a replacement: nothing, because Epic 34, *Get changes to the product without waiting on manual testing*, doesn't cover invalidating.
 
 **Test cases**
-Copied from Epic 11 in test-cases.md. Make any change there first.
+Copied from Epic 11 in test-cases.csv. Make any change there first.
 
 **11.12 · Success · Invalidated with a replacement in one step**
 - **Given** Unit A published System 1 at FMC, then at NMC with a time of incident of 09:00, but System 1 was really at PMC
@@ -742,8 +742,8 @@ Copied from Epic 11 in test-cases.md. Make any change there first.
 - **When** The reporter invalidates it with a replacement whose status reason is empty, whose time of incident is in the future, or as a user without unit permission for Unit A (one case each)
 - **Then** Nothing is saved or published. The NMC report is not invalidated and still counts toward reported status
 
-**11.15 · Reverted · A cancelled replacement saves nothing**
-- **Given** The reporter has chosen to invalidate a report with a replacement and filled in the replacement, but not confirmed
+**11.4 · Reverted · A cancelled invalidation saves nothing**
+- **Given** The reporter has chosen to invalidate a report, on its own or with a replacement they have filled in (one case each), but not confirmed
 - **When** They cancel
 - **Then** Nothing is saved or published, and the report still counts toward reported status
 
@@ -781,7 +781,7 @@ Item 128 lets a reporter invalidate a wrong report and submit its replacement in
 - Starting a status change from the invalidated report when the reporter records it after invalidating on its own: nothing, because Epic 11 asks for this only on a replacement.
 
 **Test cases**
-Copied from Epic 11 in test-cases.md. Make any change there first.
+Copied from Epic 11 in test-cases.csv. Make any change there first.
 
 **11.17 · Success · A replacement starts with the wrong report's values**
 - **Given** Unit A published System 1 at NMC with a time of incident of 09:00, a status reason, a mission impact, actions taken, an ETRO and a classification
@@ -829,7 +829,7 @@ When someone records a status change, the product drafts a report (see Epic 7, *
 - Recording status changes sooner after the incident: Item 44 asks why they are late. Its answer decides which epic, if any, changes that.
 
 **Test cases**
-Copied from Epic 27 in test-cases.md. Make any change there first.
+Copied from Epic 27 in test-cases.csv. Make any change there first.
 
 Unless a case says otherwise, the user is in the feature flag's group.
 
@@ -918,7 +918,7 @@ Since 1 December 2026, Item 63, *See my stale drafts above the list*, has shown 
 - Reading the dashboard from one combined dataset of the product's records: Item 140, *Get questions about how I report answered without waiting on an engineer*.
 
 **Test cases**
-Copied from Epic 27 in test-cases.md. Make any change there first.
+Copied from Epic 27 in test-cases.csv. Make any change there first.
 
 **27.11 · Success · The stale-draft dashboard shows each unit's typical time to submit**
 - **Given** In one week, Unit A's reporters first submitted three reports 2, 4 and 30 minutes after recording their status changes. Unit A is in the feature flag's group and Unit C is not
@@ -963,7 +963,7 @@ The product team needs to know who reports for each slow unit today. That way it
 - Showing the list to anyone outside the product team, such as the team taking over: Item 67, *Give the team taking over the access it needs*.
 
 **Test cases**
-Copied from Epic 27 in test-cases.md. Make any change there first.
+Copied from Epic 27 in test-cases.csv. Make any change there first.
 
 **27.13 · Success · The reporter dashboard lists units by typical time, with their reporters**
 - **Given** In the period, Unit A's reports took a typical 3 hours from the time of incident to first submission, and Unit B's 10 minutes. User 1 and User 2 submitted Unit A's reports. Warp Core's directory holds an email address for User 1 and none for User 2
@@ -1021,7 +1021,7 @@ Each change is also compared with the units outside the group over the same peri
 - Adding units to the group one at a time: nothing, because the six units already cover quick and slow units.
 
 **Test cases**
-Copied from Epic 27 in test-cases.md. Make any change there first.
+Copied from Epic 27 in test-cases.csv. Make any change there first.
 
 **27.10 · Success · Every unit sees stale drafts once the feature flag is removed**
 - **Given** The feature flag has been removed, and Unit C has a stale draft for System 1. Its reporter was never in the flag's group
@@ -1057,7 +1057,7 @@ A status change has its reportable's classification. The reporter sets the repor
 - Refusing a report classified lower than its reportable: only if 29.V1 finds reporters still do it by mistake, and the product owner asks for Epic 9, *Show each reportable only to people cleared for it*, to refuse it.
 
 **Test cases**
-Copied from Epic 29 in test-cases.md. Make any change there first.
+Copied from Epic 29 in test-cases.csv. Make any change there first.
 
 **29.1 · Success · A draft's report classification starts at its reportable's**
 - **Given** System 3 of Unit A
@@ -1125,7 +1125,7 @@ Recording a status change drafts a report (see Epic 7, *Hold a status change unt
 - Carrying report fields over to the new status change: nothing asks for it.
 
 **Test cases**
-Copied from Epic 18 in test-cases.md. Make any change there first.
+Copied from Epic 18 in test-cases.csv. Make any change there first.
 
 **18.1 · Success · Changing a locked draft field points to dismiss and re-record**
 - **Given** A draft for a status change of System 1 to NMC
@@ -1188,7 +1188,7 @@ Maven is the joint force's instance of the platform. The component commands that
 - Adding the units the component commands need: Item 90.
 
 **Test cases**
-Copied from Epic 32 in test-cases.md. Make any change there first.
+Copied from Epic 32 in test-cases.csv. Make any change there first.
 
 **32.6 · Success · Maven subscribers see the same report as Warp Core Secret**
 - **Given** Unit A has published a report for System 1 at NMC with every required report field
@@ -1234,7 +1234,7 @@ Copied from Epic 32 in test-cases.md. Make any change there first.
 
 ## Item 91 — Spike and guide: get my unit's page generated from the template
 
-**Epic** Epic 23 — Keep each unit's list of systems as data, not code · **Kind** Probe · **For** unit reporter · **Tests** A65, *a unit's page can be generated from its data* · **Covers** 23.3, 23.4, 23.7, 23.8, 23.9 · **Blocked by** nothing
+**Epic** Epic 23 — Keep each unit's list of systems as data, not code · **Kind** Probe · **For** unit reporter · **Tests** A65, *a unit's page can be generated from its data* · **Covers** 23.3 without status levels or a classification, 23.4, 23.7, 23.8, 23.9 · **Blocked by** nothing
 
 **As a** unit reporter in a unit joining the product, **I want** whoever on the product team adds my unit to produce my unit's page from the existing page pattern, **so that** I can report from the release that adds my unit, without waiting for someone to build a page for it.
 
@@ -1277,10 +1277,10 @@ Item 98, *See a demo of my unit's page and settle it in our first meeting*, wait
 - Moving Create Component and the product team's resource management pages to [FS2] Squadron, and retiring [FS] Squadron: Item 100, *Get my joining unit's changes made from one squadron type*, using the list of [FS] dependencies this slice records. This slice removes nothing legacy.
 
 **Test cases**
-Copied from Epic 23 in test-cases.md. Make any change there first.
+Copied from Epic 23 in test-cases.csv. Make any change there first.
 
-**23.3 · Failure · A reportable saved without status levels or classification is refused**
-- **Given** A reportable for Unit C without status levels or a classification (one case each)
+**23.3 · Failure · A reportable missing a required value is refused**
+- **Given** A reportable for Unit C without status levels, a classification, or a choice of OPSCAP or SYSCAP (one case each)
 - **When** The product team saves it in the data
 - **Then** Saving is refused and the missing value is named. Nothing new is offered to the reporter
 
@@ -1370,7 +1370,7 @@ None of its own. Epic 23's case 23.9 asserts that the unit page lists reportable
 
 ## Item 133 — See my unit's OPSCAP in the top half of its page and its SYSCAP in the bottom half
 
-**Epic** Epic 23 — Keep each unit's list of systems as data, not code · **Kind** Delivery · **For** unit reporter · **Covers** 23.12–23.17 · **Blocked by** Item 91, *Spike and guide: get my unit's page generated from the template*
+**Epic** Epic 23 — Keep each unit's list of systems as data, not code · **Kind** Delivery · **For** unit reporter · **Covers** 23.12, 23.13, 23.15–23.17, and 23.3 without OPSCAP or SYSCAP · **Blocked by** Item 91, *Spike and guide: get my unit's page generated from the template*
 
 **As a** unit reporter in a unit joining the product, **I want** each of my unit's reportables entered as the type it is, with its OPSCAP in the top half of my unit's page and its SYSCAP in the bottom half, **so that** I report my unit's OPSCAP and its SYSCAP each from its own part of the page.
 
@@ -1400,7 +1400,7 @@ Item 96, *Report my unit's real status through the product*, waits for this slic
 - A weapon system ID on each reportable: Item 135, *Join my command's data to each EW squadron's systems by weapon system ID*.
 
 **Test cases**
-Copied from Epic 23 in test-cases.md. Make any change there first.
+Copied from Epic 23 in test-cases.csv. Make any change there first.
 
 **23.12 · Success · OPSCAP defaults to Function and SYSCAP to System**
 - **Given** The product team enters Capability 1 for Unit C as OPSCAP and System 5 as SYSCAP, and gives neither a type
@@ -1412,8 +1412,8 @@ Copied from Epic 23 in test-cases.md. Make any change there first.
 - **When** A reporter with unit permission for Unit C opens its page
 - **Then** The top half, labelled OPSCAP, lists Mission 1 and Function 1. The bottom half, labelled SYSCAP, lists System 5 and Subsystem 1. Each half lists its reportables in the order the data gives, and the reporter can record a status change of each
 
-**23.14 · Failure · A reportable that is neither OPSCAP nor SYSCAP is refused**
-- **Given** A reportable for Unit C that is neither OPSCAP nor SYSCAP
+**23.3 · Failure · A reportable missing a required value is refused**
+- **Given** A reportable for Unit C without status levels, a classification, or a choice of OPSCAP or SYSCAP (one case each)
 - **When** The product team saves it in the data
 - **Then** Saving is refused and the missing value is named. Nothing new is offered to the reporter
 
@@ -1515,7 +1515,7 @@ A unit must be in the product before it can publish. Item 91, *Spike and guide: 
 - How a unit's demonstration on the NIPR copy is run: Item 98.
 
 **Test cases**
-Copied from Epic 32 in test-cases.md. Make any change there first.
+Copied from Epic 32 in test-cases.csv. Make any change there first.
 
 **32.1 · Success · A new unit reports and shows on the activity dashboards**
 - **Given** Unit C is not in the product. Command 1 has tactical control of it, and it has System 5, which allows FMC and NMC
@@ -1584,7 +1584,7 @@ What each unit already in the product reports is set partly in the product's cod
 - Measuring what a missing reportable costs: Item 62.
 
 **Test cases**
-Copied from Epic 23 in test-cases.md. Make any change there first.
+Copied from Epic 23 in test-cases.csv. Make any change there first.
 
 **23.1 · Success · A system added as data is offered without code**
 - **Given** Unit A gains System 4, which allows FMC and NMC
@@ -1651,7 +1651,7 @@ Today the published dataset has two parts. The published reports hold every vers
 - Moving the OPSCAP dashboard onto the current reports: nothing, because Item 105, *See only valid reports on the OPSCAP dashboard*, filters on the invalid field instead.
 
 **Test cases**
-Copied from Epic 49 in test-cases.md. Make any change there first.
+Copied from Epic 49 in test-cases.csv. Make any change there first.
 
 **49.1 · Success · Current reports hold each report's latest version only**
 - **Given** Unit A published report R1 of System 1 at FMC, then report R2 of System 1 at NMC, and corrected R2 once
@@ -1732,7 +1732,7 @@ The product is several apps. Today they include the OPSCAP / SYSCAP INPUT TOOL a
 - Changing which FS environment a copy checks: Item 123. When it makes that change, it updates the directory's notes.
 
 **Test cases**
-Copied from Epic 26 in test-cases.md. Make any change there first.
+Copied from Epic 26 in test-cases.csv. Make any change there first.
 
 **26.10 · Success · The app directory links to every copy of an app**
 - **Given** The directory lists App 1, with copies in Dev, Staging and Prod on NIPR and on SIPR
@@ -1770,7 +1770,7 @@ The feedback tool records each problem a reporter sends and notifies the product
 - An entry for a missing reportable that uses the form from Epic 23, *Keep each unit's list of systems as data, not code*: Item 69.
 
 **Test cases**
-Copied from Epic 26 in test-cases.md. Make any change there first.
+Copied from Epic 26 in test-cases.csv. Make any change there first.
 
 **26.2 · Failure · The triage guide passes identity problems to their owners**
 - **Given** A reported problem is a permission the shared identity service refuses
@@ -1820,7 +1820,7 @@ Rise8 built the product and knows which Warp Core resource lies behind each part
 - Checking the map automatically each time the product changes: nothing in Epic 26 asks for it.
 
 **Test cases**
-Copied from Epic 26 in test-cases.md. Make any change there first.
+Copied from Epic 26 in test-cases.csv. Make any change there first.
 
 **26.7 · Success · The map names the Warp Core resource behind each part of the page**
 - **Given** Unit A's page shows its reportables, its drafts and the feedback tool
@@ -1851,7 +1851,7 @@ Rise8 is the product team. Leadership is exploring handing the product to anothe
 - Running the end-to-end tests: Epic 34, *Get changes to the product without waiting on manual testing*, and A46, *the team taking over can run the end-to-end tests*.
 
 **Test cases**
-Copied from Epic 26 in test-cases.md. Make any change there first.
+Copied from Epic 26 in test-cases.csv. Make any change there first.
 
 **26.8 · Success · The new team can edit, see and get notified before handoff**
 - **Given** The product owner has named Team B to take over the product, and Team B is cleared for every classification of Unit A's reportables
@@ -1889,7 +1889,7 @@ The published reportables give each system's name, its unit and its reported sta
 - The join in each command's products: nothing, because subscribers build it themselves (see *What subscribers build* in spec.md).
 
 **Test cases**
-Copied from Epic 50 in test-cases.md. Make any change there first.
+Copied from Epic 50 in test-cases.csv. Make any change there first.
 
 **50.1 · Success · Reportables publish their weapon system ID**
 - **Given** System 5 of Unit C has the weapon system ID WS-1
@@ -1950,7 +1950,7 @@ The feedback tool on every unit page is live (Item 50, *Report a problem from an
 - Notifying the product team outside the product: only if Epic 24's 24.V4, *the product team sees in-app notifications in time*, finds the in-app notification too slow.
 
 **Test cases**
-Copied from Epic 24 in test-cases.md. Make any change there first.
+Copied from Epic 24 in test-cases.csv. Make any change there first.
 
 **24.1 · Success · A problem recorded with its unit and page**
 - **Given** The reporter is on Unit A's page, and System 4 is missing
@@ -2012,7 +2012,7 @@ The feedback tool on every unit page records each problem sent through its "Repo
 - Reopening a withdrawn problem, or a reply from the product team to the reporter: nothing asks for them.
 
 **Test cases**
-Copied from Epic 39 in test-cases.md. Make any change there first.
+Copied from Epic 39 in test-cases.csv. Make any change there first.
 
 **39.1 · Success · A reporter sees their problem fixed**
 - **Given** The reporter's problem is open
@@ -2075,7 +2075,7 @@ Item 52 gives each problem a state: open, fixed or withdrawn. The product team c
 - A reply from the product team to the reporter, or reopening a withdrawn problem: nothing in Epic 26 asks for them.
 
 **Test cases**
-Copied from Epic 26 in test-cases.md. Make any change there first.
+Copied from Epic 26 in test-cases.csv. Make any change there first.
 
 **26.4 · In progress · Fixes during the handover are recorded**
 - **Given** During the handover period, a reporter reports a problem
@@ -2112,7 +2112,7 @@ A missing reportable is the example the feedback tool's problems use (see case 2
 - A reportable whose classification nobody on the product team is cleared for: Item 67, *Give the team taking over the access it needs*, names its owner instead.
 
 **Test cases**
-Copied from Epic 26 in test-cases.md. Make any change there first.
+Copied from Epic 26 in test-cases.csv. Make any change there first.
 
 **26.1 · Success · The product team fixes a missing system from the triage guide**
 - **Given** After handoff, a reporter reports "System 4 is missing"
@@ -2184,7 +2184,7 @@ The end-to-end tests of Epic 34 check the main reporting workflows on the copy o
 - Publishing submitted update: nothing for now (see Item 77).
 
 **Test cases**
-Copied from Epics 1 and 34 in test-cases.md. Make any change there first.
+Copied from Epics 1 and 34 in test-cases.csv. Make any change there first.
 
 **1.8 · Success · Each published version carries one of three report states**
 - **Given** Unit A has submitted one draft, submitted several drafts at once, recorded and submitted several status changes in one go, and corrected a published report (one case each)
@@ -2270,7 +2270,7 @@ A reporter cleared for REL TO FVEY only never sees a NOFORN reportable. So they 
 - Running the case by hand as an allied reporter on Secret staging. Item 77, *Get changes to reporting sooner, from one path through each workflow*, ran it there with its Role 4 checks before its release on 29 October 2026, so nothing more is needed.
 
 **Test cases**
-Copied from Epic 9 in test-cases.md. Make any change there first.
+Copied from Epic 9 in test-cases.csv. Make any change there first.
 
 **9.8 · Success · An allied reporter publishes a REL TO FVEY report**
 - **Given** A reporter from an allied stakeholder is cleared for REL TO FVEY only and has unit permission for Unit A. Unit A's System 1 is SECRET with the REL TO FVEY caveat
@@ -2335,7 +2335,7 @@ A reporter can draft an email from a submitted report in its unit's history. The
 - Changing the status email's text: nothing, until 43.V1 shows a change is needed.
 
 **Test cases**
-Copied from Epic 43 in test-cases.md. Make any change there first.
+Copied from Epic 43 in test-cases.csv. Make any change there first.
 
 **43.6 · Success · Each drafted status email is recorded**
 - **Given** User 1 drafts an email from a report of System 1 of Unit A
@@ -2452,7 +2452,7 @@ When submitting a report fails, the product team is notified of the failure and 
 - Running the check in the end-to-end tests: nothing, because those tests run only on the copy of the product on NIPR (see Epic 34, *Get changes to the product without waiting on manual testing*).
 
 **Test cases**
-Copied from Epic 30 in test-cases.md. Make any change there first.
+Copied from Epic 30 in test-cases.csv. Make any change there first.
 
 **30.8 · Success · The test squad's flag makes a submission fail and notify**
 - **Given** The test squad's feature flag is on, and every required report field is filled in for System 1 of the test squad
@@ -2591,7 +2591,7 @@ None of its own. Every test case of Epic 6 still passes, unchanged.
 
 # Roadmap epics
 
-This section lists every epic not yet delivered, in rank order. Each epic shows the reasons behind its score and its validation cases. Its test cases are in test-cases.md. An epic keeps its number for life, so the numbers below are not in sequence. Once an epic is delivered, it moves to spec.md.
+This section lists every epic not yet delivered, in rank order. Each epic shows the reasons behind its score and its validation cases. Its test cases are in test-cases.csv. An epic keeps its number for life, so the numbers below are not in sequence. Once an epic is delivered, it moves to spec.md.
 
 ## Epic priority
 
@@ -2749,7 +2749,7 @@ Epic 11 has no discovery item, because the product's data already shows the prob
 
 **Test cases**
 
-In test-cases.md, under *Epic 11 — Invalidate a report whose status change was wrong*.
+In test-cases.csv, under Epic 11.
 
 ---
 
@@ -2810,7 +2810,7 @@ Item 63 in backlog.md tests this epic. It is a probe that ships the output and t
 
 **Test cases**
 
-In test-cases.md, under *Epic 27 — See the drafts I left waiting*.
+In test-cases.csv, under Epic 27.
 
 ---
 
@@ -2845,7 +2845,7 @@ Item 64 tests this in backlog.md. It is a probe that ships the output and takes 
 
 **Test cases**
 
-In test-cases.md, under *Epic 29 — Default my report's classification to its reportable's*.
+In test-cases.csv, under Epic 29.
 
 ---
 
@@ -2878,7 +2878,7 @@ A discovery item in discovery.md tests this epic: Item 26 (Problem is real). A25
 
 **Test cases**
 
-In test-cases.md, under *Epic 21 — Say why I invalidated a report*.
+In test-cases.csv, under Epic 21.
 
 ---
 
@@ -2912,7 +2912,7 @@ Tested in backlog.md by Item 73, a probe that ships the output and takes the bas
 
 **Test cases**
 
-In test-cases.md, under *Epic 18 — Show me how to fix a wrong status change on a draft*.
+In test-cases.csv, under Epic 18.
 
 ---
 
@@ -2980,7 +2980,7 @@ Discovery items in discovery.md test this epic: Item 56 (Problem is real, A71, A
 
 **Test cases**
 
-In test-cases.md, under *Epic 32 — Get the status of every operational unit presented to or retained by my command*.
+In test-cases.csv, under Epic 32.
 
 ---
 
@@ -3016,7 +3016,7 @@ Tested by a discovery item in discovery.md: Item 111 (Problem is real). A55 wait
 
 **Test cases**
 
-In test-cases.md, under *Epic 46 — See where each system is, by the name my command gives it*.
+In test-cases.csv, under Epic 46.
 
 ---
 
@@ -3067,7 +3067,7 @@ Tested by a discovery item in discovery.md: Item 62 (Problem is real). A65 is te
 
 **Test cases**
 
-In test-cases.md, under *Epic 23 — Keep each unit's list of systems as data, not code*.
+In test-cases.csv, under Epic 23.
 
 ---
 
@@ -3112,7 +3112,7 @@ Item 129, *Which commands' products would show an invalidated report as current?
 
 **Test cases**
 
-In test-cases.md, under *Epic 49 — Read only the reports that still stand, without my command building a filter*.
+In test-cases.csv, under Epic 49.
 
 ---
 
@@ -3148,7 +3148,7 @@ Tested by a discovery item in discovery.md: Item 110 (Problem is real, A75). A55
 
 **Test cases**
 
-In test-cases.md, under *Epic 45 — See a unit's planned maintenance beside its status*.
+In test-cases.csv, under Epic 45.
 
 ---
 
@@ -3203,7 +3203,7 @@ Tested by discovery items in discovery.md: Item 43, *Does every part built with 
 
 **Test cases**
 
-In test-cases.md, under *Epic 26 — Get the problems I report fixed after handoff*.
+In test-cases.csv, under Epic 26.
 
 ---
 
@@ -3238,7 +3238,7 @@ Tested by a discovery item in discovery.md: Item 84 (Problem is real). A55 waits
 
 **Test cases**
 
-In test-cases.md, under *Epic 37 — See which part of a system is broken*.
+In test-cases.csv, under Epic 37.
 
 ---
 
@@ -3273,7 +3273,7 @@ Tested by a discovery item in discovery.md: Item 126 (Problem is real). A55 wait
 
 **Test cases**
 
-In test-cases.md, under *Epic 47 — Know what each system is and why it matters*.
+In test-cases.csv, under Epic 47.
 
 ---
 
@@ -3309,7 +3309,7 @@ Tested by a discovery item in discovery.md: Item 134, *Would component field com
 
 **Test cases**
 
-In test-cases.md, under *Epic 50 — Join my command's data to each published system by its weapon system ID*.
+In test-cases.csv, under Epic 50.
 
 ---
 
@@ -3360,7 +3360,7 @@ Tested in backlog.md by the probe Item 51, *Report a problem with the unit and p
 
 **Test cases**
 
-In test-cases.md, under *Epic 24 — Tell the team that runs the product when something is wrong*.
+In test-cases.csv, under Epic 24.
 
 ---
 
@@ -3394,7 +3394,7 @@ Tested in backlog.md by the probe Item 52 (A41). This probe also takes 39.V1's b
 
 **Test cases**
 
-In test-cases.md, under *Epic 39 — Know my problem is being worked on*.
+In test-cases.csv, under Epic 39.
 
 ---
 
@@ -3429,7 +3429,7 @@ Tested by a discovery item in discovery.md: Item 44, *Why are reports submitted 
 
 **Test cases**
 
-In test-cases.md, under *Epic 20 — Get a draft from a system's own status*.
+In test-cases.csv, under Epic 20.
 
 ---
 
@@ -3462,7 +3462,7 @@ Tested by a discovery item in discovery.md: Item 17 (Problem is real). A24, *a u
 
 **Test cases**
 
-In test-cases.md, under *Epic 19 — Link a status change to the change that caused it*.
+In test-cases.csv, under Epic 19.
 
 ---
 
@@ -3498,7 +3498,7 @@ Tested by a discovery item in discovery.md: Item 127 (Problem is real).
 
 **Test cases**
 
-In test-cases.md, under *Epic 48 — See that my command has my report*.
+In test-cases.csv, under Epic 48.
 
 ---
 
@@ -3534,7 +3534,7 @@ Tested by a discovery item in discovery.md: Item 86 (Problem is real, and A73). 
 
 **Test cases**
 
-In test-cases.md, under *Epic 38 — Add my unit's reportables without the product team*.
+In test-cases.csv, under Epic 38.
 
 ---
 
@@ -3566,7 +3566,7 @@ Tested by a discovery item in discovery.md: Item 44, *Why are reports submitted 
 
 **Test cases**
 
-In test-cases.md, under *Epic 17 — See how long a draft has been waiting*.
+In test-cases.csv, under Epic 17.
 
 ---
 
@@ -3602,7 +3602,7 @@ Tested by a discovery item in discovery.md: Item 99 (Problem is real).
 
 **Test cases**
 
-In test-cases.md, under *Epic 41 — Report my unit's status on the TOP SECRET network*.
+In test-cases.csv, under Epic 41.
 
 ---
 # Open assumptions
