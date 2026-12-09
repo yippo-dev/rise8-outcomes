@@ -148,11 +148,12 @@ file:
      Two cases that differ only by entry path become one case, run "one
      case each".
    - **Follows**, the ID of the case this one runs straight after. It
-     starts from the data that case left, so its *Given* names that case
-     and states what it left, and never asks the tester to set a status a
+     starts from the data that case left, so its *Given* states what it
+     left, and never asks the tester to set a status a
      reportable already has. A chain can go there and back (A to B to A),
      such as a status that returns to FMC after the case that reported
-     NMC. Both must run in the same releases: P0 and P1 together, or the
+     NMC. *Given*, *When* and *Then* never name the case it follows,
+     because this column holds the chain. Both must run in the same releases: P0 and P1 together, or the
      same P2 or P3. Empty for a case whose *Given* the tester sets up.
      A chain ends with its reportables back where it started and no
      drafts waiting, and a report step uses a time of incident a few
