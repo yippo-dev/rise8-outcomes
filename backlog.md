@@ -886,9 +886,9 @@ Unless a case says otherwise, the user is in the feature flag's group.
 - **Then** It is shown only in the list, not as stale
 
 **27.4 · Failure · A stale draft above the user's clearance is neither shown nor counted**
-- **Given** Unit A has a stale draft for System 3, and a user with unit permission for Unit A is not allowed to see System 3's classification
-- **When** They open Unit A's page
-- **Then** The System 3 draft is neither shown nor counted
+- **Given** Unit E has a stale draft for System 10. Unit E's reportables, System 10 among them, all have a classification more restricted than Unit A's, and a user with unit permission for Unit E is not allowed to see it
+- **When** They open Unit E's page
+- **Then** The System 10 draft is neither shown nor counted
 
 **27.5 · Success · A submitted stale draft stops showing as stale**
 - **Given** Unit A has a stale draft for System 1
