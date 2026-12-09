@@ -97,9 +97,12 @@ file:
      target ("the target the product team sets", "the sample period"). The
      product team decides targets, times and sample periods, and recommends
      them to the product owner.
-7. **Test cases.** A list of cases, each a bold line with its ID and state
-   (`**7.3 · Failure**`), then a bullet each for **Given**, **When** and
-   **Then**. Cover at least one **Success**, **Failure**, **Empty** and **In progress**
+7. **Test cases.** A list of cases, each a bold line with its ID, state and
+   title (`**6.5 · Failure · Refused while the identity service is
+   unreachable**`), then a bullet each for **Given**, **When** and
+   **Then**. The title says in a few plain words what the case checks, and
+   no other case in any file has the same title. A case keeps its ID and
+   title wherever it is copied. Cover at least one **Success**, **Failure**, **Empty** and **In progress**
    case. When the epic has a state the user can undo, such as a draft that is
    dismissed, a subscription that is removed or a status that returns to FMC,
    also cover a **Reverted** case: *Then* shows what is left once it is undone.
@@ -463,7 +466,7 @@ leave a part empty. If we need nothing, *Helps* says so.
   assumption's name ("A19, *publishing counts as reporting to the command*").
   Later mentions in the same epic or item may use the bare ID. An entry that
   stands outside any epic or item, such as a priority entry or an open
-  assumption, counts as its own epic or item. A case in another epic gets a few words saying what it checks ("Epic 6's
+  assumption, counts as its own epic or item. A case in another epic gets its title ("Epic 6's
   case 6.5, *refused while the identity service is unreachable*"). A case in
   its own epic, and a priority entry's item, which already holds the
   question, need no name.
