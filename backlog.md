@@ -700,7 +700,7 @@ Copied from Epics 11, 5 and 12 in test-cases.csv. Make any change there first.
 
 **11.8 · Success · The OPSCAP dashboard drops an invalidated report**
 - **Given** 4 SOPS published All EHF C2 Node Systems at FMC, then at NMC, and the NMC report has been invalidated
-- **When** A reader opens the OPSCAP dashboard
+- **When** A reader opens the Delta 8 tab of the OPSCAP dashboard
 - **Then** It shows All EHF C2 Node Systems at FMC, and does not show the NMC report
 
 **5.6 · Success · An invalidated report stays in the history, marked invalid**
