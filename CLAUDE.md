@@ -126,7 +126,8 @@ file:
      is undone.
    - **Priority**, for planning a release's manual tests, and empty while
      the epic is *Not started*. **P0** blocks a release: a failure could
-     show a reportable to someone not cleared for it, let someone change a
+     stop a reporter recording, drafting or submitting a status change,
+     which every later case needs, show a reportable to someone not cleared for it, let someone change a
      unit they have no permission for, publish a wrong status or a field
      subscribers build on, or mix training data with real reports. **P1**
      is the core of recording, drafting, submitting, correcting and
