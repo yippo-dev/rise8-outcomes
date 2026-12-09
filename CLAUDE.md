@@ -10,9 +10,10 @@ products. The epics in spec.md come first. Code follows them.
 
 | file | holds |
 |---|---|
-| [spec.md](spec.md) | the vision, users, glossary, and the delivered epics with their test cases: the product as it is, plus any change a delivery item is building. Read it first |
+| [spec.md](spec.md) | the vision, users, glossary, and the delivered epics: the product as it is, plus any change a delivery item is building. Read it first |
 | [backlog.md](backlog.md) | the product team's working document, in three parts (see *Backlog layout*): • *Items*, the open slices we build, in one list, in priority order: the delivery stories and probes that build roadmap epics or change delivered ones, and upkeep that changes how the product is built but not what it does<br>• *Roadmap epics*, the epics not yet delivered, including those being delivered, in the same format as spec.md's, ranked by score with the reasons for each number. Untested until their delivery starts<br>• *Open assumptions*, the open assumptions and risks that items or epics' validation cases test, scored by priority |
 | [discovery.md](discovery.md) | the open discovery items in one list, in priority order: the questions that settle whether an epic's problem is real, whether it can be built and what it must do (see *Discovery items*). Kept apart so backlog.md shows only what we build |
+| [test-cases.md](test-cases.md) | the test cases of every epic, delivered or on the roadmap, under one heading per epic in number order: the checks that each epic's output works. Each epic's *Test cases* part points here |
 | archive/ | what is finished, so the working files don't keep growing: [done-items.md](archive/done-items.md) for done and withdrawn items, [closed-assumptions.md](archive/closed-assumptions.md) for closed assumptions, archive/reports/ for older leadership reports |
 | reports/ | leadership reports, one HTML page per reporting period, and any brief that goes with one (see *Leadership reports*) |
 | cfc-unit-reach-map.tsv | part of the spec: every CFC unit the product must reach, or has ruled out, one row per entity (a system or anything else the unit may report) once they are known: its delta, the command it is presented to or retained by, whether it publishes today, and each entity's group, whether it is a reportable or only monitored, its classification, dissemination control and status levels, so units can be grouped into onboarding phases. Units already in the product are phase 0. Its second row explains each column. Kept up to date as we deliver, like spec.md. A classified entity name or status level is never entered here, only a placeholder |
@@ -21,15 +22,16 @@ products. The epics in spec.md come first. Code follows them.
 | CLAUDE.md | how we write epics, items, code and tests (this file) |
 
 An epic lives in exactly one of spec.md or backlog.md's *Roadmap epics*. It
-moves to spec.md when it is delivered. There is no separate stakeholder
-roadmap: spec.md, backlog.md and discovery.md are the only working documents, and
+moves to spec.md when it is delivered. Its test cases live in test-cases.md
+wherever the epic is, so they stay put when it moves. There is no separate stakeholder
+roadmap: spec.md, test-cases.md, backlog.md and discovery.md are the only working documents, and
 government stakeholders read what comes next in the leadership reports. An
 unconfirmed belief goes in
 backlog.md's *Open assumptions* only when an item or a validation case tests it, never
 in an epic.
 
 Say each thing once, in the file that owns it. The one copy is a delivery
-item's test cases, which it takes from its epic so an engineer needs nothing
+item's test cases, which it takes from test-cases.md so an engineer needs nothing
 else. Define a term in the spec.md
 glossary and nowhere else. Never copy a number that the code or its fixtures
 decide into spec.md or the README. A test works it out instead.
@@ -97,7 +99,11 @@ file:
      target ("the target the product team sets", "the sample period"). The
      product team decides targets, times and sample periods, and recommends
      them to the product owner.
-7. **Test cases.** A list of cases, each a bold line with its ID, state and
+7. **Test cases.** One line that points to the epic's cases in test-cases.md
+   (`In test-cases.md, under *Epic 6 — <title>*.`). There they sit under a
+   `## Epic N — <title>` heading that matches the epic's, in number order
+   and separated by `---` rules. A line before the first case may say what
+   every case assumes. The cases are a list, each a bold line with its ID, state and
    title (`**6.5 · Failure · Refused while the identity service is
    unreachable**`), then a bullet each for **Given**, **When** and
    **Then**. The title says in a few plain words what the case checks, and
@@ -219,8 +225,8 @@ change to a delivered epic in spec.md. Each has these parts, in this order, unde
    assumption, not a bullet.
 5. **Out of scope.** What a reader might expect here but a later item, or
    nothing, builds, each with the item that does.
-6. **Test cases.** The covered cases, copied from the epic in the same
-   form. The epic owns them: change a case there first, then copy it.
+6. **Test cases.** The covered cases, copied from test-cases.md in the same
+   form. That file owns them: change a case there first, then copy it.
 7. **Done when.** The automated tests that cite each case, what to check in
    the running product, and any glossary or epic sentence the slice makes
    false.
@@ -337,7 +343,7 @@ survives the copy:
   breaks in the markdown preview. To list several points in one cell, start
   each with `•` and put `<br>` before every point but the first, so each
   shows on its own line in the preview.
-- spec.md, backlog.md and discovery.md have no tables and no links, because
+- spec.md, test-cases.md, backlog.md and discovery.md have no tables and no links, because
   the user copies them into Palantir Foundry, and neither survives that
   copy. A link copied from the preview still points at a file in the repo,
   and Foundry's own anchor links can only be made inside Foundry. So a
@@ -628,7 +634,8 @@ to unblock other work, and to ask first only what a slice can't answer.
    (see *Deliver to learn*): gate its open discovery items
    and add its delivery items. Once every one of them is done and verified in
    the running product, move the epic to the end of the theme it fits in spec.md, keep
-   its number and case IDs, and delete its priority entry. When a done item
+   its number and case IDs, and delete its priority entry. Its test cases stay
+   where they are in test-cases.md. When a done item
    puts a unit or reportable in the product, or changes one's group,
    classification, dissemination control or status levels, update
    cfc-unit-reach-map.tsv in the same commit, and set a new unit's phase to 0.
@@ -655,15 +662,15 @@ to unblock other work, and to ask first only what a slice can't answer.
    workable now, so rescore it.
 7. **Update the README** only when something a person types or sees changes,
    and run every command you put in it.
-8. **Clean up every document before committing**: spec.md,
+8. **Clean up every document before committing**: spec.md, test-cases.md,
    cfc-unit-reach-map.tsv, backlog.md, discovery.md, the latest report in reports/, archive/, README.md, this file, and the tests'
    names, docstrings and comments. Archived rows are history: fix a broken
    link in them, but never rewrite their result.
    - Grep all of them for the terms the change touched, and fix every sentence
      it made false.
    - Check that every epic, item or assumption an ID points at still exists
-     under that ID, and that spec.md, backlog.md and discovery.md have no
-     tables or links.
+     under that ID, and that spec.md, test-cases.md, backlog.md and discovery.md
+     have no tables or links.
    - Merge repeats, and cut history except the case that motivated a rule.
    - Reread the open assumptions. Close any that has been confirmed, disproved or
      withdrawn, and move the answer into the glossary or the epic it affects.
@@ -672,15 +679,16 @@ to unblock other work, and to ask first only what a slice can't answer.
      Rescore open ones the change affected, and re-sort. Do the same for
      the epic priority list, the item priority list and the discovery
      priority list, then reorder the roadmap epics and the items to match.
-   - Check every epic in spec.md and backlog.md still has all seven parts, all
-     four test states, a Reverted case for every state that can be undone, and
-     exactly one problem and one user outcome. Check that its validation cases
+   - Check every epic in spec.md and backlog.md still has all seven parts and
+     exactly one problem and one user outcome, and that its cases in
+     test-cases.md cover all four test states and a Reverted case for every
+     state that can be undone. Check that its validation cases
      and items cover both signals and each assumption it must test, and
      that every measure they need is recorded by the product or supplied by
      someone the case or item names.
    - Check every open discovery item has all five parts, a gate and a
      priority entry, and every open delivery item and probe has all seven parts,
-     test cases that still match its epic's, and a priority entry. Check that every test case of a roadmap epic
+     test cases that still match test-cases.md, and a priority entry. Check that every test case of a roadmap epic
      in delivery is covered by exactly one delivery item or probe, and that
      every change to a delivered epic has one. Check that no roadmap epic
      whose delivery hasn't started has more than one discovery item, and
@@ -689,7 +697,7 @@ to unblock other work, and to ask first only what a slice can't answer.
    - Delete tests that the change made redundant, or that no longer assert
      anything, and say why in the commit message.
    - Run `python scripts/simplify_docs.py` on every change to spec.md,
-     backlog.md or discovery.md, without being asked. It rewrites only the
+     test-cases.md, backlog.md or discovery.md, without being asked. It rewrites only the
      blocks that changed since its last run. Never pass `--all` unless the
      user asks, and if a whole file was rewritten by mistake, revert it and
      run again on the changed blocks. Then read its diff and its notes for
@@ -706,8 +714,8 @@ to unblock other work, and to ask first only what a slice can't answer.
 
 ## Tests
 
-- Every test case in spec.md, and in a roadmap epic whose delivery has
-  started, becomes at least one automated test, and the test cites its ID (for
+- Every test case of a delivered epic, and of a roadmap epic whose delivery
+  has started, becomes at least one automated test, and the test cites its ID (for
   example `Epic 7 — 7.2`). Other roadmap cases get no tests.
 - Validation cases and items are measured in the running product or with
   users, not in the suite. When one counts something from the product's own

@@ -6,7 +6,7 @@ Combat Forces Command (CFC) units report their operational capability (OPSCAP) a
 
 The product changes that. A unit publishes its status once, to the published dataset in Warp Core Secret. Commands and other stakeholders read it in their own products. The dataset can go anywhere Warp Core data can go, and anyone cleared to see it may use it. So publishing never needs to know who has tactical control of a unit or who else wants its status. Only the activity dashboard uses which command has tactical control of each unit. It uses this to roll unit activity up to that command (see Epic 31, *Keep reports reaching my command's network*). For now the unit also still calls the command with tactical control, to meet the timing standard. So the product does not yet replace phone, email or chat. An authority above the government customer decides whether a published report may one day meet the timing standard. The customer is pursuing this. It is not product work, so this spec has no epic for it.
 
-This spec describes the product as delivered. It also covers any change to it that a delivery item in backlog.md is building. It says who sends and receives those reports, and what gets in their way today. For each epic, it says what problem it solves and why that's worth solving. It also says how we know the output works (its test cases), and how we'll know it changed what users do (its validation signal).
+This spec describes the product as delivered. It also covers any change to it that a delivery item in backlog.md is building. It says who sends and receives those reports, and what gets in their way today. For each epic, it says what problem it solves and why that's worth solving. It also says how we'll know it changed what users do (its validation signal). How we know the output works is in each epic's test cases, in test-cases.md.
 
 ## Vision
 
@@ -45,8 +45,8 @@ Each epic has these parts:
 - **Output.** What we build and ship.
 - **User outcome.** How the user's behaviour or ability changes once they use the output.
 - **Impact.** The mission result.
-- **Validation signal.** Validation cases that say how we measure two things: whether the user outcome is reached, and whether each assumption that needs the running product holds. They also say what result confirms it and what we do if it doesn't. It then names the discovery items in discovery.md. These measure, without the running product, whether the problem is real and whether each other assumption holds.
-- **Test cases.** The single check that the output works. It gives inputs and expected results for the success, failure, empty and in-progress states. It also covers the reverted state when something can be undone.
+- **Validation signal.** Validation cases that say how we measure two things: whether the user outcome is reached, and whether each assumption that needs the running product holds. They also say what result confirms it and what we do if it doesn't. The signal then names the discovery items in discovery.md. These measure, without the running product, whether the problem is real and whether each other assumption holds.
+- **Test cases.** The single check that the output works. It gives inputs and expected results for the success, failure, empty and in-progress states. It also covers the reverted state when something can be undone. The cases are in test-cases.md, under the epic's number and title.
 
 ## Glossary
 
@@ -159,50 +159,7 @@ Tested by discovery items: none. The product owner asked for training mode, and 
 
 **Test cases**
 
-**42.1 · Success · A training report stays in the training dataset**
-- **Given** A reporter in training mode on Unit A's page, and every required report field filled in for System 1
-- **When** They record a status change for System 1 to NMC and submit its report
-- **Then** The report is in the training dataset, with the reporter as status changed by and submitted by. It is not in the private or published dataset, and System 1's reported status in the published dataset is unchanged
-
-**42.2 · Success · Reporters in training mode share drafts**
-- **Given** Reporter 1 and Reporter 2 are both in training mode, and Reporter 1 has recorded a status change for System 1 of Unit A
-- **When** Reporter 2 opens Unit A's page in training mode, once while Reporter 1 is still working and once after Reporter 1 has signed out
-- **Then** Both times Reporter 2 sees Reporter 1's draft for System 1
-
-**42.3 · Success · An operations report stays out of the training dataset**
-- **Given** A reporter in operations mode on Unit A's page, and every required report field filled in for System 1
-- **When** They record a status change for System 1 to NMC and submit its report
-- **Then** The report is in the private and published datasets, as Epic 1, *Report once, reach every subscriber*, says, and not in the training dataset
-
-**42.4 · Failure · A training draft can't be submitted in operations mode**
-- **Given** A reporter has a draft for System 1 of Unit A in training mode
-- **When** They open Unit A's page in operations mode
-- **Then** The training draft is not offered there, so it can't be submitted to the published dataset
-
-**42.5 · Empty · Training mode shows none of the unit's real reports**
-- **Given** The training dataset holds nothing for Unit A, and Unit A has published reports in operations mode
-- **When** A reporter opens Unit A's page in training mode
-- **Then** No drafts or reports are offered, and none of Unit A's published reports appear
-
-**42.6 · In progress · A training draft survives signing out**
-- **Given** A reporter has recorded a status change for System 1 of Unit A in training mode and not submitted its draft
-- **When** They sign out, sign back in and open Unit A's page in training mode
-- **Then** The draft is still there, unsubmitted, and nothing for it is in the private or published dataset
-
-**42.7 · Reverted · Switching back to operations mode hides training reports**
-- **Given** A reporter has submitted reports for Unit A in training mode
-- **When** They return to operations mode and open Unit A's page, then open it again in training mode
-- **Then** In operations mode they see only Unit A's operations drafts and published reports. Back in training mode, their training reports are still there
-
-**42.8 · Success · A confirmed mode change takes effect**
-- **Given** A reporter on Unit A's page, in operations mode or in training mode (one case each)
-- **When** They change to the other mode and confirm, then change back and confirm
-- **Then** Each time, a confirmation window names the mode they are about to enter, and the change takes effect: the product is in the mode they chose and shows Unit A's page in it. No window is left open that they can't close
-
-**42.9 · Reverted · A cancelled mode change keeps the mode**
-- **Given** A reporter on Unit A's page, in operations mode or in training mode (one case each)
-- **When** They start to change to the other mode, click outside the confirmation window, then choose Cancel
-- **Then** Clicking outside leaves the window open. Cancel closes it, and the product stays in the mode they were in, on Unit A's page
+In test-cases.md, under *Epic 42 — Train on the product before I report for real*.
 
 ---
 
@@ -245,35 +202,7 @@ Tested by a discovery item in discovery.md: Item 3, *Does the time of incident m
 
 **Test cases**
 
-**10.1 · Success · Record a status change in the past**
-- **Given** Unit A, System 1 at FMC
-- **When** The reporter selects System 1, chooses NMC and a time of incident in the past, and records the status change
-- **Then** The status change is recorded with System 1's classification, and a draft is made
-
-**10.2 · Failure · A time of incident in the future is refused**
-- **Given** The time of incident is later than now
-- **When** The reporter records the status change
-- **Then** Recording is refused with a message that the time of incident cannot be in the future. No draft is made
-
-**10.3 · Empty · A unit with no reportables offers nothing to record**
-- **Given** Unit A has no reportables
-- **When** The reporter opens Unit A's page
-- **Then** No reportables are listed, and no status change can be recorded
-
-**10.4 · In progress · Only the reportable's allowed status levels are offered**
-- **Given** System 2 allows FMC and NMC but no PMC, and the reporter has selected System 2
-- **When** They choose the status
-- **Then** Only FMC and NMC are presented
-
-**10.5 · Success · An earlier time of incident is accepted without interruption**
-- **Given** System 1 of Unit A has a published report at NMC with a time of incident of 10:00
-- **When** The reporter records System 1 at PMC with a time of incident of 09:00 and submits its report, on its own or in one go (one case each)
-- **Then** Nothing interrupts recording or submitting. The PMC report is published, and System 1's reported status stays NMC
-
-**10.6 · In progress · The form explains that the latest time of incident wins**
-- **Given** The reporter has opened the form to record a status change, to submit a draft's report, or to record and submit in one go (one case each)
-- **When** The form is shown
-- **Then** "Commands see the status with the latest time of incident. Earlier reports are kept as history." shows under the time of incident. On the form to submit a draft's report, the reportable, status and time of incident show read-only, and none of them is marked as required
+In test-cases.md, under *Epic 10 — Record a status change*.
 
 ---
 
@@ -320,80 +249,7 @@ Epic 7 is delivered, so it has no *Problem is real* item. 7.V1 measures what rep
 
 **Test cases**
 
-**7.1 · Success · Recording a status change makes a draft, not a report**
-- **Given** Unit A, System 1 at FMC
-- **When** The reporter records a status change of System 1 to NMC
-- **Then** A draft holds the change with its reportable, status and time of incident. Nothing is published
-
-**7.2 · Reverted · A dismissed draft is never published**
-- **Given** A draft sets System 1 to NMC, and System 1 recovers before the draft is submitted
-- **When** The reporter dismisses the draft
-- **Then** Nothing is published, and no subscriber ever sees the change
-
-**7.3 · In progress · A draft survives leaving the page**
-- **Given** A draft is waiting to be submitted
-- **When** The reporter leaves the page and comes back
-- **Then** The draft is still there and unpublished
-
-**7.4 · In progress · A second status change makes a second draft**
-- **Given** A draft for System 1 is waiting
-- **When** The reporter records a status change for System 2
-- **Then** A second draft is made. Each is submitted or dismissed on its own
-
-**7.5 · Failure · A draft's reportable, status and time of incident are locked**
-- **Given** A draft for a status change of System 1 to NMC
-- **When** The reporter tries to change its reportable, status or time of incident (one case each)
-- **Then** The field cannot be edited
-
-**7.6 · Empty · No drafts waiting**
-- **Given** Every draft of Unit A has been submitted or dismissed
-- **When** The reporter opens Unit A's page
-- **Then** The page says no drafts are waiting
-
-**7.7 · Success · A dismissed draft moves to the Dismissed tab**
-- **Given** A draft sets System 1 of Unit A to NMC
-- **When** The reporter dismisses it with a dismissal reason and a classification
-- **Then** The draft stays in the private dataset as it was, marked dismissed. It moves from Unit A's drafts to its Dismissed tab, and nothing is published
-
-**7.8 · Success · The Dismissed tab lists dismissed drafts, newest first**
-- **Given** The reporter dismissed a draft for System 1 of Unit A, then a draft for System 2
-- **When** They open Unit A's Dismissed tab
-- **Then** Both drafts are listed, System 2's first. Each shows its classification, reportable, status, time of incident, dismissal reason, when it was dismissed and who dismissed it. Neither is in the published dataset
-
-**7.9 · Failure · Dismissing refused without a reason or classification**
-- **Given** A draft for System 1 of Unit A
-- **When** The reporter dismisses it with the dismissal reason empty, or with the classification left unmarked (one case each)
-- **Then** Dismissing is refused, and the draft stays in Unit A's drafts, not on its Dismissed tab
-
-**7.10 · Failure · An allied reporter's dismissal classification is capped at REL TO FVEY**
-- **Given** A reporter from an allied stakeholder is cleared for REL TO FVEY only and has unit permission for Unit A. Unit A's System 1 is SECRET with the REL TO FVEY caveat, and has a draft
-- **When** They dismiss the draft
-- **Then** The dismissal's classification can be set no higher than SECRET with the REL TO FVEY caveat
-
-**7.11 · Reverted · Dismissing with a revert restores the working status**
-- **Given** System 1 of Unit A has a reported status of FMC, and a draft sets it to NMC, so its working status is NMC
-- **When** The reporter dismisses the draft with a revert
-- **Then** System 1's working status and reported status are both FMC
-
-**7.12 · Success · Dismissing without a revert keeps the working status**
-- **Given** System 1 of Unit A has a reported status of FMC, and a draft sets it to NMC, so its working status is NMC
-- **When** The reporter dismisses the draft without a revert
-- **Then** System 1's working status stays NMC and its reported status stays FMC. Nothing is published
-
-**7.13 · Reverted · Reverting one of two waiting drafts leaves the other's status**
-- **Given** System 1 of Unit A has a reported status of FMC. The reporter records a status change to NMC, then one to PMC with a later time of incident, and both drafts wait
-- **When** The reporter dismisses the NMC draft or the PMC draft with a revert (one case each)
-- **Then** System 1's working status is that of the draft still waiting: PMC, or NMC. Its reported status stays FMC
-
-**7.14 · Reverted · Reverting a recovery draft keeps the reported NMC**
-- **Given** System 1 of Unit A has a reported status of NMC, and a draft sets it to FMC
-- **When** The reporter dismisses the draft with a revert
-- **Then** System 1's working status and reported status are both NMC
-
-**7.15 · Success · Several drafts dismissed at once**
-- **Given** Unit A has drafts for System 1 and System 2
-- **When** The reporter selects both and dismisses them with one dismissal reason and one classification
-- **Then** Both drafts move to the Dismissed tab, each with that dismissal reason and classification
+In test-cases.md, under *Epic 7 — Hold a status change until it's confirmed*.
 
 ---
 
@@ -439,45 +295,7 @@ Tested by a discovery item in discovery.md: Item 6 (Problem is real). We keep It
 
 **Test cases**
 
-**1.1 · Success · A submitted report appears in the published dataset once**
-- **Given** A draft for a status change of System 1 of Unit A to NMC, with every required report field filled in
-- **When** The reporter submits
-- **Then** The report appears in the published dataset once, with the reportable, status and time of incident from the status change, its report fields and the submission time
-
-**1.2 · Success · A report reaches TOP SECRET subscribers through the diode**
-- **Given** Unit A has submitted a report
-- **When** A subscriber on the TOP SECRET network reads the dataset
-- **Then** The report arrives through the diode with the same content as on SECRET
-
-**1.3 · Failure · Submission blocked while a required field is missing**
-- **Given** A draft for a status change to NMC is missing the status reason, mission impact, actions taken, ETRO or classification (one case each)
-- **When** The reporter submits
-- **Then** Submission is blocked and the missing field is named. Nothing is published
-
-**1.4 · In progress · Only the submitted draft is published**
-- **Given** Unit A has drafts for System 1 and System 2
-- **When** The reporter submits only the System 1 draft
-- **Then** Only the System 1 report is published. The System 2 draft stays unpublished
-
-**1.5 · Empty · No drafts to submit**
-- **Given** Unit A has no drafts
-- **When** The reporter opens Unit A's page
-- **Then** The page says there are no drafts, and nothing can be submitted
-
-**1.6 · Success · An optional field may be left empty**
-- **Given** A draft has every required report field filled in and an optional report field left empty
-- **When** The reporter submits
-- **Then** The report is published with the optional field empty
-
-**1.7 · Success · No ETRO field at FMC**
-- **Given** A draft for a status change of System 1 to FMC, with every required report field filled in
-- **When** The reporter opens the draft, then submits it
-- **Then** No ETRO field is shown, and the report is published with the ETRO empty
-
-**1.8 · Success · Each published version carries one of three report states**
-- **Given** Unit A has submitted one draft, submitted several drafts at once, recorded and submitted several status changes in one go, and corrected a published report (one case each)
-- **When** A subscriber reads the published reports
-- **Then** Each version's report state is initial, submitted or submitted quick report, and no other value
+In test-cases.md, under *Epic 1 — Report once, reach every subscriber*.
 
 ---
 
@@ -514,55 +332,7 @@ Epic 8 is delivered, so it has no *Problem is real* item. 8.V1 measures what rep
 
 **Test cases**
 
-**8.1 · Success · A correction publishes a new version and keeps the old**
-- **Given** Unit A published a report for System 1 with the wrong mission impact
-- **When** The reporter edits the mission impact and submits
-- **Then** A new version is published with the right mission impact. The earlier version is kept, both are attached to System 1's status change, and subscribers see the new version as the latest
-
-**8.2 · Failure · A correction blocked while a required field is cleared**
-- **Given** The reporter clears a required report field while correcting a published report
-- **When** They submit
-- **Then** Submission is blocked and the missing field is named. No new version is published
-
-**8.3 · Success · Every version of a twice-corrected report is kept**
-- **Given** A report has been corrected twice
-- **When** Its versions are viewed
-- **Then** All three versions are kept in order under the same status change, and subscribers see the latest
-
-**8.4 · Empty · No published report to correct**
-- **Given** Unit A has no published reports
-- **When** The reporter opens Unit A's page
-- **Then** There is no published report to correct
-
-**8.5 · In progress · Subscribers see the last submitted version during a correction**
-- **Given** The reporter has started correcting a published report but not submitted
-- **When** A subscriber reads the published dataset
-- **Then** They still see the latest submitted version
-
-**8.6 · Reverted · A cancelled correction saves nothing**
-- **Given** The reporter has started correcting a published report
-- **When** They cancel
-- **Then** No new version is saved, and the report is unchanged
-
-**8.7 · Failure · A correction cannot change the reportable, status or time of incident**
-- **Given** The reporter is correcting a published report
-- **When** They try to change its reportable, status or time of incident (one case each)
-- **Then** The field cannot be edited
-
-**8.9 · Success · A late-submitted earlier report doesn't change the reported status**
-- **Given** System 1's latest report is FMC. A report of NMC with an earlier time of incident is submitted after it
-- **When** The reported status is worked out
-- **Then** System 1's reported status stays FMC, because the FMC report has the later time of incident
-
-**8.10 · Success · The status change recorded later gives the reported status**
-- **Given** The reporter recorded a status change of System 1 of Unit A to FMC, then a second one to PMC with the same time of incident
-- **When** They submit both reports, in the order recorded, in the reverse order, or together (one case each)
-- **Then** System 1's reported status is PMC, on Unit A's page and in the published reportables. Both reports stay in the published reports
-
-**8.11 · Success · The OPSCAP dashboard lists a corrected report once, at its latest version**
-- **Given** Unit A published a report for System 1, and the reporter has corrected it twice
-- **When** A reader opens the OPSCAP dashboard on Warp Core Secret or Warp Core Top Secret (one case each)
-- **Then** Its list of reports shows the report once, at its third version, the latest
+In test-cases.md, under *Epic 8 — Correct a report I got wrong*.
 
 ---
 
@@ -600,55 +370,7 @@ Discovery items in discovery.md test this: Item 60, *What is left when submittin
 
 **Test cases**
 
-**28.1 · Success · Record one status change for several reportables**
-- **Given** Unit A, System 1 and System 2 at FMC
-- **When** The reporter selects both, chooses NMC and one time of incident in the past, and records
-- **Then** Two status changes are recorded, each with its own reportable's classification, and each drafts its own report
-
-**28.2 · Success · Submit several drafts at once**
-- **Given** Unit A has drafts for System 1 and System 2
-- **When** The reporter selects both, fills in every required report field once, and submits
-- **Then** Each report appears in the published dataset once, on its own, with the same report field values. The two differ only in their reportable, and nothing groups them
-
-**28.3 · Failure · Several status changes refused with a time of incident in the future**
-- **Given** The reporter has selected System 1 and System 2, and the time of incident is later than now
-- **When** They record
-- **Then** Recording is refused with a message that the time of incident cannot be in the future. No draft is made for either
-
-**28.4 · In progress · Only status levels every selected reportable allows are offered**
-- **Given** System 1 allows FMC, PMC and NMC, System 2 allows FMC and NMC, and the reporter has selected both
-- **When** They choose the status
-- **Then** Only FMC and NMC are presented
-
-**28.5 · Reverted · A deselected draft stays unpublished**
-- **Given** The reporter has selected the drafts for System 1 and System 2
-- **When** They deselect System 2's draft and submit
-- **Then** Only the System 1 report is published. The System 2 draft stays unpublished
-
-**28.6 · Empty · Nothing to record until a reportable is selected**
-- **Given** The reporter has selected no reportables
-- **When** They try to record a status change
-- **Then** Nothing can be recorded until a reportable is selected
-
-**28.7 · Failure · Several drafts blocked while the status reason is empty**
-- **Given** The reporter has selected the drafts for System 1 and System 2 and left the status reason empty
-- **When** They submit
-- **Then** Submission is blocked and the status reason is named. Neither report is published
-
-**28.8 · Success · Record and submit several status changes in one go**
-- **Given** Unit A, System 1 and System 2 at FMC
-- **When** The reporter selects both, chooses NMC and one time of incident in the past, fills in every required report field once, and records and submits in one go
-- **Then** Two status changes are recorded, each with its own reportable's classification, and each report appears in the published dataset once, on its own, with the same status, time of incident and report field values. No draft is made
-
-**28.9 · Failure · In one go blocked while the status reason is empty**
-- **Given** The reporter has selected System 1 and System 2 to record and submit in one go, and left the status reason empty
-- **When** They submit
-- **Then** Submission is blocked and the status reason is named. Neither report is published
-
-**28.10 · Failure · In one go refused with a time of incident in the future**
-- **Given** The reporter has selected System 1 and System 2 to record and submit in one go, and the time of incident is later than now
-- **When** They submit
-- **Then** It is refused with a message that the time of incident cannot be in the future. Neither report is published
+In test-cases.md, under *Epic 28 — Report an incident's status changes together*.
 
 ---
 
@@ -698,55 +420,7 @@ Tested by discovery items: none. Epic 43 was in use before anyone measured its p
 
 **Test cases**
 
-**43.1 · Success · A status email drafted from a report**
-- **Given** Unit A published a report of System 1 at NMC, classified CUI, with a status reason, mission impact, actions taken, threat determination and ETRO
-- **When** The reporter drafts an email from it
-- **Then** Notepad opens with the status email: the report's classification in brackets, then the threat determination, then System 1 at NMC at the report's submission time, then the status reason as the cause, the actions taken as the action, the mission impact as the impact, and the ETRO, each time in UTC to the millisecond
-
-**43.2 · Success · A status email takes the corrected version**
-- **Given** A report of System 1 of Unit A has been corrected
-- **When** The reporter drafts an email from it
-- **Then** The status email takes the correction's report fields, and its situation gives the correction's submission time
-
-**43.3 · Failure · No status email from a draft**
-- **Given** Unit A has a draft for System 1 that has not been submitted
-- **When** The reporter looks for a way to draft an email from it
-- **Then** None is offered, because only a submitted report has a status email
-
-**43.4 · Empty · No status email without a report**
-- **Given** Unit B has never submitted a report
-- **When** The reporter opens Unit B's history
-- **Then** There is no report to draft an email from
-
-**43.5 · In progress · Drafting a status email sends and publishes nothing**
-- **Given** The reporter has drafted an email from a report of System 1, and Notepad is still open
-- **When** A subscriber reads the published dataset
-- **Then** Nothing has been sent or published, and the report is unchanged
-
-**43.6 · Success · Each drafted status email is recorded**
-- **Given** User 1 drafts an email from a report of System 1 of Unit A
-- **When** The product team reads the product's record of status emails
-- **Then** It holds User 1, the report and the time they drafted it. Nothing about it is in the published dataset
-
-**43.7 · Success · The status email dashboard counts emails by unit**
-- **Given** Reporters of Unit A drafted 2 status emails 10 days ago and 1 status email 40 days ago, and nobody in Unit B has drafted one
-- **When** The product team opens the status email dashboard
-- **Then** It shows Unit A with 2 in the last 30 days and 3 in total, and doesn't list Unit B
-
-**43.8 · Empty · A status email without a threat determination**
-- **Given** Unit A published a report of System 1 at NMC with its threat determination left empty
-- **When** The reporter drafts an email from it
-- **Then** The status email has no Threat Determination line. The classification line is followed by the situation
-
-**43.9 · Empty · A status email without an ETRO**
-- **Given** Unit A published a report of System 1 at FMC, so it has no ETRO
-- **When** The reporter drafts an email from it
-- **Then** The status email has no ETRO line. It ends with the impact
-
-**43.10 · Success · A status email is private to the reporter who drafted it**
-- **Given** User 1, a reporter of Unit A, has drafted an email from a report of System 1
-- **When** User 2, another reporter of Unit A, looks for the status email
-- **Then** User 2 can't open it, because it is in User 1's personal project and shared with no one
+In test-cases.md, under *Epic 43 — Send my report by email without retyping it*.
 
 ---
 
@@ -783,40 +457,7 @@ Epic 44 is delivered, so it has no *Problem is real* item, and 44.V1 measures wh
 
 **Test cases**
 
-**44.1 · Success · The job aid's calculated status is shown beside the choice**
-- **Given** Unit A's job aid gives System 3 NMC when System 1 is NMC. System 1 is a reportable, System 4 is not, and both are FMC
-- **When** The reporter records a status change of System 1 to NMC, then starts recording a status change of System 3
-- **Then** NMC is shown beside the status choice as System 3's calculated status, and every status System 3 allows is offered
-
-**44.2 · Success · The reporter may choose a status other than the calculated one**
-- **Given** System 3's calculated status is NMC
-- **When** The reporter chooses PMC and records the status change
-- **Then** The status change is recorded at PMC, with NMC saved beside it in the private dataset. Once its report is submitted, only PMC is published
-
-**44.3 · Failure · Setting a monitored system refused without unit permission**
-- **Given** A user without unit permission for Unit A
-- **When** They try to set System 4's status
-- **Then** It is refused, and System 3's calculated status is unchanged
-
-**44.4 · Empty · No calculated status without a job aid**
-- **Given** System 2 of Unit A has no job aid
-- **When** The reporter records a status change of System 2
-- **Then** No calculated status is shown, and the reporter chooses its status as in Epic 10
-
-**44.5 · In progress · The calculated status counts waiting drafts**
-- **Given** The status change of System 1 to NMC is still a draft
-- **When** The reporter starts recording a status change of System 3
-- **Then** Its calculated status already counts System 1 at NMC
-
-**44.6 · Success · Setting a monitored system changes the calculated status**
-- **Given** Unit A's job aid gives System 3 PMC when System 4 alone is NMC, and System 4 is FMC
-- **When** The reporter sets System 4 to NMC on Unit A's page
-- **Then** System 4's status is saved in the private dataset and not published, and System 3's calculated status is PMC
-
-**44.7 · Reverted · Setting a monitored system back restores the calculated status**
-- **Given** System 4 was set to NMC, so System 3's calculated status is PMC
-- **When** The reporter sets System 4 back to FMC
-- **Then** System 3's calculated status returns to FMC, and nothing about System 4 is published
+In test-cases.md, under *Epic 44 — See the status my job aid gives a reportable*.
 
 ---
 
@@ -864,40 +505,7 @@ Epic 6 is delivered, so it has no *Problem is real* item. 6.V1 measures what use
 
 **Test cases**
 
-**6.1 · Success · Each allowed change is recorded with the user and when**
-- **Given** The user has unit permission for Unit A and is on Unit A's page
-- **When** They record a status change, dismiss a draft, submit or correct a published report (one case each)
-- **Then** The action is allowed, and recorded with the user who made it and when they made it
-
-**6.2 · Success · Every permitted unit offers the UI to change data**
-- **Given** The user has unit permission for Units A and B
-- **When** They open each unit's page
-- **Then** Both pages offer the UI to change data. Neither page's title ends "(View Only)", and neither shows the view-only banner
-
-**6.3 · Failure · Changes to a unit without permission are hidden and refused**
-- **Given** The user has unit permission for Unit A only
-- **When** They open Unit B's page, then send each change to Unit B's data anyway, without the page's UI (one case each)
-- **Then** Unit B's page offers no UI to change data. Its title ends "(View Only)", and its banner says they may not change Unit B's data and that Unit B's unit administrators can give them unit permission. The product checks unit permission when each change is made and refuses it. Unit B's data is unchanged but still readable
-
-**6.4 · Empty · A user with no unit permission sees only view-only pages**
-- **Given** The user has no unit permission for any unit
-- **When** They open any unit page
-- **Then** The page is read-only and offers no UI to change data. Its title ends "(View Only)", and its banner says they may not change the unit's data and that its unit administrators can give them unit permission
-
-**6.5 · Failure · Refused while the identity service is unreachable**
-- **Given** The identity service cannot be reached
-- **When** The user tries to submit on Unit A's page
-- **Then** The submission is refused with a message that permissions cannot be checked, and the refusal is recorded with Unit A, the user and the time. The draft is kept, and the data is still readable
-
-**6.6 · In progress · Submission refused after permission is removed mid-draft**
-- **Given** The user's unit permission for Unit A is removed while they have a draft open on Unit A's page
-- **When** They submit
-- **Then** The submission is refused. The draft is kept and nothing is published
-
-**6.7 · Reverted · A unit becomes view-only once permission is removed**
-- **Given** The user had unit permission for Unit A, and it has been removed
-- **When** They open Unit A's page again
-- **Then** The page is read-only and offers no UI to change data. Its title ends "(View Only)", and its banner says they may not change Unit A's data and that Unit A's unit administrators can give them unit permission
+In test-cases.md, under *Epic 6 — Change only the units I have permission for*.
 
 ---
 
@@ -931,45 +539,7 @@ Epic 9 is delivered, so it has no *Problem is real* item. 9.V1 measures what rep
 
 **Test cases**
 
-**9.1 · Success · A user cleared for a reportable's classification sees it**
-- **Given** System 3 of Unit A has a more restricted classification, and the user is allowed to see it
-- **When** They open Unit A's page or Unit A's history
-- **Then** System 3 and its reports are shown
-
-**9.2 · Failure · A reportable above the user's clearance is hidden everywhere**
-- **Given** The user is not allowed to see System 3's classification, and System 3's reports have its classification
-- **When** They open Unit A's page or Unit A's history, or read the published dataset (one case each)
-- **Then** System 3, its status changes and its reports are not shown
-
-**9.3 · Success · A lower-classified report shows its fields but not its reportable**
-- **Given** A draft for System 3 has a report classification lower than System 3's
-- **When** The reporter submits, and a user allowed to see only the report's classification reads the published dataset
-- **Then** The report is published. The user sees its report fields but not System 3 or its status change
-
-**9.4 · Failure · A reportable's classification cannot be edited on a draft**
-- **Given** A draft for System 3
-- **When** The reporter tries to change the classification of System 3 or of its status change
-- **Then** It cannot be edited
-
-**9.5 · Empty · A unit with nothing the user may see says so**
-- **Given** The user is not allowed to see the classification of any of Unit A's reportables
-- **When** They open Unit A's page
-- **Then** The page says there is nothing on Unit A they are allowed to see
-
-**9.6 · In progress · A draft above the user's clearance is hidden**
-- **Given** A draft for System 3 is waiting, and a user with unit permission for Unit A is not allowed to see System 3's classification
-- **When** They open Unit A's page
-- **Then** The System 3 draft is not shown to them
-
-**9.7 · Reverted · A reportable is hidden once clearance is removed**
-- **Given** The user was allowed to see System 3's classification, and that has been removed
-- **When** They open Unit A's page again
-- **Then** System 3 and its reports are no longer shown
-
-**9.8 · Success · An allied reporter publishes a REL TO FVEY report**
-- **Given** A reporter from an allied stakeholder is cleared for REL TO FVEY only and has unit permission for Unit A. Unit A's System 1 is SECRET with the REL TO FVEY caveat
-- **When** They record a status change of System 1, fill in every required report field and submit
-- **Then** The report's classification can be set no higher than SECRET with the REL TO FVEY caveat. The report is published, and another user cleared for REL TO FVEY only sees its report fields, System 1 and its status change
+In test-cases.md, under *Epic 9 — Show each reportable only to people cleared for it*.
 
 ---
 
@@ -1014,45 +584,7 @@ Tested by discovery items: none. Item 57, *Does the order release what the two u
 
 **Test cases**
 
-**33.1 · Success · A reportable released to FVEY is seen by allied users**
-- **Given** Unit A's System 1 is classified SECRET with the NOFORN caveat, and the order names Unit A
-- **When** The product team changes System 1 to SECRET with the REL TO FVEY caveat, then the reporter records a status change of System 1 and submits its report classified SECRET with the REL TO FVEY caveat
-- **Then** A user from an allied stakeholder reading the published dataset sees System 1, the status change and the report fields. The report is published with its own classification and its status change's
-
-**33.3 · Failure · A NOFORN report on a released reportable hides its fields**
-- **Given** Unit A's System 1 has been changed to SECRET with the REL TO FVEY caveat
-- **When** The reporter submits a report for System 1 classified SECRET with the NOFORN caveat, and a user from an allied stakeholder reads the published dataset
-- **Then** They see System 1 and its status change, but not the report fields
-
-**33.4 · In progress · A draft recorded before release takes the new classification**
-- **Given** A draft for Unit A's System 1 was recorded before the change
-- **When** The product team changes System 1 to SECRET with the REL TO FVEY caveat, then the reporter submits the draft classified SECRET with the REL TO FVEY caveat
-- **Then** Its status change takes the new classification, and a user from an allied stakeholder sees it and the report fields
-
-**33.5 · Empty · A released reportable with no status changes shows nothing**
-- **Given** Unit A's System 2 has never had a status change
-- **When** The product team changes System 2 to SECRET with the REL TO FVEY caveat, and a user from an allied stakeholder reads the published dataset
-- **Then** There is no status change or report of System 2 for them to see
-
-**33.6 · Success · Release reclassifies earlier status changes, not their reports**
-- **Given** Unit A's System 1 has status changes whose reports were published before the change, classified SECRET with the NOFORN caveat
-- **When** The product team changes System 1 to SECRET with the REL TO FVEY caveat
-- **Then** Every earlier status change of System 1 takes the new classification, so a user from an allied stakeholder sees System 1's reported status. Each report keeps its own classification and every version is unchanged, so they do not see those reports' fields
-
-**33.7 · Success · The test squad's system is released alongside and stays closed**
-- **Given** The test squad's System 9 is classified SECRET with the NOFORN caveat, and Unit A's System 1 has been changed to SECRET with the REL TO FVEY caveat
-- **When** The product team changes System 9 to SECRET with the REL TO FVEY caveat
-- **Then** System 9 and its status changes have the same classification as System 1, and the test squad is still open only to the product team
-
-**33.8 · Success · Units the order doesn't name stay NOFORN**
-- **Given** Unit B's System 3 is classified SECRET with the NOFORN caveat, and the order does not name Unit B
-- **When** The product team changes Unit A's reportables to SECRET with the REL TO FVEY caveat
-- **Then** System 3 and its status changes keep the NOFORN caveat, and a user from an allied stakeholder reading the published dataset sees neither System 3 nor its status changes
-
-**33.9 · Reverted · Release undone restores NOFORN everywhere**
-- **Given** Unit A's System 1 has been changed to SECRET with the REL TO FVEY caveat, and has status changes from before and after the change
-- **When** The product team changes System 1 back to SECRET with the NOFORN caveat
-- **Then** System 1 and every one of its status changes carry the NOFORN caveat again, so a user from an allied stakeholder sees neither. Each report keeps its own classification and every version is unchanged
+In test-cases.md, under *Epic 33 — See 2 NWS's status now it is released to allies*.
 
 ---
 
@@ -1093,45 +625,7 @@ Tested by discovery items: none. Epic 5 was in use before anyone measured its pr
 
 **Test cases**
 
-**5.1 · Success · History lists every report, newest first**
-- **Given** Unit A has submitted several reports
-- **When** The reporter opens Unit A's history
-- **Then** Every report is listed newest submission first, with reportable, status, time of incident, report fields, reporter and submission time
-
-**5.2 · Success · A corrected report shows once, at its latest version**
-- **Given** A reporter has corrected an earlier report
-- **When** The history is viewed
-- **Then** The report is listed once, showing its latest version, in the place its submission time gives it
-
-**5.3 · Empty · History of a unit that never reported**
-- **Given** Unit B has never reported
-- **When** Its history is opened
-- **Then** The page says there are no reports for Unit B
-
-**5.4 · Failure · History that cannot load says so**
-- **Given** Unit A's history cannot be loaded
-- **When** The reporter opens it
-- **Then** They are told it could not be loaded. Nothing is shown as if it were the full history
-
-**5.5 · In progress · History shown as loading while it loads**
-- **Given** Unit A's history is still loading
-- **When** The reporter is waiting
-- **Then** It is shown as loading, not as having no reports
-
-**5.6 · Success · An invalidated report stays in the history, marked invalid**
-- **Given** A reporter has invalidated one of Unit A's reports
-- **When** The reporter opens Unit A's history
-- **Then** The report is still listed, marked invalid
-
-**5.7 · Success · History uses the same field labels as the published dataset**
-- **Given** User 1 recorded a status change of System 1 of Unit A. User 2 submitted its report with a status reason, and User 3 later corrected it
-- **When** The reporter opens Unit A's history
-- **Then** The status reason shows under *Status Reason* and User 1 under *Status Changed By*, the same as in the published dataset. User 3 shows under *Submitted By*, the correction's submission time under *Updated At*, and User 2's under *Originally Submitted At*. The report's status shows under *Status*. No label reads *Status Changed Due To*, *Current As Of*, *Report Submitted By* or *Reported Status*
-
-**5.8 · Success · The open history tab is marked**
-- **Given** The reporter has Unit A's page open
-- **When** They open the *Unreported*, *Reported* and *Dismissed* tabs in turn
-- **Then** Each time, the tab they opened is marked as open and the other two are not
+In test-cases.md, under *Epic 5 — Look back at what was reported*.
 
 ---
 
@@ -1164,35 +658,7 @@ Tested by discovery items: none. Epic 12 was in use before anyone measured its p
 
 **Test cases**
 
-**12.1 · Success · A report's versions are listed newest first**
-- **Given** A report in Unit A's history has been corrected twice
-- **When** The reporter selects it
-- **Then** Three versions are listed newest submission first, each with its report fields, reporter and submission time, and the latest is marked as the one subscribers see
-
-**12.2 · Success · The invalidation is listed as the latest version**
-- **Given** A report in Unit A's history has been invalidated
-- **When** The reporter selects it
-- **Then** The invalidation is listed first, as the latest version, with every earlier version below it
-
-**12.3 · Empty · An uncorrected report has one version**
-- **Given** A report has never been corrected
-- **When** The reporter selects it
-- **Then** One version is listed, and the report says it has not been corrected
-
-**12.4 · Failure · Versions that cannot load say so**
-- **Given** A report's versions cannot be loaded
-- **When** The reporter selects it
-- **Then** They are told the versions could not be loaded. Nothing is shown as if the report had only one version
-
-**12.5 · In progress · Versions shown as loading while they load**
-- **Given** A report's versions are still loading
-- **When** The reporter is waiting
-- **Then** They are shown as loading
-
-**12.6 · Success · Versions use the same field labels as the published dataset**
-- **Given** User 2 submitted a report in Unit A's history, and User 3 later corrected it
-- **When** The reporter selects it
-- **Then** The correction shows User 3 under *Submitted By* and the first version shows User 2, each with its own submission time under *Updated At*. The report shows its status under *Status*, and the status change shows its own status, also under *Status*, and the user who recorded it under *Status Changed By*. No label reads *Created By*, *Updated By* or *Reported Status*
+In test-cases.md, under *Epic 12 — See every version of a report*.
 
 ---
 
@@ -1236,40 +702,7 @@ The epic has no open discovery items. CSpOC built its own view on Maven from the
 
 **Test cases**
 
-**40.1 · Success · A dashboard address opens at its tab and subtab**
-- **Given** The dashboard has Tab 1, with Subtab A and Subtab B
-- **When** A user opens the dashboard's address naming Tab 1 and Subtab B
-- **Then** The dashboard opens at Subtab B of Tab 1, showing its content
-
-**40.2 · Success · The tab survives a refresh and a copied address**
-- **Given** A user has the dashboard open at Subtab B of Tab 1
-- **When** They refresh the page, then copy its address and open it in a new session
-- **Then** Both open at Subtab B of Tab 1
-
-**40.3 · In progress · Back and forward move between tabs**
-- **Given** A user opened the dashboard at Subtab B of Tab 1 from a link
-- **When** They move to Subtab C of Tab 2, then use the browser's back and then forward
-- **Then** While Subtab C is shown the address names Tab 2 and Subtab C. Back returns to Subtab B of Tab 1, and forward to Subtab C of Tab 2
-
-**40.4 · Failure · An unknown or malformed tab opens the main page**
-- **Given** The dashboard has no Tab 9
-- **When** A user opens an address naming Tab 9, or one whose tab part is malformed or wrongly encoded
-- **Then** The dashboard opens at its main page, not an error page
-
-**40.5 · Empty · The base address opens the main page as before**
-- **Given** The dashboard's base address names no tab
-- **When** A user opens the base address
-- **Then** The dashboard opens at its main page, as before, and moving between tabs works as before
-
-**40.6 · Success · A linked tab still hides what the user isn't cleared for**
-- **Given** A user from an allied stakeholder is cleared for REL TO FVEY only. Subtab B of Tab 1 shows Unit A, whose reportables are REL TO FVEY, and Unit B, whose reportables are NOFORN
-- **When** They open the address naming Tab 1 and Subtab B
-- **Then** They see Unit A's status and not Unit B's, the same as when they navigate there from the main page
-
-**40.7 · Reverted · The restored dashboard ignores tab addresses**
-- **Given** The product team has restored the dashboard's revision from before the change
-- **When** A user opens the address naming Tab 1 and Subtab B, and then the base address
-- **Then** Both open at the main page, and moving between tabs works as before
+In test-cases.md, under *Epic 40 — Open the OPSCAP dashboard at the tab I need*.
 
 ---
 
@@ -1318,60 +751,7 @@ Tested by discovery items: none. Epic 30 was in use before its problem was measu
 
 **Test cases**
 
-**30.1 · Success · The product team notified of a failed submission, on its own or with other drafts**
-- **Given** Every required report field filled in for System 1 of Unit A
-- **When** The reporter submits its draft on its own, or submits it with System 2's draft at once (one case each), and saving a report fails
-- **Then** The product team is notified that a submission failed, and when
-
-**30.2 · Success · The product team notified of a failed correction**
-- **Given** A published report for System 1 of Unit A
-- **When** The reporter submits a correction, and saving it fails
-- **Then** The product team is notified that a correction failed, and when
-
-**30.3 · Failure · No notification when a future time of incident is refused**
-- **Given** The time of incident is later than now
-- **When** The reporter records a status change on its own, or records it and submits its report in one go (one case each), and it is refused (see cases 10.2 and 28.10)
-- **Then** The product team is not notified
-
-**30.4 · Failure · No notification when recording fails for another reason**
-- **Given** Recording a status change fails for another reason
-- **When** The reporter records it on its own, or records it and submits its report in one go (one case each)
-- **Then** The product team is not notified. The feedback tool is still offered on Unit A's page
-
-**30.5 · In progress · No notification while saving is under way**
-- **Given** The reporter has submitted a draft, and saving it has not finished
-- **When** The product waits for it
-- **Then** No notification is sent
-
-**30.6 · Empty · No notification when every save succeeds**
-- **Given** Every submission and correction on Unit A succeeds
-- **When** The reporter submits and corrects reports
-- **Then** The product team gets no notification
-
-**30.7 · Failure · No notification when recording and submitting in one go fails**
-- **Given** Every required report field filled in for System 1 and System 2 of Unit A, and a time of incident in the past
-- **When** The reporter records both and submits their reports in one go, and saving a report fails
-- **Then** The product team is not notified
-
-**30.8 · Success · The test squad's flag makes a submission fail and notify**
-- **Given** The test squad's feature flag is on, and every required report field is filled in for System 1 of the test squad
-- **When** A member of the product team submits its draft on its own, or submits it with System 2's draft at once (one case each)
-- **Then** Saving the report fails, nothing reaches the published dataset, and the product team is notified that a submission failed, and when
-
-**30.9 · Failure · The test squad's flag doesn't affect real units**
-- **Given** The test squad's feature flag is on
-- **When** A reporter at Unit A records a status change of System 1, then submits its draft on its own, or with System 2's draft at once (one case each)
-- **Then** The status change is recorded, each report is saved and published as usual, and the product team is not notified
-
-**30.10 · Failure · No forced failure when the test squad's flag can't be checked**
-- **Given** Every required report field is filled in for System 1 of the test squad, and the product cannot check whether the test squad's feature flag is on
-- **When** A member of the product team submits its draft
-- **Then** The report is saved and published as usual, and the product team is not notified
-
-**30.11 · Reverted · No forced failure once the test squad's flag is off**
-- **Given** The test squad's feature flag was on and has been turned off, and every required report field is filled in for System 1 of the test squad
-- **When** A member of the product team submits its draft
-- **Then** The report is saved and published as usual, and the product team is not notified
+In test-cases.md, under *Epic 30 — Get a failed submission fixed without reporting it*.
 
 ---
 
@@ -1407,25 +787,7 @@ Tested by discovery items: none. Epic 31 was in use before its problem was measu
 
 **Test cases**
 
-**31.1 · Success · Each network's dashboard shows activity by command**
-- **Given** Command 1 has tactical control of Unit A and Unit B, and both units' reports have reached the published dataset on both networks within the short window
-- **When** The product team opens each network's dashboard
-- **Then** Each shows the activity of both units under Command 1, in the short and the long window
-
-**31.2 · Failure · Reports that stop reaching Top Secret show as a gap**
-- **Given** Reports for Command 1 are published on Warp Core Secret but stop reaching Warp Core Top Secret
-- **When** The product team opens both dashboards
-- **Then** Warp Core Secret shows Command 1's activity, and Warp Core Top Secret shows none for Command 1 in the short window, so the stop can be seen
-
-**31.3 · Empty · No reports shows no activity, not an error**
-- **Given** No reports were published in the long window
-- **When** The product team opens a dashboard
-- **Then** It shows no activity in either window, not an error
-
-**31.4 · In progress · Recovery shows clearly in the short window**
-- **Given** Reports for Command 1 reach Warp Core Top Secret again after a stop
-- **When** The product team opens its dashboard
-- **Then** Both windows show Command 1's activity again. The short window shows only activity since the recovery, while the long window mixes it with the gap, so the recovery is clear in the short window and less conclusive in the long one
+In test-cases.md, under *Epic 31 — Keep reports reaching my command's network*.
 
 ---
 
@@ -1467,42 +829,4 @@ Tested by discovery items in discovery.md: Item 59, *Can the end-to-end tests ru
 
 **Test cases**
 
-**34.1 · Success · The end-to-end tests run and list every covered workflow**
-- **Given** A change on the copy of the product on NIPR that leaves every covered workflow working
-- **When** The product team runs the end-to-end tests as part of checking the change, and the person who signs off the change reads the result
-- **Then** The result lists every covered workflow, with the case it checks, as run and passed: one status change recorded, making its draft (case 10.1); one draft submitted (case 1.1); several status changes recorded at once (case 28.1); several drafts submitted at once (case 28.2); several status changes recorded and their reports submitted in one go (case 28.8); a published report corrected (case 8.1). The person signing off checks that each of these is still listed and its test still runs that workflow the way a reporter would, not only that the run passed. A run that passes without one of them is not a pass
-
-**34.2 · Failure · The end-to-end tests fail and name a broken workflow**
-- **Given** A change that stops a draft from being submitted
-- **When** The product team runs the end-to-end tests
-- **Then** They fail and name the workflow that broke, and the change does not reach reporters until it is fixed
-
-**34.3 · Success · The end-to-end tests give the same results on a government machine**
-- **Given** The end-to-end tests on a government-furnished Windows machine
-- **When** The product team runs them there on the same change as on its own machines
-- **Then** They give the same results
-
-**34.4 · In progress · A partial end-to-end run isn't shown as passed**
-- **Given** A run of the end-to-end tests has checked some of the covered workflows but not all
-- **When** The product team reads its result
-- **Then** The run is not shown as passed until every covered workflow has been checked
-
-**34.5 · Empty · The end-to-end tests make their own placeholder data**
-- **Given** Unit A on NIPR has no drafts and no published reports
-- **When** The product team runs the end-to-end tests
-- **Then** They make, from placeholder data, the status changes, drafts and reports each workflow needs, and pass
-
-**34.6 · Empty · The end-to-end tests pass with no reports on the dashboard**
-- **Given** Unit A on NIPR has a status change recorded and its draft not yet submitted, and no published reports
-- **When** The product team runs the end-to-end tests
-- **Then** They open the OPSCAP dashboard on the NIPR copy, find no report from Unit A in its list, and pass
-
-**34.7 · Success · The end-to-end tests check the OPSCAP dashboard's list of reports**
-- **Given** A change on the copy of the product on NIPR that leaves the OPSCAP dashboard's list of reports working
-- **When** The product team runs the end-to-end tests
-- **Then** A draft they submit is listed once on the dashboard. After they correct it twice, it is listed once, at its third version (case 8.11). Every report state they publish is one of the three
-
-**34.8 · Failure · The end-to-end tests catch a broken dashboard list or report state**
-- **Given** A change that drops a corrected report from the OPSCAP dashboard's list, or that publishes a report state other than the three (one case each)
-- **When** The product team runs the end-to-end tests
-- **Then** They fail and name what broke, and the change does not reach reporters until it is fixed
+In test-cases.md, under *Epic 34 — Get changes to the product without waiting on manual testing*.
