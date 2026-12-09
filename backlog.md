@@ -333,12 +333,12 @@ When the product shows a unit page, it asks the shared identity service whether 
 Copied from Epic 6 in test-cases.csv. Make any change there first.
 
 **6.3 · Failure · Changes to a unit without permission are hidden and refused**
-- **Given** The user has unit permission for Unit A only
+- **Given** The user has unit permission for 4 SOPS only
 - **When** They open Unit B's page, then send each change to Unit B's data anyway, without the page's UI (one case each)
 - **Then** Unit B's page offers no UI to change data. Its title ends "(View Only)", and its banner says they may not change Unit B's data and that Unit B's unit administrators can give them unit permission. The product checks unit permission when each change is made and refuses it. Unit B's data is unchanged but still readable
 
 **6.6 · In progress · Submission refused after permission is removed mid-draft**
-- **Given** The user's unit permission for Unit A is removed while they have a draft open on Unit A's page
+- **Given** The user's unit permission for 4 SOPS is removed while they have a draft open on 4 SOPS's page
 - **When** They submit
 - **Then** The submission is refused. The draft is kept and nothing is published
 
@@ -373,14 +373,14 @@ The product has two modes (see Epic 42). In training mode, nothing a reporter re
 Copied from Epic 42 in test-cases.csv. Make any change there first.
 
 **42.8 · Success · A confirmed mode change takes effect**
-- **Given** A reporter on Unit A's page, in operations mode or in training mode (one case each)
+- **Given** A reporter on 4 SOPS's page, in operations mode or in training mode (one case each)
 - **When** They change to the other mode and confirm, then change back and confirm
-- **Then** Each time, a confirmation window names the mode they are about to enter, and the change takes effect: the product is in the mode they chose and shows Unit A's page in it. No window is left open that they can't close
+- **Then** Each time, a confirmation window names the mode they are about to enter, and the change takes effect: the product is in the mode they chose and shows 4 SOPS's page in it. No window is left open that they can't close
 
 **42.9 · Reverted · A cancelled mode change keeps the mode**
-- **Given** A reporter on Unit A's page, in operations mode or in training mode (one case each)
+- **Given** A reporter on 4 SOPS's page, in operations mode or in training mode (one case each)
 - **When** They start to change to the other mode, click outside the confirmation window, then choose Cancel
-- **Then** Clicking outside leaves the window open. Cancel closes it, and the product stays in the mode they were in, on Unit A's page
+- **Then** Clicking outside leaves the window open. Cancel closes it, and the product stays in the mode they were in, on 4 SOPS's page
 
 **Done when**
 - Each case of 42.8 and 42.9 has an automated test that cites its ID. Each test fails against a stub and passes against the product. Cases 42.1 to 42.7 still pass.
@@ -413,8 +413,8 @@ A reporter can record several status changes and submit their reports in one go 
 Copied from Epic 30 in test-cases.csv. Make any change there first.
 
 **30.1 · Success · The product team notified of a failed submission, on its own or with other drafts**
-- **Given** Every required report field filled in for System 1 of Unit A
-- **When** The reporter submits its draft on its own, or submits it with System 2's draft at once (one case each), and saving a report fails
+- **Given** Every required report field filled in for All EHF C2 Node Systems of 4 SOPS
+- **When** The reporter submits its draft on its own, or submits it with Endurance Mission's draft at once (one case each), and saving a report fails
 - **Then** The product team is notified that a submission failed, and when
 
 **30.3 · Failure · No notification when a future time of incident is refused**
@@ -423,7 +423,7 @@ Copied from Epic 30 in test-cases.csv. Make any change there first.
 - **Then** The product team is not notified
 
 **30.7 · Failure · No notification when recording and submitting in one go fails**
-- **Given** Every required report field filled in for System 1 and System 2 of Unit A, and a time of incident in the past
+- **Given** Every required report field filled in for All EHF C2 Node Systems and Endurance Mission of 4 SOPS, and a time of incident in the past
 - **When** The reporter records both and submits their reports in one go, and saving a report fails
 - **Then** The product team is not notified
 
@@ -455,7 +455,7 @@ This is a defect. A reporter drafts a status email from a submitted report, and 
 Copied from Epic 43 in test-cases.csv. Make any change there first.
 
 **43.9 · Empty · A status email without an ETRO**
-- **Given** Unit A published a report of System 1 at FMC, so it has no ETRO
+- **Given** 4 SOPS published a report of All EHF C2 Node Systems at FMC, so it has no ETRO
 - **When** The reporter drafts an email from it
 - **Then** The status email has no ETRO line. It ends with the impact
 
@@ -486,8 +486,8 @@ This is a defect. On the unit page, the *Reportable Events* panel has three tabs
 Copied from Epic 5 in test-cases.csv. Make any change there first.
 
 **5.8 · Success · The open history tab is marked**
-- **Given** The reporter has Unit A's page open
-- **When** They open the *Unreported*, *Reported* and *Dismissed* tabs in turn
+- **Given** The reporter has 4 SOPS's page open
+- **When** They open the "Unreported", "Reported" and "Dismissed" tabs in turn
 - **Then** Each time, the tab they opened is marked as open and the other two are not
 
 **Done when**
@@ -544,7 +544,7 @@ This is a defect. On a unit with multiselect enabled, the unit page offers two v
 Copied from Epic 28 in test-cases.csv. Make any change there first. Unless a case says otherwise, every case of Epic 28 assumes that Unit A has multiselect enabled and the reporter is in the Multi Select view.
 
 **28.11 · Success · The open reportables view is marked**
-- **Given** The reporter has Unit A's page open in Card View
+- **Given** The reporter has 4 SOPS's page open in Card View
 - **When** They switch to Multi Select, then back to Card View
 - **Then** Each time, the view they switched to is marked as open and the other is not
 
@@ -578,9 +578,9 @@ This is a defect. When a reporter dismisses a draft, they choose whether to reve
 Copied from Epic 7 in test-cases.csv. Make any change there first.
 
 **7.13 · Reverted · Reverting one of two waiting drafts leaves the other's status**
-- **Given** System 1 of Unit A has a reported status of FMC. The reporter records a status change to NMC, then one to PMC with a later time of incident, and both drafts wait
+- **Given** All EHF C2 Node Systems of 4 SOPS has a reported status of FMC. The reporter records a status change to NMC, then one to PMC with a later time of incident, and both drafts wait
 - **When** The reporter dismisses the NMC draft or the PMC draft with a revert (one case each)
-- **Then** System 1's working status is that of the draft still waiting: PMC, or NMC. Its reported status stays FMC
+- **Then** All EHF C2 Node Systems' working status is that of the draft still waiting: PMC, or NMC. Its reported status stays FMC
 
 **Done when**
 - An automated test for each case of 7.13, citing its ID, fails against a stub and passes against the product. Cases 7.7 to 7.12, 7.14 and 7.15 still pass.
@@ -617,9 +617,9 @@ This is a defect. A reporter may submit a report whose time of incident is earli
 Copied from Epic 10 in test-cases.csv. Make any change there first.
 
 **10.5 · Success · An earlier time of incident is accepted without interruption**
-- **Given** System 1 of Unit A has a published report at NMC with a time of incident of 10:00
-- **When** The reporter records System 1 at PMC with a time of incident of 09:00 and submits its report, on its own or in one go (one case each)
-- **Then** Recording and submitting go ahead without interruption. The PMC report is published, and System 1's reported status stays NMC
+- **Given** All EHF C2 Node Systems of 4 SOPS has a published report at NMC with a time of incident of 10:00
+- **When** The reporter records All EHF C2 Node Systems at PMC with a time of incident of 09:00 and submits its report, on its own or in one go (one case each)
+- **Then** Recording and submitting go ahead without interruption. The PMC report is published, and All EHF C2 Node Systems' reported status stays NMC
 
 **10.6 · In progress · The form explains that the latest time of incident wins**
 - **Given** The reporter has opened the form to record a status change, to submit a draft's report, or to record and submit in one go (one case each)
@@ -664,19 +664,19 @@ spec.md described invalidation as delivered, but the product has never had it. T
 Copied from Epics 11, 5 and 12 in test-cases.csv. Make any change there first.
 
 **11.1 · Success · Invalidate a report made against the wrong system**
-- **Given** Unit A published System 1 at NMC, but it was System 2 that changed. System 1's previous report was FMC
-- **When** The reporter invalidates the System 1 report, then records and submits a status change of System 2 to NMC
-- **Then** System 1's reported status is FMC again and System 2's is NMC. The invalidated report stays on the unit page, marked invalid, and is gone from the published reports
+- **Given** 4 SOPS published All EHF C2 Node Systems at NMC, but it was Endurance Mission that changed. All EHF C2 Node Systems' previous report was FMC
+- **When** The reporter invalidates the All EHF C2 Node Systems report, then records and submits a status change of Endurance Mission to NMC
+- **Then** All EHF C2 Node Systems' reported status is FMC again and Endurance Mission's is NMC. The invalidated report stays on the unit page, marked invalid, and is gone from the published reports
 
 **11.2 · Success · Invalidate a report with the wrong time of incident**
-- **Given** Unit A published System 1 at NMC with a time of incident later than the real one
-- **When** The reporter invalidates it, then records and submits a status change of System 1 to NMC with the right time of incident
-- **Then** System 1's reported status comes from the new report, although its time of incident is earlier than the invalidated one's
+- **Given** 4 SOPS published All EHF C2 Node Systems at NMC with a time of incident later than the real one
+- **When** The reporter invalidates it, then records and submits a status change of All EHF C2 Node Systems to NMC with the right time of incident
+- **Then** All EHF C2 Node Systems' reported status comes from the new report, although its time of incident is earlier than the invalidated one's
 
 **11.3 · Success · Invalidate a report with the wrong status**
-- **Given** Unit A published System 1 at NMC, but it was really at PMC
-- **When** The reporter invalidates it, then records and submits a status change of System 1 to PMC with the same time of incident
-- **Then** System 1's reported status is PMC. The NMC report stays on the unit page, marked invalid, and is gone from the published reports
+- **Given** 4 SOPS published All EHF C2 Node Systems at NMC, but it was really at PMC
+- **When** The reporter invalidates it, then records and submits a status change of All EHF C2 Node Systems to PMC with the same time of incident
+- **Then** All EHF C2 Node Systems' reported status is PMC. The NMC report stays on the unit page, marked invalid, and is gone from the published reports
 
 **11.4 · Reverted · A cancelled invalidation saves nothing**
 - **Given** The reporter has chosen to invalidate a report, on its own or with a replacement they have filled in (one case each), but not confirmed
@@ -699,27 +699,27 @@ Copied from Epics 11, 5 and 12 in test-cases.csv. Make any change there first.
 - **Then** No version of the invalidated report is there, and the reportable's reported status comes from its remaining valid reports
 
 **11.8 · Success · The OPSCAP dashboard drops an invalidated report**
-- **Given** Unit A published System 1 at FMC, then at NMC, and the NMC report has been invalidated
+- **Given** 4 SOPS published All EHF C2 Node Systems at FMC, then at NMC, and the NMC report has been invalidated
 - **When** A reader opens the OPSCAP dashboard
-- **Then** It shows System 1 at FMC, and does not show the NMC report
+- **Then** It shows All EHF C2 Node Systems at FMC, and does not show the NMC report
 
 **5.6 · Success · An invalidated report stays in the history, marked invalid**
-- **Given** A reporter has invalidated one of Unit A's reports
-- **When** The reporter opens Unit A's history
+- **Given** A reporter has invalidated one of 4 SOPS's reports
+- **When** The reporter opens 4 SOPS's history
 - **Then** The report is still listed, marked invalid
 
 **12.2 · Success · The invalidation is listed as the latest version**
-- **Given** A report in Unit A's history has been invalidated
+- **Given** A report in 4 SOPS's history has been invalidated
 - **When** The reporter selects it
 - **Then** The invalidation is listed first, as the latest version, with every earlier version below it
 
 **11.9 · Success · An invalidation is recorded with the user and when**
-- **Given** The user has unit permission for Unit A, and Unit A has a published report
-- **When** They invalidate it on Unit A's page
+- **Given** The user has unit permission for 4 SOPS, and 4 SOPS has a published report
+- **When** They invalidate it on 4 SOPS's page
 - **Then** The invalidation is allowed, and recorded with the user who made it and when they made it
 
 **11.10 · Failure · Invalidation refused without unit permission**
-- **Given** The user has unit permission for Unit A only, and Unit B has a published report
+- **Given** The user has unit permission for 4 SOPS only, and Unit B has a published report
 - **When** They open Unit B's page, then send an invalidation of that report anyway, without the page's UI
 - **Then** Unit B's page offers no option to invalidate. The product checks unit permission when the invalidation is made and refuses it. The report is unchanged and still counts toward reported status
 
@@ -775,8 +775,8 @@ Copied from Epic 11 in test-cases.csv. Make any change there first.
 - **Then** Both are published together. The reported status of All EHF C2 Node Systems is FMC and of Endurance Mission is NMC
 
 **11.14 · Failure · A replacement that fails leaves the report valid**
-- **Given** Unit A has a published report of System 1 at NMC
-- **When** The reporter invalidates it with a replacement whose status reason is empty, whose time of incident is in the future, or as a user without unit permission for Unit A (one case each)
+- **Given** 4 SOPS has a published report of All EHF C2 Node Systems at NMC
+- **When** The reporter invalidates it with a replacement whose status reason is empty, whose time of incident is in the future, or as a user without unit permission for 4 SOPS (one case each)
 - **Then** Nothing is saved or published. The NMC report is not invalidated and still counts toward reported status
 
 **11.4 · Reverted · A cancelled invalidation saves nothing**
@@ -785,9 +785,9 @@ Copied from Epic 11 in test-cases.csv. Make any change there first.
 - **Then** Nothing is saved or published, and the report still counts toward reported status
 
 **11.16 · In progress · Subscribers see the old report while a replacement is filled in**
-- **Given** The reporter is filling in a replacement for a report of System 1 at NMC and has not confirmed
+- **Given** The reporter is filling in a replacement for a report of All EHF C2 Node Systems at NMC and has not confirmed
 - **When** A subscriber reads the published dataset
-- **Then** The NMC report is still valid and gives System 1's reported status. Nothing about the replacement is published
+- **Then** The NMC report is still valid and gives All EHF C2 Node Systems' reported status. Nothing about the replacement is published
 
 **Done when**
 - Each case above has an automated test that cites its ID. Each test fails against a stub and passes against the product.
@@ -821,12 +821,12 @@ Item 128 lets a reporter invalidate a wrong report and submit its replacement in
 Copied from Epic 11 in test-cases.csv. Make any change there first.
 
 **11.17 · Success · A replacement starts with the wrong report's values**
-- **Given** Unit A published System 1 at NMC with a time of incident of 09:00, a status reason, a mission impact, actions taken, an ETRO and a classification
+- **Given** 4 SOPS published All EHF C2 Node Systems at NMC with a time of incident of 09:00, a status reason, a mission impact, actions taken, an ETRO and a classification
 - **When** The reporter chooses to invalidate it with a replacement
-- **Then** The replacement shows System 1, NMC, 09:00 and each of the report's field values, ready to change
+- **Then** The replacement shows All EHF C2 Node Systems, NMC, 09:00 and each of the report's field values, ready to change
 
 **11.18 · Success · A replacement at FMC drops the ETRO**
-- **Given** Unit A published System 1 at NMC with an ETRO, but System 1 was really at FMC
+- **Given** 4 SOPS published All EHF C2 Node Systems at NMC with an ETRO, but All EHF C2 Node Systems was really at FMC
 - **When** The reporter invalidates it with a replacement, changes only the status to FMC, and confirms
 - **Then** The replacement is published at FMC with no ETRO, and every other report field keeps the wrong report's value
 
@@ -871,48 +871,48 @@ Copied from Epic 27 in test-cases.csv. Make any change there first.
 Unless a case says otherwise, the user is in the feature flag's group.
 
 **27.1 · Success · A stale draft is shown above the list**
-- **Given** Unit A has a stale draft for System 1 and a newer draft for System 2
-- **When** The reporter opens Unit A's page
-- **Then** The System 1 draft is shown above the list as stale, and the list still shows System 2 first
+- **Given** 4 SOPS has a stale draft for All EHF C2 Node Systems and a newer draft for Endurance Mission
+- **When** The reporter opens 4 SOPS's page
+- **Then** The All EHF C2 Node Systems draft is shown above the list as stale, and the list still shows Endurance Mission first
 
 **27.2 · Success · The collapsed list counts stale drafts**
-- **Given** Unit A has three stale drafts, and its list of drafts is collapsed
-- **When** The reporter opens Unit A's page
+- **Given** 4 SOPS has three stale drafts, and its list of drafts is collapsed
+- **When** The reporter opens 4 SOPS's page
 - **Then** The collapsed list says three drafts are stale
 
 **27.3 · In progress · A draft not yet stale stays in the list**
-- **Given** A draft for System 1 has not yet waited long enough to be stale
-- **When** The reporter opens Unit A's page
+- **Given** A draft for All EHF C2 Node Systems has not yet waited long enough to be stale
+- **When** The reporter opens 4 SOPS's page
 - **Then** It is shown only in the list, not as stale
 
 **27.4 · Failure · A stale draft above the user's clearance is neither shown nor counted**
-- **Given** Unit E has a stale draft for System 10. Unit E's reportables, System 10 among them, all have a classification more restricted than Unit A's, and a user with unit permission for Unit E is not allowed to see it
+- **Given** Unit E has a stale draft for System 10. Unit E's reportables, System 10 among them, all have a classification more restricted than 4 SOPS's, and a user with unit permission for Unit E is not allowed to see it
 - **When** They open Unit E's page
 - **Then** The System 10 draft is neither shown nor counted
 
 **27.5 · Success · A submitted stale draft stops showing as stale**
-- **Given** Unit A has a stale draft for System 1
+- **Given** 4 SOPS has a stale draft for All EHF C2 Node Systems
 - **When** The reporter submits it
 - **Then** The report is published, and the draft is no longer shown or counted as stale
 
 **27.6 · Reverted · A dismissed stale draft stops showing as stale**
-- **Given** Unit A has a stale draft for System 1
+- **Given** 4 SOPS has a stale draft for All EHF C2 Node Systems
 - **When** The reporter dismisses it
 - **Then** Nothing is published, and the draft is no longer shown or counted as stale
 
 **27.7 · Empty · No stale drafts shown when none are stale**
-- **Given** Unit A has drafts, none of them stale
-- **When** The reporter opens Unit A's page
+- **Given** 4 SOPS has drafts, none of them stale
+- **When** The reporter opens 4 SOPS's page
 - **Then** Nothing is shown above the list, and the collapsed list shows no stale count
 
 **27.8 · Success · Units outside the feature flag see no stale drafts**
-- **Given** Unit C has a stale draft for System 1, and its reporter is not in the feature flag's group
+- **Given** Unit C has a stale draft for All EHF C2 Node Systems, and its reporter is not in the feature flag's group
 - **When** The reporter opens Unit C's page
 - **Then** Nothing is shown above the list, the collapsed list shows no stale count, and the list shows the draft as today
 
 **27.9 · Failure · The page falls back quietly when the feature flag can't be checked**
-- **Given** Unit A has a stale draft for System 1, and the product cannot check whether its reporter is in the feature flag's group
-- **When** The reporter opens Unit A's page
+- **Given** 4 SOPS has a stale draft for All EHF C2 Node Systems, and the product cannot check whether its reporter is in the feature flag's group
+- **When** The reporter opens 4 SOPS's page
 - **Then** The page shows as it does for a user outside the group, with no error
 
 **We believe** reporters leave old drafts waiting because each new draft buries them under newer ones, in a list that can be collapsed, not because they mean to.
@@ -958,14 +958,14 @@ Since 1 December 2026, Item 63, *See my stale drafts above the list*, has shown 
 Copied from Epic 27 in test-cases.csv. Make any change there first.
 
 **27.11 · Success · The stale-draft dashboard shows each unit's typical time to submit**
-- **Given** In one week, Unit A's reporters first submitted three reports 2, 4 and 30 minutes after recording their status changes. Unit A is in the feature flag's group and Unit C is not
+- **Given** In one week, 4 SOPS's reporters first submitted three reports 2, 4 and 30 minutes after recording their status changes. 4 SOPS is in the feature flag's group and Unit C is not
 - **When** The product team opens the stale-draft dashboard
-- **Then** It shows Unit A that week with 3 reports and a typical time of 4 minutes, under the group, and Unit C under the units outside the group
+- **Then** It shows 4 SOPS that week with 3 reports and a typical time of 4 minutes, under the group, and Unit C under the units outside the group
 
 **27.12 · In progress · The stale-draft dashboard counts only first submissions**
-- **Given** In one week, Unit A has a report first submitted 3 minutes after its status change and corrected later, a draft not yet submitted, and a dismissed draft
+- **Given** In one week, 4 SOPS has a report first submitted 3 minutes after its status change and corrected later, a draft not yet submitted, and a dismissed draft
 - **When** The product team opens the stale-draft dashboard
-- **Then** It shows Unit A that week with 1 report and a typical time of 3 minutes. The correction, the waiting draft and the dismissed draft aren't counted
+- **Then** It shows 4 SOPS that week with 1 report and a typical time of 3 minutes. The correction, the waiting draft and the dismissed draft aren't counted
 
 **Done when**
 - Automated tests citing cases 27.11 and 27.12 fail against a stub and pass against the product. Cases 27.1 to 27.9 still pass.
@@ -1003,14 +1003,14 @@ The product team needs to know who reports for each slow unit today. That way it
 Copied from Epic 27 in test-cases.csv. Make any change there first.
 
 **27.13 · Success · The reporter dashboard lists units by typical time, with their reporters**
-- **Given** In the period, Unit A's reports took a typical 3 hours from the time of incident to first submission, and Unit B's 10 minutes. User 1 and User 2 submitted Unit A's reports. Warp Core's directory holds an email address for User 1 and none for User 2
+- **Given** In the period, 4 SOPS's reports took a typical 3 hours from the time of incident to first submission, and Unit B's 10 minutes. User 1 and User 2 submitted 4 SOPS's reports. Warp Core's directory holds an email address for User 1 and none for User 2
 - **When** The product team opens the reporter dashboard for that period
-- **Then** It lists Unit A above Unit B, each with its typical time. Under Unit A it lists User 1 with their email address and User 2 with their name only, each with how many status changes and reports they recorded or submitted, and the date of their last
+- **Then** It lists 4 SOPS above Unit B, each with its typical time. Under 4 SOPS it lists User 1 with their email address and User 2 with their name only, each with how many status changes and reports they recorded or submitted, and the date of their last
 
 **27.14 · Failure · Reporters inactive in the period aren't listed**
-- **Given** User 3 has unit permission for Unit A, but last recorded a status change for it before the period
+- **Given** User 3 has unit permission for 4 SOPS, but last recorded a status change for it before the period
 - **When** The product team opens the reporter dashboard for that period
-- **Then** User 3 isn't listed under Unit A
+- **Then** User 3 isn't listed under 4 SOPS
 
 **27.15 · Empty · Units with no status change in the period aren't listed**
 - **Given** Unit C recorded no status change in the period
@@ -1061,9 +1061,9 @@ Each change is also compared with the units outside the group over the same peri
 Copied from Epic 27 in test-cases.csv. Make any change there first.
 
 **27.10 · Success · Every unit sees stale drafts once the feature flag is removed**
-- **Given** The feature flag has been removed, and Unit C has a stale draft for System 1. Its reporter was never in the flag's group
+- **Given** The feature flag has been removed, and Unit C has a stale draft for All EHF C2 Node Systems. Its reporter was never in the flag's group
 - **When** The reporter opens Unit C's page
-- **Then** The System 1 draft is shown above the list as stale, and counted while the list is collapsed
+- **Then** The All EHF C2 Node Systems draft is shown above the list as stale, and counted while the list is collapsed
 
 **Done when**
 - An automated test for 27.10, citing its ID, fails against a stub and passes against the product. The tests for 27.8 and 27.9 are deleted with their cases.
@@ -1097,19 +1097,19 @@ A status change has its reportable's classification. The reporter sets the repor
 Copied from Epic 29 in test-cases.csv. Make any change there first.
 
 **29.1 · Success · A draft's report classification starts at its reportable's**
-- **Given** System 3 of Unit A
-- **When** The reporter records a status change of System 3, which drafts its report
-- **Then** The draft's report classification is already set to System 3's
+- **Given** MILSTAR/AEHF C2 (SCN) of 4 SOPS
+- **When** The reporter records a status change of MILSTAR/AEHF C2 (SCN), which drafts its report
+- **Then** The draft's report classification is already set to MILSTAR/AEHF C2 (SCN)'s
 
 **29.2 · Success · A report may be classified lower than its reportable**
-- **Given** A draft for System 3 with the report classification at System 3's
-- **When** The reporter changes the report classification to one lower than System 3's and submits
-- **Then** The report is published with its own classification, and its status change keeps System 3's
+- **Given** A draft for MILSTAR/AEHF C2 (SCN) with the report classification at MILSTAR/AEHF C2 (SCN)'s
+- **When** The reporter changes the report classification to one lower than MILSTAR/AEHF C2 (SCN)'s and submits
+- **Then** The report is published with its own classification, and its status change keeps MILSTAR/AEHF C2 (SCN)'s
 
 **29.3 · Failure · The report classification starts empty when it can't load**
-- **Given** System 3's classification cannot be loaded
+- **Given** MILSTAR/AEHF C2 (SCN)'s classification cannot be loaded
 - **When** The reporter opens the draft's report fields
-- **Then** The report classification starts empty, and the draft says it could not load System 3's classification. It never starts at any other classification
+- **Then** The report classification starts empty, and the draft says it could not load MILSTAR/AEHF C2 (SCN)'s classification. It never starts at any other classification
 
 **29.4 · Empty · Drafts with different classifications start empty**
 - **Given** The reporter has selected drafts for System 1 and System 3, and they have different classifications
@@ -1117,14 +1117,14 @@ Copied from Epic 29 in test-cases.csv. Make any change there first.
 - **Then** The report classification starts empty
 
 **29.5 · In progress · Drafts sharing a classification start at it**
-- **Given** The reporter has selected drafts for System 1 and System 2, and they share one classification
+- **Given** The reporter has selected drafts for All EHF C2 Node Systems and Endurance Mission, and they share one classification
 - **When** They open the report fields to fill them in once
 - **Then** The report classification is already set to that classification
 
 **29.6 · Reverted · Changing the report classification back keeps the other fields**
-- **Given** The reporter has changed the report classification of System 3's draft to one lower than System 3's
-- **When** They change it back to System 3's
-- **Then** The report classification is System 3's, and the draft keeps its other report fields
+- **Given** The reporter has changed the report classification of MILSTAR/AEHF C2 (SCN)'s draft to one lower than MILSTAR/AEHF C2 (SCN)'s
+- **When** They change it back to MILSTAR/AEHF C2 (SCN)'s
+- **Then** The report classification is MILSTAR/AEHF C2 (SCN)'s, and the draft keeps its other report fields
 
 **We believe** no reporter means to classify a report lower than its reportable. So each report classified lower was a mistake. Each one left subscribers allowed to see only the report's classification with the report text but not the status change.
 
@@ -1165,9 +1165,9 @@ Recording a status change drafts a report (see Epic 7, *Hold a status change unt
 Copied from Epic 18 in test-cases.csv. Make any change there first.
 
 **18.1 · Success · Changing a locked draft field points to dismiss and re-record**
-- **Given** A draft for a status change of System 1 to NMC
+- **Given** A draft for a status change of All EHF C2 Node Systems to NMC
 - **When** The reporter tries to change its reportable, status or time of incident (one case each)
-- **Then** The draft says to dismiss it and record a new status change, and offers both. The guidance being shown is recorded with Unit A and the time
+- **Then** The draft says to dismiss it and record a new status change, and offers both. The guidance being shown is recorded with 4 SOPS and the time
 
 **18.2 · In progress · Warned that report fields won't carry over**
 - **Given** The reporter has filled in some report fields on the draft
@@ -1180,9 +1180,9 @@ Copied from Epic 18 in test-cases.csv. Make any change there first.
 - **Then** The draft is unchanged
 
 **18.4 · Failure · No guidance without unit permission**
-- **Given** The user has no unit permission for Unit A
-- **When** They view one of Unit A's drafts
-- **Then** No guidance or UI to change data is offered (see Epic 6, *Change only the units I have permission for*)
+- **Given** The user has no unit permission for 4 SOPS
+- **When** They view one of 4 SOPS's drafts
+- **Then** No guidance or UI to change data is offered (see Epic 6, "Change only the units I have permission for")
 
 **18.5 · Empty · No guidance when editing report fields**
 - **Given** The reporter changes only report fields on the draft
@@ -1228,34 +1228,34 @@ Maven is the joint force's instance of the platform. The component commands that
 Copied from Epic 32 in test-cases.csv. Make any change there first.
 
 **32.6 · Success · Maven subscribers see the same report as Warp Core Secret**
-- **Given** Unit A has published a report for System 1 at NMC with every required report field
+- **Given** 4 SOPS has published a report for All EHF C2 Node Systems at NMC with every required report field
 - **When** A subscriber on Maven Secret or Maven Top Secret (one case each) reads the published dataset
-- **Then** They see System 1 at NMC, and the report with its status reason, mission impact, actions taken, ETRO and submission time, the same as on Warp Core Secret
+- **Then** They see All EHF C2 Node Systems at NMC, and the report with its status reason, mission impact, actions taken, ETRO and submission time, the same as on Warp Core Secret
 
 **32.7 · Success · Maven subscribers see every version of a corrected report**
-- **Given** A report of Unit A has been corrected twice
+- **Given** A report of 4 SOPS has been corrected twice
 - **When** A subscriber on Maven Secret or Maven Top Secret (one case each) reads it
 - **Then** All three versions are there in order, and the latest is marked as the one subscribers see
 
 **32.8 · Success · Maven subscribers get the reported status from the later status change**
-- **Given** Unit A published two reports for System 1 with the same time of incident, and the second one's status change was recorded later
+- **Given** 4 SOPS published two reports for All EHF C2 Node Systems with the same time of incident, and the second one's status change was recorded later
 - **When** A subscriber on Maven Secret or Maven Top Secret (one case each) reads the published dataset
-- **Then** Both reports are there, and System 1's reported status comes from the one recorded later
+- **Then** Both reports are there, and All EHF C2 Node Systems' reported status comes from the one recorded later
 
 **32.9 · Failure · Maven hides a reportable above the user's clearance**
-- **Given** A user on Maven Secret or Maven Top Secret (one case each) is not allowed to see System 3's classification, and System 3's reports have its classification
+- **Given** A user on Maven Secret or Maven Top Secret (one case each) is not allowed to see MILSTAR/AEHF C2 (SCN)'s classification, and MILSTAR/AEHF C2 (SCN)'s reports have its classification
 - **When** They read the published dataset there
-- **Then** System 3, its status changes and its reports are not shown
+- **Then** MILSTAR/AEHF C2 (SCN), its status changes and its reports are not shown
 
 **32.10 · Failure · Maven shows a lower-classified report without its reportable**
-- **Given** A report for System 3 is classified lower than System 3, and a user on Maven Secret or Maven Top Secret (one case each) is allowed to see only the report's classification
+- **Given** A report for MILSTAR/AEHF C2 (SCN) is classified lower than MILSTAR/AEHF C2 (SCN), and a user on Maven Secret or Maven Top Secret (one case each) is allowed to see only the report's classification
 - **When** They read the published dataset there
-- **Then** They see its report fields but not System 3 or its status change
+- **Then** They see its report fields but not MILSTAR/AEHF C2 (SCN) or its status change
 
 **32.11 · In progress · Maven shows nothing of a waiting draft**
-- **Given** Unit A has a draft for System 2 waiting
+- **Given** 4 SOPS has a draft for Endurance Mission waiting
 - **When** A subscriber on Maven Secret or Maven Top Secret (one case each) reads the published dataset
-- **Then** Nothing of the draft is there, and System 2's reported status comes from its last published report
+- **Then** Nothing of the draft is there, and Endurance Mission's reported status comes from its last published report
 
 **32.12 · Empty · Maven shows no reports for a unit that never reported**
 - **Given** Unit B has never reported
@@ -1691,17 +1691,17 @@ Today the published dataset has two parts. The published reports hold every vers
 Copied from Epic 49 in test-cases.csv. Make any change there first.
 
 **49.1 · Success · Current reports hold each report's latest version only**
-- **Given** Unit A published report R1 of System 1 at FMC, then report R2 of System 1 at NMC, and corrected R2 once
+- **Given** 4 SOPS published report R1 of All EHF C2 Node Systems at FMC, then report R2 of All EHF C2 Node Systems at NMC, and corrected R2 once
 - **When** A subscriber reads the current reports
 - **Then** R1 is there once, at its only version, and R2 once, at its second version. No earlier version of either is there
 
 **49.2 · Success · An invalidated report leaves the current reports**
-- **Given** Unit A published report R1 of System 1 at FMC and report R2 at NMC, then invalidated R2
+- **Given** 4 SOPS published report R1 of All EHF C2 Node Systems at FMC and report R2 at NMC, then invalidated R2
 - **When** A subscriber reads the current reports, then the published reports (one case each)
 - **Then** The current reports hold R1 and not R2. The published reports still hold both versions of R2, with the last marked invalid
 
 **49.3 · Success · A replacement swaps into the current reports in one step**
-- **Given** Unit A published report R1 of System 1 at FMC and report R2 at NMC, then invalidated R2 with a replacement, R3 at PMC (see Epic 11's case 11.12, *invalidated with a replacement in one step*)
+- **Given** 4 SOPS published report R1 of All EHF C2 Node Systems at FMC and report R2 at NMC, then invalidated R2 with a replacement, R3 at PMC (see Epic 11's case 11.12, "invalidated with a replacement in one step")
 - **When** A subscriber reads the current reports
 - **Then** R1 and R3 are there, and R2 is not. R2 left and R3 arrived in the same step
 
@@ -1711,12 +1711,12 @@ Copied from Epic 49 in test-cases.csv. Make any change there first.
 - **Then** Both have the same fields, with the same names and types
 
 **49.5 · Failure · A failed publish leaves the current reports unchanged**
-- **Given** Unit A has report R1 in the current reports, and submitting a new report of System 1 fails to publish (see Epic 30, *Get a failed submission fixed without reporting it*, in spec.md)
+- **Given** 4 SOPS has report R1 in the current reports, and submitting a new report of All EHF C2 Node Systems fails to publish (see Epic 30, "Get a failed submission fixed without reporting it", in spec.md)
 - **When** A subscriber reads the current reports
 - **Then** They hold R1 as before, and nothing of the failed report
 
 **49.6 · Failure · Current reports hide what the user isn't cleared for**
-- **Given** A user cleared for SECRET with the REL TO FVEY caveat only, and Unit A has a current report whose classification carries the NOFORN caveat
+- **Given** A user cleared for SECRET with the REL TO FVEY caveat only, and 4 SOPS has a current report whose classification carries the NOFORN caveat
 - **When** They read the current reports
 - **Then** The report is not shown to them, as in the published reports
 
@@ -1726,12 +1726,12 @@ Copied from Epic 49 in test-cases.csv. Make any change there first.
 - **Then** They hold nothing for Unit A
 
 **49.8 · In progress · Current reports hold nothing of a waiting draft**
-- **Given** Unit A has report R1 of System 1 published, and a draft for System 1 waiting
+- **Given** 4 SOPS has report R1 of All EHF C2 Node Systems published, and a draft for All EHF C2 Node Systems waiting
 - **When** A subscriber reads the current reports
 - **Then** They hold R1 and nothing of the draft
 
 **49.9 · Reverted · A cancelled invalidation keeps the current report**
-- **Given** Unit A has report R2 in the current reports, and the reporter chose to invalidate it
+- **Given** 4 SOPS has report R2 in the current reports, and the reporter chose to invalidate it
 - **When** The reporter cancels before confirming
 - **Then** R2 is still in the current reports, at its latest version
 
@@ -1860,7 +1860,7 @@ Rise8 built the product and knows which Warp Core resource lies behind each part
 Copied from Epic 26 in test-cases.csv. Make any change there first.
 
 **26.7 · Success · The map names the Warp Core resource behind each part of the page**
-- **Given** Unit A's page shows its reportables, its drafts and the feedback tool
+- **Given** 4 SOPS's page shows its reportables, its drafts and the feedback tool
 - **When** The product team looks each of them up in the map
 - **Then** Each has an entry naming the Warp Core resource behind it and what that resource does
 
@@ -1891,9 +1891,9 @@ Rise8 is the product team. Leadership is exploring handing the product to anothe
 Copied from Epic 26 in test-cases.csv. Make any change there first.
 
 **26.8 · Success · The new team can edit, see and get notified before handoff**
-- **Given** The product owner has named Team B to take over the product, and Team B is cleared for every classification of Unit A's reportables
-- **When** Before handoff, each member of Team B opens Unit A's page, and a reporter sends a problem and a submission fails
-- **Then** Each member can edit the product, sees every reportable of Unit A, and receives the problem notification and the failed-submission notification
+- **Given** The product owner has named Team B to take over the product, and Team B is cleared for every classification of 4 SOPS's reportables
+- **When** Before handoff, each member of Team B opens 4 SOPS's page, and a reporter sends a problem and a submission fails
+- **Then** Each member can edit the product, sees every reportable of 4 SOPS, and receives the problem notification and the failed-submission notification
 
 **Done when**
 - An automated test for 26.8 cites its ID and runs for a placeholder team on the copy of the product on NIPR. It fails against a stub that withholds one permission, marking or notification, and passes against the product.
@@ -1939,9 +1939,9 @@ Copied from Epic 50 in test-cases.csv. Make any change there first.
 - **Then** Both carry WS-1, each beside its own unit and reported status
 
 **50.3 · Failure · A weapon system ID above the user's clearance is hidden**
-- **Given** A user is not allowed to see System 3's classification
+- **Given** A user is not allowed to see MILSTAR/AEHF C2 (SCN)'s classification
 - **When** They read the published reportables
-- **Then** System 3's weapon system ID is not shown
+- **Then** MILSTAR/AEHF C2 (SCN)'s weapon system ID is not shown
 
 **50.4 · Empty · A reportable with no weapon system ID**
 - **Given** System 7 has no weapon system ID
@@ -1990,9 +1990,9 @@ The feedback tool on every unit page is live (Item 50, *Report a problem from an
 Copied from Epic 24 in test-cases.csv. Make any change there first.
 
 **24.1 · Success · A problem recorded with its unit and page**
-- **Given** The reporter is on Unit A's page, and System 4 is missing
+- **Given** The reporter is on 4 SOPS's page, and System 4 is missing
 - **When** They report the problem "System 4 is missing"
-- **Then** The problem is recorded with Unit A, the page, the reporter and the time, and the product team is notified
+- **Then** The problem is recorded with 4 SOPS, the page, the reporter and the time, and the product team is notified
 
 **24.3 · Failure · A problem without a description is refused**
 - **Given** The reporter has left the description empty
@@ -2000,7 +2000,7 @@ Copied from Epic 24 in test-cases.csv. Make any change there first.
 - **Then** Sending is refused and the description is asked for. Nothing is recorded
 
 **24.8 · In progress · A problem closed unsent records nothing**
-- **Given** The reporter has typed "System 4 is missing" into "Report Issue" on Unit A's page, and not sent it
+- **Given** The reporter has typed "System 4 is missing" into "Report Issue" on 4 SOPS's page, and not sent it
 - **When** They close the form
 - **Then** Nothing is recorded, and the product team is not notified
 
@@ -2120,9 +2120,9 @@ Copied from Epic 26 in test-cases.csv. Make any change there first.
 - **Then** The fix is recorded with when it was fixed and whether the product team could have made it alone, and the triage guide gains an entry if it had none
 
 **26.5 · Reverted · A broken fix is undone from Warp Core's change history**
-- **Given** The product team's fix breaks Unit A's page
+- **Given** The product team's fix breaks 4 SOPS's page
 - **When** They undo it from the change history in Warp Core
-- **Then** Unit A's page is as it was before the fix, and the problem shows as open again
+- **Then** 4 SOPS's page is as it was before the fix, and the problem shows as open again
 
 **Done when**
 - An automated test for each case above cites the case's ID. Each test fails against a stub and passes against the product.
@@ -2154,7 +2154,7 @@ Copied from Epic 26 in test-cases.csv. Make any change there first.
 **26.1 · Success · The product team fixes a missing system from the triage guide**
 - **Given** After handoff, a reporter reports "System 4 is missing"
 - **When** The product team follows the triage guide from the notification
-- **Then** They add System 4 as data, with Warp Core's own data tools (see Epic 23, *Keep each unit's list of systems as data, not code*), and mark the problem fixed, without Rise8. The reporter sees it fixed
+- **Then** They add System 4 as data, with Warp Core's own data tools (see Epic 23, "Keep each unit's list of systems as data, not code"), and mark the problem fixed, without Rise8. The reporter sees it fixed
 
 **Done when**
 - An automated test for 26.1 cites its ID. It fails against a stub guide with no entry for a missing reportable, and passes against the product.
@@ -2224,7 +2224,7 @@ The end-to-end tests of Epic 34 check the main reporting workflows on the copy o
 Copied from Epics 1 and 34 in test-cases.csv. Make any change there first.
 
 **1.8 · Success · Each published version carries one of three report states**
-- **Given** Unit A has submitted one draft, submitted several drafts at once, recorded and submitted several status changes in one go, and corrected a published report (one case each)
+- **Given** 4 SOPS has submitted one draft, submitted several drafts at once, recorded and submitted several status changes in one go, and corrected a published report (one case each)
 - **When** A subscriber reads the published reports
 - **Then** Each version's report state is initial, submitted or submitted quick report, and no other value
 
@@ -2310,9 +2310,9 @@ A reporter cleared for REL TO FVEY only never sees a NOFORN reportable. So they 
 Copied from Epic 9 in test-cases.csv. Make any change there first.
 
 **9.8 · Success · An allied reporter publishes a REL TO FVEY report**
-- **Given** A reporter from an allied stakeholder is cleared for REL TO FVEY only and has unit permission for Unit A. Unit A's System 1 is SECRET with the REL TO FVEY caveat
-- **When** They record a status change of System 1, fill in every required report field and submit
-- **Then** The report's classification can be set no higher than SECRET with the REL TO FVEY caveat. The report is published, and another user cleared for REL TO FVEY only sees its report fields, System 1 and its status change
+- **Given** A reporter from an allied stakeholder is cleared for REL TO FVEY only and has unit permission for 4 SOPS. 4 SOPS's All EHF C2 Node Systems is SECRET with the REL TO FVEY caveat
+- **When** They record a status change of All EHF C2 Node Systems, fill in every required report field and submit
+- **Then** The report's classification can be set no higher than SECRET with the REL TO FVEY caveat. The report is published, and another user cleared for REL TO FVEY only sees its report fields, All EHF C2 Node Systems and its status change
 
 **Done when**
 - An automated test cites case 9.8. It fails against a stub that offers a classification with the NOFORN caveat, and passes against the product. Cases 9.1 to 9.7 still pass.
@@ -2375,14 +2375,14 @@ A reporter can draft an email from a submitted report in its unit's history. The
 Copied from Epic 43 in test-cases.csv. Make any change there first.
 
 **43.6 · Success · Each drafted status email is recorded**
-- **Given** User 1 drafts an email from a report of System 1 of Unit A
+- **Given** User 1 drafts an email from a report of All EHF C2 Node Systems of 4 SOPS
 - **When** The product team reads the product's record of status emails
 - **Then** It holds User 1, the report and the time they drafted it. Nothing about it is in the published dataset
 
 **43.7 · Success · The status email dashboard counts emails by unit**
-- **Given** Reporters of Unit A drafted 2 status emails 10 days ago and 1 status email 40 days ago, and nobody in Unit B has drafted one
+- **Given** Reporters of 4 SOPS drafted 2 status emails 10 days ago and 1 status email 40 days ago, and nobody in Unit B has drafted one
 - **When** The product team opens the status email dashboard
-- **Then** It shows Unit A with 2 in the last 30 days and 3 in total, and doesn't list Unit B
+- **Then** It shows 4 SOPS with 2 in the last 30 days and 3 in total, and doesn't list Unit B
 
 **Done when**
 - Automated tests citing cases 43.6 and 43.7 fail against today's product and pass once the record and the dashboard ship. Cases 43.1 to 43.5 still pass.
@@ -2498,7 +2498,7 @@ Copied from Epic 30 in test-cases.csv. Make any change there first.
 
 **30.9 · Failure · The test squad's flag doesn't affect real units**
 - **Given** The test squad's feature flag is on
-- **When** A reporter at Unit A records a status change of System 1, then submits its draft on its own, or with System 2's draft at once (one case each)
+- **When** A reporter at 4 SOPS records a status change of All EHF C2 Node Systems, then submits its draft on its own, or with Endurance Mission's draft at once (one case each)
 - **Then** The status change is recorded, each report is saved and published as usual, and the product team is not notified
 
 **30.10 · Failure · No forced failure when the test squad's flag can't be checked**
