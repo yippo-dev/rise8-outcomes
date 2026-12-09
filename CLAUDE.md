@@ -480,7 +480,10 @@ leave a part empty. If we need nothing, *Helps* says so.
   report is about them ("2 NWS", "10 SOPS", "MD3's units"), because a generic
   name makes it read oddly. Test cases, code and fixtures use generic unit
   and system names ("Unit A", "System 1"), because they describe what holds
-  for any unit. Never write real system names, locations, frequencies,
+  for any unit. The exception is the chain of manual cases that opens a
+  release's path, which names 4 SOPS and three of its reportables from
+  cfc-unit-reach-map.tsv, so a tester walks it on a real unit page. Never
+  write other real system names, or any locations, frequencies,
   vulnerabilities or real status data.
 - **Keep classified values out of the repo.** The real status levels, their
   criteria, and the names of some reportables are classified, so they are

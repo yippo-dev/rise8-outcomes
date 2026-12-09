@@ -724,9 +724,9 @@ Copied from Epics 11, 5 and 12 in test-cases.csv. Make any change there first.
 - **Then** Unit B's page offers no option to invalidate. The product checks unit permission when the invalidation is made and refuses it. The report is unchanged and still counts toward reported status
 
 **11.11 · Success · Invalidating restores the working status**
-- **Given** System 1 of Unit A is at FMC. The reporter publishes it at NMC with a time of incident a few minutes ago, so its working status and reported status are both NMC
+- **Given** All EHF C2 Node Systems of 4 SOPS is at FMC. The reporter publishes it at NMC with a time of incident a few minutes ago, so its working status and reported status are both NMC
 - **When** The reporter invalidates the NMC report
-- **Then** System 1's working status and reported status are both FMC
+- **Then** Its working status and reported status are both FMC
 
 **Done when**
 - Each case above has an automated test that cites its ID. Each test fails against a stub and passes against the product.
@@ -765,14 +765,14 @@ Item 103 builds invalidation on its own. After it, a reporter fixes a wrong repo
 Copied from Epic 11 in test-cases.csv. Make any change there first.
 
 **11.12 · Success · Invalidated with a replacement in one step**
-- **Given** System 1 of Unit A is at FMC. The reporter publishes it at NMC with a time of incident a few minutes ago, but System 1 was really at PMC
-- **When** The reporter invalidates the NMC report and, in the same step, records System 1 at PMC with the same time of incident and submits its report
-- **Then** The invalid version and the PMC report are published together. System 1's reported status goes from NMC to PMC without ever being FMC, and its working status is PMC
+- **Given** All EHF C2 Node Systems of 4 SOPS is at FMC. The reporter publishes it at NMC with a time of incident a few minutes ago, but it was really at PMC
+- **When** The reporter invalidates the NMC report and, in the same step, records All EHF C2 Node Systems at PMC with the same time of incident and submits its report
+- **Then** The invalid version and the PMC report are published together. The reported status of All EHF C2 Node Systems goes from NMC to PMC without ever being FMC, and its working status is PMC
 
 **11.13 · Success · Invalidate and report the right system in one step**
-- **Given** System 1 and System 2 of Unit A are at FMC. System 2 changes to NMC, but the reporter publishes System 1 at NMC instead, with a time of incident a few minutes ago
-- **When** The reporter invalidates the System 1 report and, in the same step, records System 2 at NMC and submits its report
-- **Then** Both are published together. System 1's reported status is FMC and System 2's is NMC
+- **Given** All EHF C2 Node Systems and Endurance Mission of 4 SOPS are at FMC. Endurance Mission changes to NMC, but the reporter publishes All EHF C2 Node Systems at NMC instead, with a time of incident a few minutes ago
+- **When** The reporter invalidates the All EHF C2 Node Systems report and, in the same step, records Endurance Mission at NMC and submits its report
+- **Then** Both are published together. The reported status of All EHF C2 Node Systems is FMC and of Endurance Mission is NMC
 
 **11.14 · Failure · A replacement that fails leaves the report valid**
 - **Given** Unit A has a published report of System 1 at NMC
