@@ -1,10 +1,10 @@
-"""Number the Order column of test-cases.csv: the path a tester follows, row 1 to the end.
+"""Number the Order column of test-cases.csv, the path a tester follows, and sort the rows by it.
 
 Cases are ordered by priority, P0 first. Within a priority, a tester first walks
 the flow: each case that stands alone, by journey, then state (Success first, so
 it sets up the data the rest need), then ID. Then each check runs as one sweep,
 its cases together, in the order of its first case. A case whose epic is not
-started has no priority and no order.
+started has no priority and no order, and comes last, in ID order.
 
     python scripts/order_test_cases.py
 """
@@ -44,6 +44,7 @@ def main():
         row["Order"] = ""
     for number, row in enumerate(sorted(live, key=order), start=1):
         row["Order"] = str(number)
+    rows.sort(key=lambda row: (not row["Order"], int(row["Order"] or 0), case_id(row)))
     with FILE.open("w", encoding="utf-8", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=fields)
         writer.writeheader()

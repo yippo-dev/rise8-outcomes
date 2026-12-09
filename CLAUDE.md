@@ -102,12 +102,14 @@ file:
 7. **Test cases.** One line that points to the epic's cases
    (`In test-cases.csv, under Epic 6.`). The cases are rows of
    test-cases.csv, which a tester can upload to a test management tool.
-   Each row is one case, in ID order, with these columns:
+   Each row is one case, sorted by Order, then the cases with no order
+   in ID order, with these columns:
    - **Order**, the path a tester follows to finish a release's manual
      tests: sort by it and start at row 1. Within each priority the tester
      walks the flow first, then runs each check as one sweep. A case whose
      epic is not started has none. Run `python scripts/order_test_cases.py`
      whenever a case, its priority, journey, check or epic status changes.
+     It renumbers the column and sorts the rows by it.
    - **ID**, such as `6.5`, kept for life and never reused.
    - **Title**, a few plain words that say what the case checks. No other
      case has the same title. A case keeps its ID and title wherever it is
