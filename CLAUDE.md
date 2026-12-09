@@ -103,6 +103,11 @@ file:
    (`In test-cases.csv, under Epic 6.`). The cases are rows of
    test-cases.csv, which a tester can upload to a test management tool.
    Each row is one case, in ID order, with these columns:
+   - **Order**, the path a tester follows to finish a release's manual
+     tests: sort by it and start at row 1. Within each priority the tester
+     walks the flow first, then runs each check as one sweep. A case whose
+     epic is not started has none. Run `python scripts/order_test_cases.py`
+     whenever a case, its priority, journey, check or epic status changes.
    - **ID**, such as `6.5`, kept for life and never reused.
    - **Title**, a few plain words that say what the case checks. No other
      case has the same title. A case keeps its ID and title wherever it is
@@ -127,10 +132,10 @@ file:
      or a product-team tool, and **P3** a screen's empty, loading or label
      state. Each runs when its area changed.
    - **Journey**, the part of the reporter's or the team's work it belongs
-     to, so a tester follows one flow from start to finish: Record, Draft
-     and dismiss, Submit, Correct, Invalidate, Read back, Subscribers,
-     Access, OPSCAP dashboard, Reportables admin, Training mode, Report a
-     problem or Product team.
+     to, numbered in the order a tester walks them: 01 Record, 02 Draft
+     and dismiss, 03 Submit, 04 Correct, 05 Invalidate, 06 Read back, 07
+     Subscribers, 08 Access, 09 OPSCAP dashboard, 10 Reportables admin, 11
+     Training mode, 12 Report a problem or 13 Product team.
    - **Check**, the name of the rule when several cases, often in
      different epics, test the same rule on different screens or entry
      paths, such as *Hidden above the user's clearance*. A tester runs them
