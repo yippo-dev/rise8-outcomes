@@ -539,7 +539,6 @@ This is a defect. On a unit with multiselect enabled, the unit page offers two v
 
 **Out of scope**
 - Which view opens first when the page loads: nothing, because Epic 28 doesn't say.
-- Showing which reportables are selected in *Multi Select*: nothing yet, because Epic 28 doesn't say how.
 
 **Test cases**
 Copied from Epic 28 in test-cases.csv. Make any change there first. Unless a case says otherwise, every case of Epic 28 assumes that Unit A has multiselect enabled and the reporter is in the Multi Select view.
