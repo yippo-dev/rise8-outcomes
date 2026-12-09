@@ -582,7 +582,7 @@ Copied from Epic 10 in test-cases.csv. Make any change there first.
 **10.5 · Success · An earlier time of incident is accepted without interruption**
 - **Given** System 1 of Unit A has a published report at NMC with a time of incident of 10:00
 - **When** The reporter records System 1 at PMC with a time of incident of 09:00 and submits its report, on its own or in one go (one case each)
-- **Then** Nothing interrupts recording or submitting. The PMC report is published, and System 1's reported status stays NMC
+- **Then** Recording and submitting go ahead without interruption. The PMC report is published, and System 1's reported status stays NMC
 
 **10.6 · In progress · The form explains that the latest time of incident wins**
 - **Given** The reporter has opened the form to record a status change, to submit a draft's report, or to record and submit in one go (one case each)
