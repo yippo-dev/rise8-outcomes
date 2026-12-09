@@ -106,9 +106,11 @@ file:
    in ID order, with these columns:
    - **Order**, the path a tester follows to finish a release's manual
      tests: sort by it and start at row 1. Within each priority the tester
-     walks the flow first, then runs each check as one sweep. A case whose
+     walks the flow first, then runs each check as one sweep, and a return
+     trip runs straight after the case it returns from. A case whose
      epic is not started has none. Run `python scripts/order_test_cases.py`
-     whenever a case, its priority, journey, check or epic status changes.
+     whenever a case, its priority, journey, check, return trip or epic
+     status changes.
      It renumbers the column and sorts the rows by it.
    - **ID**, such as `6.5`, kept for life and never reused.
    - **Title**, a few plain words that say what the case checks. No other
@@ -145,6 +147,12 @@ file:
      as one check across each of them. Empty when the case stands alone.
      Two cases that differ only by entry path become one case, run "one
      case each".
+   - **Returns from**, the ID of the case whose end state this case starts
+     from and takes back, such as a status that returns to FMC after the
+     case that reported NMC, so the tester goes there and back (A to B to
+     A) while the data is set up. Both must run in the same releases: P0
+     and P1 together, or the same P2 or P3. Empty for a case that stands
+     alone or makes its own round trip, such as a cancel.
    - **Automated**, *End-to-end* when Epic 34's end-to-end tests run the
      case, so a passing run spares it a manual test.
    - **Precondition**, what every case of the epic assumes, when the epic
