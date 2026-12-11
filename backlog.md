@@ -1605,7 +1605,7 @@ Copied from Epic 32 in test-cases.csv. Make any change there first.
 
 ## Item 142 — Have my report's classification start at the one my unit uses most, at 10 SOPS
 
-**Epic** Epic 51 — Start my report's classification at the one my unit uses most · **Kind** Probe · **For** unit reporter · **Covers** 51.1–51.6 · **Blocked by** Item 64, *Have my report's classification start at its reportable's* · **Tests** Problem is real, A84
+**Epic** Epic 51 — Start my report's classification at the one my unit uses most · **Kind** Probe · **For** unit reporter · **Covers** 51.1–51.6, 51.8 · **Blocked by** Item 64, *Have my report's classification start at its reportable's* · **Tests** Problem is real, A84
 
 **As a** unit reporter at 10 SOPS, **I want** each report's classification to start at the one my unit's reports use most, **so that** I don't set the same classification and dissemination control on every report.
 
@@ -1613,10 +1613,12 @@ Copied from Epic 32 in test-cases.csv. Make any change there first.
 The reporter sets each report's classification, with its dissemination control, as one of the report fields. Today it starts empty. Item 64 makes it start at the reportable's classification instead. Every reportable of 10 SOPS is SECRET with the NOFORN caveat, and 10 SOPS is the only unit kept NOFORN (see Epic 33, *See 2 NWS's status now it is released to allies*). Capt Lancaster of 10 SOPS told us their reporters set the classification every time they submit a report. Capt Lancaster asked for a default. Some units submit hundreds of reports a month. The published dataset holds each report's classification and its status change's. So we can count how many reports each unit submitted and the share at each classification and dissemination control. This slice takes that count for every unit. Then it sets a default for 10 SOPS only, as the proof. It waits for Item 64 because both set the starting value of the same field. The unit's default comes first, and the reportable's applies at a unit without one. Once this probe shows it works, Item 143, *Have my report's classification start at the one my unit uses most, at the units that report most*, sets defaults for the units that report most.
 
 **We ship**
-- A unit may have a report classification default, kept as part of its data with the date it was set. Only the product team sets or removes it, using Warp Core's own tools. In this slice, only 10 SOPS has one.
-- The product team sets 10 SOPS's default to the classification, with its dissemination control, that its published reports used most over the sample period. It never sets one higher than 10 SOPS's reportables' classification.
-- When a status change at a unit with a default drafts a report, the report classification starts at the unit's default instead of the reportable's.
+- A unit may have a report classification default. It is kept as part of the unit's data, with the date it was set. Only the product team sets or removes it, using Warp Core's own tools. In this slice, only 10 SOPS has one.
+- The product team sets 10 SOPS's default to the classification and dissemination control that its published reports used most over the sample period. It never sets one higher than 10 SOPS's reportables' classification.
+- When a status change at a unit with a default drafts a report, the report classification starts at the unit's default, not the reportable's.
 - When the reporter fills in the report fields once for several of the unit's drafts (see Epic 28, *Report an incident's status changes together*), the report classification starts at the unit's default.
+- The reporter may record several of the unit's status changes and submit their reports in one go, which makes no draft. Then the report classification starts at the unit's default.
+- So every way of submitting a new report starts at the unit's default: one draft, several drafts together, or in one go.
 - At a unit with no default, the report classification starts at the reportable's, as Item 64 builds.
 - The reporter can still change the report classification. A classification they have set is kept and never reset to the default. The report is published with its own classification, and its status change keeps its reportable's. The unit's default doesn't change.
 - If the unit's default cannot be loaded, the report classification starts empty and the draft says it could not load the default. It never starts at any other classification.
@@ -1625,6 +1627,7 @@ The reporter sets each report's classification, with its dissemination control, 
 
 **Out of scope**
 - Defaults for units other than 10 SOPS: Item 143.
+- A correction, or a replacement for an invalidated report: nothing. A correction edits a published report, which already has a classification. A replacement starts at the wrong report's classification (see Item 137, *Start a replacement from the wrong report, changing only what was wrong*).
 - Letting a unit's reporters or administrators set their own default: nothing, because the product team sets it from the count.
 - Changing a unit's default as its reports change: nothing, unless 51.V1, *Outcome reached*, finds the default has gone stale.
 - Warning a reporter when the default is released more widely than the reportable: only if the product owner asks for it when answering A84.
@@ -1662,6 +1665,11 @@ Copied from Epic 51 in test-cases.csv. Make any change there first.
 - **When** The product team removes Unit A's default, and a reporter records a status change of System 1, which drafts its report
 - **Then** The draft's report classification starts at SECRET with the NOFORN caveat. The submitted report keeps SECRET with the REL TO FVEY caveat
 
+**51.8 · Success · A quick report starts at its unit's default**
+- **Given** Unit A's report classification default is SECRET with the REL TO FVEY caveat. System 1 and System 2 of Unit A are SECRET with the NOFORN caveat
+- **When** The reporter selects System 1 and System 2 to record their status changes and submit their reports in one go, and opens the report fields
+- **Then** The report classification is already set to SECRET with the REL TO FVEY caveat
+
 **We believe** 10 SOPS's reports mostly use one classification and dissemination control, and it differs from its reportables'. So its reporters would still change Item 64's default on most reports. A default at the classification the unit uses most saves them that on most reports. It doesn't lead them to release a report that should have stayed NOFORN (see A84, *a unit's usual release is safe as a default*).
 
 **To find out** before it goes live, we count each unit's published reports over the sample period in the product's data. For each unit, we count how many reports it submitted and the share at each classification and dissemination control. Then we rank the units by how many they submitted. For 10 SOPS, the share classified differently from their reportable is the baseline for 51.V1. Before it goes live, we also ask the product owner, with 10 SOPS's security manager, one question (A84). May a report start at a classification released more widely than its reportable's? Once it is live, we count the share of 10 SOPS's published reports classified differently from the unit's default, over the sample period (case 51.2 asserts each report keeps its own classification). We ask Capt Lancaster and 10 SOPS's reporters whether the default saves them time. We also ask whether any report went out at the default when it should have stayed NOFORN.
@@ -1672,8 +1680,8 @@ Copied from Epic 51 in test-cases.csv. Make any change there first.
 
 **Done when**
 - Each case above has an automated test that cites its ID. The test fails against a stub and passes against the product.
-- The ranked count and the baseline are taken from the product's data before it goes live.
-- In the running product, a new draft at 10 SOPS starts at its default, and the reporter can still change it and submit. A new draft at another unit starts at its reportable's classification.
+- We take the ranked count and the baseline from the product's data before it goes live.
+- In the running product, a new report at 10 SOPS starts at its default, whether it is submitted from one draft, from several drafts together or in one go. The reporter can still change it and submit. A new draft at another unit starts at its reportable's classification.
 - Epic 29's Output says a unit's default comes before its reportable's.
 
 ---
@@ -3192,8 +3200,9 @@ The reporter sets each report's classification, with its dissemination control, 
 
 **Output**
 - A unit may have a report classification default. The unit's data stores it with the date it was set. Only the product team sets or removes it. The team sets it to the classification, with its dissemination control, that the unit's published reports used most over the sample period. It never sets one higher than the unit's reportables' classification, because every reporter of the unit may see that.
-- When a status change at a unit with a default drafts a report, the report classification starts at the unit's default instead of the reportable's. At a unit with no default, it starts at the reportable's, as Epic 29 says.
-- When the reporter fills in the report fields once for several of the unit's drafts (see Epic 28, *Report an incident's status changes together*), the report classification starts at the unit's default.
+- When a status change at a unit with a default drafts a report, the report classification starts at the unit's default, not the reportable's. At a unit with no default, it starts at the reportable's, as Epic 29 says.
+- The reporter may fill in the report fields once for several of the unit's drafts (see Epic 28, *Report an incident's status changes together*). Then the report classification starts at the unit's default.
+- The reporter may record several of the unit's status changes and submit their reports in one go, which makes no draft. Then the report classification starts at the unit's default.
 - The reporter may still change the report classification. Once they set one, it is kept and never reset to the default. Each published report keeps its own classification and its status change's. So we can count the reports whose classification differs from their unit's default.
 - If the unit's default can't be loaded, the report classification starts empty and the draft says so. It never starts at any other classification.
 - When the product team removes a unit's default, new drafts start at their reportable's classification again. Submitted reports keep the classification they were given.
