@@ -557,14 +557,14 @@ Copied from Epic 7 in test-cases.csv. Make any change there first.
 
 ## Item 144 — Switch between the Training and Operations installations, offered only the one I'm not on
 
-**Epic** Epic 42 — Train on the product before I report for real · **Kind** Delivery · **For** unit reporter · **Covers** 42.1 to 42.9, changed, and 42.10, new · **Blocked by** nothing
+**Epic** Epic 42 — Train on the product before I report for real · **Kind** Delivery · **For** unit reporter · **Covers** 42.1 to 42.9, changed, and 42.10 to 42.12, new · **Blocked by** nothing
 
 **As a** unit reporter, **I want** to switch between the Training and Operations installations, offered only the one I'm not on, **so that** I can train, and then report my unit's real status, without a wasted click or a window I can't close.
 
 **Context**
 Today the product is one installation with two modes, training mode and operations mode. Every read and write checks the mode, so training reports stay in the training dataset and real reports go to the private and published datasets. A reporter changes mode from a selector that offers both modes, including the one they are already in. Choosing that one does nothing, so it only wastes clicks. A confirmation window then names the mode they are about to enter. On 15 October 2026 the product team found a defect. When a reporter tries to change mode, a window about [FS2] Squadron opens. They can't close it or change anything in it, so they stay in the mode they were in. Nobody knows yet what opens it. The product's data is part way through moving units from a legacy squadron type, [FS] Squadron, to a new one, [FS2] Squadron (see Item 100, *Get my joining unit's changes made from one squadron type*). So the change may ask for a squadron it can't find. Item 108 was to fix that defect, and this item replaces it.
 
-The product team wants simpler code and data, so it can build and test changes faster. So this slice replaces the two modes with two installations in Warp Core Secret. The Training installation holds only the training dataset. The Operations installation holds the private and published datasets. Then nothing in the product needs to check the mode. Yi Liu watched Capt Lancaster of 10 SOPS switch between training and operations without help, and the flow was intuitive to them. So the switch keeps its flow. It drops only the choice of the installation the reporter is already on. Epic 42's *Output* and the glossary now describe the two installations and the installation switcher. Cases 42.1 to 42.9 now name installations instead of modes, and case 42.10 is new.
+The product team wants simpler code and data, so it can build and test changes faster. So this slice replaces the two modes with two installations in Warp Core Secret. The Training installation holds only the training dataset. The Operations installation holds the private and published datasets. Then nothing in the product needs to check the mode. Yi Liu watched Capt Lancaster of 10 SOPS switch between training and operations without help, and the flow was intuitive to them. So the switch keeps its flow. It drops only the choice of the installation the reporter is already on. Epic 42's *Output* and the glossary now describe the two installations and the installation switcher. Cases 42.1 to 42.9 now name installations instead of modes, and cases 42.10 to 42.12 are new.
 
 **We ship**
 - Two installations of the product in Warp Core Secret production, each with its own apps and data. The Operations installation saves what a reporter records and submits in the private dataset. It publishes it to the published dataset, as today. The Training installation saves it only in the training dataset and publishes nothing.
@@ -624,24 +624,34 @@ Copied from Epic 42 in test-cases.csv. Make any change there first.
 - **When** They open the installation switcher and choose the other installation, then switch back the same way
 - **Then** Each time, the switcher names the installation they are about to switch to, and the switch takes effect: they are on the installation they chose. No window is left open that they can't close
 
-**42.9 · Reverted · A cancelled switch keeps the installation**
-- **Given** A reporter on 4 SOPS's page, on the Operations installation or on the Training installation (one case each)
+**42.9 · Reverted · A cancelled switch keeps the Operations installation**
+- **Given** A reporter on 4 SOPS's page, on the Operations installation
 - **When** They open the installation switcher, click outside it, then choose Cancel
-- **Then** Clicking outside leaves the switcher open. Cancel closes it, and they stay on the installation they were on, on 4 SOPS's page
+- **Then** Clicking outside leaves the switcher open. Cancel closes it, and they stay on the Operations installation, on 4 SOPS's page
 
-**42.10 · Failure · The switcher never offers the installation I'm on**
-- **Given** A reporter on 4 SOPS's page, on the Operations installation or on the Training installation (one case each)
+**42.10 · Failure · The switcher on Operations offers only Training**
+- **Given** A reporter on 4 SOPS's page, on the Operations installation
 - **When** They open the installation switcher
-- **Then** It offers only the other installation and Cancel. The installation they are on is not offered, so they can't choose it
+- **Then** It offers only the Training installation and Cancel. The Operations installation is not offered, so they can't choose it
+
+**42.11 · Reverted · A cancelled switch keeps the Training installation**
+- **Given** A reporter on 4 SOPS's page, on the Training installation
+- **When** They open the installation switcher, click outside it, then choose Cancel
+- **Then** Clicking outside leaves the switcher open. Cancel closes it, and they stay on the Training installation, on 4 SOPS's page
+
+**42.12 · Failure · The switcher on Training offers only Operations**
+- **Given** A reporter on 4 SOPS's page, on the Training installation
+- **When** They open the installation switcher
+- **Then** It offers only the Operations installation and Cancel. The Training installation is not offered, so they can't choose it
 
 **Done when**
-- Each case from 42.1 to 42.10 has an automated test that cites its ID. Each new or changed test fails against a stub and passes against the product.
+- Each case from 42.1 to 42.12 has an automated test that cites its ID. Each new or changed test fails against a stub and passes against the product.
 - No read or write in the product checks a mode. Only the Training installation reads and writes the training dataset. Only the Operations installation reads and writes the private and published datasets.
 - The item's result records what opened the [FS2] Squadron window, or that the switch no longer opens it, and which units it affected.
 - In Secret production, the drafts and reports that were in the training dataset before the change are on the Training installation.
 - In Secret production, a reporter switches from the Operations installation to the Training installation and back, on a unit kept as both squadron types and on the test squad. Each switch takes effect, the switcher never offers the installation they are on, and no window is left open.
 - In Secret production, a status change recorded and submitted on the test squad on the Operations installation reaches the published dataset once.
-- The product team's manual regression card *Switching Modes* matches cases 42.8 to 42.10.
+- The product team's manual regression card *Switching Modes* matches cases 42.8 to 42.12.
 - The directory of the product's apps in Warp Core on NIPR lists both installations (see Epic 26, *Get the problems I report fixed after handoff*).
 
 ---
