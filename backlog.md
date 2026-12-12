@@ -1118,14 +1118,14 @@ The published dataset holds the classification of each report and of its status 
 Copied from Epic 29 and Epic 51 in test-cases.csv. Make any change there first.
 
 **29.1 · Success · A draft's report classification starts at its reportable's**
-- **Given** MILSTAR/AEHF C2 (SCN) of 4 SOPS
+- **Given** MILSTAR/AEHF C2 (SCN) of 4 SOPS is SECRET with the REL TO FVEY caveat
 - **When** The reporter records a status change of MILSTAR/AEHF C2 (SCN), which drafts its report
-- **Then** The draft's report classification is already set to MILSTAR/AEHF C2 (SCN)'s
+- **Then** The draft's report classification is already set to SECRET with the REL TO FVEY caveat
 
 **29.2 · Success · A report may be classified lower than its reportable**
-- **Given** A draft for MILSTAR/AEHF C2 (SCN) with the report classification at MILSTAR/AEHF C2 (SCN)'s
-- **When** The reporter changes the report classification to one lower than MILSTAR/AEHF C2 (SCN)'s and submits
-- **Then** The report is published with its own classification, and its status change keeps MILSTAR/AEHF C2 (SCN)'s
+- **Given** A draft for MILSTAR/AEHF C2 (SCN) with the report classification at SECRET with the REL TO FVEY caveat
+- **When** The reporter changes the report classification to one lower than SECRET with the REL TO FVEY caveat and submits
+- **Then** The report is published with its own classification, and its status change keeps SECRET with the REL TO FVEY caveat
 
 **29.3 · Failure · The report classification starts empty when it can't load**
 - **Given** MILSTAR/AEHF C2 (SCN)'s classification cannot be loaded
@@ -1138,19 +1138,19 @@ Copied from Epic 29 and Epic 51 in test-cases.csv. Make any change there first.
 - **Then** The report classification starts empty
 
 **29.5 · In progress · Drafts sharing a classification start at it**
-- **Given** The reporter has selected drafts for All EHF C2 Node Systems and Endurance Mission, and they share one classification
+- **Given** The reporter has selected drafts for All EHF C2 Node Systems and Endurance Mission, which are both SECRET with the REL TO FVEY caveat
 - **When** They open the report fields to fill them in once
-- **Then** The report classification is already set to that classification
+- **Then** The report classification is already set to SECRET with the REL TO FVEY caveat
 
 **29.6 · Reverted · Changing the report classification back keeps the other fields**
-- **Given** The reporter has changed the report classification of MILSTAR/AEHF C2 (SCN)'s draft to one lower than MILSTAR/AEHF C2 (SCN)'s
-- **When** They change it back to MILSTAR/AEHF C2 (SCN)'s
-- **Then** The report classification is MILSTAR/AEHF C2 (SCN)'s, and the draft keeps its other report fields
+- **Given** The reporter has changed the report classification of MILSTAR/AEHF C2 (SCN)'s draft to one lower than SECRET with the REL TO FVEY caveat
+- **When** They change it back to SECRET with the REL TO FVEY caveat
+- **Then** The report classification is SECRET with the REL TO FVEY caveat, and the draft keeps its other report fields
 
 **29.7 · Success · A quick report starts at its reportables' shared classification**
-- **Given** The reporter has selected All EHF C2 Node Systems and Endurance Mission to record their status changes and submit their reports in one go, and they share one classification
+- **Given** The reporter has selected All EHF C2 Node Systems and Endurance Mission, which are both SECRET with the REL TO FVEY caveat, to record their status changes and submit their reports in one go
 - **When** They open the report fields
-- **Then** The report classification is already set to that classification
+- **Then** The report classification is already set to SECRET with the REL TO FVEY caveat
 
 **51.1 · Success · A draft's report classification starts at its unit's default**
 - **Given** 10 SOPS's report classification default is SECRET with the REL TO FVEY caveat. HQ Mission Status of 10 SOPS is SECRET with the NOFORN caveat
@@ -1170,7 +1170,7 @@ Copied from Epic 29 and Epic 51 in test-cases.csv. Make any change there first.
 **51.4 · Empty · A unit with no default starts at its reportable's**
 - **Given** 4 SOPS has no report classification default. MILSTAR/AEHF C2 (SCN) of 4 SOPS is SECRET with the REL TO FVEY caveat
 - **When** The reporter records a status change of MILSTAR/AEHF C2 (SCN), which drafts its report
-- **Then** The draft's report classification is already set to MILSTAR/AEHF C2 (SCN)'s
+- **Then** The draft's report classification is already set to SECRET with the REL TO FVEY caveat
 
 **51.5 · In progress · Drafts filled in together start at their unit's default**
 - **Given** The reporter has selected 10 SOPS's drafts for HQ Mission Status and Det D Mission Status. 10 SOPS's report classification default is SECRET with the REL TO FVEY caveat
