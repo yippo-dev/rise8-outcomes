@@ -145,8 +145,9 @@ file:
      different epics, test the same rule on different screens or entry
      paths, such as *Hidden above the user's clearance*. A tester runs them
      as one check across each of them. Empty when the case stands alone.
-     Two cases that differ only by entry path become one case, run "one
-     case each".
+     Never fold several runs into one case with "one case each": each
+     entry path, app, installation or network gets its own case and ID,
+     and the cases share a check where they test the same rule.
    - **Follows**, the ID of the case this one runs straight after. It
      starts from the data that case left, so its *Given* states what it
      left, and never asks the tester to set a status a
@@ -303,8 +304,7 @@ Kinds:
   a delivery item.
 
 Every test case of a roadmap epic in delivery is covered by exactly one
-delivery item or probe. A test case that runs "one case each" may be split
-between items by those cases. Add a roadmap epic's delivery items when its
+delivery item or probe. Add a roadmap epic's delivery items when its
 delivery starts. When the spec changes what a delivered epic does, add a
 delivery item that covers the new or changed cases in the same commit, so every
 gap between the spec and the product has a slice that closes it.

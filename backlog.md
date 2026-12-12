@@ -320,7 +320,7 @@ We fix defects first, then build in the roadmap's order. A defect is an item tha
 
 ## Item 115 — Have every change to a unit's data refused unless I have unit permission for it
 
-**Epic** Epic 6 — Change only the units I have permission for · **Kind** Delivery · **For** unit reporter · **Covers** 6.3; 6.6 · **Blocked by** nothing
+**Epic** Epic 6 — Change only the units I have permission for · **Kind** Delivery · **For** unit reporter · **Covers** 6.3; 6.6; 6.8–6.10 · **Blocked by** nothing
 
 **As a** unit reporter, **I want** the product to check my unit permission on every change to a unit's data, not only when it shows me the UI to change data, **so that** nobody without permission can change my unit's status, and subscribers can trust every report.
 
@@ -344,10 +344,25 @@ When the product shows a unit page, it asks the shared identity service whether 
 **Test cases**
 Copied from Epic 6 in test-cases.csv. Make any change there first.
 
-**6.3 · Failure · Changes to a unit without permission are hidden and refused**
+**6.3 · Failure · A status change to a unit without permission is hidden and refused**
 - **Given** The user has unit permission for 4 SOPS only
-- **When** They open Unit B's page, then send each change to Unit B's data anyway, without the page's UI (one case each)
-- **Then** Unit B's page offers no UI to change data. Its title ends "(View Only)", and its banner says they may not change Unit B's data and that Unit B's unit administrators can give them unit permission. The product checks unit permission when each change is made and refuses it. Unit B's data is unchanged but still readable
+- **When** They open Unit B's page, then record a status change for Unit B anyway, without the page's UI
+- **Then** Unit B's page offers no UI to change data. Its title ends "(View Only)", and its banner says they may not change Unit B's data and that Unit B's unit administrators can give them unit permission. The product checks unit permission when the status change is made and refuses it. Unit B's data is unchanged but still readable
+
+**6.8 · Failure · Dismissing a draft of a unit without permission is hidden and refused**
+- **Given** The user has unit permission for 4 SOPS only
+- **When** They open Unit B's page, then dismiss a draft of Unit B anyway, without the page's UI
+- **Then** Unit B's page offers no UI to change data. Its title ends "(View Only)", and its banner says they may not change Unit B's data and that Unit B's unit administrators can give them unit permission. The product checks unit permission when the dismissal is made and refuses it. Unit B's data is unchanged but still readable
+
+**6.9 · Failure · Submitting a report of a unit without permission is hidden and refused**
+- **Given** The user has unit permission for 4 SOPS only
+- **When** They open Unit B's page, then submit a draft of Unit B anyway, without the page's UI
+- **Then** Unit B's page offers no UI to change data. Its title ends "(View Only)", and its banner says they may not change Unit B's data and that Unit B's unit administrators can give them unit permission. The product checks unit permission when the submission is made and refuses it. Unit B's data is unchanged but still readable
+
+**6.10 · Failure · Correcting a report of a unit without permission is hidden and refused**
+- **Given** The user has unit permission for 4 SOPS only
+- **When** They open Unit B's page, then correct a published report of Unit B anyway, without the page's UI
+- **Then** Unit B's page offers no UI to change data. Its title ends "(View Only)", and its banner says they may not change Unit B's data and that Unit B's unit administrators can give them unit permission. The product checks unit permission when the correction is made and refuses it. Unit B's data is unchanged but still readable
 
 **6.6 · In progress · Submission refused after permission is removed mid-draft**
 - **Given** The user's unit permission for 4 SOPS is removed while they have a draft open on 4 SOPS's page
@@ -355,21 +370,21 @@ Copied from Epic 6 in test-cases.csv. Make any change there first.
 - **Then** The submission is refused. The draft is kept and nothing is published
 
 **Done when**
-- Each change in 6.3 has an automated test that cites its ID. The test sends the change for Unit B as a user permitted only for Unit A. Each test fails against today's product and passes once the check ships. The view-only title and banner in 6.3 already pass today. Cases 6.1, 6.2, 6.4, 6.5 and 6.7 still pass.
+- Each of cases 6.3 and 6.8 to 6.10 has an automated test that cites its ID. Each test sends the change for Unit B as a user permitted only for Unit A. Each test fails against today's product and passes once the check ships. The view-only title and banner in these cases already pass today. Cases 6.1, 6.2, 6.4, 6.5, 6.7 and 6.11 to 6.13 still pass.
 - An automated test citing case 6.6 removes the user's unit permission for Unit A while their draft is open, then submits. It fails against today's product and passes once the check ships.
 - On Secret staging, a tester without unit permission for the test squad sends each of the four changes to the test squad's data without using its unit page. The product refuses each one, and the test squad's data is unchanged. A tester with unit permission makes each change, and the product allows it. Then the product team removes that tester's unit permission while they have a draft open, and the product refuses their submission.
-- In Secret production, on the test squad, a reporter records, submits and corrects a report, and each behaves as before.
+- In Secret production, a reporter records, submits and corrects a report on the test squad. Each works as before.
 
 ---
 
 ## Item 107 — Get real submission faults noticed, without false alarms from reporting in one go
 
-**Epic** Epic 30 — Get a failed submission fixed without reporting it · **Kind** Delivery · **For** unit reporter · **Covers** 30.1, 30.3, 30.7 · **Blocked by** nothing
+**Epic** Epic 30 — Get a failed submission fixed without reporting it · **Kind** Delivery · **For** unit reporter · **Covers** 30.1, 30.3, 30.7, 30.12, 30.16 · **Blocked by** nothing
 
 **As a** unit reporter, **I want** the product team's failure notifications to hold only real faults, **so that** a fault that stops my report is noticed and fixed, not lost among false alarms.
 
 **Context**
-A reporter can record several status changes and submit their reports in one go (see Epic 28, *Report an incident's status changes together*). The product checks the time of incident only once the whole form is sent, and refuses one in the future. In one go, the status change and its report go in one submission. So today, each time the product refuses a time of incident in the future, it tells the product team that a submission failed. In fact, nothing failed. These false alarms make a real fault harder to see. The product team found this defect in its own failure notifications by 15 October 2026. To tell a refusal apart from a fault, the product would need a first step that checks the time of incident before the rest of the form. That was rejected, because the extra step slows every report in one go. So the product stops notifying any failure in one go. Instead, the activity dashboard catches a real fault (see Epic 31, *Keep reports reaching my command's network*). If many reports go in one go, a fault in it shows there as a drop in activity. If few do, reporters can still record each status change and submit its report the regular way, so reporting goes on. Epic 30's *Output*, 30.V1 and case 30.1 now say so. Case 30.7 is new. Epic 31's *Output* changed to match. Case 30.3 already said a refused time of incident in one go notifies no one, but the product does notify today.
+A reporter can record several status changes and submit their reports in one go (see Epic 28, *Report an incident's status changes together*). The product checks the time of incident only after the whole form is sent. It refuses a time of incident in the future. In one go, the status change and its report go in one submission. So today, each time the product refuses a time of incident in the future, it tells the product team that a submission failed. In fact, nothing failed. These false alarms make a real fault harder to see. The product team found this defect in its own failure notifications by 15 October 2026. To tell a refusal apart from a fault, the product would need a first step that checks the time of incident before the rest of the form. That was rejected, because the extra step slows every report in one go. So the product stops notifying any failure in one go. Instead, the activity dashboard catches a real fault (see Epic 31, *Keep reports reaching my command's network*). If many reports go in one go, a fault in one go shows on the dashboard as a drop in activity. If few do, reporters can still record each status change and submit its report the regular way, so reporting goes on. Epic 30's *Output*, 30.V1 and cases 30.1 and 30.12 now say so. Case 30.7 is new. Epic 31's *Output* changed to match. Case 30.16 already said a refused time of incident in one go notifies no one, but the product does notify today.
 
 **We ship**
 - When the reporter records status changes and submits their reports in one go, the product sends the product team no failure notification. This holds whatever the failure, including a refused time of incident in the future and a report that fails to save.
@@ -384,14 +399,24 @@ A reporter can record several status changes and submit their reports in one go 
 **Test cases**
 Copied from Epic 30 in test-cases.csv. Make any change there first.
 
-**30.1 · Success · The product team notified of a failed submission, on its own or with other drafts**
+**30.1 · Success · The product team notified of a failed submission on its own**
 - **Given** Every required report field filled in for All EHF C2 Node Systems of 4 SOPS
-- **When** The reporter submits its draft on its own, or submits it with Endurance Mission's draft at once (one case each), and saving a report fails
+- **When** The reporter submits its draft on its own, and saving a report fails
 - **Then** The product team is notified that a submission failed, and when
 
-**30.3 · Failure · No notification when a future time of incident is refused**
+**30.12 · Success · The product team notified of a failed submission with other drafts**
+- **Given** Every required report field filled in for All EHF C2 Node Systems of 4 SOPS
+- **When** The reporter submits it with Endurance Mission's draft at once, and saving a report fails
+- **Then** The product team is notified that a submission failed, and when
+
+**30.3 · Failure · No notification when a future time of incident is refused on its own**
 - **Given** The time of incident is later than now
-- **When** The reporter records a status change on its own, or records it and submits its report in one go (one case each), and it is refused (see cases 10.2 and 28.10)
+- **When** The reporter records a status change on its own, and it is refused (see case 10.2)
+- **Then** The product team is not notified
+
+**30.16 · Failure · No notification when a future time of incident is refused in one go**
+- **Given** The time of incident is later than now
+- **When** The reporter records a status change and submits its report in one go, and it is refused (see case 28.10)
 - **Then** The product team is not notified
 
 **30.7 · Failure · No notification when recording and submitting in one go fails**
@@ -400,8 +425,8 @@ Copied from Epic 30 in test-cases.csv. Make any change there first.
 - **Then** The product team is not notified
 
 **Done when**
-- An automated test for each case of 30.1, 30.3 and 30.7, citing its ID, fails against a stub and passes against the product. Epic 28's case 28.10, *in one go refused with a time of incident in the future*, still passes.
-- In Secret production, on the test squad, a reporter records two reportables and submits their reports in one go with a time of incident in the future. They are refused, and the product team gets no notification.
+- Each case of 30.1, 30.3, 30.7, 30.12 and 30.16 has an automated test that cites its ID. Each test fails against a stub and passes against the product. Epic 28's case 28.10, *in one go refused with a time of incident in the future*, still passes.
+- In Secret production, on the test squad, a reporter records two reportables and submits their reports in one go with a time of incident in the future. The product refuses them, and the product team gets no notification.
 
 ---
 
@@ -528,7 +553,7 @@ Copied from Epic 28 in test-cases.csv. Make any change there first. Unless a cas
 
 ## Item 118 — Get the right working status back when I dismiss a draft with a revert
 
-**Epic** Epic 7 — Hold a status change until it's confirmed · **Kind** Delivery · **For** unit reporter · **Covers** 7.13 · **Blocked by** nothing
+**Epic** Epic 7 — Hold a status change until it's confirmed · **Kind** Delivery · **For** unit reporter · **Covers** 7.13, 7.17 · **Blocked by** nothing
 
 **As a** unit reporter, **I want** a dismissal with a revert to leave my reportable at the status of the draft still waiting, **so that** the unit page and my job aid show the status I actually recorded.
 
@@ -549,13 +574,18 @@ This is a defect. When a reporter dismisses a draft, they choose whether to reve
 **Test cases**
 Copied from Epic 7 in test-cases.csv. Make any change there first.
 
-**7.13 · Reverted · Reverting one of two waiting drafts leaves the other's status**
+**7.13 · Reverted · Reverting the NMC draft of two leaves the PMC draft's status**
 - **Given** All EHF C2 Node Systems of 4 SOPS has a reported status of FMC. The reporter records a status change to NMC, then one to PMC with a later time of incident, and both drafts wait
-- **When** The reporter dismisses the NMC draft or the PMC draft with a revert (one case each)
-- **Then** All EHF C2 Node Systems' working status is that of the draft still waiting: PMC, or NMC. Its reported status stays FMC
+- **When** The reporter dismisses the NMC draft with a revert
+- **Then** All EHF C2 Node Systems' working status is PMC, that of the draft still waiting. Its reported status stays FMC
+
+**7.17 · Reverted · Reverting the PMC draft of two leaves the NMC draft's status**
+- **Given** All EHF C2 Node Systems of 4 SOPS has a reported status of FMC. The reporter records a status change to NMC, then one to PMC with a later time of incident, and both drafts wait
+- **When** The reporter dismisses the PMC draft with a revert
+- **Then** All EHF C2 Node Systems' working status is NMC, that of the draft still waiting. Its reported status stays FMC
 
 **Done when**
-- An automated test for each case of 7.13, citing its ID, fails against a stub and passes against the product. Cases 7.7 to 7.12, 7.14 and 7.15 still pass.
+- Cases 7.13 and 7.17 each have an automated test that cites the case ID. Each test fails against a stub and passes against the product. Cases 7.7 to 7.12, 7.14 to 7.16, 7.18 and 7.19 still pass.
 - The item's result records the rule the revert followed before the fix.
 - On the test squad in Secret production, a reporter repeats Yi Liu's test in both orders. Each time, the working status is that of the draft still waiting. If a reportable with a job aid depends on the one tested, its calculated status follows.
 
@@ -563,7 +593,7 @@ Copied from Epic 7 in test-cases.csv. Make any change there first.
 
 ## Item 144 — Switch between the Training and Operations installations, offered only the one I'm not on
 
-**Epic** Epic 42 — Train on the product before I report for real · **Kind** Delivery · **For** unit reporter · **Covers** 42.1 to 42.9, changed, and 42.10 to 42.12, new · **Blocked by** nothing
+**Epic** Epic 42 — Train on the product before I report for real · **Kind** Delivery · **For** unit reporter · **Covers** 42.1 to 42.9, changed, and 42.10 to 42.13, new · **Blocked by** nothing
 
 **As a** unit reporter, **I want** to switch between the Training and Operations installations, offered only the one I'm not on, **so that** I can train, and then report my unit's real status, without a wasted click or a window I can't close.
 
@@ -625,8 +655,13 @@ Copied from Epic 42 in test-cases.csv. Make any change there first.
 - **When** They switch to the Operations installation and open 4 SOPS's page, then switch back to the Training installation and open it again
 - **Then** On the Operations installation they see only 4 SOPS's operations drafts and published reports. Back on the Training installation, their training reports are still there
 
-**42.8 · Success · Switching to the other installation takes effect**
-- **Given** A reporter on 4 SOPS's page, on the Operations installation or on the Training installation (one case each)
+**42.8 · Success · Switching from Operations to Training and back takes effect**
+- **Given** A reporter on 4 SOPS's page, on the Operations installation
+- **When** They open the installation switcher and choose the other installation, then switch back the same way
+- **Then** Each time, the switcher names the installation they are about to switch to, and the switch takes effect: they are on the installation they chose. No window is left open that they can't close
+
+**42.13 · Success · Switching from Training to Operations and back takes effect**
+- **Given** A reporter on 4 SOPS's page, on the Training installation
 - **When** They open the installation switcher and choose the other installation, then switch back the same way
 - **Then** Each time, the switcher names the installation they are about to switch to, and the switch takes effect: they are on the installation they chose. No window is left open that they can't close
 
@@ -651,7 +686,7 @@ Copied from Epic 42 in test-cases.csv. Make any change there first.
 - **Then** It offers only the Operations installation and Cancel. The Training installation is not offered, so they can't choose it
 
 **Done when**
-- Each case from 42.1 to 42.12 has an automated test that cites its ID. Each new or changed test fails against a stub and passes against the product.
+- Each case from 42.1 to 42.13 has an automated test that cites its ID. Each new or changed test fails against a stub and passes against the product.
 - No read or write in the product checks a mode. Only the Training installation reads and writes the training dataset. Only the Operations installation reads and writes the private and published datasets.
 - The item's result records what opened the [FS2] Squadron window, or that the switch no longer opens it, and which units it affected.
 - In Secret production, the drafts and reports that were in the training dataset before the change are on the Training installation.
@@ -664,7 +699,7 @@ Copied from Epic 42 in test-cases.csv. Make any change there first.
 
 ## Item 138 — Report an earlier time of incident without a popup, and see why my statuses are what they are
 
-**Epic** Epic 10 — Record a status change · **Kind** Delivery · **For** unit reporter · **Covers** 10.5–10.6 · **Blocked by** nothing
+**Epic** Epic 10 — Record a status change · **Kind** Delivery · **For** unit reporter · **Covers** 10.5–10.6, 10.8–10.10 · **Blocked by** nothing
 
 **As a** unit reporter, **I want** to report a status change without a popup, even when its time of incident is earlier than an existing report's, and to see on the form what commands receive, **so that** nothing stands between me and the command, and I understand why the unit page shows the statuses it does.
 
@@ -689,15 +724,30 @@ This is a defect. A reporter may submit a report whose time of incident is earli
 **Test cases**
 Copied from Epic 10 in test-cases.csv. Make any change there first.
 
-**10.5 · Success · An earlier time of incident is accepted without interruption**
+**10.5 · Success · An earlier time of incident is accepted without interruption when submitted on its own**
 - **Given** All EHF C2 Node Systems of 4 SOPS has a published report at NMC with a time of incident of 10:00
-- **When** The reporter records All EHF C2 Node Systems at PMC with a time of incident of 09:00 and submits its report, on its own or in one go (one case each)
+- **When** The reporter records All EHF C2 Node Systems at PMC with a time of incident of 09:00, then submits its report on its own
 - **Then** Recording and submitting go ahead without interruption. The PMC report is published, and All EHF C2 Node Systems' reported status stays NMC
 
-**10.6 · In progress · The form explains that the latest time of incident wins**
-- **Given** The reporter has opened the form to record a status change, to submit a draft's report, or to record and submit in one go (one case each)
+**10.8 · Success · An earlier time of incident is accepted without interruption in one go**
+- **Given** All EHF C2 Node Systems of 4 SOPS has a published report at NMC with a time of incident of 10:00
+- **When** The reporter records All EHF C2 Node Systems at PMC with a time of incident of 09:00 and submits its report in one go
+- **Then** Recording and submitting go ahead without interruption. The PMC report is published, and All EHF C2 Node Systems' reported status stays NMC
+
+**10.6 · In progress · The form to record explains that the latest time of incident wins**
+- **Given** The reporter has opened the form to record a status change
 - **When** The form is shown
-- **Then** "Commands see the status with the latest time of incident. Earlier reports are kept as history." shows under the time of incident. On the form to submit a draft's report, the reportable, status and time of incident show read-only, and none of them is marked as required
+- **Then** "Commands see the status with the latest time of incident. Earlier reports are kept as history." shows under the time of incident
+
+**10.9 · In progress · The form to submit a draft explains that the latest time of incident wins**
+- **Given** The reporter has opened the form to submit a draft's report
+- **When** The form is shown
+- **Then** "Commands see the status with the latest time of incident. Earlier reports are kept as history." shows under the time of incident. The reportable, status and time of incident show read-only, and none of them is marked as required
+
+**10.10 · In progress · The form to record and submit in one go explains that the latest time of incident wins**
+- **Given** The reporter has opened the form to record and submit in one go
+- **When** The form is shown
+- **Then** "Commands see the status with the latest time of incident. Earlier reports are kept as history." shows under the time of incident
 
 **Done when**
 - Each case above has an automated test that cites its ID. Each test fails against a stub and passes against the product.
@@ -707,12 +757,12 @@ Copied from Epic 10 in test-cases.csv. Make any change there first.
 
 ## Item 103 — Invalidate a report whose status change was wrong
 
-**Epic** Epic 11 — Invalidate a report whose status change was wrong · **Kind** Delivery · **For** unit reporter · **Covers** 11.1–11.11, with 11.4 for an invalidation on its own; Epic 5's case 5.6, *an invalidated report stays in the history, marked invalid*; and Epic 12's case 12.2, *the invalidation is listed as the latest version* · **Blocked by** Item 118, *Get the right working status back when I dismiss a draft with a revert*
+**Epic** Epic 11 — Invalidate a report whose status change was wrong · **Kind** Delivery · **For** unit reporter · **Covers** 11.1–11.11 and 11.21; Epic 5's case 5.6, *an invalidated report stays in the history, marked invalid*; and Epic 12's case 12.2, *the invalidation is listed as the latest version* · **Blocked by** Item 118, *Get the right working status back when I dismiss a draft with a revert*
 
 **As a** unit reporter, **I want** to invalidate a published report whose reportable, status or time of incident is wrong, **so that** subscribers stop acting on a status that was never true.
 
 **Context**
-spec.md described invalidation as delivered, but the product has never had it. Today a reporter fixes a wrong status by recording the right one with the same time of incident. Since 29 October 2026, the reported status comes from that report (see Epic 8's case 8.10, *the status change recorded later gives the reported status*). But the wrong report still reads as valid in the published reports. A reporter can't fix a wrong reportable at all. Nor can they fix a time of incident that is later than the real one. Epics 5 and 12 in spec.md already say how an invalidated report shows in the unit's history and versions. So this slice builds those too. Epic 6, *Change only the units I have permission for*, doesn't cover invalidating, because it describes what is built. Instead, Epic 11's cases 11.9 and 11.10 say who may invalidate a report. The product controls what goes into the published dataset, so it leaves an invalidated report out there. The published dataset gains no field, and subscribers' products and the OPSCAP dashboard, which read it, leave the report out with no change of their own. So the dashboard needs only a regression test (case 11.8). This slice builds all of Epic 11 except invalidating with a replacement. Item 128, *Invalidate a wrong report and submit its replacement in one step*, builds the replacement. Epic 21, *Say why I invalidated a report*, covers giving a reason for invalidating.
+spec.md described invalidation as delivered, but the product has never had it. Today a reporter fixes a wrong status by recording the right one with the same time of incident. Since 29 October 2026, the reported status comes from that report (see Epic 8's cases 8.10, 8.12 and 8.13, *the status change recorded later gives the reported status*). But the wrong report still reads as valid in the published reports. A reporter can't fix a wrong reportable at all. Nor can they fix a time of incident that is later than the real one. Epics 5 and 12 in spec.md already say how an invalidated report shows in the unit's history and versions. So this slice builds those too. Epic 6, *Change only the units I have permission for*, doesn't cover invalidating, because it describes what is built. Instead, Epic 11's cases 11.9 and 11.10 say who may invalidate a report. The product controls what goes into the published dataset, so it leaves an invalidated report out there. The published dataset gains no field, and subscribers' products and the OPSCAP dashboard, which read it, leave the report out with no change of their own. So the dashboard needs only a regression test (case 11.8). This slice builds all of Epic 11 except invalidating with a replacement. Item 128, *Invalidate a wrong report and submit its replacement in one step*, builds the replacement. Epic 21, *Say why I invalidated a report*, covers giving a reason for invalidating.
 
 **We ship**
 - On the unit page, each published report offers an option to invalidate it. Only a user with unit permission for the unit gets this option. The product checks that permission with the shared identity service, as it does for every change (see Epic 6, *Change only the units I have permission for*). The product refuses an invalidation sent without that permission.
@@ -720,7 +770,7 @@ spec.md described invalidation as delivered, but the product has never had it. T
 - The confirmation says why the reported status will change: "Commands see the status with the latest time of incident among valid reports. Earlier reports are kept as history."
 - Invalidating saves a last version of the report, marked invalid, in the private dataset. Every earlier version stays unchanged there. The invalid version is a version like any other, so it keeps the report's classification (see Epic 9, *Show each reportable only to people cleared for it*).
 - In the same step, the published dataset leaves out every version of the invalidated report (see Epic 1, *Report once, reach every subscriber*). The published dataset gains no field, so subscribers have nothing new to build on.
-- An invalidated report no longer counts toward reported status, on the unit page or in the published reportables. The reportable's reported status comes from its remaining valid reports, using the rule in Epic 8's case 8.10. If none are left, its reported status is FMC.
+- An invalidated report no longer counts toward reported status, on the unit page or in the published reportables. The reportable's reported status comes from its remaining valid reports, using the rule in Epic 8's cases 8.10, 8.12 and 8.13. If none are left, its reported status is FMC.
 - The invalidated report's status change no longer counts toward the reportable's working status. So the working status comes from the latest status change left. Item 118, *Get the right working status back when I dismiss a draft with a revert*, fixes the same rule for a dismissal.
 - An invalidated report offers no correction and no second invalidation. It can't be restored.
 - The unit's history keeps an invalidated report listed, marked invalid (see Epic 5, *Look back at what was reported*). Its versions list the invalidation first, as the latest version (see Epic 12, *See every version of a report*).
@@ -751,15 +801,20 @@ Copied from Epics 11, 5 and 12 in test-cases.csv. Make any change there first.
 - **When** The reporter invalidates it, then records and submits a status change of All EHF C2 Node Systems to PMC with the same time of incident
 - **Then** All EHF C2 Node Systems' reported status is PMC. The NMC report stays on the unit page, marked invalid, and is gone from the published reports
 
-**11.4 · Reverted · A cancelled invalidation saves nothing**
-- **Given** The reporter has chosen to invalidate a report, on its own or with a replacement they have filled in (one case each), but not confirmed
+**11.4 · Reverted · A cancelled invalidation on its own saves nothing**
+- **Given** The reporter has chosen to invalidate a report on its own, but not confirmed
 - **When** They cancel
 - **Then** Nothing is saved or published, and the report still counts toward reported status
 
-**11.5 · Failure · An invalidated report cannot be corrected or invalidated again**
+**11.5 · Failure · An invalidated report cannot be corrected**
 - **Given** A report has been invalidated
-- **When** The reporter tries to correct it or invalidate it again (one case each)
-- **Then** Neither is offered, and the report is unchanged
+- **When** The reporter tries to correct it
+- **Then** Correcting is not offered, and the report is unchanged
+
+**11.21 · Failure · An invalidated report cannot be invalidated again**
+- **Given** A report has been invalidated
+- **When** The reporter tries to invalidate it again
+- **Then** Invalidating is not offered, and the report is unchanged
 
 **11.6 · Empty · A reportable whose only report is invalidated returns to FMC**
 - **Given** System 8 of Unit A has no valid report. The reporter publishes it at NMC, then invalidates that report
@@ -805,18 +860,18 @@ Copied from Epics 11, 5 and 12 in test-cases.csv. Make any change there first.
 - Each case above has an automated test that cites its ID. Each test fails against a stub and passes against the product.
 - Before release, the product team counts the reports that a later report replaced for the same reportable and time of incident. The team counts over a period as long as the sample period. That count is 11.V1's baseline.
 - In Secret production, on the test squad, a reporter invalidates a report. The report shows as marked invalid in the unit's history and in its versions, and is gone from the published reports. The reportable's reported status comes from its remaining valid reports.
-- On Warp Core Secret and on Warp Core Top Secret, no tab or subtab of the OPSCAP dashboard shows the invalidated report, and each reportable shows its reported status. Epic 8's case 8.11, *the OPSCAP dashboard lists a corrected report once, at its latest version*, still passes.
+- On Warp Core Secret and on Warp Core Top Secret, no tab or subtab of the OPSCAP dashboard shows the invalidated report, and each reportable shows its reported status. Epic 8's cases 8.11 and 8.16, *the OPSCAP dashboard lists a corrected report once, at its latest version*, still pass.
 
 ---
 
 ## Item 128 — Invalidate a wrong report and submit its replacement in one step
 
-**Epic** Epic 11 — Invalidate a report whose status change was wrong · **Kind** Delivery · **For** unit reporter · **Covers** 11.12–11.14, 11.16, and 11.4 for an invalidation with a replacement · **Blocked by** Item 103, *Invalidate a report whose status change was wrong*
+**Epic** Epic 11 — Invalidate a report whose status change was wrong · **Kind** Delivery · **For** unit reporter · **Covers** 11.12–11.14, 11.16, 11.19, 11.20 and 11.22 · **Blocked by** Item 103, *Invalidate a report whose status change was wrong*
 
 **As a** unit reporter, **I want** to invalidate a wrong report and submit the right one in one step, **so that** subscribers never see my reportable fall back to an earlier status in between.
 
 **Context**
-Item 103 builds invalidation on its own. After it, a reporter fixes a wrong report in two steps: they invalidate it, then record the right status change and submit its report. Between the two steps, the reportable's reported status falls back to its latest valid report. Every subscriber sees that earlier status. It may show a capability as available when it is not. Today, reporters fix a wrong status by submitting a report with the same time of incident. So the new report replaces the wrong status as soon as it arrives (see Epic 8's case 8.10, *the status change recorded later gives the reported status*). Invalidating first would add a gap that today's fix doesn't have. This slice closes that gap. Invalidating on its own stays for a status change that never happened, because then the earlier status is the right one. As in Item 103, the published dataset leaves out every report invalidated here. So the OPSCAP dashboard leaves it out too.
+Item 103 builds invalidation on its own. After it, a reporter fixes a wrong report in two steps: they invalidate it, then record the right status change and submit its report. Between the two steps, the reportable's reported status falls back to its latest valid report. Every subscriber sees that earlier status. It may show a capability as available when it is not. Today, reporters fix a wrong status by submitting a report with the same time of incident. So the new report replaces the wrong status as soon as it arrives (see Epic 8's cases 8.10, 8.12 and 8.13, *the status change recorded later gives the reported status*). Invalidating first would add a gap that today's fix doesn't have. This slice closes that gap. Invalidating on its own stays for a status change that never happened, because then the earlier status is the right one. As in Item 103, the published dataset leaves out every report invalidated here. So the OPSCAP dashboard leaves it out too.
 
 **We ship**
 - Wherever the unit page offers to invalidate a published report, it also offers to invalidate it with a replacement. Only a user with unit permission for the unit gets this option. The product checks that permission on the change itself and refuses a change sent without it (see Epic 6, *Change only the units I have permission for*).
@@ -847,13 +902,23 @@ Copied from Epic 11 in test-cases.csv. Make any change there first.
 - **When** The reporter invalidates the All EHF C2 Node Systems report and, in the same step, records Endurance Mission at NMC and submits its report
 - **Then** Both are published together. The reported status of All EHF C2 Node Systems is FMC and of Endurance Mission is NMC
 
-**11.14 · Failure · A replacement that fails leaves the report valid**
+**11.14 · Failure · A replacement with an empty status reason leaves the report valid**
 - **Given** 4 SOPS has a published report of All EHF C2 Node Systems at NMC
-- **When** The reporter invalidates it with a replacement whose status reason is empty, whose time of incident is in the future, or as a user without unit permission for 4 SOPS (one case each)
+- **When** The reporter invalidates it with a replacement whose status reason is empty
 - **Then** Nothing is saved or published. The NMC report is not invalidated and still counts toward reported status
 
-**11.4 · Reverted · A cancelled invalidation saves nothing**
-- **Given** The reporter has chosen to invalidate a report, on its own or with a replacement they have filled in (one case each), but not confirmed
+**11.19 · Failure · A replacement with a future time of incident leaves the report valid**
+- **Given** 4 SOPS has a published report of All EHF C2 Node Systems at NMC
+- **When** The reporter invalidates it with a replacement whose time of incident is in the future
+- **Then** Nothing is saved or published. The NMC report is not invalidated and still counts toward reported status
+
+**11.20 · Failure · A replacement by a user without unit permission leaves the report valid**
+- **Given** 4 SOPS has a published report of All EHF C2 Node Systems at NMC
+- **When** A user without unit permission for 4 SOPS invalidates it with a replacement
+- **Then** Nothing is saved or published. The NMC report is not invalidated and still counts toward reported status
+
+**11.22 · Reverted · A cancelled invalidation with a replacement saves nothing**
+- **Given** The reporter has chosen to invalidate a report with a replacement they have filled in, but not confirmed
 - **When** They cancel
 - **Then** Nothing is saved or published, and the report still counts toward reported status
 
@@ -917,7 +982,7 @@ Copied from Epic 11 in test-cases.csv. Make any change there first.
 **As a** unit reporter, **I want** my unit's stale drafts shown above its list of drafts, oldest first, and counted while the list is collapsed, **so that** I submit or dismiss each one instead of losing it under newer drafts.
 
 **Context**
-When someone records a status change, the product drafts a report (see Epic 7, *Hold a status change until it's confirmed*). The unit page lists drafts newest first, in a list that can be collapsed. So a draft left waiting sinks under newer ones. The product already records who recorded each status change, who submitted or dismissed each draft, and when (Epic 6's case 6.1, *each allowed change is recorded with the user and when*). So we can use the product's data to count how long each draft waited, before and after this slice. The product team checked that data for 11 SWS, 5 SWS Det 1, 4 SOPS, 5 SWS Det 3, 18 SDS and 15 SPSS Det 1. At these units, most of the time a report takes to reach the commands is spent between the draft and its submission. 18 SDS and 15 SPSS Det 1 already submit fairly quickly in total, but most of their time is still spent in that step. So these six units see the view first. The two quick units show whether the view slows a unit that is already quick, or helps it too (see A74, *quick units gain from the stale-draft view*). This slice builds the whole of Epic 27 as a probe. We only believe that old drafts wait because they are buried. On 3 November 2026, 5 SWS Det 1's crew said it doesn't make sense that drafts aren't sent out. So some reporters may think recording the change sent it. Showing the drafts to reporters answers this more cheaply than asking about each one. We can also take the view down again. Once this probe has its list of late reports, Epic 27's 27.V3, *the late reports are the ones commands need*, asks whether commands needed them sooner. Item 44, *Why are reports submitted days to months after the incident?*, asks why status changes are recorded late. Late recording holds up most reports. Item 44 is for Epic 20, *Get a draft from a system's own status*.
+When someone records a status change, the product drafts a report (see Epic 7, *Hold a status change until it's confirmed*). The unit page lists drafts newest first, in a list that can be collapsed. So a draft left waiting sinks under newer ones. The product already records who recorded each status change, who submitted or dismissed each draft, and when (Epic 6's cases 6.1 and 6.11 to 6.13, *each allowed change is recorded with the user and when*). So we can use the product's data to count how long each draft waited, before and after this slice. The product team checked that data for 11 SWS, 5 SWS Det 1, 4 SOPS, 5 SWS Det 3, 18 SDS and 15 SPSS Det 1. At these units, most of the time a report takes to reach the commands is spent between the draft and its submission. 18 SDS and 15 SPSS Det 1 already submit fairly quickly in total, but most of their time is still spent in that step. So these six units see the view first. The two quick units show whether the view slows a unit that is already quick, or helps it too (see A74, *quick units gain from the stale-draft view*). This slice builds the whole of Epic 27 as a probe. We only believe that old drafts wait because they are buried. On 3 November 2026, 5 SWS Det 1's crew said it doesn't make sense that drafts aren't sent out. So some reporters may think recording the change sent it. Showing the drafts to reporters answers this more cheaply than asking about each one. We can also take the view down again. Once this probe has its list of late reports, Epic 27's 27.V3, *the late reports are the ones commands need*, asks whether commands needed them sooner. Item 44, *Why are reports submitted days to months after the incident?*, asks why status changes are recorded late. Late recording holds up most reports. Item 44 is for Epic 20, *Get a draft from a system's own status*.
 
 **We ship**
 - A draft is stale once it has waited more than 30 minutes without being submitted. The product owner set this time for the glossary's *Stale draft*, because some units' timing standards allow as long as 30 minutes. The same time applies to every unit.
@@ -1010,7 +1075,7 @@ Unless a case says otherwise, the user is in the feature flag's group.
 **As a** unit reporter at one of the six units that see stale drafts first, **I want** the product team to see, by unit and week, the time from recording each status change to submitting its report, **so that** the view reaches every unit only if it gets reports like mine submitted sooner.
 
 **Context**
-Since 1 December 2026, Item 63, *See my stale drafts above the list*, has shown stale drafts to a feature flag's group. The group is the reporters of 11 SWS, 5 SWS Det 1, 4 SOPS, 5 SWS Det 3, 18 SDS and 15 SPSS Det 1. Nothing yet measures whether the view gets their reports submitted sooner. This slice adds the stale-draft dashboard to measure that. The product team can then decide whether every unit gets the view. Four of these units are slow in total and two are quick. But at all six, most of the time a report takes to reach the commands falls between the draft and its submission. The product already records when each status change was recorded and when each report was submitted (Epic 6's case 6.1, *each allowed change is recorded with the user and when*). But nothing shows those times week by week. The March to July figures were monthly medians taken by hand. The dashboard lets the product team compare the six units' time with the weeks before the view and with the units outside the group. 27.V5, *Outcome reached*, and 27.V4, A74, *quick units gain from the stale-draft view*, read the dashboard. Item 106, *See my stale drafts above the list, whatever my unit*, uses their results to decide whether every unit gets the view. The product team already keeps a product portfolio dashboard in Quiver, Foundry's tool for analysis and dashboards. The new dashboard sits beside it, as the status email dashboard does (see Epic 43, *Send my report by email without retyping it*).
+Since 1 December 2026, Item 63, *See my stale drafts above the list*, has shown stale drafts to a feature flag's group. The group is the reporters of 11 SWS, 5 SWS Det 1, 4 SOPS, 5 SWS Det 3, 18 SDS and 15 SPSS Det 1. Nothing yet measures whether the view gets their reports submitted sooner. This slice adds the stale-draft dashboard to measure that. The product team can then decide whether every unit gets the view. Four of these units are slow in total and two are quick. But at all six, most of the time a report takes to reach the commands falls between the draft and its submission. The product already records when each status change was recorded and when each report was submitted (Epic 6's cases 6.1 and 6.11 to 6.13, *each allowed change is recorded with the user and when*). But nothing shows those times week by week. The March to July figures were monthly medians taken by hand. The dashboard lets the product team compare the six units' time with the weeks before the view and with the units outside the group. 27.V5, *Outcome reached*, and 27.V4, A74, *quick units gain from the stale-draft view*, read the dashboard. Item 106, *See my stale drafts above the list, whatever my unit*, uses their results to decide whether every unit gets the view. The product team already keeps a product portfolio dashboard in Quiver, Foundry's tool for analysis and dashboards. The new dashboard sits beside it, as the status email dashboard does (see Epic 43, *Send my report by email without retyping it*).
 
 **We ship**
 - A Quiver dashboard beside the product team's product portfolio dashboard. For each unit and each week, it shows how many reports were submitted and the typical (median) time from recording each one's status change to first submitting its report.
@@ -1054,7 +1119,7 @@ Copied from Epic 27 in test-cases.csv. Make any change there first.
 **As a** unit reporter at a unit whose reports reach the commands slowly, **I want** the product team to find me from what I recorded and submitted, **so that** they ask me, not someone who has moved on, why my unit's reports wait, and fix what slows us.
 
 **Context**
-The product team needs to know who reports for each slow unit today. That way it asks them why their reports wait, not someone who has moved on. Two pieces of work need this list. Item 63, *See my stale drafts above the list*, went live for six units on 1 December 2026. Its 27.V1, *Outcome reached*, asks the reporter of each late report why it waited. The product team is also sending a survey to the units with the longest time from the time of incident to submission. The survey asks what holds reports up, such as access to the network, deciding whether a change is reportable, or gathering what the report needs. The survey answers Item 44, *Why are reports submitted days to months after the incident?*. The product already records who recorded each status change, who submitted each report, and when (Epic 6's case 6.1, *each allowed change is recorded with the user and when*). But those records sit in separate tables, so today an engineer joins them by hand each time the team needs the list. Some users have entered an email address in Warp Core's directory. For the rest, the product team looks up the name in Outlook. This slice adds the reporter dashboard to the product team's dashboards in Quiver, Foundry's tool for analysis and dashboards. Item 113, *Get the stale-draft view judged by how soon my reports go in*, builds the stale-draft dashboard beside it. Item 140, *Get questions about how I report answered without waiting on an engineer*, later moves both onto one combined dataset.
+The product team needs to know who reports for each slow unit today. That way it asks them why their reports wait, not someone who has moved on. Two pieces of work need this list. Item 63, *See my stale drafts above the list*, went live for six units on 1 December 2026. Its 27.V1, *Outcome reached*, asks the reporter of each late report why it waited. The product team is also sending a survey to the units with the longest time from the time of incident to submission. The survey asks what holds reports up, such as access to the network, deciding whether a change is reportable, or gathering what the report needs. The survey answers Item 44, *Why are reports submitted days to months after the incident?*. The product already records who recorded each status change, who submitted each report, and when (Epic 6's cases 6.1 and 6.11 to 6.13, *each allowed change is recorded with the user and when*). But those records sit in separate tables, so today an engineer joins them by hand each time the team needs the list. Some users have entered an email address in Warp Core's directory. For the rest, the product team looks up the name in Outlook. This slice adds the reporter dashboard to the product team's dashboards in Quiver, Foundry's tool for analysis and dashboards. Item 113, *Get the stale-draft view judged by how soon my reports go in*, builds the stale-draft dashboard beside it. Item 140, *Get questions about how I report answered without waiting on an engineer*, later moves both onto one combined dataset.
 
 **We ship**
 - A Quiver dashboard beside the product team's product portfolio dashboard. The product team picks a period. For that period, it lists each unit that recorded a status change, slowest first. Each unit shows the typical (median) time from the time of incident to first submitting each report.
@@ -1272,7 +1337,7 @@ Copied from Epic 29 and Epic 51 in test-cases.csv. Make any change there first.
 
 ## Item 73 — Be told how to fix a locked draft field
 
-**Epic** Epic 18 — Show me how to fix a wrong status change on a draft · **Kind** Probe · **For** unit reporter · **Covers** 18.1–18.5 · **Blocked by** nothing · **Tests** Problem is real
+**Epic** Epic 18 — Show me how to fix a wrong status change on a draft · **Kind** Probe · **For** unit reporter · **Covers** 18.1–18.7 · **Blocked by** nothing · **Tests** Problem is real
 
 **As a** unit reporter, **I want** to be told how to fix a draft whose reportable, status or time of incident is wrong, **so that** I fix it straight away without asking for help.
 
@@ -1293,9 +1358,19 @@ Recording a status change drafts a report (see Epic 7, *Hold a status change unt
 **Test cases**
 Copied from Epic 18 in test-cases.csv. Make any change there first.
 
-**18.1 · Success · Changing a locked draft field points to dismiss and re-record**
+**18.1 · Success · Changing a locked draft's reportable points to dismiss and re-record**
 - **Given** A draft for a status change of All EHF C2 Node Systems to NMC
-- **When** The reporter tries to change its reportable, status or time of incident (one case each)
+- **When** The reporter tries to change its reportable
+- **Then** The draft says to dismiss it and record a new status change, and offers both. The guidance being shown is recorded with 4 SOPS and the time
+
+**18.6 · Success · Changing a locked draft's status points to dismiss and re-record**
+- **Given** A draft for a status change of All EHF C2 Node Systems to NMC
+- **When** The reporter tries to change its status
+- **Then** The draft says to dismiss it and record a new status change, and offers both. The guidance being shown is recorded with 4 SOPS and the time
+
+**18.7 · Success · Changing a locked draft's time of incident points to dismiss and re-record**
+- **Given** A draft for a status change of All EHF C2 Node Systems to NMC
+- **When** The reporter tries to change its time of incident
 - **Then** The draft says to dismiss it and record a new status change, and offers both. The guidance being shown is recorded with 4 SOPS and the time
 
 **18.2 · In progress · Warned that report fields won't carry over**
@@ -1335,7 +1410,7 @@ Copied from Epic 18 in test-cases.csv. Make any change there first.
 
 ## Item 89 — Read every report on Maven Top Secret, beside each unit's status
 
-**Epic** Epic 32 — Get the status of every operational unit presented to or retained by my command · **Kind** Delivery · **For** watch officer · **Covers** 32.6–32.12 · **Blocked by** nothing
+**Epic** Epic 32 — Get the status of every operational unit presented to or retained by my command · **Kind** Delivery · **For** watch officer · **Covers** 32.6–32.12, 32.14–32.20 · **Blocked by** nothing
 
 **As a** watch officer at a component command that works on the TOP SECRET network, **I want** every published report, with its report fields and earlier versions, to reach Maven Top Secret beside each reportable's reported status, **so that** my command's products there can use the unit's own report to show why a unit's reportable is down, when it will be back and what is being done.
 
@@ -1356,39 +1431,74 @@ Maven is the joint force's instance of the platform. The component commands that
 **Test cases**
 Copied from Epic 32 in test-cases.csv. Make any change there first.
 
-**32.6 · Success · Maven subscribers see the same report as Warp Core Secret**
+**32.6 · Success · Maven Secret subscribers see the same report as Warp Core Secret**
 - **Given** 4 SOPS has published a report for All EHF C2 Node Systems at NMC with every required report field
-- **When** A subscriber on Maven Secret or Maven Top Secret (one case each) reads the published dataset
+- **When** A subscriber on Maven Secret reads the published dataset
 - **Then** They see All EHF C2 Node Systems at NMC, and the report with its status reason, mission impact, actions taken, ETRO and submission time, the same as on Warp Core Secret
 
-**32.7 · Success · Maven subscribers see every version of a corrected report**
+**32.14 · Success · Maven Top Secret subscribers see the same report as Warp Core Secret**
+- **Given** 4 SOPS has published a report for All EHF C2 Node Systems at NMC with every required report field
+- **When** A subscriber on Maven Top Secret reads the published dataset
+- **Then** They see All EHF C2 Node Systems at NMC, and the report with its status reason, mission impact, actions taken, ETRO and submission time, the same as on Warp Core Secret
+
+**32.7 · Success · Maven Secret subscribers see every version of a corrected report**
 - **Given** A report of 4 SOPS has been corrected twice
-- **When** A subscriber on Maven Secret or Maven Top Secret (one case each) reads it
+- **When** A subscriber on Maven Secret reads it
 - **Then** All three versions are there in order, and the latest is marked as the one subscribers see
 
-**32.8 · Success · Maven subscribers get the reported status from the later status change**
+**32.16 · Success · Maven Top Secret subscribers see every version of a corrected report**
+- **Given** A report of 4 SOPS has been corrected twice
+- **When** A subscriber on Maven Top Secret reads it
+- **Then** All three versions are there in order, and the latest is marked as the one subscribers see
+
+**32.8 · Success · Maven Secret subscribers get the reported status from the later status change**
 - **Given** 4 SOPS published two reports for All EHF C2 Node Systems with the same time of incident, and the second one's status change was recorded later
-- **When** A subscriber on Maven Secret or Maven Top Secret (one case each) reads the published dataset
+- **When** A subscriber on Maven Secret reads the published dataset
 - **Then** Both reports are there, and All EHF C2 Node Systems' reported status comes from the one recorded later
 
-**32.9 · Failure · Maven hides a reportable above the user's clearance**
-- **Given** A user on Maven Secret or Maven Top Secret (one case each) is not allowed to see MILSTAR/AEHF C2 (SCN)'s classification, and MILSTAR/AEHF C2 (SCN)'s reports have its classification
+**32.15 · Success · Maven Top Secret subscribers get the reported status from the later status change**
+- **Given** 4 SOPS published two reports for All EHF C2 Node Systems with the same time of incident, and the second one's status change was recorded later
+- **When** A subscriber on Maven Top Secret reads the published dataset
+- **Then** Both reports are there, and All EHF C2 Node Systems' reported status comes from the one recorded later
+
+**32.9 · Failure · Maven Secret hides a reportable above the user's clearance**
+- **Given** A user on Maven Secret is not allowed to see MILSTAR/AEHF C2 (SCN)'s classification, and MILSTAR/AEHF C2 (SCN)'s reports have its classification
 - **When** They read the published dataset there
 - **Then** MILSTAR/AEHF C2 (SCN), its status changes and its reports are not shown
 
-**32.10 · Failure · Maven shows a lower-classified report without its reportable**
-- **Given** A report for MILSTAR/AEHF C2 (SCN) is classified lower than MILSTAR/AEHF C2 (SCN), and a user on Maven Secret or Maven Top Secret (one case each) is allowed to see only the report's classification
+**32.18 · Failure · Maven Top Secret hides a reportable above the user's clearance**
+- **Given** A user on Maven Top Secret is not allowed to see MILSTAR/AEHF C2 (SCN)'s classification, and MILSTAR/AEHF C2 (SCN)'s reports have its classification
+- **When** They read the published dataset there
+- **Then** MILSTAR/AEHF C2 (SCN), its status changes and its reports are not shown
+
+**32.10 · Failure · Maven Secret shows a lower-classified report without its reportable**
+- **Given** A report for MILSTAR/AEHF C2 (SCN) is classified lower than MILSTAR/AEHF C2 (SCN), and a user on Maven Secret is allowed to see only the report's classification
 - **When** They read the published dataset there
 - **Then** They see its report fields but not MILSTAR/AEHF C2 (SCN) or its status change
 
-**32.11 · In progress · Maven shows nothing of a waiting draft**
+**32.17 · Failure · Maven Top Secret shows a lower-classified report without its reportable**
+- **Given** A report for MILSTAR/AEHF C2 (SCN) is classified lower than MILSTAR/AEHF C2 (SCN), and a user on Maven Top Secret is allowed to see only the report's classification
+- **When** They read the published dataset there
+- **Then** They see its report fields but not MILSTAR/AEHF C2 (SCN) or its status change
+
+**32.11 · In progress · Maven Secret shows nothing of a waiting draft**
 - **Given** 4 SOPS has a draft for Endurance Mission waiting
-- **When** A subscriber on Maven Secret or Maven Top Secret (one case each) reads the published dataset
+- **When** A subscriber on Maven Secret reads the published dataset
 - **Then** Nothing of the draft is there, and Endurance Mission's reported status comes from its last published report
 
-**32.12 · Empty · Maven shows no reports for a unit that never reported**
+**32.19 · In progress · Maven Top Secret shows nothing of a waiting draft**
+- **Given** 4 SOPS has a draft for Endurance Mission waiting
+- **When** A subscriber on Maven Top Secret reads the published dataset
+- **Then** Nothing of the draft is there, and Endurance Mission's reported status comes from its last published report
+
+**32.12 · Empty · Maven Secret shows no reports for a unit that never reported**
 - **Given** Unit B has never reported
-- **When** A subscriber on Maven Secret or Maven Top Secret (one case each) reads Unit B's reports
+- **When** A subscriber on Maven Secret reads Unit B's reports
+- **Then** They find none, and no error
+
+**32.20 · Empty · Maven Top Secret shows no reports for a unit that never reported**
+- **Given** Unit B has never reported
+- **When** A subscriber on Maven Top Secret reads Unit B's reports
 - **Then** They find none, and no error
 
 **Done when**
@@ -1400,7 +1510,7 @@ Copied from Epic 32 in test-cases.csv. Make any change there first.
 
 ## Item 91 — Spike and guide: get my unit's page generated from the template
 
-**Epic** Epic 23 — Keep each unit's list of systems as data, not code · **Kind** Probe · **For** unit reporter · **Tests** A65, *a unit's page can be generated from its data* · **Covers** 23.3 without status levels or a classification, 23.4, 23.7, 23.8, 23.9 · **Blocked by** nothing
+**Epic** Epic 23 — Keep each unit's list of systems as data, not code · **Kind** Probe · **For** unit reporter · **Tests** A65, *a unit's page can be generated from its data* · **Covers** 23.3, 23.18, 23.4, 23.7, 23.8, 23.9 · **Blocked by** nothing
 
 **As a** unit reporter in a unit joining the product, **I want** whoever on the product team adds my unit to produce my unit's page from the existing page pattern, **so that** I can report from the release that adds my unit, without waiting for someone to build a page for it.
 
@@ -1445,8 +1555,13 @@ Item 98, *See a demo of my unit's page and settle it in our first meeting*, wait
 **Test cases**
 Copied from Epic 23 in test-cases.csv. Make any change there first.
 
-**23.3 · Failure · A reportable missing a required value is refused**
-- **Given** A reportable for Unit C without status levels, a classification, or a choice of OPSCAP or SYSCAP (one case each)
+**23.3 · Failure · A reportable without status levels is refused**
+- **Given** A reportable for Unit C without status levels
+- **When** The product team saves it in the data
+- **Then** Saving is refused and the missing value is named. Nothing new is offered to the reporter
+
+**23.18 · Failure · A reportable without a classification is refused**
+- **Given** A reportable for Unit C without a classification
 - **When** The product team saves it in the data
 - **Then** Saving is refused and the missing value is named. Nothing new is offered to the reporter
 
@@ -1536,7 +1651,7 @@ None of its own. Epic 23's case 23.9 asserts that the unit page lists reportable
 
 ## Item 133 — See my unit's OPSCAP in the top half of its page and its SYSCAP in the bottom half
 
-**Epic** Epic 23 — Keep each unit's list of systems as data, not code · **Kind** Delivery · **For** unit reporter · **Covers** 23.12, 23.13, 23.15–23.17, and 23.3 without OPSCAP or SYSCAP · **Blocked by** Item 91, *Spike and guide: get my unit's page generated from the template*
+**Epic** Epic 23 — Keep each unit's list of systems as data, not code · **Kind** Delivery · **For** unit reporter · **Covers** 23.12, 23.13, 23.15–23.17, 23.19, 23.20 · **Blocked by** Item 91, *Spike and guide: get my unit's page generated from the template*
 
 **As a** unit reporter in a unit joining the product, **I want** each of my unit's reportables entered as the type it is, with its OPSCAP in the top half of my unit's page and its SYSCAP in the bottom half, **so that** I report my unit's OPSCAP and its SYSCAP each from its own part of the page.
 
@@ -1578,15 +1693,20 @@ Copied from Epic 23 in test-cases.csv. Make any change there first.
 - **When** A reporter with unit permission for Unit C opens its page
 - **Then** The top half, labelled OPSCAP, lists Mission 1 and Function 1. The bottom half, labelled SYSCAP, lists System 5 and Subsystem 1. Each half lists its reportables in the order the data gives, and the reporter can record a status change of each
 
-**23.3 · Failure · A reportable missing a required value is refused**
-- **Given** A reportable for Unit C without status levels, a classification, or a choice of OPSCAP or SYSCAP (one case each)
+**23.19 · Failure · A reportable without a choice of OPSCAP or SYSCAP is refused**
+- **Given** A reportable for Unit C without a choice of OPSCAP or SYSCAP
 - **When** The product team saves it in the data
 - **Then** Saving is refused and the missing value is named. Nothing new is offered to the reporter
 
-**23.15 · Empty · An empty OPSCAP or SYSCAP half says the unit has none**
-- **Given** Unit C has SYSCAP reportables but no OPSCAP reportable, or OPSCAP reportables but no SYSCAP reportable (one case each)
+**23.15 · Empty · An empty OPSCAP half says the unit has none**
+- **Given** Unit C has SYSCAP reportables but no OPSCAP reportable
 - **When** A reporter with unit permission for Unit C opens its page
-- **Then** The empty half says Unit C has none, and the other half lists its reportables
+- **Then** The OPSCAP half says Unit C has none, and the SYSCAP half lists its reportables
+
+**23.20 · Empty · An empty SYSCAP half says the unit has none**
+- **Given** Unit C has OPSCAP reportables but no SYSCAP reportable
+- **When** A reporter with unit permission for Unit C opens its page
+- **Then** The SYSCAP half says Unit C has none, and the OPSCAP half lists its reportables
 
 **23.16 · In progress · Changing a system's type keeps its place and drafts**
 - **Given** The reporter has a draft for System 5 waiting
@@ -1652,7 +1772,7 @@ None of its own. Epic 1's case 1.1 asserts that each report the unit submits app
 
 ## Item 90 — See each new unit's status on the OPSCAP dashboard
 
-**Epic** Epic 32 — Get the status of every operational unit presented to or retained by my command · **Kind** Delivery · **For** watch officer · **Covers** 32.1–32.5, 32.13 · **Blocked by** Item 96
+**Epic** Epic 32 — Get the status of every operational unit presented to or retained by my command · **Kind** Delivery · **For** watch officer · **Covers** 32.1–32.5, 32.13, 32.21 · **Blocked by** Item 96
 
 **As a** watch officer, **I want** each operational unit presented to or retained by my command to show at its reported status on the OPSCAP dashboard, from the published dataset, **so that** I read its status there instead of calling the unit.
 
@@ -1708,9 +1828,14 @@ Copied from Epic 32 in test-cases.csv. Make any change there first.
 - **When** The product team retires Unit C
 - **Then** Unit C is no longer offered for new status changes. Its reports stay in its history and in the published dataset
 
-**32.13 · Success · A new unit appears on the OPSCAP dashboard**
+**32.13 · Success · A new unit appears on the OPSCAP dashboard on Warp Core Secret**
 - **Given** Unit C has been added, and has published a report for System 5 at NMC
-- **When** A user allowed to see System 5 opens the OPSCAP dashboard on Warp Core Secret or Warp Core Top Secret (one case each)
+- **When** A user allowed to see System 5 opens the OPSCAP dashboard on Warp Core Secret
+- **Then** They see Unit C with System 5 at NMC, beside the units already there
+
+**32.21 · Success · A new unit appears on the OPSCAP dashboard on Warp Core Top Secret**
+- **Given** Unit C has been added, and has published a report for System 5 at NMC
+- **When** A user allowed to see System 5 opens the OPSCAP dashboard on Warp Core Top Secret
 - **Then** They see Unit C with System 5 at NMC, beside the units already there
 
 **Done when**
@@ -1827,7 +1952,7 @@ Copied from Epic 23 in test-cases.csv. Make any change there first.
 
 ## Item 130 — Read only the reports that still stand from one published output
 
-**Epic** Epic 49 — Read only the reports that still stand, without my command building a filter · **Kind** Delivery · **For** watch officer · **Covers** 49.1–49.9 · **Blocked by** Item 103, *Invalidate a report whose status change was wrong*
+**Epic** Epic 49 — Read only the reports that still stand, without my command building a filter · **Kind** Delivery · **For** watch officer · **Covers** 49.1–49.11 · **Blocked by** Item 103, *Invalidate a report whose status change was wrong*
 
 **As a** watch officer, **I want** my command's product to read only the reports that still stand, **so that** I never read an invalidated report as current.
 
@@ -1860,8 +1985,13 @@ Copied from Epic 49 in test-cases.csv. Make any change there first.
 
 **49.2 · Success · An invalidated report leaves the current reports**
 - **Given** 4 SOPS published report R1 of All EHF C2 Node Systems at FMC and report R2 at NMC, then invalidated R2
-- **When** A subscriber reads the current reports, then the published reports (one case each)
-- **Then** The current reports hold R1 and not R2. The published reports still hold both versions of R2, with the last marked invalid
+- **When** A subscriber reads the current reports
+- **Then** The current reports hold R1 and not R2
+
+**49.10 · Success · An invalidated report stays in the published reports, marked invalid**
+- **Given** 4 SOPS published report R1 of All EHF C2 Node Systems at FMC and report R2 at NMC, then invalidated R2
+- **When** A subscriber reads the published reports
+- **Then** The published reports still hold both versions of R2, with the last marked invalid
 
 **49.3 · Success · A replacement swaps into the current reports in one step**
 - **Given** 4 SOPS published report R1 of All EHF C2 Node Systems at FMC and report R2 at NMC, then invalidated R2 with a replacement, R3 at PMC (see Epic 11's case 11.12, "invalidated with a replacement in one step")
@@ -1883,8 +2013,13 @@ Copied from Epic 49 in test-cases.csv. Make any change there first.
 - **When** They read the current reports
 - **Then** The report is not shown to them, as in the published reports
 
-**49.7 · Empty · No current reports for a unit**
-- **Given** Unit A's only report has been invalidated, or Unit A has never published a report (one case each)
+**49.7 · Empty · No current reports for a unit whose only report is invalidated**
+- **Given** Unit A's only report has been invalidated
+- **When** A subscriber reads the current reports
+- **Then** They hold nothing for Unit A
+
+**49.11 · Empty · No current reports for a unit that never published**
+- **Given** Unit A has never published a report
 - **When** A subscriber reads the current reports
 - **Then** They hold nothing for Unit A
 
@@ -2361,12 +2496,12 @@ None of its own. Every test case of Epic 1 and Epic 31 still passes, unchanged.
 
 ## Item 109 — Get a change that breaks the OPSCAP dashboard's list stopped before it reaches me
 
-**Epic** Epic 34 — Get changes to the product without waiting on manual testing • Epic 1 — Report once, reach every subscriber · **Kind** Delivery · **For** unit reporter · **Covers** 1.8, 34.6, 34.7, 34.8 · **Blocked by** nothing
+**Epic** Epic 34 — Get changes to the product without waiting on manual testing • Epic 1 — Report once, reach every subscriber · **Kind** Delivery · **For** unit reporter · **Covers** 1.8–1.11, 34.6–34.9 · **Blocked by** nothing
 
 **As a** unit reporter, **I want** each change to the product checked against the OPSCAP dashboard and the published report state before it reaches me, **so that** my reports keep reaching their readers as I submitted them.
 
 **Context**
-The end-to-end tests of Epic 34 check the main reporting workflows on the copy of the product on NIPR. They stop at the product and never open the OPSCAP dashboard. That is the product team's own dashboard on the published dataset (see *OPSCAP dashboard* in the spec.md glossary). On 15 October 2026, Item 77, *Get changes to reporting sooner, from one path through each workflow*, was in progress. That day, the product team created and corrected reports by hand on the NIPR copy. Then it checked the dashboard and found two faults. First, a corrected report dropped off the dashboard's list of reports. Second, the refactor gave the published reports' report state a new value, submitted update. The published report state already had three values: initial, submitted and submitted quick report. Subscribers' apps are built on these three values, so a new one could break them. No automated test would have caught either fault. Epic 8's case 8.11, *the OPSCAP dashboard lists a corrected report once, at its latest version*, now guards the list in the suite. This slice adds end-to-end checks of the dashboard, starting with the empty state. It also adds a test that the report state holds only its three values. Epic 34's *Output* now says the tests check the dashboard. Cases 1.8 and 34.6 to 34.8 are new. The product team released Item 77 on 29 October 2026 without waiting for this slice. It judged these checks nice to have rather than needed first.
+Epic 34's end-to-end tests check the main reporting workflows on the NIPR copy of the product. They stop at the product and never open the OPSCAP dashboard. That is the product team's own dashboard on the published dataset (see *OPSCAP dashboard* in the spec.md glossary). On 15 October 2026, Item 77, *Get changes to reporting sooner, from one path through each workflow*, was in progress. That day, the product team created and corrected reports by hand on the NIPR copy. Then it checked the dashboard and found two faults. First, a corrected report dropped off the dashboard's list of reports. Second, the refactor gave the published reports' report state a new value, submitted update. The published report state already had three values: initial, submitted and submitted quick report. Subscribers' apps are built on these three values, so a new one could break them. No automated test would have caught either fault. Epic 8's cases 8.11 and 8.16, *the OPSCAP dashboard lists a corrected report once, at its latest version*, now guard the list in the suite. This slice adds end-to-end checks of the dashboard, starting with the empty state. It also adds a test that the report state holds only its three values. Epic 34's *Output* now says the tests check the dashboard. Cases 1.8 and 34.6 to 34.8 are new. The product team released Item 77 on 29 October 2026 without waiting for this slice. It judged these checks nice to have rather than needed first.
 
 **We ship**
 - After the covered workflows, the end-to-end tests open the OPSCAP dashboard on the NIPR copy and read its list of reports, the way a reader would.
@@ -2386,8 +2521,23 @@ The end-to-end tests of Epic 34 check the main reporting workflows on the copy o
 **Test cases**
 Copied from Epics 1 and 34 in test-cases.csv. Make any change there first.
 
-**1.8 · Success · Each published version carries one of three report states**
-- **Given** 4 SOPS has submitted one draft, submitted several drafts at once, recorded and submitted several status changes in one go, and corrected a published report (one case each)
+**1.8 · Success · A submitted draft carries one of three report states**
+- **Given** 4 SOPS has submitted one draft
+- **When** A subscriber reads the published reports
+- **Then** Each version's report state is initial, submitted or submitted quick report, and no other value
+
+**1.9 · Success · Drafts submitted at once carry one of three report states**
+- **Given** 4 SOPS has submitted several drafts at once
+- **When** A subscriber reads the published reports
+- **Then** Each version's report state is initial, submitted or submitted quick report, and no other value
+
+**1.10 · Success · Status changes submitted in one go carry one of three report states**
+- **Given** 4 SOPS has recorded and submitted several status changes in one go
+- **When** A subscriber reads the published reports
+- **Then** Each version's report state is initial, submitted or submitted quick report, and no other value
+
+**1.11 · Success · A corrected report carries one of three report states**
+- **Given** 4 SOPS has corrected a published report
 - **When** A subscriber reads the published reports
 - **Then** Each version's report state is initial, submitted or submitted quick report, and no other value
 
@@ -2401,13 +2551,18 @@ Copied from Epics 1 and 34 in test-cases.csv. Make any change there first.
 - **When** The product team runs the end-to-end tests
 - **Then** A draft they submit is listed once on the dashboard. After they correct it twice, it is listed once, at its third version (case 8.11). Every report state they publish is one of the three
 
-**34.8 · Failure · The end-to-end tests catch a broken dashboard list or report state**
-- **Given** A change that drops a corrected report from the OPSCAP dashboard's list, or that publishes a report state other than the three (one case each)
+**34.8 · Failure · The end-to-end tests catch a corrected report dropped from the dashboard list**
+- **Given** A change that drops a corrected report from the OPSCAP dashboard's list
+- **When** The product team runs the end-to-end tests
+- **Then** They fail and name what broke, and the change does not reach reporters until it is fixed
+
+**34.9 · Failure · The end-to-end tests catch a report state other than the three**
+- **Given** A change that publishes a report state other than the three
 - **When** The product team runs the end-to-end tests
 - **Then** They fail and name what broke, and the change does not reach reporters until it is fixed
 
 **Done when**
-- An automated test cites case 1.8. The end-to-end tests cite cases 34.6 to 34.8. Each fails against a stub that returns a wrong answer and passes against the product. Cases 34.1 to 34.5 still pass.
+- Automated tests cite cases 1.8 to 1.11. The end-to-end tests cite cases 34.6 to 34.9. Each fails against a stub that returns a wrong answer and passes against the product. Cases 34.1 to 34.5 still pass.
 - The end-to-end tests fail when run against the refactor as it stood on 15 October 2026. They name both faults: the dropped corrected report and the new report state.
 - They run and pass on a government-furnished Windows machine.
 
@@ -2628,12 +2783,12 @@ None of its own. Every test case of Epic 1 and Epic 31 still passes, unchanged.
 
 ## Item 117 — Get failure notifications checked in every full regression test, before a change reaches me
 
-**Epic** Epic 30 — Get a failed submission fixed without reporting it · **Kind** Delivery · **For** unit reporter · **Covers** 30.8, 30.9, 30.10, 30.11 · **Blocked by** nothing
+**Epic** Epic 30 — Get a failed submission fixed without reporting it · **Kind** Delivery · **For** unit reporter · **Covers** 30.8–30.11, 30.14, 30.15 · **Blocked by** nothing
 
 **As a** unit reporter, **I want** the product team to check that a failed submission still notifies them each time they test a change in full, **so that** a change that silences the notifications is caught before a real fault in my reporting goes unnoticed.
 
 **Context**
-When submitting a report fails, the product team is notified of the failure and when it happened (case 30.1, *the product team notified of a failed submission, on its own or with other drafts*). Today the product team has no way to make saving fail on purpose in the running product. So if a change stopped the notification in Secret production, no one would see it until a real fault went unreported and a reporter had to report it. On 29 October 2026, Item 77, *Get changes to reporting sooner, from one path through each workflow*, changed the workflows that include the notification. This item adds a feature flag on the test squad (see *Test squad* in the spec.md glossary). While the flag is on, the test squad's reports fail to save on purpose, so the product team can check the notification during full regression testing. The flag goes all the way to Secret production, so it applies only to the test squad, and only while it is on. Every other unit keeps recording status changes and submitting reports as usual. Item 76, *How often would a feature flag have kept a bad change from every reporter?*, is in archive/done-items.md. It led the product team to recommend against using feature flags to release a change to a few users. This flag releases no change to any user. It only makes the test squad fail. Epic 30's *Output* now says so, and cases 30.8 to 30.11 are new.
+When submitting a report fails, the product team is notified of the failure and when it happened (cases 30.1 and 30.12, *the product team notified of a failed submission, on its own or with other drafts*). Today the product team has no way to make saving fail on purpose in the running product. So a change could stop the notification in Secret production without anyone seeing it. No one would know until a real fault went unreported and a reporter had to report it. On 29 October 2026, Item 77, *Get changes to reporting sooner, from one path through each workflow*, changed the workflows that include the notification. This item adds a feature flag on the test squad (see *Test squad* in the spec.md glossary). While the flag is on, the test squad's reports fail to save on purpose. This lets the product team check the notification during full regression testing. The flag goes all the way to Secret production, so it applies only to the test squad, and only while it is on. Every other unit keeps recording status changes and submitting reports as usual. Item 76, *How often would a feature flag have kept a bad change from every reporter?*, is in archive/done-items.md. It led the product team to recommend against using feature flags to release a change to a few users. This flag releases no change to any user. It only makes the test squad fail. Epic 30's *Output* now says so, and cases 30.8 to 30.11 are new.
 
 **We ship**
 - A feature flag on the test squad. Only the product team can turn it on or off.
@@ -2654,14 +2809,24 @@ When submitting a report fails, the product team is notified of the failure and 
 **Test cases**
 Copied from Epic 30 in test-cases.csv. Make any change there first.
 
-**30.8 · Success · The test squad's flag makes a submission fail and notify**
+**30.8 · Success · The test squad's flag makes a submission on its own fail and notify**
 - **Given** The test squad's feature flag is on, and every required report field is filled in for System 1 of the test squad
-- **When** A member of the product team submits its draft on its own, or submits it with System 2's draft at once (one case each)
+- **When** A member of the product team submits its draft on its own
 - **Then** Saving the report fails, nothing reaches the published dataset, and the product team is notified that a submission failed, and when
 
-**30.9 · Failure · The test squad's flag doesn't affect real units**
+**30.14 · Success · The test squad's flag makes submissions at once fail and notify**
+- **Given** The test squad's feature flag is on, and every required report field is filled in for System 1 of the test squad
+- **When** A member of the product team submits it with System 2's draft at once
+- **Then** Saving the report fails, nothing reaches the published dataset, and the product team is notified that a submission failed, and when
+
+**30.9 · Failure · The test squad's flag doesn't affect a real unit's submission on its own**
 - **Given** The test squad's feature flag is on
-- **When** A reporter at 4 SOPS records a status change of All EHF C2 Node Systems, then submits its draft on its own, or with Endurance Mission's draft at once (one case each)
+- **When** A reporter at 4 SOPS records a status change of All EHF C2 Node Systems, then submits its draft on its own
+- **Then** The status change is recorded, each report is saved and published as usual, and the product team is not notified
+
+**30.15 · Failure · The test squad's flag doesn't affect a real unit's submissions at once**
+- **Given** The test squad's feature flag is on
+- **When** A reporter at 4 SOPS records a status change of All EHF C2 Node Systems, then submits its draft with Endurance Mission's draft at once
 - **Then** The status change is recorded, each report is saved and published as usual, and the product team is not notified
 
 **30.10 · Failure · No forced failure when the test squad's flag can't be checked**
@@ -2675,7 +2840,7 @@ Copied from Epic 30 in test-cases.csv. Make any change there first.
 - **Then** The report is saved and published as usual, and the product team is not notified
 
 **Done when**
-- An automated test for each case of 30.8 to 30.11, citing its ID, fails against a stub and passes against the product. Cases 30.1 to 30.7 still pass.
+- An automated test for each case of 30.8 to 30.11, 30.14 and 30.15, citing its ID, fails against a stub and passes against the product. Cases 30.1 to 30.7, 30.12, 30.13 and 30.16 still pass.
 - In Secret production, with the flag on, a member of the product team submits a test squad draft on its own, then two at once. Each fails to save, and the product team gets a notification for each, with its time. While the flag is on, the activity dashboard shows every other unit's reports arriving as usual.
 - With the flag turned off, a test squad draft is submitted and published, and no notification is sent.
 - The item's result says where the flag is and how the product team turns it on and off.
@@ -2728,7 +2893,7 @@ None of its own. Every test case of Epic 23 and of each delivered epic still pas
 **As a** unit reporter, **I want** the product team to answer its own questions about how units report, **so that** what it learns about my reporting doesn't wait on an engineer.
 
 **Context**
-The product team wants to answer its own questions about how units report, without waiting on an engineer. The product keeps a record of each status change, draft and report. It records who recorded, submitted, corrected or dismissed each one, and when (Epic 6's case 6.1, *each allowed change is recorded with the user and when*). The unit and the command with tactical control of it are in other tables. Users' names and email addresses are in Warp Core's directory. So every question about how units report starts with an engineer joining these by hand. The survey's reporter list does that now. The March to July 2026 figures were also taken by hand. Item 113 builds the stale-draft dashboard and Item 139 builds the reporter dashboard. Each one joins the same tables again. This slice joins them once, into one dataset. The product team reads it in Quiver or Contour, Foundry's tools for analysis. Anyone on the product team, engineer or not, can then build their own analysis on it. This slice also moves both dashboards onto the dataset, so the same joins answer every question. The dataset is part of what the team taking over inherits, so they can keep measuring the product after handoff.
+The product team wants to answer its own questions about how units report, without waiting on an engineer. The product keeps a record of each status change, draft and report. It records who recorded, submitted, corrected or dismissed each one, and when (Epic 6's cases 6.1 and 6.11 to 6.13, *each allowed change is recorded with the user and when*). The unit and the command with tactical control of it are in other tables. Users' names and email addresses are in Warp Core's directory. So every question about how units report starts with an engineer joining these by hand. The survey's reporter list does that now. The March to July 2026 figures were also taken by hand. Item 113 builds the stale-draft dashboard and Item 139 builds the reporter dashboard. Each one joins the same tables again. This slice joins them once, into one dataset. The product team reads it in Quiver or Contour, Foundry's tools for analysis. Anyone on the product team, engineer or not, can then build their own analysis on it. This slice also moves both dashboards onto the dataset, so the same joins answer every question. The dataset is part of what the team taking over inherits, so they can keep measuring the product after handoff.
 
 **We ship**
 - One dataset in Warp Core Secret production, with one row per draft. Each row holds its unit, the command with tactical control of the unit, and its reportable. It also holds the time of incident and when the status change was recorded. It holds who recorded it, whether and when its report was first submitted, corrected or dismissed, and by whom. Each user shows their name, and their email address where Warp Core's directory holds one.
@@ -2884,7 +3049,7 @@ Score = (Value × Confidence) ÷ Complexity. Epics are listed highest first. Val
 Leadership is exploring handing the product to another team. That team would change it only with Warp Core's low-code tools (see A29, *the team taking over uses only low-code tools*). The handoff is likely but not decided, and the product owner expects it to be quarters away. So Complexity also counts anything an epic needs beyond those tools, because nobody could maintain it after a handoff. Who maintains the product in the long run is an open question for leadership: Rise8, another team or the commands themselves. The options brief sets out this question. The scores below are not yet judged against each option.
 
 **Epic 11 — Invalidate a report whose status change was wrong** · Score 1.60
-- **Value 4.** The vision's *up to date and accurate*. A report may name the wrong reportable, or give a time of incident later than the real one. Either way, every subscriber is left on a status that was never true, and nothing in the product removes it. A reporter can replace a wrong status by recording the right one with the same time of incident (see Epic 8's case 8.10, *the status change recorded later gives the reported status*). But the wrong report still reads as valid in the published reports. It serves every reporter who makes a mistake. The product's data shows mistakes are common.
+- **Value 4.** The vision's *up to date and accurate*. A report may name the wrong reportable, or give a time of incident later than the real one. Either way, every subscriber is left on a status that was never true, and nothing in the product removes it. A reporter can replace a wrong status by recording the right one with the same time of incident (see Epic 8's cases 8.10, 8.12 and 8.13, *the status change recorded later gives the reported status*). But the wrong report still reads as valid in the published reports. It serves every reporter who makes a mistake. The product's data shows mistakes are common.
 - **Confidence 80%.** In October 2026 the product's data held about 600 reports that shared their reportable and time of incident with another report. The product team reads these as reporters fixing a mistake. This is usage data, and it shows wrong statuses. On 3 November 2026 5 SWS Det 1's crew told us they submit duplicate reports to replace a stale one. They also asked to cancel a report. Nobody knows how often the reportable or time of incident is wrong. spec.md described this epic as delivered, but the product has never had it.
 - **Complexity 2.** The product saves a last version of the report, marked invalid, in the private dataset. The published dataset leaves the report out. Reported status skips it. Both use parts the product already has. The published dataset gains no field, so subscribers and the OPSCAP dashboard need no change. Invalidating a report and submitting its replacement in one step publishes both together, in one Action (Item 128). Starting the replacement from the wrong report's values only fills in that Action's form (Item 137).
 
@@ -3005,7 +3170,7 @@ Leadership is exploring handing the product to another team. That team would cha
 **As a** unit reporter, **I want** to invalidate a published report whose reportable, status or time of incident is wrong, **so that** subscribers stop acting on a status that was never true.
 
 **Problem**
-A report's reportable, status and time of incident come from its status change. Reporters cannot correct them (see Epic 8, *Correct a report I got wrong*). Recording a new status change alone doesn't remove the wrong one. A report against the wrong reportable leaves that reportable at the wrong status. A report with a time of incident later than the real one stays current, because it has the latest time of incident. A report of the right status at the same time of incident replaces a wrong status as reported status (see Epic 8's case 8.10, *the status change recorded later gives the reported status*). But anyone reading the published reports still sees the wrong report as valid. They see two statuses for the same moment and can't tell which is wrong. Subscribers keep acting on the wrong status, so the reporter has to message them to ignore it. In October 2026 the product's data held about 600 reports that shared their reportable and time of incident with another report. The product team reads these as reporters recording the status again to fix a mistake, so mistakes are common. Nobody has asked reporters yet. The data shows wrong statuses, but nobody knows how often the reportable or time of incident is wrong.
+A report's reportable, status and time of incident come from its status change. Reporters cannot correct them (see Epic 8, *Correct a report I got wrong*). Recording a new status change alone doesn't remove the wrong one. A report against the wrong reportable leaves that reportable at the wrong status. A report with a time of incident later than the real one stays current, because it has the latest time of incident. A report of the right status at the same time of incident replaces a wrong status as reported status (see Epic 8's cases 8.10, 8.12 and 8.13, *the status change recorded later gives the reported status*). But anyone reading the published reports still sees the wrong report as valid. They see two statuses for the same moment and can't tell which is wrong. Subscribers keep acting on the wrong status, so the reporter has to message them to ignore it. In October 2026 the product's data held about 600 reports that shared their reportable and time of incident with another report. The product team reads these as reporters recording the status again to fix a mistake, so mistakes are common. Nobody has asked reporters yet. The data shows wrong statuses, but nobody knows how often the reportable or time of incident is wrong.
 
 **Output**
 - On the unit page, the reporter invalidates a published report and confirms before it takes effect.
