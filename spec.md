@@ -101,7 +101,7 @@ Each epic has these parts:
 - **Activity dashboard.** A dashboard on each network that tracks each unit's reports arriving in the published dataset, and rolls them up to the command with tactical control of the unit, over rolling windows, so the product team can see a stop in publishing (see Epic 31, *Keep reports reaching my command's network*).
 - **OPSCAP dashboard.** A dashboard on the published dataset, on Warp Core Secret and on Warp Core Top Secret, that the product team built to show units' status before subscribers had products of their own. It is for readers who need CFC's units' status and nothing more, such as HQ leadership, and some subscribers' products link to it. It isn't on Maven (see *What subscribers build*). It has tabs and subtabs, and its address names the tab and subtab it shows, so a link opens it there (see Epic 40, *Open the OPSCAP dashboard at the tab I need*).
 - **Feedback tool.** The form offered on every unit page through which a reporter tells the product team about a problem with the product. They choose its "Report Issue" option and describe the problem in its details, which are required. It records the problem with the reporter and the time, but not the unit or page, and notifies the product team only in the product. The reporter cannot see what became of it, except where What's new lists its fix. Every signed-in user can send a problem, whatever groups they hold in the shared identity service. Completing it is Epic 24, *Tell the team that runs the product when something is wrong*, and showing the reporter what became of each problem is Epic 39, *Know my problem is being worked on*, both in backlog.md.
-- **What's new.** The release notes in the product's menu, where the product team tells every user what has been released and fixed.
+- **What's new.** The release notes in the menu of each of the product's two apps, where the product team tells every user what has been released and fixed. The apps are OSIT, where reporters work on unit pages, and the OPSCAP dashboard. Each app's What's new opens that app's release notes in shared services, which keeps release notes for the apps it serves (see Epic 52, *Read what's new in the app I'm using*).
 
 ### People and permissions
 
@@ -710,7 +710,7 @@ In test-cases.csv, under Epic 40.
 
 # Keeping the product working
 
-The product itself tells the product team about faults that stop reports reaching subscribers, before reporters or watch officers have to report them. Changes to the product are checked before they reach reporters.
+The product itself tells the product team about faults that stop reports reaching subscribers. It does this before reporters or watch officers have to report them. Changes to the product are checked before they reach reporters, and every user can read what changed.
 
 ---
 
@@ -832,3 +832,39 @@ Tested by discovery items in discovery.md: Item 59, *Can the end-to-end tests ru
 **Test cases**
 
 In test-cases.csv, under Epic 34.
+
+---
+
+## Epic 52 — Read what's new in the app I'm using
+
+**As a** user of OSIT or the OPSCAP dashboard, **I want** What's new to open that app's release notes, **so that** I can read what has been released and fixed without landing in an editor.
+
+**Problem**
+In both OSIT's menu and the OPSCAP dashboard's menu, What's new opens the legacy release note editor. This is a WYSIWYG editor, a page for writing formatted text. Each app keeps its own editor. So a user who wants to read what has changed lands on a page built for writing the notes, not reading them. Shared services now keeps the release notes of the apps it serves in one place. It already holds both apps' notes, including those written in the legacy editor.
+
+**Output**
+- What's new in OSIT's menu opens shared services' release notes for OSIT.
+- What's new in the OPSCAP dashboard's menu opens shared services' release notes for the OPSCAP dashboard.
+- No item in either app's menu opens the legacy release note editor. The editor and its notes stay where they are, because shared services already holds every note written in it.
+- The product team writes new release notes in shared services. Shared services runs its release notes and decides how they look, so they are not part of this product.
+- The rest of each menu works as before. Opening What's new changes nothing a user has recorded, such as a waiting draft.
+
+**User outcome**
+A user who wants to know what has changed opens What's new and reads that app's release notes. They no longer land in the legacy editor.
+
+**Impact**
+Users learn of fixes and new features from one set of notes for each app. The product team writes these notes in one place that shared services runs. So a team that takes over the product inherits that one place, not an editor in each app.
+
+**Validation signal**
+
+**52.V1 · Outcome reached**
+- **Given** Reporters and OPSCAP dashboard readers named by the product owner
+- **When** Over the sample period after the release, we ask them where they find out what has been released and fixed in OSIT and the OPSCAP dashboard
+- **Then** They name What's new, and say it opens the release notes they expect
+- **If not** Ask them where they look instead, and what stops them using What's new. If they don't need release notes, ask the product owner whether Epic 52 should stay
+
+Tested by discovery items: none. Epic 52 only changes where a menu item that users already have leads to. So it has no *Problem is real* item. 52.V1 measures what users do directly, without a baseline.
+
+**Test cases**
+
+In test-cases.csv, under Epic 52.
