@@ -28,12 +28,6 @@ We fix defects first, then build in the roadmap's order. A defect is an item tha
 - **Odds 3.** The product team found the defect on 21 October 2026. Epic 6 already says the product refuses such a change, including a submission made after unit permission is removed.
 - **Effort 2.** Check unit permission at the point where each of five changes is made. Add an automated test for each, plus a check on Secret staging.
 
-**Item 108 — Change between training and operations mode, without a window I can't close** · Score 6.00
-- **Epic** Epic 42 — Train on the product before I report for real · **Kind** Delivery · **Blocked by** nothing
-- **Stake 4.** The vision's *up to date and accurate*, and *mission relevant*. A reporter stuck in training mode can't report for real, so their unit's published status goes out of date. A reporter stuck in operations mode can't train, so a joining unit's reporters learn on real reports that reach every subscriber.
-- **Odds 3.** The product team ran into the defect itself on 15 October 2026. Every attempt to change mode, in either direction, was stopped.
-- **Effort 2.** Nobody yet knows what opens the [FS2] window, so the first step is to find it. Then we fix it and check the change both ways, on the NIPR copy and in Secret production.
-
 **Item 107 — Get real submission faults noticed, without false alarms from reporting in one go** · Score 6.00
 - **Epic** Epic 30 — Get a failed submission fixed without reporting it · **Kind** Delivery · **Blocked by** nothing
 - **Stake 2.** It changes nothing a reporter sees. It removes the false alarms from the product team's failure notifications, so a real fault in submitting stands out.
@@ -69,6 +63,12 @@ We fix defects first, then build in the roadmap's order. A defect is an item tha
 - **Stake 3.** The vision's *up to date and accurate*. When another draft for the same reportable is waiting, a revert sets the working status to the reported status. So the unit page shows a status that nobody recorded last. A job aid counts the working status, so a reportable that depends on it may get the wrong calculated status (see Epic 44, *See the status my job aid gives a reportable*). Reporters repair it by hand: they record the right status and dismiss it without a revert. Nothing wrong is published.
 - **Odds 3.** Yi Liu reproduced it in the product on 21 October 2026 by dismissing either of two waiting drafts. The product's own warning on the revert choice says there may be discrepancies.
 - **Effort 2.** Find the rule the revert follows today. Change it to take the latest status change that is left. Then test both orders on the NIPR copy and the test squad.
+
+**Item 144 — Switch between the Training and Operations installations, offered only the one I'm not on** · Score 3.00
+- **Epic** Epic 42 — Train on the product before I report for real · **Kind** Delivery · **Blocked by** nothing
+- **Stake 4.** The vision's *up to date and accurate*, and *mission relevant*. It takes over a defect: a window about [FS2] Squadron can trap a reporter in the mode they were in. A reporter stuck in training can't report for real, so their unit's published status goes out of date. A reporter stuck in operations can't train, so a joining unit's reporters learn on real reports that reach every subscriber. It also gives each installation one set of data, so the product team changes and tests the product faster.
+- **Odds 3.** The product team ran into the defect itself on 15 October 2026. Yi Liu watched Capt Lancaster of 10 SOPS switch between training and operations without help. Capt Lancaster found the flow intuitive. So the switch keeps its flow and loses only the choice that does nothing.
+- **Effort 4.** Set up a second installation in Secret production that keeps the training dataset. Take the mode out of every read and write. Find what opens the [FS2] window. Then check every case of Epic 42 on both installations.
 
 **Item 138 — Report an earlier time of incident without a popup, and see why my statuses are what they are** · Score 3.00
 - **Epic** Epic 10 — Record a status change · **Kind** Delivery · **Blocked by** nothing
@@ -356,46 +356,6 @@ Copied from Epic 6 in test-cases.csv. Make any change there first.
 
 ---
 
-## Item 108 — Change between training and operations mode, without a window I can't close
-
-**Epic** Epic 42 — Train on the product before I report for real · **Kind** Delivery · **For** unit reporter · **Covers** 42.8, 42.9 · **Blocked by** nothing
-
-**As a** unit reporter, **I want** to change between training mode and operations mode whenever I choose, **so that** I can train, and then report my unit's real status.
-
-**Context**
-The product has two modes (see Epic 42). In training mode, nothing a reporter records or submits is published. In operations mode, it is. Any reporter changes mode themselves. First, a confirmation window names the mode they are about to enter. Its Cancel always works, so that window is not this defect. On 15 October 2026 the product team found a defect. When a reporter tries to change to training mode or to operations mode, a window about [FS2] Squadron opens. The reporter can't close it or change anything in it. So the reporter stays in the mode they were in. A reporter stuck in training mode can't report for real. A reporter stuck in operations mode can't train. Nobody knows yet what opens the window. The product's data is part way through moving units from a legacy squadron type, [FS] Squadron, to a new one, [FS2] Squadron (see Item 100, *Get my joining unit's changes made from one squadron type*). So the change of mode may ask for a squadron it can't find. This slice finds the cause and fixes it. Epic 42's *Output* now says the reporter changes mode themselves, through the confirmation window. Cases 42.8 and 42.9 are new.
-
-**We ship**
-- A reporter changes from operations mode to training mode, and back, whenever they choose. The change takes effect, and the unit page shows the mode they chose, as cases 42.4 to 42.7 already say.
-- During the change, no window opens that the reporter can't close. If the change needs the reporter to choose something, the window lets them choose it, or close it and stay in the mode they were in.
-- This holds for every unit in the product, whether it is kept as [FS] Squadron and [FS2] Squadron or only as [FS2] Squadron.
-- Nothing is published from training mode. No field is added to, removed from or renamed in the published dataset.
-- Built with Warp Core's low-code tools where the cause allows. If the fix needs code, the item's result says so, because a team taking over would change it only with those tools (see A29, *the team taking over uses only low-code tools*).
-
-**Out of scope**
-- Moving the rest of the product off [FS] Squadron: Item 100.
-
-**Test cases**
-Copied from Epic 42 in test-cases.csv. Make any change there first.
-
-**42.8 · Success · A confirmed mode change takes effect**
-- **Given** A reporter on 4 SOPS's page, in operations mode or in training mode (one case each)
-- **When** They change to the other mode and confirm, then change back and confirm
-- **Then** Each time, a confirmation window names the mode they are about to enter, and the change takes effect: the product is in the mode they chose and shows 4 SOPS's page in it. No window is left open that they can't close
-
-**42.9 · Reverted · A cancelled mode change keeps the mode**
-- **Given** A reporter on 4 SOPS's page, in operations mode or in training mode (one case each)
-- **When** They start to change to the other mode, click outside the confirmation window, then choose Cancel
-- **Then** Clicking outside leaves the window open. Cancel closes it, and the product stays in the mode they were in, on 4 SOPS's page
-
-**Done when**
-- Each case of 42.8 and 42.9 has an automated test that cites its ID. Each test fails against a stub and passes against the product. Cases 42.1 to 42.7 still pass.
-- The item's result records what opened the window, and which units it affected.
-- In Secret production, a reporter changes from operations mode to training mode and back, on a unit kept as both squadron types and on the test squad. Each change takes effect, and no window is left open.
-- The product team's manual regression card *Switching Modes* matches cases 42.8 and 42.9. It no longer says only a crew commander can switch.
-
----
-
 ## Item 107 — Get real submission faults noticed, without false alarms from reporting in one go
 
 **Epic** Epic 30 — Get a failed submission fixed without reporting it · **Kind** Delivery · **For** unit reporter · **Covers** 30.1, 30.3, 30.7 · **Blocked by** nothing
@@ -592,6 +552,97 @@ Copied from Epic 7 in test-cases.csv. Make any change there first.
 - An automated test for each case of 7.13, citing its ID, fails against a stub and passes against the product. Cases 7.7 to 7.12, 7.14 and 7.15 still pass.
 - The item's result records the rule the revert followed before the fix.
 - On the test squad in Secret production, a reporter repeats Yi Liu's test in both orders. Each time, the working status is that of the draft still waiting. If a reportable with a job aid depends on the one tested, its calculated status follows.
+
+---
+
+## Item 144 — Switch between the Training and Operations installations, offered only the one I'm not on
+
+**Epic** Epic 42 — Train on the product before I report for real · **Kind** Delivery · **For** unit reporter · **Covers** 42.1 to 42.9, changed, and 42.10, new · **Blocked by** nothing
+
+**As a** unit reporter, **I want** to switch between the Training and Operations installations, offered only the one I'm not on, **so that** I can train, and then report my unit's real status, without a wasted click or a window I can't close.
+
+**Context**
+Today the product is one installation with two modes, training mode and operations mode. Every read and write checks the mode, so training reports stay in the training dataset and real reports go to the private and published datasets. A reporter changes mode from a selector that offers both modes, including the one they are already in. Choosing that one does nothing, so it only wastes clicks. A confirmation window then names the mode they are about to enter. On 15 October 2026 the product team found a defect. When a reporter tries to change mode, a window about [FS2] Squadron opens. They can't close it or change anything in it, so they stay in the mode they were in. Nobody knows yet what opens it. The product's data is part way through moving units from a legacy squadron type, [FS] Squadron, to a new one, [FS2] Squadron (see Item 100, *Get my joining unit's changes made from one squadron type*). So the change may ask for a squadron it can't find. Item 108 was to fix that defect, and this item replaces it.
+
+The product team wants simpler code and data, so it can build and test changes faster. So this slice replaces the two modes with two installations in Warp Core Secret. The Training installation holds only the training dataset. The Operations installation holds the private and published datasets. Then nothing in the product needs to check the mode. Yi Liu watched Capt Lancaster of 10 SOPS switch between training and operations without help, and the flow was intuitive to them. So the switch keeps its flow. It drops only the choice of the installation the reporter is already on. Epic 42's *Output* and the glossary now describe the two installations and the installation switcher. Cases 42.1 to 42.9 now name installations instead of modes, and case 42.10 is new.
+
+**We ship**
+- Two installations of the product in Warp Core Secret production, each with its own apps and data. The Operations installation saves what a reporter records and submits in the private dataset. It publishes it to the published dataset, as today. The Training installation saves it only in the training dataset and publishes nothing.
+- The Training installation keeps the training dataset as it is. So the drafts and reports that reporters recorded and submitted in training mode are there on the Training installation.
+- The modes are removed. No read or write in the product checks a mode to choose its data, because each installation reads and writes only its own.
+- An installation switcher on both installations, where the mode selector is today. It names the other installation, Training or Operations, and offers Cancel. It never offers the installation the reporter is already on.
+- Choosing the other installation switches the reporter to it. Cancel closes the switcher and leaves them on the installation they were on. Clicking outside the switcher doesn't close it.
+- During the switch, no window opens that the reporter can't close. This holds for every unit in the product, whether it is kept as [FS] Squadron and [FS2] Squadron or only as [FS2] Squadron.
+- Unit permission and classification work on both installations as they do today (see Epic 6, *Change only the units I have permission for*, and Epic 9, *Show each reportable only to people cleared for it*).
+- Nothing is published from the Training installation. No field is added to, removed from or renamed in the published dataset, and every subscriber reads as before.
+- Built with Warp Core's low-code tools where the cause allows. If anything needs code, the item's result says so, because a team taking over would change it only with those tools (see A29, *the team taking over uses only low-code tools*).
+
+**Out of scope**
+- A switcher on a copy of the product that is neither installation, such as the NIPR copy or Secret staging: nothing.
+- Moving the rest of the product off [FS] Squadron: Item 100.
+
+**Test cases**
+Copied from Epic 42 in test-cases.csv. Make any change there first.
+
+**42.1 · Success · A training report stays in the training dataset**
+- **Given** A reporter on the Training installation, on 4 SOPS's page, and every required report field filled in for All EHF C2 Node Systems
+- **When** They record a status change for All EHF C2 Node Systems to NMC and submit its report
+- **Then** The report is in the training dataset, with the reporter as status changed by and submitted by. It is not in the private or published dataset, and All EHF C2 Node Systems' reported status in the published dataset is unchanged
+
+**42.2 · Success · Reporters on the Training installation share drafts**
+- **Given** Reporter 1 and Reporter 2 are both on the Training installation, and Reporter 1 has recorded a status change for All EHF C2 Node Systems of 4 SOPS
+- **When** Reporter 2 opens 4 SOPS's page on the Training installation, once while Reporter 1 is still working and once after Reporter 1 has signed out
+- **Then** Both times Reporter 2 sees Reporter 1's draft for All EHF C2 Node Systems
+
+**42.3 · Success · An operations report stays out of the training dataset**
+- **Given** A reporter on the Operations installation, on 4 SOPS's page, and every required report field filled in for All EHF C2 Node Systems
+- **When** They record a status change for All EHF C2 Node Systems to NMC and submit its report
+- **Then** The report is in the private and published datasets, as Epic 1, "Report once, reach every subscriber", says, and not in the training dataset
+
+**42.4 · Failure · A training draft can't be submitted on the Operations installation**
+- **Given** A reporter has a draft for All EHF C2 Node Systems of 4 SOPS on the Training installation
+- **When** They open 4 SOPS's page on the Operations installation
+- **Then** The training draft is not offered there, so it can't be submitted to the published dataset
+
+**42.5 · Empty · The Training installation shows none of the unit's real reports**
+- **Given** The training dataset holds nothing for 4 SOPS, and 4 SOPS has published reports on the Operations installation
+- **When** A reporter opens 4 SOPS's page on the Training installation
+- **Then** No drafts or reports are offered, and none of 4 SOPS's published reports appear
+
+**42.6 · In progress · A training draft survives signing out**
+- **Given** A reporter has recorded a status change for All EHF C2 Node Systems of 4 SOPS on the Training installation and not submitted its draft
+- **When** They sign out, sign back in and open 4 SOPS's page on the Training installation
+- **Then** The draft is still there, unsubmitted, and nothing for it is in the private or published dataset
+
+**42.7 · Reverted · Switching back to Operations hides training reports**
+- **Given** A reporter has submitted reports for 4 SOPS on the Training installation
+- **When** They switch to the Operations installation and open 4 SOPS's page, then switch back to the Training installation and open it again
+- **Then** On the Operations installation they see only 4 SOPS's operations drafts and published reports. Back on the Training installation, their training reports are still there
+
+**42.8 · Success · Switching to the other installation takes effect**
+- **Given** A reporter on 4 SOPS's page, on the Operations installation or on the Training installation (one case each)
+- **When** They open the installation switcher and choose the other installation, then switch back the same way
+- **Then** Each time, the switcher names the installation they are about to switch to, and the switch takes effect: they are on the installation they chose. No window is left open that they can't close
+
+**42.9 · Reverted · A cancelled switch keeps the installation**
+- **Given** A reporter on 4 SOPS's page, on the Operations installation or on the Training installation (one case each)
+- **When** They open the installation switcher, click outside it, then choose Cancel
+- **Then** Clicking outside leaves the switcher open. Cancel closes it, and they stay on the installation they were on, on 4 SOPS's page
+
+**42.10 · Failure · The switcher never offers the installation I'm on**
+- **Given** A reporter on 4 SOPS's page, on the Operations installation or on the Training installation (one case each)
+- **When** They open the installation switcher
+- **Then** It offers only the other installation and Cancel. The installation they are on is not offered, so they can't choose it
+
+**Done when**
+- Each case from 42.1 to 42.10 has an automated test that cites its ID. Each new or changed test fails against a stub and passes against the product.
+- No read or write in the product checks a mode. Only the Training installation reads and writes the training dataset. Only the Operations installation reads and writes the private and published datasets.
+- The item's result records what opened the [FS2] Squadron window, or that the switch no longer opens it, and which units it affected.
+- In Secret production, the drafts and reports that were in the training dataset before the change are on the Training installation.
+- In Secret production, a reporter switches from the Operations installation to the Training installation and back, on a unit kept as both squadron types and on the test squad. Each switch takes effect, the switcher never offers the installation they are on, and no window is left open.
+- In Secret production, a status change recorded and submitted on the test squad on the Operations installation reaches the published dataset once.
+- The product team's manual regression card *Switching Modes* matches cases 42.8 to 42.10.
+- The directory of the product's apps in Warp Core on NIPR lists both installations (see Epic 26, *Get the problems I report fixed after handoff*).
 
 ---
 
@@ -2497,11 +2548,11 @@ Each version of a report is saved in the private dataset and published to the pu
 
 **We ship**
 - The published reports and the published reportables are generated straight from the private dataset, without the SIPR-to-SIPR pipeline. The engineers choose how, using Warp Core's low-code tools wherever they allow it.
-- The product team can regenerate both views from the private dataset at any time. The regenerated views hold every version of every report saved in operations mode, with the latest version of each marked. They also hold each reportable's reported status.
+- The product team can regenerate both views from the private dataset at any time. The regenerated views hold every version of every report saved on the Operations installation, with the latest version of each marked. They also hold each reportable's reported status.
 - A short guide says how to regenerate the views and how to check them afterwards. It is kept with the product team's other release guides.
 - Saving a version and publishing it stay one step on SIPR. If publishing fails, the submission still fails (see Epic 30, *Get a failed submission fixed without reporting it*).
 - The views still cross the diode to the TOP SECRET network as they do today.
-- Once the pipeline is retired, the views made by hand that Item 136 keeps are removed, and so is the step in the SIPR release checklist that sets them up.
+- Once the pipeline is retired, the views made by hand that Item 136 keeps are removed. So is the step in the SIPR release checklist that sets them up.
 - The pipeline is retired only after the new views have matched the old ones field by field. They must match on the NIPR copy, on Secret staging and in production on both networks.
 - Before the change reaches production, the product team tells subscribers' development teams when it happens. It also tells them that their fields and values stay the same.
 - No field is added to, removed from or renamed in the published dataset, and no value is added to any field. No behaviour is added or removed.
@@ -2624,7 +2675,7 @@ Copied from Epic 30 in test-cases.csv. Make any change there first.
 **Context**
 The product's data is part way through moving units from a legacy squadron type, [FS] Squadron, to a new one, [FS2] Squadron. The units already in the product have both. A joining unit is added only as an [FS2] Squadron. Item 91, *Spike and guide: get my unit's page generated from the template*, changes Create Function to take an [FS2] Squadron. Item 133, *See my unit's OPSCAP in the top half of its page and its SYSCAP in the bottom half*, moves Create Mission, Create System and Create Subsystem the same way. This is because a joining unit's reportables are entered as those types too. The engineers found other parts that still read the legacy type: the Create Component action and the resource management pages. On those pages, the product team picks a unit and manages its reportables. The pages pick, sort and link a unit's reportables through [FS] Squadron, so a joining unit doesn't appear in them. The product team can still change a joining unit's reportables by running the actions directly in Foundry, as Item 91's guide says. But each change takes hand steps that the other units don't need. The gap grows with every unit that joins. A team taking over would inherit both types.
 
-Reporters aren't meant to see either type. But changing mode opens a window about [FS2] Squadron that a reporter can't close. Item 108, *Change between training and operations mode, without a window I can't close*, fixes that. A joining unit reaches its reporters without this slice, so this slice moves no unit into the product. It is worth doing only if it adds no risk to reaching more units or to the units already reporting. So it works in two halves. The first half adds. It moves each part that reads [FS] Squadron to [FS2] Squadron, beside what is already there. So nothing that a reporter or a joining unit uses changes. The second half removes. It retires the legacy links and the legacy type. This touches the data that the units already in the product report through. Work stops at any part whose change could touch what reporters report through, or how a unit joins. Before that part goes ahead, the product owner decides its order against Epic 32, *Get the status of every operational unit presented to or retained by my command*. Whoever on the team has room for it does this work alongside the work to reach more units.
+Reporters aren't meant to see either type. But changing between training and operations opens a window about [FS2] Squadron that a reporter can't close. Item 144, *Switch between the Training and Operations installations, offered only the one I'm not on*, fixes that. A joining unit reaches its reporters without this slice, so this slice moves no unit into the product. It is worth doing only if it adds no risk to reaching more units or to the units already reporting. So it works in two halves. The first half adds. It moves each part that reads [FS] Squadron to [FS2] Squadron, beside what is already there. So nothing that a reporter or a joining unit uses changes. The second half removes. It retires the legacy links and the legacy type. This touches the data that the units already in the product report through. Work stops at any part whose change could touch what reporters report through, or how a unit joins. Before that part goes ahead, the product owner decides its order against Epic 32, *Get the status of every operational unit presented to or retained by my command*. Whoever on the team has room for it does this work alongside the work to reach more units.
 
 **We ship**
 - An inventory of every part that reads [FS] Squadron, starting from the list of legacy dependencies that Item 91 records. For each action, page, function and pipeline, it shows whether the part is migrated, kept for now or retired. It also shows whether changing the part touches anything a reporter uses or how a unit joins. The product owner sees the inventory before anything in it changes.
