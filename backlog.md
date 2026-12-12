@@ -1124,8 +1124,8 @@ Copied from Epic 29 and Epic 51 in test-cases.csv. Make any change there first.
 
 **29.2 · Success · A report may be classified lower than its reportable**
 - **Given** A draft for MILSTAR/AEHF C2 (SCN) with the report classification at SECRET with the REL TO FVEY caveat
-- **When** The reporter changes the report classification to one lower than SECRET with the REL TO FVEY caveat and submits
-- **Then** The report is published with its own classification, and its status change keeps SECRET with the REL TO FVEY caveat
+- **When** The reporter changes the report classification to SECRET with the REL TO NATO caveat, which is lower, and submits
+- **Then** The report is published with SECRET with the REL TO NATO caveat, and its status change keeps SECRET with the REL TO FVEY caveat
 
 **29.3 · Failure · The report classification starts empty when it can't load**
 - **Given** MILSTAR/AEHF C2 (SCN)'s classification cannot be loaded
@@ -1143,7 +1143,7 @@ Copied from Epic 29 and Epic 51 in test-cases.csv. Make any change there first.
 - **Then** The report classification is already set to SECRET with the REL TO FVEY caveat
 
 **29.6 · Reverted · Changing the report classification back keeps the other fields**
-- **Given** The reporter has changed the report classification of MILSTAR/AEHF C2 (SCN)'s draft to one lower than SECRET with the REL TO FVEY caveat
+- **Given** The reporter has changed the report classification of MILSTAR/AEHF C2 (SCN)'s draft to SECRET with the REL TO NATO caveat, which is lower than SECRET with the REL TO FVEY caveat
 - **When** They change it back to SECRET with the REL TO FVEY caveat
 - **Then** The report classification is SECRET with the REL TO FVEY caveat, and the draft keeps its other report fields
 
