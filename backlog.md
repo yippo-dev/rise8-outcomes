@@ -250,6 +250,12 @@ We fix defects first, then build in the roadmap's order. A defect is an item tha
 - **Odds 3.** On 15 October 2026 the refactor of Item 77 dropped a corrected report from the dashboard and added a new report state. The product team caught both only by hand.
 - **Effort 2.** Three end-to-end checks of the dashboard on the NIPR copy, and one automated test of the report state.
 
+**Item 146 — Get my unit's fixes released on SIPR by anyone on the product team, from one release guide** · Score 4.50
+- **Epic** Epic 1 — Report once, reach every subscriber; Epic 31 — Keep reports reaching my command's network · **Kind** Upkeep · **Blocked by** nothing
+- **Stake 3.** The vision's *up to date and accurate*. Today a release on SIPR takes several pages and places. Only the people who have done it know the way through them. So a release waits for one of them. A missed step can also stop statuses updating, as the November publishing outage showed. It changes nothing a reporter sees.
+- **Odds 3.** The product team raised it on 12 December 2026. Finishing each install means jumping between several pages. The outage, and the checks that stopped short of publishing, are on record.
+- **Effort 2.** Gather the steps from the pages they are on today into one guide. Then someone who has never released on SIPR runs the next release with it. The product team fixes the guide wherever they got stuck.
+
 **Item 136 — Keep my command's statuses publishing safely in every environment until the pipeline is removed** · Score 4.00
 - **Epic** Epic 1 — Report once, reach every subscriber; Epic 31 — Keep reports reaching my command's network · **Kind** Upkeep · **Blocked by** nothing
 - **Stake 4.** The vision's *up to date and accurate*. In the November publishing outage, a release re-marked the views that the SIPR-to-SIPR pipeline reads. Every subscriber's statuses stopped updating. Secret production now runs on views the engineers made by hand, and the release is only half done. Until the pipeline is removed, any release that installs the ontology objects or the pipeline could break publishing again. This risk remains unless every environment reads views that a release can't re-mark.
@@ -2565,6 +2571,43 @@ Copied from Epics 1 and 34 in test-cases.csv. Make any change there first.
 - Automated tests cite cases 1.8 to 1.11. The end-to-end tests cite cases 34.6 to 34.9. Each fails against a stub that returns a wrong answer and passes against the product. Cases 34.1 to 34.5 still pass.
 - The end-to-end tests fail when run against the refactor as it stood on 15 October 2026. They name both faults: the dropped corrected report and the new report state.
 - They run and pass on a government-furnished Windows machine.
+
+---
+
+## Item 146 — Get my unit's fixes released on SIPR by anyone on the product team, from one release guide
+
+**Epic** Epic 1 — Report once, reach every subscriber; Epic 31 — Keep reports reaching my command's network · **Kind** Upkeep · **For** watch officer · **Covers** no new case: every test case of Epic 1 and Epic 31 still passes, unchanged · **Blocked by** nothing
+
+**As a** watch officer, **I want** anyone on the product team to release a change to Warp Core Secret from one guide, without missing a step, **so that** fixes reach my command sooner and no release stops my command's statuses updating.
+
+**Context**
+Engineers build and test each change on the copy of the product on NIPR, then promote it to Warp Core Secret. The product team checks each release by hand against its release checklists, one for NIPR and one for SIPR. But a release takes more than the checklist. To finish it, the person jumps between several pages and places. Only people who have done it know the way through them. The product team raised this on 12 December 2026. So a release on SIPR waits for one of the few people who know how. A missed step can also break what subscribers read. In the November publishing outage, a release re-marked the views that the SIPR-to-SIPR pipeline reads. Every reportable's status stopped updating (see Item 136, *Keep my command's statuses publishing safely in every environment until the pipeline is removed*). This item writes one release guide that a person follows from start to end. It holds both release checklists and links each step it doesn't hold. It changes how the product is released, not what it does. Item 131, *Get every release checked all the way to the OPSCAP dashboard, in Secret staging before production*, and Item 136 add their steps to the SIPR release checklist. If this item is done first, they add them to the guide. A team taking over the product will need the guide too (see Epic 26, *Get the problems I report fixed after handoff*, in this file).
+
+**We ship**
+- One release guide, kept in Warp Core on NIPR next to the directory of the product's apps (see Item 124, *Find every copy of the product's apps from one directory*). It holds no status data and no classified value. If a setting can't be written on NIPR, the guide names it, and the setting is kept on SIPR. The guide says where.
+- The guide takes a release from the NIPR copy to Secret production in the order it is done. First, it covers checking the change on NIPR, including the end-to-end tests (see Epic 34, *Get changes to the product without waiting on manual testing*). Then it covers promoting to Secret staging and checking there, then releasing to Secret production and checking again. For each step, it says what to do, where to do it, and what the person should see when it worked.
+- For each installation a release may install, such as the ontology objects, the pipeline and each Workshop app, the guide says how to install it. It names each setting the installer offers, and what to set or leave empty. The guide covers both copies of the product's apps on SIPR: the Operations installation and the Training installation. It covers them once Item 144, *Switch between the Training and Operations installations, offered only the one I'm not on*, has made them.
+- The SIPR and NIPR release checklists move into the guide. The person ticks them off as they go, not on another page. Each check says what to do if it fails: in staging, don't promote; in production, stop and roll back.
+- How to roll a release back, step by step.
+- The steps that follow a release: writing its release notes in shared services (see Epic 52, *Read what's new in the app I'm using*), and updating the directory of the product's apps when a copy is added, moved or retired.
+- What a person needs before they start, such as their access on each network and environment. Also, who to ask when a step fails and the guide doesn't cover it.
+- The guide names its owner, the date it was last updated, and who updated it. Whenever a step has changed, the person who releases fixes the guide in the same release.
+- No behaviour is added or removed. No field is added to, removed from or renamed in the published dataset.
+
+**Out of scope**
+- The check that follows a status change to the OPSCAP dashboard: Item 131. It goes into the guide's SIPR and NIPR checklists.
+- The step for marking settings, and how to set up the views made by hand: Item 136. They go into the guide's SIPR checklist.
+- Automating any step of a release: nothing yet.
+- The access each person needs: the guide lists it, but getting it for the team taking over is Item 67, *Give the team taking over the access it needs*.
+
+**Test cases**
+None of its own. Every test case of Epic 1 and Epic 31 still passes, unchanged.
+
+**Done when**
+- The guide is in Warp Core on NIPR, and the directory of the product's apps links to it.
+- Every page and place the product team used for a release is either in the guide or linked from the step that needs it. The item's result lists them.
+- Someone on the product team who has never released on SIPR runs the next release to Secret staging and Secret production using only the guide. They don't need to ask anyone how. Every place they got stuck is fixed in the guide, and the item's result says what changed.
+- Every check in the guide passes in Secret staging and in Secret production for that release.
 
 ---
 
