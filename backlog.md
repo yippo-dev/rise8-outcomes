@@ -1090,7 +1090,7 @@ The reporter sets each report's classification, with its dissemination control, 
 
 The first is Epic 29's. A status change has its reportable's classification. A report may be classified lower than its reportable. Then a subscriber allowed to see only the report's classification sees the report fields but not the status change (see the glossary's *Classification*). Nobody has named a reason to classify a report lower on purpose. A default the reporter can change shows whether they mean it. It costs less than asking about each report, and we can take it down again. This slice replaces Item 45, *Why would a report be classified lower than its reportable?*
 
-The second is Epic 51's. Capt Lancaster of 10 SOPS told us their reporters set the classification every time they submit a report. Capt Lancaster asked for a default. Some units submit hundreds of reports a month. Every reportable of 10 SOPS is SECRET with the NOFORN caveat, and 10 SOPS is the only unit kept NOFORN (see Epic 33, *See 2 NWS's status now it is released to allies*). So if 10 SOPS's reports mostly use another classification, the reportable's default doesn't save its reporters the step. This slice gives 10 SOPS a default of its own, as the proof. The unit's default comes first, and the reportable's applies at a unit without one.
+The second is Epic 51's. Capt Lancaster of 10 SOPS told us their reporters set the classification every time they submit a report, and asked for a default. Some units submit hundreds of reports a month. Every reportable of 10 SOPS is SECRET with the NOFORN caveat. 10 SOPS is the only unit kept NOFORN (see Epic 33, *See 2 NWS's status now it is released to allies*). So if 10 SOPS's reports mostly use another classification, the reportable's default doesn't save its reporters the step. Yi Liu of the product team says 10 SOPS's reports are mostly released to Australia, Canada, the UK and the US, as SECRET with the REL TO ACGU caveat. Its reportables are NOFORN. As the proof, this slice gives 10 SOPS a default of its own. The unit's default comes first. A unit without one uses the reportable's default.
 
 The published dataset holds the classification of each report and of its status change. So one count gives both epics their baselines. It shows how many reports each unit submitted, the share at each classification and dissemination control, and the reports classified lower than their reportable (case 29.2 asserts it). Once this probe shows it works, Item 143, *Have my report's classification start at the one my unit uses most, at the units that report most*, sets defaults for the units that report most.
 
@@ -1153,14 +1153,14 @@ Copied from Epic 29 and Epic 51 in test-cases.csv. Make any change there first.
 - **Then** The report classification is already set to SECRET with the REL TO FVEY caveat
 
 **51.1 · Success · A draft's report classification starts at its unit's default**
-- **Given** 10 SOPS's report classification default is SECRET with the REL TO FVEY caveat. HQ Mission Status of 10 SOPS is SECRET with the NOFORN caveat
+- **Given** 10 SOPS's report classification default is SECRET with the REL TO ACGU caveat. HQ Mission Status of 10 SOPS is SECRET with the NOFORN caveat
 - **When** The reporter records a status change of HQ Mission Status, which drafts its report
-- **Then** The draft's report classification is already set to SECRET with the REL TO FVEY caveat
+- **Then** The draft's report classification is already set to SECRET with the REL TO ACGU caveat
 
 **51.2 · Success · A reporter may change their unit's default before submitting**
-- **Given** A draft for HQ Mission Status with the report classification at 10 SOPS's default, SECRET with the REL TO FVEY caveat
+- **Given** A draft for HQ Mission Status with the report classification at 10 SOPS's default, SECRET with the REL TO ACGU caveat
 - **When** The reporter changes the report classification to SECRET with the NOFORN caveat and submits
-- **Then** The report is published with SECRET with the NOFORN caveat, and its status change keeps HQ Mission Status's classification. 10 SOPS's default is still SECRET with the REL TO FVEY caveat
+- **Then** The report is published with SECRET with the NOFORN caveat, and its status change keeps HQ Mission Status's classification. 10 SOPS's default is still SECRET with the REL TO ACGU caveat
 
 **51.3 · Failure · The report classification starts empty when the unit's default can't load**
 - **Given** 10 SOPS has a report classification default, but it cannot be loaded
@@ -1173,19 +1173,19 @@ Copied from Epic 29 and Epic 51 in test-cases.csv. Make any change there first.
 - **Then** The draft's report classification is already set to SECRET with the REL TO FVEY caveat
 
 **51.5 · In progress · Drafts filled in together start at their unit's default**
-- **Given** The reporter has selected 10 SOPS's drafts for HQ Mission Status and Det D Mission Status. 10 SOPS's report classification default is SECRET with the REL TO FVEY caveat
+- **Given** The reporter has selected 10 SOPS's drafts for HQ Mission Status and Det D Mission Status. 10 SOPS's report classification default is SECRET with the REL TO ACGU caveat
 - **When** They open the report fields to fill them in once
-- **Then** The report classification is already set to SECRET with the REL TO FVEY caveat
+- **Then** The report classification is already set to SECRET with the REL TO ACGU caveat
 
 **51.6 · Reverted · Removing a unit's default returns its drafts to their reportable's**
-- **Given** 10 SOPS's report classification default is SECRET with the REL TO FVEY caveat, and 10 SOPS has a submitted report at that classification. HQ Mission Status of 10 SOPS is SECRET with the NOFORN caveat
+- **Given** 10 SOPS's report classification default is SECRET with the REL TO ACGU caveat, and 10 SOPS has a submitted report at that classification. HQ Mission Status of 10 SOPS is SECRET with the NOFORN caveat
 - **When** The product team removes 10 SOPS's default, and a reporter records a status change of HQ Mission Status, which drafts its report
-- **Then** The draft's report classification starts at SECRET with the NOFORN caveat. The submitted report keeps SECRET with the REL TO FVEY caveat
+- **Then** The draft's report classification starts at SECRET with the NOFORN caveat. The submitted report keeps SECRET with the REL TO ACGU caveat
 
 **51.8 · Success · A quick report starts at its unit's default**
-- **Given** 10 SOPS's report classification default is SECRET with the REL TO FVEY caveat. HQ Mission Status and Det D Mission Status of 10 SOPS are SECRET with the NOFORN caveat
+- **Given** 10 SOPS's report classification default is SECRET with the REL TO ACGU caveat. HQ Mission Status and Det D Mission Status of 10 SOPS are SECRET with the NOFORN caveat
 - **When** The reporter selects HQ Mission Status and Det D Mission Status to record their status changes and submit their reports in one go, and opens the report fields
-- **Then** The report classification is already set to SECRET with the REL TO FVEY caveat
+- **Then** The report classification is already set to SECRET with the REL TO ACGU caveat
 
 **We believe** no reporter means to classify a report lower than its reportable (Epic 29). So each report classified lower was a mistake. It left subscribers allowed to see only the report's classification with the report text but not the status change. We also believe 10 SOPS's reports mostly use one classification and dissemination control, and that it differs from its reportables' (Epic 51). Then its reporters would still change the reportable's default on most reports. A default at the classification the unit uses most saves them that, and doesn't lead them to release a report that should have stayed NOFORN (see A84). And we believe every reportable on a unit's page has the same classification and dissemination control (A77, *a unit's reportables share one classification*).
 
@@ -1676,7 +1676,7 @@ Item 142 gives 10 SOPS a report classification default. Item 142 also counts eac
 Copied from Epic 51 in test-cases.csv. Make any change there first.
 
 **51.7 · Success · Each unit's drafts start at its own default**
-- **Given** 10 SOPS's report classification default is SECRET with the REL TO FVEY caveat, and Unit C's is SECRET with the NOFORN caveat
+- **Given** 10 SOPS's report classification default is SECRET with the REL TO ACGU caveat, and Unit C's is SECRET with the NOFORN caveat
 - **When** A reporter at each unit records a status change, which drafts its report
 - **Then** Each draft's report classification starts at its own unit's default
 
@@ -2769,7 +2769,7 @@ Leadership is exploring handing the product to another team. That team would cha
 
 **Epic 51 — Start my report's classification at the one my unit uses most** · Score 0.80
 - **Value 2.** The vision's *mission relevant*, a little. Reporters keep choosing a product that doesn't make them set the same thing on every report. It saves time only at units whose reports mostly use a classification other than their reportables'. The more often a unit reports, the more time it saves. Some units submit hundreds of reports a month. It doesn't make the published status more accurate. Addresses A84, *a unit's usual release is safe as a default*.
-- **Confidence 80%.** Capt Lancaster of 10 SOPS told us their reporters set the report classification on every report, and that a default would help. The approach is a default like Epic 29's, built with low-code tools. Item 142, *Have my report's classification start at my unit's usual one, or else at its reportable's*, counts which units' reports mostly use another classification. Until then, nobody knows.
+- **Confidence 80%.** Capt Lancaster of 10 SOPS told us their reporters set the report classification on every report, and that a default would help. Yi Liu of the product team says 10 SOPS's reports are mostly SECRET with the REL TO ACGU caveat, released to Australia, Canada, the UK and the US. But its reportables are NOFORN. So 10 SOPS's usual classification likely differs from its reportables'. The approach is a default like Epic 29's, built with low-code tools. Item 142, *Have my report's classification start at my unit's usual one, or else at its reportable's*, counts which units' reports mostly use another classification. Until then, nobody knows.
 - **Complexity 2.** One value in each unit's data, and a default on the same field as Epic 29, *Default my report's classification to its reportable's*. Both are low-code and can be taken down again. Item 142 builds it together with Epic 29's default. It rests on A84.
 
 **Epic 23 — Keep each unit's list of systems as data, not code** · Score 0.75
@@ -3164,7 +3164,7 @@ In test-cases.csv, under Epic 46.
 **As a** unit reporter at a unit that reports often, **I want** each report's classification to start at the one my unit's reports use most, **so that** I don't set the same classification and dissemination control on every report.
 
 **Problem**
-The reporter sets each report's classification, with its dissemination control, as one of the report fields. Today it starts empty. Epic 29, *Default my report's classification to its reportable's*, starts it at the reportable's classification. But a unit's reports may mostly use another classification, such as one released to allies when its reportables are not. Then the reporter still changes it on nearly every report. Capt Lancaster of 10 SOPS told us their reporters set it every time they submit a report. Capt Lancaster asked for a default. Some units submit hundreds of reports a month, so the time adds up. We don't yet know which units' reports mostly use a classification other than their reportables'.
+The reporter sets each report's classification, with its dissemination control, as one of the report fields. Today it starts empty. Epic 29, *Default my report's classification to its reportable's*, starts it at the reportable's classification. But a unit's reports may mostly use another classification, such as one released to allies when its reportables are not. Then the reporter still changes it on nearly every report. Yi Liu of the product team says most of 10 SOPS's reports are SECRET with the REL TO ACGU caveat. That caveat releases them to Australia, Canada, the UK and the US. The unit's reportables are NOFORN. Capt Lancaster of 10 SOPS told us their reporters set it every time they submit a report, and asked for a default. Some units submit hundreds of reports a month, so the time adds up. We don't yet know which units' reports mostly use a classification other than their reportables'.
 
 **Output**
 - A unit may have a report classification default. The unit's data stores it with the date it was set. Only the product team sets or removes it. The team sets it to the classification, with its dissemination control, that the unit's published reports used most over the sample period. It never sets one higher than the unit's reportables' classification, because every reporter of the unit may see that.
