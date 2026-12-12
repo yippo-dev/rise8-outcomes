@@ -308,7 +308,7 @@ We fix defects first, then build in the roadmap's order. A defect is an item tha
 - **Epic** Epic 52 — Read what's new in the app I'm using · **Kind** Delivery · **Blocked by** nothing
 - **Stake 2.** The vision's *adaptable* only. Users still read release notes from What's new, on a different page. But the product team writes them in one place, which shared services runs. So a team taking over inherits that place rather than an editor in each app.
 - **Odds 2.** The product team raised it on 12 December 2026. Shared services already holds both apps' notes. No user has asked for it. We don't yet know whether shared services' release notes run on JWICS (see A85, *shared services' release notes run on every network the apps do*).
-- **Effort 3.** Ask shared services where its release notes run. Then use low-code tools to repoint What's new in every copy of the two apps, on NIPR, SIPR and JWICS. Add five automated tests and check each copy.
+- **Effort 3.** Ask shared services where its release notes run. Then use low-code tools to repoint What's new in every copy of the two apps, on NIPR, SIPR and JWICS. Remove the internal release notes link from every copy. Add six automated tests and check each copy.
 
 **Item 122 — Keep my unit permission when the shared identity service moves to version 2.1** · Score 0.80
 - **Epic** Epic 6 — Change only the units I have permission for · **Kind** Upkeep · **Blocked by** Item 123
@@ -2758,18 +2758,19 @@ None of its own. Epic 27's cases 27.11 to 27.16 still pass, unchanged.
 
 ## Item 145 — Read each app's release notes in shared services from What's new
 
-**Epic** Epic 52 — Read what's new in the app I'm using · **Kind** Delivery · **For** unit reporter and watch officer · **Covers** 52.1–52.5 · **Blocked by** nothing
+**Epic** Epic 52 — Read what's new in the app I'm using · **Kind** Delivery · **For** unit reporter and watch officer · **Covers** 52.1–52.6 · **Blocked by** nothing
 
 **As a** user of OSIT or the OPSCAP dashboard, **I want** What's new to open that app's release notes in shared services, **so that** I can read what has been released and fixed instead of landing in the legacy release note editor.
 
 **Context**
-Today, What's new in the OSIT and OPSCAP dashboard menus opens the legacy release note editor. This is a WYSIWYG editor, a page for writing formatted text. Each app keeps its own editor. Shared services now keeps the release notes of the apps it serves in one place. It already holds both apps' notes, including those written in the legacy editor. Epic 52 is new. It says What's new opens shared services' notes, so cases 52.1 to 52.4 fail today. Each app runs in several copies. OSIT runs on NIPR and in both installations on SIPR. The OPSCAP dashboard runs on NIPR, SIPR and JWICS. We believe shared services' release notes run on each of these networks. But we haven't confirmed this for JWICS (see A85, *shared services' release notes run on every network the apps do*). So before repointing, the product team asks shared services where its release notes run. If a network has none, the product team asks the product owner what What's new opens there, before it repoints that copy. This item builds all of Epic 52.
+Today, What's new in the OSIT and OPSCAP dashboard menus opens the legacy release note editor. This is a WYSIWYG editor, a page for writing formatted text. Each app keeps its own editor. Shared services now keeps the release notes of the apps it serves in one place. It already holds both apps' notes, including those written in the legacy editor. Epic 52 is new. It says What's new opens shared services' notes. It also removes the internal release notes link from both apps. So cases 52.1 to 52.4 and 52.6 fail today. Each app runs in several copies. OSIT runs on NIPR and in both installations on SIPR. The OPSCAP dashboard runs on NIPR, SIPR and JWICS. We believe shared services' release notes run on each of these networks. But we haven't confirmed this for JWICS (see A85, *shared services' release notes run on every network the apps do*). So before repointing, the product team asks shared services where its release notes run. If a network has none, the product team asks the product owner what What's new opens there. It asks before it repoints that copy. This item builds all of Epic 52.
 
 **We ship**
 - In OSIT's menu, What's new opens shared services' release notes for OSIT.
 - In the OPSCAP dashboard's menu, What's new opens shared services' release notes for the OPSCAP dashboard.
 - This holds in every copy of OSIT and the OPSCAP dashboard. That means NIPR and SIPR, including both of OSIT's installations there. It also means JWICS, where the OPSCAP dashboard also runs.
 - No item in either app's menu opens the legacy release note editor.
+- Neither app offers the internal release notes link any more.
 - The rest of each menu works as before. Opening What's new changes nothing a user has recorded, such as a waiting draft.
 - We build it with Warp Core's low-code tools, because a team taking over would change it only with those tools (see A29, *the team taking over uses only low-code tools*).
 
@@ -2807,9 +2808,14 @@ Copied from Epic 52 in test-cases.csv. Make any change there first.
 - **When** They choose What's new in the menu, then go back to 4 SOPS's page
 - **Then** The draft is still waiting, unchanged
 
+**52.6 · Success · Neither app offers the internal release notes link**
+- **Given** The user is on 4 SOPS's page in OSIT, or has the OPSCAP dashboard open at its main page
+- **When** They look through the app's menu and page for the internal release notes link, one case each for OSIT and the OPSCAP dashboard
+- **Then** Neither app offers the internal release notes link
+
 **Done when**
-- Each case of 52.1 to 52.5 has an automated test that cites its ID. The test fails against a stub and passes against the product.
-- In each copy of each app, a user chooses What's new, and it opens that app's release notes in shared services. This covers NIPR, SIPR, JWICS and both of OSIT's installations.
+- Each case of 52.1 to 52.6 has an automated test that cites its ID. The test fails against a stub and passes against the product.
+- In each copy of each app, a user chooses What's new and it opens that app's release notes in shared services. The app offers no internal release notes link. This covers NIPR, SIPR, JWICS and both of OSIT's installations.
 - The item's result records where shared services' release notes run. A85 is closed with that answer.
 
 ---

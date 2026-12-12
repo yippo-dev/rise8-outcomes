@@ -847,6 +847,7 @@ In both OSIT's menu and the OPSCAP dashboard's menu, What's new opens the legacy
 - What's new in the OPSCAP dashboard's menu opens shared services' release notes for the OPSCAP dashboard.
 - This holds in every copy of OSIT and the OPSCAP dashboard. That means NIPR and SIPR, including both of OSIT's installations there. It also means JWICS, where the OPSCAP dashboard also runs.
 - No item in either app's menu opens the legacy release note editor. The editor and its notes stay where they are, because shared services already holds every note written in it.
+- Neither app offers the internal release notes link any more.
 - The product team writes new release notes in shared services. Shared services runs its release notes and decides how they look, so they are not part of this product.
 - The rest of each menu works as before. Opening What's new changes nothing a user has recorded, such as a waiting draft.
 
