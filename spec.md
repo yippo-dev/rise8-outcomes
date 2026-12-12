@@ -845,6 +845,7 @@ In both OSIT's menu and the OPSCAP dashboard's menu, What's new opens the legacy
 **Output**
 - What's new in OSIT's menu opens shared services' release notes for OSIT.
 - What's new in the OPSCAP dashboard's menu opens shared services' release notes for the OPSCAP dashboard.
+- This holds in every copy of OSIT and the OPSCAP dashboard. That means NIPR and Warp Core Secret, including both of OSIT's installations there. It also means Warp Core Top Secret, where the OPSCAP dashboard also runs.
 - No item in either app's menu opens the legacy release note editor. The editor and its notes stay where they are, because shared services already holds every note written in it.
 - The product team writes new release notes in shared services. Shared services runs its release notes and decides how they look, so they are not part of this product.
 - The rest of each menu works as before. Opening What's new changes nothing a user has recorded, such as a waiting draft.

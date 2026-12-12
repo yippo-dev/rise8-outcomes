@@ -292,12 +292,6 @@ We fix defects first, then build in the roadmap's order. A defect is an item tha
 - **Odds 2.** The product team proposed it on 21 October 2026, so that it can check case 30.1 in the running product. On 29 October 2026, Item 77, *Get changes to reporting sooner, from one path through each workflow*, changed the workflows that hold the notification.
 - **Effort 2.** A check of the flag in the path that saves a report, only for the test squad. Plus four automated tests and a check in Secret production.
 
-**Item 145 — Read each app's release notes in shared services from What's new** · Score 2.00
-- **Epic** Epic 52 — Read what's new in the app I'm using · **Kind** Delivery · **Blocked by** nothing
-- **Stake 2.** The vision's *adaptable* only. Users still read release notes from What's new, on a different page. But the product team writes them in one place, which shared services runs. So a team taking over inherits that place rather than an editor in each app.
-- **Odds 2.** The product team raised it on 12 December 2026, and shared services already holds both apps' notes. No user has asked for it.
-- **Effort 2.** Repoint one menu item in each of two apps, with low-code tools. Plus five automated tests and a check in Secret production.
-
 **Item 100 — Get my joining unit's changes made from one squadron type** · Score 1.33
 - **Epic** Epic 23 — Keep each unit's list of systems as data, not code, and each delivered epic whose parts the inventory finds still reading [FS] Squadron · **Kind** Upkeep · **Blocked by** nothing
 - **Stake 2.** The vision's *adaptable* only: it reaches no new unit and changes nothing a reporter sees. Units sit in two squadron types. While they do, nobody can open a joining unit kept only as [FS2] Squadron in the resource management pages. So each change to it takes manual steps in Foundry, and a team taking over inherits both types.
@@ -309,6 +303,12 @@ We fix defects first, then build in the roadmap's order. A defect is an item tha
 - **Stake 2.** The vision's *adaptable* only: it changes nothing a reporter sees. The product keeps separate tables of who recorded, submitted, corrected and dismissed what. So each new question about how units report needs an engineer to join them. The survey's reporter list needs this now. One combined dataset lets anyone on the product team, and later the team taking over, answer such questions themselves.
 - **Odds 2.** The product team is joining the tables by hand for the survey, and Items 113 and 139 each join them again. But nobody has counted how often this slows the team.
 - **Effort 3.** Join the records into one dataset and describe each column. Move the stale-draft and reporter dashboards onto it, so their cases still pass unchanged. Check that a team member who isn't an engineer can answer a new question with it.
+
+**Item 145 — Read each app's release notes in shared services from What's new** · Score 1.33
+- **Epic** Epic 52 — Read what's new in the app I'm using · **Kind** Delivery · **Blocked by** nothing
+- **Stake 2.** The vision's *adaptable* only. Users still read release notes from What's new, on a different page. But the product team writes them in one place, which shared services runs. So a team taking over inherits that place rather than an editor in each app.
+- **Odds 2.** The product team raised it on 12 December 2026. Shared services already holds both apps' notes. No user has asked for it. We don't yet know whether shared services' release notes run on the TOP SECRET network (see A85, *shared services' release notes run on every network the apps do*).
+- **Effort 3.** Ask shared services where its release notes run. Then use low-code tools to repoint What's new in every copy of the two apps, on NIPR, Warp Core Secret and Warp Core Top Secret. Add five automated tests and check each copy.
 
 **Item 122 — Keep my unit permission when the shared identity service moves to version 2.1** · Score 0.80
 - **Epic** Epic 6 — Change only the units I have permission for · **Kind** Upkeep · **Blocked by** Item 123
@@ -2682,62 +2682,6 @@ Copied from Epic 30 in test-cases.csv. Make any change there first.
 
 ---
 
-## Item 145 — Read each app's release notes in shared services from What's new
-
-**Epic** Epic 52 — Read what's new in the app I'm using · **Kind** Delivery · **For** unit reporter and watch officer · **Covers** 52.1–52.5 · **Blocked by** nothing
-
-**As a** user of OSIT or the OPSCAP dashboard, **I want** What's new to open that app's release notes in shared services, **so that** I can read what has been released and fixed instead of landing in the legacy release note editor.
-
-**Context**
-Today What's new in the menus of OSIT and the OPSCAP dashboard opens the legacy release note editor. It is a WYSIWYG editor, a page for writing formatted text. Each app keeps its own editor. Shared services now keeps the release notes of the apps it serves in one place. It already holds both apps' notes, including those written in the legacy editor. Epic 52 is new. It says What's new opens shared services' notes, so cases 52.1 to 52.4 fail today. This item builds all of Epic 52.
-
-**We ship**
-- In OSIT's menu, What's new opens shared services' release notes for OSIT.
-- In the OPSCAP dashboard's menu, What's new opens shared services' release notes for the OPSCAP dashboard.
-- No item in either app's menu opens the legacy release note editor.
-- The rest of each menu works as before. Opening What's new changes nothing a user has recorded, such as a waiting draft.
-- We build it with Warp Core's low-code tools, because a team taking over would change it only with those tools (see A29, *the team taking over uses only low-code tools*).
-
-**Out of scope**
-- Changes to shared services' release notes, or to what they say: nothing, because shared services runs them.
-- Repointing What's new in any app other than OSIT and the OPSCAP dashboard: nothing, because Epic 52 covers only these two.
-- Moving the notes written in the legacy release note editor: nothing, because shared services already holds them.
-- Retiring the legacy release note editor and its notes: nothing, because Epic 52 doesn't ask for it.
-
-**Test cases**
-Copied from Epic 52 in test-cases.csv. Make any change there first.
-
-**52.1 · Success · OSIT's What's new opens its shared services release notes**
-- **Given** The user is on 4 SOPS's page in OSIT
-- **When** They choose What's new in the menu
-- **Then** Shared services' release notes for OSIT open, and the legacy release note editor does not
-
-**52.2 · Success · The OPSCAP dashboard's What's new opens its shared services release notes**
-- **Given** The user has the OPSCAP dashboard open at its main page
-- **When** They choose What's new in the menu
-- **Then** Shared services' release notes for the OPSCAP dashboard open, and the legacy release note editor does not
-
-**52.3 · Failure · No menu item opens the legacy release note editor**
-- **Given** The legacy release note editor still holds OSIT's and the OPSCAP dashboard's old notes
-- **When** The user looks through the app's menu, one case each for OSIT and the OPSCAP dashboard
-- **Then** No item in the menu opens the legacy release note editor
-
-**52.4 · Empty · Notes written before the move still show**
-- **Given** The last note the product team wrote in OSIT's legacy release note editor
-- **When** The user chooses What's new in OSIT's menu
-- **Then** Shared services' release notes for OSIT list that note
-
-**52.5 · In progress · A waiting draft is untouched by What's new**
-- **Given** The reporter is on 4 SOPS's page in OSIT, with a draft waiting for MILSTAR/AEHF C2 (SCN)
-- **When** They choose What's new in the menu, then go back to 4 SOPS's page
-- **Then** The draft is still waiting, unchanged
-
-**Done when**
-- Each case of 52.1 to 52.5 has an automated test that cites its ID, fails against a stub and passes against the product.
-- In Secret production, a user chooses What's new in OSIT and in the OPSCAP dashboard, and each opens that app's release notes in shared services.
-
----
-
 ## Item 100 — Get my joining unit's changes made from one squadron type
 
 **Epic** Epic 23 — Keep each unit's list of systems as data, not code, and each delivered epic whose parts the inventory finds still reading [FS] Squadron · **Kind** Upkeep · **For** unit reporter · **Covers** no new case: every test case of Epic 23 and of each delivered epic still passes, unchanged · **Blocked by** nothing
@@ -2809,6 +2753,64 @@ None of its own. Epic 27's cases 27.11 to 27.16 still pass, unchanged.
 - The full suite passes unchanged on the NIPR copy before and after both dashboards move onto the dataset, and again in Secret production.
 - In Secret production, each dashboard shows the same counts and times for the same period before and after the move.
 - In Secret production, a product team member who isn't an engineer answers a question the dashboards don't answer, such as how many reports each command's units submitted last month. They answer it from the dataset in Quiver or Contour, with no help from an engineer.
+
+---
+
+## Item 145 — Read each app's release notes in shared services from What's new
+
+**Epic** Epic 52 — Read what's new in the app I'm using · **Kind** Delivery · **For** unit reporter and watch officer · **Covers** 52.1–52.5 · **Blocked by** nothing
+
+**As a** user of OSIT or the OPSCAP dashboard, **I want** What's new to open that app's release notes in shared services, **so that** I can read what has been released and fixed instead of landing in the legacy release note editor.
+
+**Context**
+Today, What's new in the OSIT and OPSCAP dashboard menus opens the legacy release note editor. This is a WYSIWYG editor, a page for writing formatted text. Each app keeps its own editor. Shared services now keeps the release notes of the apps it serves in one place. It already holds both apps' notes, including those written in the legacy editor. Epic 52 is new. It says What's new opens shared services' notes, so cases 52.1 to 52.4 fail today. Each app runs in several copies. OSIT runs on NIPR and in both installations on Warp Core Secret. The OPSCAP dashboard runs on NIPR, Warp Core Secret and Warp Core Top Secret. We believe shared services' release notes run on each of these networks. But we haven't confirmed this for the TOP SECRET network (see A85, *shared services' release notes run on every network the apps do*). So before repointing, the product team asks shared services where its release notes run. If a network has none, the product team asks the product owner what What's new opens there. It asks before it repoints that copy. This item builds all of Epic 52.
+
+**We ship**
+- In OSIT's menu, What's new opens shared services' release notes for OSIT.
+- In the OPSCAP dashboard's menu, What's new opens shared services' release notes for the OPSCAP dashboard.
+- This holds in every copy of OSIT and the OPSCAP dashboard. That means NIPR and Warp Core Secret, including both of OSIT's installations there. It also means Warp Core Top Secret, where the OPSCAP dashboard also runs.
+- No item in either app's menu opens the legacy release note editor.
+- The rest of each menu works as before. Opening What's new changes nothing a user has recorded, such as a waiting draft.
+- We build it with Warp Core's low-code tools. This is because a team taking over would change it only with those tools (see A29, *the team taking over uses only low-code tools*).
+
+**Out of scope**
+- Changes to shared services' release notes, or to what they say: nothing, because shared services runs them.
+- Repointing What's new in any app other than OSIT and the OPSCAP dashboard: nothing, because Epic 52 covers only these two.
+- Moving the notes written in the legacy release note editor: nothing, because shared services already holds them.
+- Retiring the legacy release note editor and its notes: nothing, because Epic 52 doesn't ask for it.
+
+**Test cases**
+Copied from Epic 52 in test-cases.csv. Make any change there first.
+
+**52.1 · Success · OSIT's What's new opens its shared services release notes**
+- **Given** The user is on 4 SOPS's page in OSIT
+- **When** They choose What's new in the menu, one case each on the Operations and Training installations
+- **Then** Shared services' release notes for OSIT open, and the legacy release note editor does not
+
+**52.2 · Success · The OPSCAP dashboard's What's new opens its shared services release notes**
+- **Given** The user has the OPSCAP dashboard open at its main page
+- **When** They choose What's new in the menu, one case each on Warp Core Secret and Warp Core Top Secret
+- **Then** Shared services' release notes for the OPSCAP dashboard open, and the legacy release note editor does not
+
+**52.3 · Failure · No menu item opens the legacy release note editor**
+- **Given** The legacy release note editor still holds OSIT's and the OPSCAP dashboard's old notes
+- **When** The user looks through the app's menu, one case each for OSIT and the OPSCAP dashboard
+- **Then** No item in the menu opens the legacy release note editor
+
+**52.4 · Empty · Notes written before the move still show**
+- **Given** The last note the product team wrote in OSIT's legacy release note editor
+- **When** The user chooses What's new in OSIT's menu
+- **Then** Shared services' release notes for OSIT list that note
+
+**52.5 · In progress · A waiting draft is untouched by What's new**
+- **Given** The reporter is on 4 SOPS's page in OSIT, with a draft waiting for MILSTAR/AEHF C2 (SCN)
+- **When** They choose What's new in the menu, then go back to 4 SOPS's page
+- **Then** The draft is still waiting, unchanged
+
+**Done when**
+- Each case of 52.1 to 52.5 has an automated test that cites its ID. The test fails against a stub and passes against the product.
+- In each copy of each app, a user chooses What's new, and it opens that app's release notes in shared services. This covers NIPR, Warp Core Secret, Warp Core Top Secret and both of OSIT's installations.
+- The item's result records where shared services' release notes run. A85 is closed with that answer.
 
 ---
 
@@ -4219,6 +4221,12 @@ We group open assumptions under spec.md's themes, plus one extra theme for roadm
 - **Assumption.** Once units and reportables are kept as data, the product team makes every kind of change to them with Warp Core's own data tools and no code. These changes are adding a reportable, removing a status level, changing a classification and retiring a reportable. Each change still goes out in a release.
 - **Risk.** Some change, such as re-marking a classification, still needs code, so it still needs an engineer. A maintainer who doesn't write code can't make it. Epic 33, *See 2 NWS's status now it is released to allies*, in spec.md, was made with a custom Action, partly in code, because the order couldn't wait.
 - **Addressed by.** Epic 23, *Keep each unit's list of systems as data, not code* (23.V3)
+
+**A85 · Shared services' release notes run on every network the apps do** · Priority 4
+- **Opened** 2026-12-12 · **Severity** 2 · **Uncertainty** 2
+- **Assumption.** Shared services' release notes run on NIPR, on Warp Core Secret and on Warp Core Top Secret. So What's new in every copy of OSIT and the OPSCAP dashboard can open them.
+- **Risk.** They don't run on the TOP SECRET network. Then the OPSCAP dashboard there has no shared services' release notes to open. Its readers lose What's new until the product owner decides what it opens.
+- **Addressed by.** Item 145, *Read each app's release notes in shared services from What's new* (Epic 52)
 
 **A38 · Reporters report a failed status change through the feedback tool** · Priority 3
 - **Opened** 2026-09-28 · **Severity** 3 · **Uncertainty** 1
