@@ -1,0 +1,48 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Learning: OSIT's own data shows where reporting is slow</title>
+<link rel="stylesheet" href="slides.css">
+<style>
+  .flow { grid-template-columns: 1fr 56px 1fr 56px 1fr; }
+  .stat { font-size: 40px; font-weight: 800; letter-spacing: -1px; color: #a3412b; margin-top: 10px; }
+  .stat small { font-size: 18px; font-weight: 700; color: #5a6478; letter-spacing: 0; }
+</style>
+</head>
+<body>
+  <div class="arc"><span>Prove it</span><span class="on">Mature it</span><span>Scale it</span></div>
+  <div class="kicker">3 · Learning</div>
+  <h1>Units won't tell us what's slow,<br>so our data shows us where to ask.</h1>
+  <div class="sub">With no web analytics, we use the records OSIT already keeps of who reported what, and when.</div>
+
+  <div class="flow">
+    <div class="card navy">
+      <div class="label">1 · Data shows where</div>
+      <div class="title">Time from incident to report, per unit</div>
+      <div class="body">OSIT records when each status change happened and when its report went in. That shows which units' reports wait, and for how long.</div>
+      <div class="body">Some reports went in days, even months, after the incident. No unit told us that.</div>
+    </div>
+    <div class="arrow"></div>
+    <div class="card blue">
+      <div class="label">2 · Ask the right people</div>
+      <div class="title">Interviews and surveys, aimed</div>
+      <div class="body">A data pipeline pulls each slow unit's recent reporters, so we ask the people reporting today, not someone who has moved on.</div>
+      <div class="body">We ask what holds reports up, such as network access, deciding whether a change counts, or gathering details.</div>
+    </div>
+    <div class="arrow"></div>
+    <div class="card green">
+      <div class="label">3 · Fix and measure</div>
+      <div class="title">Change the app, then check the data again</div>
+      <div class="body">For example, drafts waiting over 30 minutes now show at the top of the reporter's list, live for six units since 1 December.</div>
+      <div class="body">The same timing data tells us whether the fix worked.</div>
+    </div>
+  </div>
+
+  <div class="strip blue">
+    <div class="label">Our measure</div>
+    <p>Today 14 of 25 units report within 30 minutes. Our target is 90%, and the data shows us which units to help first.</p>
+  </div>
+  <div class="pageno">05</div>
+</body>
+</html>

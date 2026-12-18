@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Monitoring: activity dashboards built from the data itself</title>
+<link rel="stylesheet" href="slides.css">
+<style>
+  .flow { grid-template-columns: 1fr 56px 1.35fr 56px 1fr; }
+  .chart { margin-top: 12px; background: rgba(255,255,255,0.08); border-radius: 10px; padding: 10px 12px 6px; }
+  .legend { display: flex; gap: 18px; font-size: 13px; font-weight: 700; color: #dbe6f7; margin-top: 2px; }
+  .legend i { display: inline-block; width: 18px; height: 4px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+</style>
+</head>
+<body>
+  <div class="arc"><span>Prove it</span><span class="on">Mature it</span><span>Scale it</span></div>
+  <div class="kicker">2 · Monitoring</div>
+  <h1>With no logs, we watch the data itself<br>arrive at each command.</h1>
+  <div class="sub">If reports stop arriving, we know before a watch officer acts on old status.</div>
+
+  <div class="flow">
+    <div class="card red">
+      <div class="label">The gap</div>
+      <div class="title">Silent failures</div>
+      <div class="body">Foundry gives us no logs to watch.</div>
+      <div class="body">Reports cross a one-way diode to the TOP SECRET network. If they stop, commands' tools keep showing old status that looks current.</div>
+    </div>
+    <div class="arrow"></div>
+    <div class="card navy">
+      <div class="label">What we built</div>
+      <div class="title">Activity dashboards on SIPR and JWICS</div>
+      <div class="body">Each counts the reports arriving from every unit, rolled up to its command, such as CSpOC or NSDC, over two rolling windows.</div>
+      <div class="chart">
+        <svg width="100%" height="118" viewBox="0 0 460 118" preserveAspectRatio="none">
+          <line x1="0" y1="104" x2="460" y2="104" stroke="#5f7fb3" stroke-width="1"/>
+          <line x1="300" y1="6" x2="300" y2="104" stroke="#f1c6bb" stroke-width="2" stroke-dasharray="4 4"/>
+          <text x="306" y="18" fill="#f6c9bd" font-size="12" font-weight="700" font-family="Segoe UI, Arial">Reports stop</text>
+          <polyline fill="none" stroke="#a9c3ec" stroke-width="3" stroke-linejoin="round"
+            points="0,46 40,40 80,48 120,38 160,44 200,36 240,42 280,40 300,41 330,52 360,64 390,74 420,82 460,88"/>
+          <polyline fill="none" stroke="#ffd27a" stroke-width="3.5" stroke-linejoin="round"
+            points="0,40 30,28 60,52 90,30 120,46 150,24 180,50 210,34 240,44 270,30 300,38 310,100 340,102 380,101 420,102 460,101"/>
+        </svg>
+        <div class="legend"><span><i style="background:#ffd27a"></i>Short window: shows a stop fast</span><span><i style="background:#a9c3ec"></i>Long window: slower, steadier</span></div>
+      </div>
+    </div>
+    <div class="arrow"></div>
+    <div class="card green">
+      <div class="label">What it enables</div>
+      <div class="title">We watch every unit as we deploy</div>
+      <div class="body">Each new unit's reports show up, or don't, on the dashboards from day one.</div>
+      <div class="body">We add to the dashboards as we cover more units and commands.</div>
+    </div>
+  </div>
+
+  <div class="strip green">
+    <div class="label">Caught it</div>
+    <p>The JWICS dashboard showed reports had stopped arriving. The cause was a hidden character in one report that the diode wouldn't pass, so we filter it out now.</p>
+  </div>
+  <div class="pageno">04</div>
+</body>
+</html>
