@@ -2,23 +2,21 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>The mission: commands plan space operations on units' status</title>
+<title>The mission: commands plan space ops around unit status</title>
 <link rel="stylesheet" href="slides.css">
 <style>
   .row { display: grid; grid-template-columns: 1fr 56px 1.1fr 56px 1.15fr; margin-top: 34px; }
   .row .card { display: flex; flex-direction: column; }
   .big { font-size: 44px; font-weight: 800; letter-spacing: -1px; color: #1f3f73; margin-top: 6px; line-height: 1; }
   .big small { font-size: 20px; font-weight: 700; color: #5a6478; letter-spacing: 0; }
-  .kinds { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-  .kinds span { font-size: 14px; font-weight: 700; color: #2f5ea8; background: #fff; border: 2px solid #c9d7ef; border-radius: 999px; padding: 4px 12px; }
   .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
   .pair div { background: rgba(255,255,255,0.08); border-radius: 10px; padding: 10px 12px; }
   .pair b { display: block; font-size: 18px; color: #fff; }
-  .pair p { font-size: 14px; line-height: 1.35; color: #dbe6f7; margin-top: 4px; }
+  .pair p { font-size: 15px; line-height: 1.35; color: #dbe6f7; margin-top: 4px; }
   .levels { display: flex; gap: 6px; margin-top: 12px; }
   .levels span { font-size: 13px; font-weight: 800; letter-spacing: .5px; border-radius: 6px; padding: 4px 9px; background: rgba(255,255,255,0.14); color: #fff; }
   .cmd { border-top: 2px solid #dde2ea; padding-top: 10px; margin-top: 10px; }
-  .cmd:first-of-type { border-top: 0; padding-top: 0; }
+  .cmd.first { border-top: 0; padding-top: 0; margin-top: 8px; }
   .cmd b { font-size: 19px; }
   .cmd p { font-size: 15px; line-height: 1.35; color: #3a4356; margin-top: 2px; }
   .stakes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 22px; }
@@ -29,49 +27,48 @@
 </head>
 <body>
   <div class="kicker">The mission</div>
-  <h1>Commands plan space operations on<br>what units tell them about their status.</h1>
-  <div class="sub">Every unit's status is a decision input. Out of date or wrong, it does harm rather than good.</div>
+  <h1>Commands plan space ops<br>around unit status.</h1>
+  <div class="sub">Bad or stale reporting doesn't just lag. It misdirects the mission.</div>
 
   <div class="row">
     <div class="card blue">
       <div class="label">Who reports</div>
-      <div class="title">CFC's operational units</div>
+      <div class="title">CFC operational units</div>
       <div class="big">~35 <small>units</small></div>
-      <div class="body">Squadrons across Combat Forces Command that fly satellites, run sensors and fight in the electromagnetic spectrum.</div>
-      <div class="kinds"><span>Space operations</span><span>Space warning</span><span>Electromagnetic warfare</span></div>
+      <div class="body">Squadrons running satellite ops, sensing, and EW</div>
     </div>
     <div class="arrow"></div>
     <div class="card navy">
       <div class="label">What they report</div>
-      <div class="title">Each change in capability</div>
+      <div class="title">Capability changes</div>
       <div class="pair">
-        <div><b>OPSCAP</b><p>Can the unit do its assigned mission?</p></div>
-        <div><b>SYSCAP</b><p>What condition are its systems in?</p></div>
+        <div><b>OPSCAP</b><p>Mission fit</p></div>
+        <div><b>SYSCAP</b><p>System condition</p></div>
       </div>
       <div class="levels"><span>FMC</span><span>PMC</span><span>NMC</span><span>STANDBY</span></div>
-      <div class="body">Plus why, the mission impact, what's being done, and when it'll be back.</div>
+      <div class="body">Plus why it happened, mission impact, fix actions, and return time.</div>
     </div>
     <div class="arrow"></div>
     <div class="card grey">
-      <div class="label">Who decides on it</div>
-      <div class="cmd" style="margin-top:8px"><b>CSpOC</b><p>Combined Space Operations Center: plans and tasks space operations</p></div>
-      <div class="cmd"><b>NSDC</b><p>National Space Defense Center: protects and defends space assets</p></div>
-      <div class="cmd"><b>HQ and others</b><p>Oversee readiness, brief leadership, plan sustainment</p></div>
+      <div class="label">Who decides</div>
+      <div class="cmd first"><b>CSpOC</b><p>Plans and tasks space ops</p></div>
+      <div class="cmd"><b>NSDC</b><p>Protects and defends space assets</p></div>
+      <div class="cmd"><b>HQ &amp; others</b><p>Readiness oversight, leadership briefs, sustainment</p></div>
     </div>
   </div>
 
   <div class="stakes">
     <div class="stake">
       <div class="name">Minutes matter</div>
-      <div class="now">Units must tell the command in charge of them within a timing standard, as tight as about 5 minutes.</div>
+      <div class="now">First reports can be due in ~5 minutes.</div>
     </div>
     <div class="stake">
-      <div class="name">Wrong status, wrong call</div>
-      <div class="now">Keep running, pull a unit from maintenance, or reschedule: each choice rests on the status being current and right.</div>
+      <div class="name">Bad status, bad calls</div>
+      <div class="now">Keep flying, pull for maintenance, or reschedule: all depend on accurate, current data.</div>
     </div>
     <div class="stake">
-      <div class="name">Many readers, one truth</div>
-      <div class="now">Every command and stakeholder needs the same picture, not its own version of what the unit said.</div>
+      <div class="name">One truth, many readers</div>
+      <div class="now">Everyone needs the same report, not a local rewrite.</div>
     </div>
   </div>
   <div class="pageno">00</div>
