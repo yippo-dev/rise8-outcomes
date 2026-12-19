@@ -26,8 +26,8 @@
 <body>
   <div class="arc"><span>Prove it</span><span class="on">Mature it</span><span>Scale it</span></div>
   <div class="kicker">Learning: what the data shows</div>
-  <h1>Frequent reporters are faster,<br>and four units hold most of the wait.</h1>
-  <div class="sub">Units never told us this. OSIT's own records did, so we know who to ask and what to ask about.</div>
+  <h1>High-volume reporters are faster;<br>four units drive most of the lag.</h1>
+  <div class="sub">OSIT timestamps, not surveys, pointed us to the real bottleneck.</div>
 
   <div class="grid">
     <div class="panel">
@@ -37,9 +37,9 @@
       <svg id="scatter" width="100%" height="372" viewBox="0 0 800 372"></svg>
     </div>
     <div class="panel">
-      <div class="label">Where the waiting time is</div>
-      <div class="head">Mostly before the change is recorded in OSIT</div>
-      <div class="note">Waiting time = reports &times; time to report, across all 25 units</div>
+      <div class="label">Where the lag sits</div>
+      <div class="head" id="lag-head"></div>
+      <div class="note" id="lag-note"></div>
 
       <div class="block">
         <div class="cap">By step</div>
@@ -53,7 +53,7 @@
         <div class="keys" id="unit-keys"></div>
       </div>
 
-      <div class="stat"><span><strong>So we&#39;re asking the slowest units what happens before they record the change.</strong> A faster form won&#39;t fix a wait that happens before anyone fills it in.</span></div>
+      <div class="stat"><span><strong>We&#39;re interviewing the slowest units about what happens before entry.</strong> UI polish won&#39;t fix a pre-logging stall.</span></div>
     </div>
   </div>
 
@@ -92,8 +92,8 @@ const ACCENT = "#c2553c", DOT = "#2f5ea8";
 // ---- Scatter ----
 const rho = pearson(ranks(D.map(d => d.reports)), ranks(D.map(d => d.t))).r;
 const hi = D.filter(d => d.reports >= 90), lo = D.filter(d => d.reports < 10);
-$("corr-head").textContent = `Units that report more often report faster`;
-$("corr-note").textContent = `Rank correlation ${rho.toFixed(2)} across ${D.length} units. Units sending 90+ reports a month: typically ${fmt(median(hi.map(d => d.t)))}. Under 10 a month: ${fmt(median(lo.map(d => d.t)))}.`;
+$("corr-head").textContent = `Spearman ρ = ${rho.toFixed(2).replace("-", "−")} (n = ${D.length})`;
+$("corr-note").textContent = `~${fmt(median(hi.map(d => d.t)))} at 90+ reports/mo vs. ~${fmt(median(lo.map(d => d.t)))} under 10/mo.`;
 
 const svg = $("scatter"), W = 800, H = 372, L = 78, R = 20, T = 14, B = 48;
 const X0 = lg(1.5), X1 = lg(600), Y0 = lg(10), Y1 = lg(1209600);
@@ -123,6 +123,8 @@ const SHADES = ["#a3412b", "#c2553c", "#d9806b", "#e9ab9b"];
 const parts = byW.slice(0, 4).map((d, i) => ({ l: d.unit, v: d.w / Wt, c: SHADES[i] }));
 parts.push({ l: `Other ${D.length - 4} units`, v: 1 - parts.reduce((s, p) => s + p.v, 0), c: "#9aa8c0" });
 $("units").innerHTML = parts.map(p => `<div style="width:${p.v * 100}%;background:${p.c}">${pct(p.v)}</div>`).join("");
+$("lag-head").textContent = `${pct(W1 / Wt)} happens before entry`;
+$("lag-note").textContent = `${parts.length - 1} units account for ${pct(1 - parts[parts.length - 1].v)} of total wait (reports × time to report, all ${D.length} units).`;
 $("unit-keys").innerHTML = parts.map(p => `<span><i style="background:${p.c}"></i>${p.l}</span>`).join("");
 </script>
 </body>
