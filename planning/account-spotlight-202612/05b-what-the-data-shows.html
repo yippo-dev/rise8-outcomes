@@ -35,7 +35,7 @@
       <div class="head" id="corr-head"></div>
       <div class="note" id="corr-note"></div>
       <svg id="scatter" width="100%" height="300" viewBox="0 0 800 372" preserveAspectRatio="xMidYMid meet"></svg>
-      <div class="stat" style="margin-top:10px"><span><strong>This weakens the case that reporting burden delays the mission.</strong> The mission depends on how fast commands can make an accurate decision, and the busiest units are among the fastest to get them the data.</span></div>
+      <div class="stat" style="margin-top:10px"><span><strong>More reporting doesn&#39;t make units slower.</strong> Units sending 90+ reports a month are the fastest group, so reporting load isn&#39;t what delays commands&#39; decisions.</span></div>
     </div>
     <div class="panel">
       <div class="label">Where the lag sits</div>
@@ -58,7 +58,7 @@
     </div>
   </div>
 
-  <div class="source">Source: OSIT records for the 25 units with reports in the baseline. Each unit's median time each month, averaged across its months, as in our November updates. Rank (Spearman) correlation; the trend line is fitted on log scales. A correlation doesn't show why.</div>
+  <div class="source">Source: OSIT records for the 25 units with reports in the baseline. Total wait = reports × time to report. Each unit's median time each month, averaged across its months, as in our November updates. Rank (Spearman) correlation; the trend line is fitted on log scales. A correlation doesn't show why.</div>
   <div class="pageno">05b</div>
 
 <script>
@@ -113,7 +113,7 @@ D.forEach(d => {
   const top = TOP.includes(d.unit);
   el("circle", { cx: x(d.reports), cy: y(d.t), r: top ? 8 : 6.5, fill: top ? ACCENT : DOT, stroke: "#fff", "stroke-width": 2 }, svg);
   const lb = LABEL[d.unit];
-  if (lb) txt(svg, x(d.reports) + lb[0], y(d.t) + lb[1], d.unit, { "text-anchor": lb[2] || "start", fill: top ? "#a3412b" : "#1d2433", "font-weight": 700, "font-size": 14 });
+  if (lb) txt(svg, x(d.reports) + lb[0], y(d.t) + lb[1], d.unit, { "text-anchor": lb[2] || "start", fill: top ? "#a3412b" : DOT, "font-weight": 700, "font-size": 14 });
 });
 
 // ---- Waiting-time bars ----
@@ -125,7 +125,7 @@ const parts = byW.slice(0, 4).map((d, i) => ({ l: d.unit, v: d.w / Wt, c: SHADES
 parts.push({ l: `Other ${D.length - 4} units`, v: 1 - parts.reduce((s, p) => s + p.v, 0), c: "#9aa8c0" });
 $("units").innerHTML = parts.map(p => `<div style="width:${p.v * 100}%;background:${p.c}">${pct(p.v)}</div>`).join("");
 $("lag-head").textContent = `${pct(W1 / Wt)} happens before entry`;
-$("lag-note").textContent = `${parts.length - 1} units account for ${pct(1 - parts[parts.length - 1].v)} of total wait (reports × time to report, all ${D.length} units).`;
+$("lag-note").textContent = `${parts.length - 1} units account for ${pct(1 - parts[parts.length - 1].v)} of total wait; the other ${D.length - (parts.length - 1)} share ${pct(parts[parts.length - 1].v)}.`;
 $("unit-keys").innerHTML = parts.map(p => `<span><i style="background:${p.c}"></i>${p.l}</span>`).join("");
 </script>
 </body>
