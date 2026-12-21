@@ -25,8 +25,8 @@
 </head>
 <body>
   <div class="kicker">The evidence</div>
-  <h1>Reporting load isn't what slows commands down.<br>Getting the first report in is.</h1>
-  <div class="sub">OSIT's own timestamps showed us where commands wait, so we follow the lag, not the burden.</div>
+  <h1>Reporting volume isn't slowing commands down.<br>Pre-entry lag is.</h1>
+  <div class="sub">OSIT timestamps point us to where wait time actually accumulates.</div>
 
   <div class="grid">
     <div class="panel">
@@ -34,7 +34,7 @@
       <div class="head" id="corr-head"></div>
       <div class="note" id="corr-note"></div>
       <svg id="scatter" width="100%" height="300" viewBox="0 0 800 372" preserveAspectRatio="xMidYMid meet"></svg>
-      <div class="stat" style="margin-top:10px"><span><strong>More reporting doesn&#39;t make units slower.</strong> Units sending 90+ reports a month are the fastest group, so reporting load isn&#39;t what delays commands&#39; decisions.</span></div>
+      <div class="stat" style="margin-top:10px"><span><strong>Higher volume doesn&#39;t mean slower reporting.</strong> Active units are typically faster&mdash;so burden alone doesn&#39;t explain command lag.</span></div>
     </div>
     <div class="panel">
       <div class="label">Where the lag sits</div>
@@ -53,11 +53,11 @@
         <div class="keys" id="unit-keys"></div>
       </div>
 
-      <div class="stat"><span><strong>We&#39;re surveying and interviewing the slowest units about what happens before entry.</strong> UX optimizations won&#39;t fix network issues or not knowing how to get into the app.</span></div>
+      <div class="stat"><span><strong>We&#39;re interviewing the slowest units to diagnose pre-entry blockers.</strong> UI polish won&#39;t fix access, comms, or workflow gaps.</span></div>
     </div>
   </div>
 
-  <div class="source">Source: OSIT records for the 25 units with reports in the baseline. Total wait = reports × time to report. Each unit's median time each month, averaged across its months, as in our November updates. Rank (Spearman) correlation; the trend line is fitted on log scales. A correlation doesn't show why.</div>
+  <div class="source">Source: OSIT records for the 25 units with reports in the baseline. Total wait is a weighted wait index: each unit's reports a month × its time to report, so a unit that reports often and slowly weighs most. Each unit's median time each month, averaged across its months, as in our November updates. Rank (Spearman) correlation; the trend line is fitted on log scales. A correlation doesn't show why.</div>
   <div class="pageno">03</div>
 
 <script>
@@ -93,7 +93,7 @@ const ACCENT = "#c2553c", DOT = "#2f5ea8";
 const rho = pearson(ranks(D.map(d => d.reports)), ranks(D.map(d => d.t))).r;
 const hi = D.filter(d => d.reports >= 90), lo = D.filter(d => d.reports < 10);
 $("corr-head").textContent = `Spearman ρ = ${rho.toFixed(2).replace("-", "−")} (n = ${D.length})`;
-$("corr-note").textContent = `~${fmt(median(hi.map(d => d.t)))} at 90+ reports/mo vs. ~${fmt(median(lo.map(d => d.t)))} under 10/mo.`;
+$("corr-note").textContent = `Median ~${fmt(median(hi.map(d => d.t)))} at 90+ reports/mo vs. ~${fmt(median(lo.map(d => d.t)))} under 10/mo`;
 
 const svg = $("scatter"), W = 800, H = 372, L = 78, R = 20, T = 14, B = 48;
 const X0 = lg(1.5), X1 = lg(600), Y0 = lg(10), Y1 = lg(1209600);
@@ -123,8 +123,8 @@ const SHADES = ["#a3412b", "#c2553c", "#d9806b", "#e9ab9b"];
 const parts = byW.slice(0, 4).map((d, i) => ({ l: d.unit, v: d.w / Wt, c: SHADES[i] }));
 parts.push({ l: `Other ${D.length - 4} units`, v: 1 - parts.reduce((s, p) => s + p.v, 0), c: "#9aa8c0" });
 $("units").innerHTML = parts.map(p => `<div style="width:${p.v * 100}%;background:${p.c}">${pct(p.v)}</div>`).join("");
-$("lag-head").textContent = `${pct(W1 / Wt)} happens before entry`;
-$("lag-note").textContent = `${parts.length - 1} units account for ${pct(1 - parts[parts.length - 1].v)} of total wait; the other ${D.length - (parts.length - 1)} share ${pct(parts[parts.length - 1].v)}.`;
+$("lag-head").textContent = `${pct(1 - parts[parts.length - 1].v)} of total wait is concentrated in ${parts.length - 1} units`;
+$("lag-note").textContent = `${pct(W1 / Wt)} of report time happens before OSIT entry; ${parts.length - 1} units drive ${pct(1 - parts[parts.length - 1].v)} of total wait.`;
 $("unit-keys").innerHTML = parts.map(p => `<span><i style="background:${p.c}"></i>${p.l}</span>`).join("");
 </script>
 </body>
