@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>What the data shows: frequent reporters are faster, and a few units hold most of the wait</title>
+<title>The evidence: reporting load is not what slows commands down</title>
 <link rel="stylesheet" href="slides.css">
 <style>
   .grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px; margin-top: 28px; }
@@ -24,9 +24,9 @@
 </style>
 </head>
 <body>
-  <div class="kicker">Learning: what the data shows</div>
-  <h1>High-volume reporters are faster;<br>four units drive most of the lag.</h1>
-  <div class="sub">OSIT timestamps pointed us to the bottleneck. Surveys and interviews tell us why.</div>
+  <div class="kicker">The evidence</div>
+  <h1>Reporting load isn't what slows commands down.<br>Getting the first report in is.</h1>
+  <div class="sub">OSIT's own timestamps showed us where commands wait, so we follow the lag, not the burden.</div>
 
   <div class="grid">
     <div class="panel">
@@ -58,7 +58,7 @@
   </div>
 
   <div class="source">Source: OSIT records for the 25 units with reports in the baseline. Total wait = reports × time to report. Each unit's median time each month, averaged across its months, as in our November updates. Rank (Spearman) correlation; the trend line is fitted on log scales. A correlation doesn't show why.</div>
-  <div class="pageno">05b</div>
+  <div class="pageno">03</div>
 
 <script>
 // Seconds. Each step is the unit's median that month, averaged across its months; reports = average a month.

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Secondary value: every data consumer reads current status without asking</title>
+<link rel="stylesheet" href="slides.css">
+<style>
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 30px; }
+  .lane { border-radius: 14px; padding: 18px 22px 20px; }
+  .lane.before { background: #fdf6f4; border: 2px solid #f1d3ca; }
+  .lane.after { background: #eef3fb; border: 2px solid #c9d7ef; }
+  .before .label { color: #a3412b; } .after .label { color: #2f5ea8; }
+  svg text { font-family: "Segoe UI", Arial, sans-serif; }
+  .chips { display: flex; gap: 10px; margin-top: 4px; flex-wrap: wrap; }
+  .chip { font-size: 14px; font-weight: 700; border-radius: 999px; padding: 5px 14px; }
+  .chip.bad { color: #a3412b; background: #fdeeea; border: 2px solid #f1c6bb; }
+  .chip.good { color: #2f7a5a; background: #eef8f2; border: 2px solid #c6e5d3; }
+  .strip p { font-size: 21px; }
+</style>
+</head>
+<body>
+  <div class="kicker">Secondary value: data consumers</div>
+  <h1>Everyone else who needs unit status works from<br>stale data, or has to ask for it.</h1>
+  <div class="sub">HQ, logistics, sustainment and leadership all need the same status the commands get.</div>
+
+  <div class="compare">
+    <div class="lane before">
+      <div class="label">Without a published source</div>
+      <svg width="100%" height="330" viewBox="0 0 680 330">
+        <!-- units and commands on the left, consumers on the right; every consumer asks every source -->
+        <g stroke="#d9806b" stroke-width="2" fill="none" stroke-dasharray="5 5" opacity="0.85">
+          <path d="M200 70 L470 40"/><path d="M200 70 L470 115"/><path d="M200 70 L470 190"/><path d="M200 70 L470 265"/>
+          <path d="M200 165 L470 40"/><path d="M200 165 L470 115"/><path d="M200 165 L470 190"/><path d="M200 165 L470 265"/>
+          <path d="M200 260 L470 40"/><path d="M200 260 L470 115"/><path d="M200 260 L470 190"/><path d="M200 260 L470 265"/>
+        </g>
+        <g font-size="15" font-weight="700" fill="#1d2433">
+          <rect x="10" y="45" width="190" height="50" rx="10" fill="#fff" stroke="#c9d7ef" stroke-width="2"/><text x="105" y="76" text-anchor="middle">Unit operators</text>
+          <rect x="10" y="140" width="190" height="50" rx="10" fill="#fff" stroke="#c9d7ef" stroke-width="2"/><text x="105" y="171" text-anchor="middle">Unit operators</text>
+          <rect x="10" y="235" width="190" height="50" rx="10" fill="#fff" stroke="#dde2ea" stroke-width="2"/><text x="105" y="266" text-anchor="middle">Commands</text>
+          <rect x="470" y="18" width="200" height="44" rx="10" fill="#fff" stroke="#dde2ea" stroke-width="2"/><text x="570" y="46" text-anchor="middle">HQ readiness</text>
+          <rect x="470" y="93" width="200" height="44" rx="10" fill="#fff" stroke="#dde2ea" stroke-width="2"/><text x="570" y="121" text-anchor="middle">Logistics</text>
+          <rect x="470" y="168" width="200" height="44" rx="10" fill="#fff" stroke="#dde2ea" stroke-width="2"/><text x="570" y="196" text-anchor="middle">Sustainment</text>
+          <rect x="470" y="243" width="200" height="44" rx="10" fill="#fff" stroke="#dde2ea" stroke-width="2"/><text x="570" y="271" text-anchor="middle">Leadership briefs</text>
+        </g>
+        <rect x="262" y="140" width="146" height="50" rx="25" fill="#fdeeea" stroke="#f1c6bb" stroke-width="2"/>
+        <text x="335" y="161" font-size="13" font-weight="700" fill="#a3412b" text-anchor="middle">"What's the latest?"</text>
+        <text x="335" y="179" font-size="12" fill="#a3412b" text-anchor="middle">calls, emails, slides</text>
+        <text x="340" y="320" font-size="14" fill="#5a6478" text-anchor="middle">Every new consumer adds more asks of operators and commands.</text>
+      </svg>
+      <div class="chips"><span class="chip bad">Stale by the time it lands</span><span class="chip bad">Interrupts operators</span><span class="chip bad">Grows with every reader</span></div>
+    </div>
+
+    <div class="lane after">
+      <div class="label">With OSIT</div>
+      <svg width="100%" height="330" viewBox="0 0 680 330">
+        <g stroke="#2f5ea8" stroke-width="2.5" fill="none">
+          <path d="M240 165 C 360 165, 360 40, 470 40"/><path d="M240 165 C 360 165, 360 115, 470 115"/>
+          <path d="M240 165 C 360 165, 360 190, 470 190"/><path d="M240 165 C 360 165, 360 265, 470 265"/>
+        </g>
+        <line x1="10" y1="165" x2="80" y2="165" stroke="#9aa8c0" stroke-width="3"/>
+        <rect x="80" y="115" width="160" height="100" rx="14" fill="#1f3f73"/>
+        <text x="160" y="160" font-size="28" font-weight="800" fill="#fff" text-anchor="middle">OSIT</text>
+        <text x="160" y="186" font-size="14" fill="#dbe6f7" text-anchor="middle">published once</text>
+        <text x="10" y="150" font-size="13" font-weight="700" fill="#2f5ea8">Units</text>
+        <g font-size="15" font-weight="700" fill="#1d2433">
+          <rect x="470" y="18" width="200" height="44" rx="10" fill="#fff" stroke="#c9d7ef" stroke-width="2"/><text x="570" y="46" text-anchor="middle">HQ readiness</text>
+          <rect x="470" y="93" width="200" height="44" rx="10" fill="#fff" stroke="#c9d7ef" stroke-width="2"/><text x="570" y="121" text-anchor="middle">Logistics</text>
+          <rect x="470" y="168" width="200" height="44" rx="10" fill="#fff" stroke="#c9d7ef" stroke-width="2"/><text x="570" y="196" text-anchor="middle">Sustainment</text>
+          <rect x="470" y="243" width="200" height="44" rx="10" fill="#fff" stroke="#c9d7ef" stroke-width="2"/><text x="570" y="271" text-anchor="middle">Leadership briefs</text>
+        </g>
+        <text x="340" y="320" font-size="14" fill="#5a6478" text-anchor="middle">A new consumer reads the feed. Units do nothing extra.</text>
+      </svg>
+      <div class="chips"><span class="chip good">Current as the unit's report</span><span class="chip good">No one has to ask</span><span class="chip good">Scales at no cost to units</span></div>
+    </div>
+  </div>
+
+  <div class="strip blue">
+    <div class="label">Why it scales</div>
+    <p>Each consumer that reads OSIT instead of asking is one less call to a unit or command. The more readers, the bigger the payoff.</p>
+  </div>
+  <div class="pageno">06</div>
+</body>
+</html>

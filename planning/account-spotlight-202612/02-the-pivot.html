@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The pivot: the value is in the first report reaching the command</title>
+<link rel="stylesheet" href="slides.css">
+<style>
+  .split { display: grid; grid-template-columns: 1fr 1.25fr; gap: 26px; margin-top: 36px; }
+  .side { border-radius: 14px; padding: 22px 24px; display: flex; flex-direction: column; }
+  .side .title { font-size: 26px; font-weight: 700; line-height: 1.2; margin-top: 8px; }
+  .side .body { font-size: 17px; line-height: 1.45; margin-top: 10px; }
+  .was { background: #f5f6f8; border: 2px solid #dde2ea; }
+  .was .label { color: #8a94a8; }
+  .was .body { color: #5a6478; }
+  .now { background: #1f3f73; border: 2px solid #1f3f73; color: #fff; }
+  .now .label { color: #a9c3ec; }
+  .now .body { color: #dbe6f7; }
+  .verdict { display: flex; gap: 10px; margin-top: auto; padding-top: 18px; flex-wrap: wrap; }
+  .tag { font-size: 14px; font-weight: 700; border-radius: 999px; padding: 5px 14px; }
+  .tag.meh { color: #5a6478; background: #fff; border: 2px solid #dde2ea; }
+  .tag.hi { color: #1f3f73; background: #ffd27a; border: 2px solid #ffd27a; }
+  .chain { display: flex; align-items: center; margin-top: 16px; }
+  .chain div.s { flex: 1; background: rgba(255,255,255,0.1); border-radius: 10px; padding: 10px 8px; font-size: 15px; font-weight: 700; text-align: center; line-height: 1.25; }
+  .chain div.s.d { background: #eef8f2; color: #1f5a40; }
+  .chain i { flex: none; width: 22px; height: 3px; background: #a9c3ec; position: relative; margin: 0 4px 0 2px; }
+  .chain i::after { content: ""; position: absolute; right: -2px; top: -5px; border-left: 8px solid #a9c3ec; border-top: 6.5px solid transparent; border-bottom: 6.5px solid transparent; }
+  .chain-note { font-size: 14px; color: #ffd27a; font-weight: 700; margin-top: 8px; }
+  .why { margin-top: 26px; display: flex; align-items: center; gap: 18px; background: #eef3fb; border-left: 6px solid #2f5ea8; border-radius: 10px; padding: 16px 22px; }
+  .why .label { color: #2f5ea8; white-space: nowrap; }
+  .why p { font-size: 20px; font-weight: 600; line-height: 1.35; }
+</style>
+</head>
+<body>
+  <div class="kicker">The pivot</div>
+  <h1>The mission waits on the first report,<br>not the fourth.</h1>
+  <div class="sub">Repeat reporting is real pain. But the decision has usually been made by the time it happens.</div>
+
+  <div class="split">
+    <div class="side was">
+      <div class="label">Reports 2, 3 and 4</div>
+      <div class="title">Costly for operators, small for the mission</div>
+      <div class="body">Re-reporting the same change takes operators' time, and they feel it. But by then the command already has the news and is deciding what to do.</div>
+      <div class="body">Cutting these reports helps the unit. It barely moves a command's decision.</div>
+      <div class="verdict"><span class="tag meh">Real burden</span><span class="tag meh">Low mission impact</span></div>
+    </div>
+    <div class="side now">
+      <div class="label">Report 1</div>
+      <div class="title">Where the mission's value is</div>
+      <div class="body">The first report is what commands act on: keep running, pull a system from maintenance, or move an operation. Today it is phoned in, then copied by hand twice.</div>
+      <div class="chain">
+        <div class="s">Phone call</div><i></i>
+        <div class="s">Written on paper</div><i></i>
+        <div class="s">Typed into systems</div><i></i>
+        <div class="s d">Mission decision</div>
+      </div>
+      <div class="chain-note">Each hand-off adds delay and loses detail.</div>
+      <div class="verdict"><span class="tag hi">Speed to command</span><span class="tag hi">Accuracy</span><span class="tag hi">Full detail</span></div>
+    </div>
+  </div>
+
+  <div class="why">
+    <div class="label">So we pivoted</div>
+    <p>From "fewer reports for operators" to "the first report reaches the command fast, accurate and complete."</p>
+  </div>
+  <div class="pageno">02</div>
+</body>
+</html>
