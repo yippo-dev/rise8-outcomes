@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OSIT leadership report</title>
+<style>
+  :root {
+    color-scheme: light;
+    --surface: #fcfcfb;
+    --surface-2: #f3f2ef;
+    --text-primary: #0b0b0b;
+    --text-secondary: #52514e;
+    --text-muted: #7a7974;
+    --grid: #e4e3df;
+    --accent: #2a78d6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --surface: #1a1a19;
+      --surface-2: #242423;
+      --text-primary: #f0efec;
+      --text-secondary: #c3c2b7;
+      --text-muted: #8f8e86;
+      --grid: #33332f;
+      --accent: #3987e5;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --surface: #1a1a19;
+    --surface-2: #242423;
+    --text-primary: #f0efec;
+    --text-secondary: #c3c2b7;
+    --text-muted: #8f8e86;
+    --grid: #33332f;
+    --accent: #3987e5;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--surface);
+    color: var(--text-primary);
+    font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  h2 { font-size: 18px; margin: 32px 0 8px; }
+  h3 { font-size: 15px; margin: 20px 0 4px; }
+  p, li { color: var(--text-secondary); }
+  p { margin: 8px 0; }
+  strong { color: var(--text-primary); }
+  ul, ol { padding-left: 20px; margin: 8px 0; }
+  li { margin: 6px 0; }
+  .meta { color: var(--text-muted); font-size: 13px; }
+  .vision {
+    background: var(--surface-2);
+    border-left: 3px solid var(--accent);
+    border-radius: 4px;
+    padding: 12px 16px;
+    margin-top: 24px;
+  }
+  .vision h2 { margin-top: 0; }
+  .tag { color: var(--text-muted); font-style: italic; }
+  .todo { background: #fff3c4; color: #5a4500; padding: 0 4px; border-radius: 3px; }
+  hr { border: 0; border-top: 1px solid var(--grid); margin: 40px 0 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>OSIT: Leadership Report</h1>
+  <p class="meta"><strong>Period:</strong> 16 – 22 December 2026 · <strong>From:</strong> Rise8 OSIT team</p>
+
+  <section class="vision">
+    <h2>Our vision</h2>
+    <p>A unit publishes its status once, and every command, stakeholder and system that needs it reads the same report in its own products. That status has to be up to date and accurate, matter to the mission enough that commands and units choose to use it, and keep working as units are added and OSIT is handed over.</p>
+    <p>The vision rests on three pillars, in priority order. We rank our work by the highest pillar it moves.</p>
+    <ol class="pillars">
+      <li><strong>Up to date and accurate.</strong> The published status is current and right, so nobody decides on a status that isn't true.</li>
+      <li><strong>Mission relevant.</strong> Commands and reporters find the units and systems they need to plan, task, brief and report, so they choose to use it. A unit joins OSIT when a command needs its status for its mission.</li>
+      <li><strong>Adaptable.</strong> Units and systems can be added and kept up to date without our team, and OSIT keeps working after it is handed over.</li>
+    </ol>
+  </section>
+
+  <h2>Progress</h2>
+  <ul>
+    <li><strong>Heard MaLT's First Asks</strong> <span class="tag">(Mission relevant)</span>: On 17 December the MaLT team, formerly the weapon systems team, asked us for three things: each system's weapon system designator, a cleaned-up system type, and location coordinates. They are early and have no project charter yet, so their goals aren't clear. But being a good partner to them matters, so we recommend starting with what is easy.</li>
+    <li><strong>Start With the Designator and Physical Assets</strong> <span class="tag">(Mission relevant)</span>: We recommend sharing which weapon system designator goes with each OSIT system with our partners on SIPR, and cleaning up the system type enough to mark which systems are physical assets, because those are all MaLT cares about.</li>
+    <li><strong>Home Base Locations for Now</strong> <span class="tag">(Mission relevant)</span>: We told MaLT, tentatively, that we can work out each system's home base, which is what they use today. Exact locations could mean asking operators for more in their official reports to commands, so we recommend researching that with users first.</li>
+  </ul>
+
+  <h2>Plans</h2>
+  <ul>
+    <li><strong>Confirm What MaLT Needs</strong> <span class="tag">(Mission relevant)</span>: Walk through the system type with the MaLT team to check it marks the physical assets they need, and find out what home base locations don't give them today.</li>
+    <li><strong>Test Single-Step Reporting</strong> <span class="tag">(Up to date and accurate)</span>: Try a cheap prototype of single-step reporting with the units that report fastest, behind a switch we can turn off. Check with 4 SOPS, the unit most likely to need two steps.</li>
+    <li><strong>Map the Path to Operational Use</strong> <span class="tag">(Mission relevant)</span>: Lay out the steps to the memo that puts OSIT into operational use, and roughly when each falls, so our work lines up behind it. The memo also starts the clock on bringing on new units.</li>
+  </ul>
+
+  <h2>Helps</h2>
+  <ul>
+    <li><strong>One MaLT Integration Proposal by Mid-January</strong>: Give us until mid-January to bring you one proposal of every field MaLT integration adds to the data OSIT publishes. To help, point us to who owns ODIN, and introduce us to Lt Fortner, OPS 360's government lead.</li>
+    <li><strong>Steps to the Operational Use Memo</strong>: Help us understand who needs to agree to the memo, who signs it and when, so we can support you at each step rather than guess.</li>
+  </ul>
+
+  <hr>
+
+  <h2>Progress in detail</h2>
+  <p>What happened to last period's plans and asks:</p>
+  <ul>
+    <li><strong>Research What MaLT Integration Needs</strong> <span class="tag">(Under way)</span>: We met the MaLT team on 17 December and Lockheed's IS3 team on 18 December. What they told us is below. <span class="todo">To confirm: ODIN, Amanda at Palantir, Lt Fortner.</span></li>
+    <li><strong>Test Single-Step Reporting</strong> <span class="todo">To confirm: status and why.</span></li>
+    <li><strong>Map the Path to Operational Use</strong> <span class="todo">To confirm: status and why.</span></li>
+    <li><strong>Grow the Feedback Channel</strong> <span class="todo">To confirm: status and why.</span></li>
+    <li><strong>Launch Reporting Delay Survey</strong> <span class="todo">To confirm: is the spreadsheet export in?</span></li>
+    <li><strong>Make Data Analysis Scale</strong> <span class="tag">(Not due yet)</span>: We plan to sit down on it as a team early next year.</li>
+    <li><strong>One MaLT Integration Proposal by Mid-January</strong> <span class="todo">To confirm: did leadership agree the time box and make the introductions?</span></li>
+    <li><strong>Steps to the Operational Use Memo</strong> <span class="todo">To confirm: any answer yet?</span></li>
+  </ul>
+  <p><strong>What MaLT asked for.</strong> MaLT is still early, without a project charter, so we don't yet understand its goals. They asked for three things:</p>
+  <ul>
+    <li><strong>The weapon system designator.</strong> MaLT uses it to find the systems it needs in OSIT's data and to map each one to its weapon system. Not every OSIT system has a designator, and one weapon system can span many OSIT systems.</li>
+    <li><strong>A cleaned-up system type.</strong> OSIT records whether each thing a unit reports on is a mission, a function, a system, a subsystem or a component. MaLT told us this is wrong in places. That doesn't surprise us, because nobody has asked for it or used it until now. We didn't have time to go through it together, so we don't yet know whether we even agree on what each type means.</li>
+    <li><strong>Location coordinates.</strong> MaLT assumes this means systems on the ground, not satellites moving at thousands of miles an hour, but nobody has checked that. Today they point to each system's home base, and that has been good enough, so it isn't clear yet what is missing.</li>
+  </ul>
+  <p><strong>Why we recommend starting small.</strong> Being seen as a good partner to MaLT matters, and two of the asks are quick for us. Sharing which designator goes with each OSIT system lets MaLT start finding and mapping its systems straight away. Cleaning up the system type so it marks physical assets gives MaLT what it actually uses. Whether everyone agrees where a system ends and a subsystem begins matters much less to them, and a short check with their team will confirm it.</p>
+  <p><strong>Why there are no shared words for the parts of a system.</strong> It isn't clear anyone has one agreed meaning for mission, function, system, subsystem and component. When Lockheed's IS3 team looked at OSIT's data on 18 December, they said their product goes a few levels deeper, and they never used the words we use for any of those levels. So we recommend fixing the system type only as far as MaLT needs it, rather than trying to settle definitions for everyone.</p>
+  <p><strong>Why exact locations need research first.</strong> We don't know where accurate locations would come from. MaLT assumes we would ask operators, but that would add to the official report units send to commands, which doesn't ask for location today. We don't want to add to that report without knowing who needs exact locations, for which systems, and what home base locations don't already give them.</p>
+
+  <h2>Plans in detail</h2>
+  <ul>
+    <li><strong>Confirm What MaLT Needs</strong>: We will go through the system type with the MaLT team, so they can check that it marks the physical assets they need. Then we will clean it up and share which weapon system designator goes with each OSIT system with our partners on SIPR. We will work out each system's home base, and ask MaLT's users what a home base location doesn't give them. That tells us whether exact locations are worth asking operators for. What we learn goes into the one proposal we bring you by mid-January, alongside what we learn about ODIN and from OPS 360.</li>
+    <li><strong>Test Single-Step Reporting</strong>: We will start with the units that report fastest, because they already show they don't need to wait before sending a report. It sits behind a switch, so we can turn it off for any unit without putting reporting at risk. We will test the prototype with them before rolling it out further. We will also check with 4 SOPS. We designed the second step for units like them, which take longer to report and need to hold a report before it goes to commands. If even 4 SOPS doesn't need it, we will keep going to every unit.</li>
+    <li><strong>Map the Path to Operational Use</strong>: Working with you, we will list each step to the operational use memo, who owns it and roughly when it falls, and line our own work up behind it. The soak period of one to two months starts when the memo goes out, and new units, starting with 16 EWS, follow after it. So the date of the memo sets when OSIT can grow again.</li>
+    <li><strong>Grow the Feedback Channel</strong>: We will keep inviting every reporter and command user we talk to, starting with 4 SOPS and the units in the single-step prototype.</li>
+    <li><strong>Launch Reporting Delay Survey</strong>: We will add a way to export the reporter list from the dashboard as a spreadsheet file, then send you the draft email to review before it goes out.</li>
+    <li><strong>Make Data Analysis Scale</strong>: Early next year we will sit down as a team to decide how to make data analysis faster and where it ranks. It isn't urgent.</li>
+  </ul>
+
+  <h2>Helps in detail</h2>
+  <ul>
+    <li><strong>Steps to the Operational Use Memo</strong>: In practice, OSIT is already in operational use. NSDC and CSpOC read it live, and CSpOC asked 10 SOPS to report in it. Once we know the steps and who owns each, we can have the right material ready before each one, such as the roadshow slides and our risk assessment matrix, and avoid surprising anyone along the way.</li>
+    <li><strong>One MaLT Integration Proposal by Mid-January</strong>: A single proposal saves you time, because you review one complete set of fields rather than a column at a time, and the teams that use OSIT's data, including Palantir, coordinate with us once. An introduction to ODIN's owner and to Lt Fortner would let us settle identifiers and names early, so the proposal matches what MaLT and OPS 360 already use.</li>
+  </ul>
+  <p>Smaller recommendations to confirm when you have time:</p>
+  <ul>
+    <li><strong>Start MaLT With the Designator and Physical Assets</strong>: We recommend sharing which weapon system designator goes with each OSIT system with our partners on SIPR, and cleaning up the system type so it marks physical assets, before anything else MaLT asked for.</li>
+    <li><strong>Home Base Locations, Not Exact Locations, for Now</strong>: We tentatively told MaLT we can work out each system's home base. We recommend not asking operators for exact locations until research with users shows who needs them and why.</li>
+    <li><strong>Move to Single-Step Reporting</strong>: We recommend replacing two-step reporting with single-step reporting, starting with the fastest units and widening once the prototype and 4 SOPS bear it out.</li>
+  </ul>
+</main>
+</body>
+</html>
