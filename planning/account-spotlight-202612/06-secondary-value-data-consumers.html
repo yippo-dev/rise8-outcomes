@@ -20,8 +20,8 @@
 </head>
 <body>
   <div class="kicker">Secondary value: data consumers</div>
-  <h1>Everyone else who needs unit status works from<br>stale data, or has to ask for it.</h1>
-  <div class="sub">HQ, logistics, sustainment and leadership all need the same status the commands get.</div>
+  <h1>Downstream teams rely on stale status&mdash;<br>or interrupt units to get it.</h1>
+  <div class="sub">HQ, logistics, sustainment, and leadership all need the same picture commands see.</div>
 
   <div class="compare">
     <div class="lane before">
@@ -34,8 +34,8 @@
           <path d="M200 260 L470 40"/><path d="M200 260 L470 115"/><path d="M200 260 L470 190"/><path d="M200 260 L470 265"/>
         </g>
         <g font-size="15" font-weight="700" fill="#1d2433">
-          <rect x="10" y="45" width="190" height="50" rx="10" fill="#fff" stroke="#c9d7ef" stroke-width="2"/><text x="105" y="76" text-anchor="middle">Unit operators</text>
-          <rect x="10" y="140" width="190" height="50" rx="10" fill="#fff" stroke="#c9d7ef" stroke-width="2"/><text x="105" y="171" text-anchor="middle">Unit operators</text>
+          <rect x="10" y="45" width="190" height="50" rx="10" fill="#fff" stroke="#c9d7ef" stroke-width="2"/><text x="105" y="76" text-anchor="middle">Units</text>
+          <rect x="10" y="140" width="190" height="50" rx="10" fill="#fff" stroke="#c9d7ef" stroke-width="2"/><text x="105" y="171" text-anchor="middle">Crews / Ops</text>
           <rect x="10" y="235" width="190" height="50" rx="10" fill="#fff" stroke="#dde2ea" stroke-width="2"/><text x="105" y="266" text-anchor="middle">Commands</text>
           <rect x="470" y="18" width="200" height="44" rx="10" fill="#fff" stroke="#dde2ea" stroke-width="2"/><text x="570" y="46" text-anchor="middle">HQ readiness</text>
           <rect x="470" y="93" width="200" height="44" rx="10" fill="#fff" stroke="#dde2ea" stroke-width="2"/><text x="570" y="121" text-anchor="middle">Logistics</text>
@@ -45,9 +45,9 @@
         <rect x="262" y="140" width="146" height="50" rx="25" fill="#fdeeea" stroke="#f1c6bb" stroke-width="2"/>
         <text x="335" y="161" font-size="13" font-weight="700" fill="#a3412b" text-anchor="middle">"What's the latest?"</text>
         <text x="335" y="179" font-size="12" fill="#a3412b" text-anchor="middle">calls, emails, slides</text>
-        <text x="340" y="320" font-size="14" fill="#5a6478" text-anchor="middle">Every new consumer adds more asks of operators and commands.</text>
+        <text x="340" y="320" font-size="14" fill="#5a6478" text-anchor="middle">Every new consumer multiplies ad-hoc asks.</text>
       </svg>
-      <div class="chips"><span class="chip bad">Stale by the time it lands</span><span class="chip bad">Interrupts operators</span><span class="chip bad">Grows with every reader</span></div>
+      <div class="chips"><span class="chip bad">Stale on arrival</span><span class="chip bad">Interrupts crews</span><span class="chip bad">Scales linearly as pain</span></div>
     </div>
 
     <div class="lane after">
@@ -68,15 +68,15 @@
           <rect x="470" y="168" width="200" height="44" rx="10" fill="#fff" stroke="#c9d7ef" stroke-width="2"/><text x="570" y="196" text-anchor="middle">Sustainment</text>
           <rect x="470" y="243" width="200" height="44" rx="10" fill="#fff" stroke="#c9d7ef" stroke-width="2"/><text x="570" y="271" text-anchor="middle">Leadership briefs</text>
         </g>
-        <text x="340" y="320" font-size="14" fill="#5a6478" text-anchor="middle">A new consumer reads the feed. Units do nothing extra.</text>
+        <text x="340" y="320" font-size="14" fill="#5a6478" text-anchor="middle">Consumers read the feed; units do nothing extra.</text>
       </svg>
-      <div class="chips"><span class="chip good">Current as the unit's report</span><span class="chip good">No one has to ask</span><span class="chip good">Scales at no cost to units</span></div>
+      <div class="chips"><span class="chip good">In sync with command</span><span class="chip good">Zero ask overhead</span><span class="chip good">Free to add readers</span></div>
     </div>
   </div>
 
   <div class="strip blue">
     <div class="label">Why it scales</div>
-    <p>Each consumer that reads OSIT instead of asking is one less call to a unit or command. The more readers, the bigger the payoff.</p>
+    <p>Every consumer that reads OSIT instead of asking saves a unit or command interruption. More readers, bigger return.</p>
   </div>
   <div class="pageno">06</div>
 </body>
