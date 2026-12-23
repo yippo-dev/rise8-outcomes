@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OSIT brief: how MaLT gets its mapping</title>
+<style>
+  :root {
+    color-scheme: light;
+    --surface: #fcfcfb;
+    --surface-2: #f3f2ef;
+    --text-primary: #0b0b0b;
+    --text-secondary: #52514e;
+    --text-muted: #7a7974;
+    --grid: #e4e3df;
+    --accent: #2a78d6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --surface: #1a1a19;
+      --surface-2: #242423;
+      --text-primary: #f0efec;
+      --text-secondary: #c3c2b7;
+      --text-muted: #8f8e86;
+      --grid: #33332f;
+      --accent: #3987e5;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --surface: #1a1a19;
+    --surface-2: #242423;
+    --text-primary: #f0efec;
+    --text-secondary: #c3c2b7;
+    --text-muted: #8f8e86;
+    --grid: #33332f;
+    --accent: #3987e5;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--surface);
+    color: var(--text-primary);
+    font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  h2 { font-size: 18px; margin: 32px 0 8px; }
+  h3 { font-size: 15px; margin: 20px 0 4px; }
+  p, li { color: var(--text-secondary); }
+  p { margin: 8px 0; }
+  strong { color: var(--text-primary); }
+  ul, ol { padding-left: 20px; margin: 8px 0; }
+  li { margin: 6px 0; }
+  .meta { color: var(--text-muted); font-size: 13px; }
+  .bluf {
+    background: var(--surface-2);
+    border-left: 3px solid var(--accent);
+    border-radius: 4px;
+    padding: 12px 16px;
+    margin-top: 24px;
+  }
+  .bluf h2 { margin-top: 0; }
+  .options { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin-top: 12px; }
+  .option { border: 1px solid var(--grid); border-radius: 6px; padding: 12px 16px; }
+  .option h3 { margin-top: 0; }
+  .tag { color: var(--text-muted); font-style: italic; }
+  hr { border: 0; border-top: 1px solid var(--grid); margin: 40px 0 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>OSIT Brief: How MaLT Gets Its Mapping</h1>
+  <p class="meta"><strong>For:</strong> Col Lang · <strong>Goes with:</strong> the leadership report for 16 – 22 December 2026 · <strong>From:</strong> Rise8 OSIT team</p>
+
+  <section class="bluf">
+    <h2>Bottom line</h2>
+    <p>We recommend giving MaLT a spreadsheet now, then changing the data OSIT publishes once, in mid-February, so MaLT and every other team that reads OSIT stop matching systems by hand. Before we commit to that date, we'd like your help confirming two things: why MaLT needs the mapping inside its own data rather than in a spreadsheet, and whether MaLT is working to a date of its own.</p>
+  </section>
+
+  <h2>What MaLT needs</h2>
+  <p>MaLT, the weapon systems dashboard under its new name, needs to know which weapon system each OSIT system belongs to. It asked us for each system's weapon system designator, a cleaned-up entity type that marks the physical assets it maintains, and locations. MaLT's team told us their goal is for users to find everything inside MaLT, without an outside reference, as far as the data they map allows.</p>
+
+  <h2>The two options</h2>
+  <div class="options">
+    <div class="option">
+      <h3>Option A: Spreadsheet now, published change in mid-February <span class="tag">(recommended)</span></h3>
+      <ul>
+        <li><strong>Now:</strong> we share a spreadsheet on SIPR of which designator goes with each OSIT system, so MaLT can start mapping straight away.</li>
+        <li><strong>8 January:</strong> we watch MaLT's S4 experts map a handful of real systems, to see what they need.</li>
+        <li><strong>Mid-January:</strong> we settle which new fields OSIT publishes and give every team that reads OSIT the month's notice they need before a change.</li>
+        <li><strong>Late January:</strong> we add the fields inside OSIT, where changes are cheap to undo, with time set aside to coordinate with MaLT.</li>
+        <li><strong>Mid-February:</strong> OSIT publishes identifiers, locations, the cleaned-up entity type and maintenance details together, in one change.</li>
+      </ul>
+      <p><strong>Gives:</strong> MaLT finds the mapping in OSIT's own data. CSpOC's dashboard, SPACECOM's common operating picture and other readers get it too. CSpOC's dashboard developer renamed at least 70% of the systems OSIT publishes by hand.</p>
+      <p><strong>Costs:</strong> a month's notice, and testing that every downstream transfer accepts the new fields. A change to published data is costly to undo, because every reader may build on it.</p>
+    </div>
+    <div class="option">
+      <h3>Option B: Spreadsheet only</h3>
+      <ul>
+        <li><strong>Now:</strong> the same spreadsheet on SIPR.</li>
+        <li><strong>After that:</strong> MaLT maps from the spreadsheet, and OSIT's published data stays as it is for now.</li>
+      </ul>
+      <p><strong>Gives:</strong> MaLT can start at once, and we skip the notice, the build and the release.</p>
+      <p><strong>Costs:</strong> the spreadsheet sits outside MaLT, which works against MaLT's goal of keeping everything in one place, and someone has to keep it in step by hand as units add or change systems. Every other reader keeps matching systems by hand until a later change.</p>
+    </div>
+  </div>
+
+  <h2>What we'd like from you</h2>
+  <ul>
+    <li><strong>Confirm Option A, or tell us to hold at Option B.</strong></li>
+    <li><strong>Why the mapping must live in MaLT.</strong> Help us confirm with MaLT what it needs that a spreadsheet can't give it. If the answer is "nothing yet", Option B is enough for MaLT for now, and the published change would serve the other readers.</li>
+    <li><strong>Whether MaLT is working to a date.</strong> Mid-February is our own date: settling the fields in mid-January, plus the month's notice. If MaLT has a date of its own, or nothing forces one, we'd like to know before we send the notice.</li>
+  </ul>
+
+  <hr>
+
+  <h2>Why we recommend Option A</h2>
+  <p>The spreadsheet is the first step of both options, so MaLT isn't kept waiting either way. Watching MaLT use it in January shows us which fields OSIT should publish, before we make a change that is costly to undo. Changing published data once, for every reader, costs less than changing it again for each team that asks. CSpOC's dashboard and SPACECOM's common operating picture already need the same identifiers and locations that MaLT does.</p>
+  <p>Dates are targets. A slip in settling the fields in January moves the February release by the same amount, because the month's notice can't be shortened. Filling in the new data in OSIT runs on its own and doesn't hold up the release.</p>
+</main>
+</body>
+</html>
