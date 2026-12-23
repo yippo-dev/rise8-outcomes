@@ -7,7 +7,7 @@
 <style>
   :root {
     color-scheme: light;
-    --surface: #fcfcfb;
+    --surface: #ffffff;
     --surface-2: #f3f2ef;
     --text-primary: #0b0b0b;
     --text-secondary: #52514e;
@@ -15,6 +15,10 @@
     --grid: #e4e3df;
     --accent: #2a78d6;
     --f-acc: #4f46b8; --f-p1: #7a5af5; --f-p2: #c2410c; --f-ok: #2f7d4f; --f-warn: #a15c00;
+    --box: #ffffff; --tick: #c9c8c3;
+    --near-soft: #e6f0fb; --near-faint: #f3f8fd; --near-t: #1d5fae;
+    --acc-soft: #ebe9fb; --p1-soft: #efeafe; --p1-faint: #faf8ff; --p1-t: #5b3fd1;
+    --p2-soft: #fdeee6; --ok-soft: #e6f4ec; --warn-soft: #fdf3e1; --warn-t: #8a4e00;
   }
   * { box-sizing: border-box; }
   body {
@@ -48,26 +52,26 @@
   figure { margin: 16px 0 0; }
   figure svg { width: 100%; height: auto; display: block; }
   figcaption { font-size: 13px; color: var(--text-muted); margin-top: 6px; }
-  .s-box { fill: #ffffff; stroke: var(--text-primary); stroke-width: 1.5; }
+  .s-box { fill: var(--box); stroke: var(--text-primary); stroke-width: 1.5; }
   .s-t { fill: var(--text-primary); font: 600 14px system-ui, sans-serif; }
   .s-s { fill: var(--text-secondary); font: 12.5px system-ui, sans-serif; }
   .s-arrow { stroke: var(--text-secondary); stroke-width: 1.6; fill: none; }
   .s-head { fill: var(--text-secondary); }
   .s-line { stroke: var(--grid); stroke-width: 1; }
-  .s-tick { stroke: #c9c8c3; stroke-width: 1; stroke-dasharray: 2 4; }
+  .s-tick { stroke: var(--tick); stroke-width: 1; stroke-dasharray: 2 4; }
   .s-axt { fill: var(--text-primary); font: 600 12.5px system-ui, sans-serif; }
-  .s-near { fill: #e6f0fb; stroke: var(--accent); stroke-width: 1.5; }
-  .s-neart { fill: #1d5fae; font: 700 12.5px system-ui, sans-serif; }
-  .s-acc { fill: #ebe9fb; stroke: var(--f-acc); stroke-width: 1.5; }
+  .s-near { fill: var(--near-soft); stroke: var(--accent); stroke-width: 1.5; }
+  .s-neart { fill: var(--near-t); font: 700 12.5px system-ui, sans-serif; }
+  .s-acc { fill: var(--acc-soft); stroke: var(--f-acc); stroke-width: 1.5; }
   .s-acct { fill: var(--f-acc); font: 700 12.5px system-ui, sans-serif; }
-  .s-p1 { fill: #efeafe; stroke: var(--f-p1); stroke-width: 1.5; }
-  .s-p1t { fill: #5b3fd1; font: 700 12.5px system-ui, sans-serif; }
-  .s-p2 { fill: #fdeee6; stroke: var(--f-p2); stroke-width: 1.5; }
+  .s-p1 { fill: var(--p1-soft); stroke: var(--f-p1); stroke-width: 1.5; }
+  .s-p1t { fill: var(--p1-t); font: 700 12.5px system-ui, sans-serif; }
+  .s-p2 { fill: var(--p2-soft); stroke: var(--f-p2); stroke-width: 1.5; }
   .s-p2t { fill: var(--f-p2); font: 700 12.5px system-ui, sans-serif; }
-  .s-ok { fill: #e6f4ec; stroke: var(--f-ok); stroke-width: 1.5; }
+  .s-ok { fill: var(--ok-soft); stroke: var(--f-ok); stroke-width: 1.5; }
   .s-okt { fill: var(--f-ok); font: 700 12.5px system-ui, sans-serif; }
-  .s-warn { fill: #fdf3e1; stroke: var(--f-warn); stroke-width: 1.5; }
-  .s-wt { fill: #8a4e00; font: 700 12px system-ui, sans-serif; }
+  .s-warn { fill: var(--warn-soft); stroke: var(--f-warn); stroke-width: 1.5; }
+  .s-wt { fill: var(--warn-t); font: 700 12px system-ui, sans-serif; }
   .s-longt { fill: var(--f-p2); font: 700 12.5px system-ui, sans-serif; }
   figure.wide { width: min(1200px, calc(100vw - 32px)); margin-left: 50%; transform: translateX(-50%); }
   hr { border: 0; border-top: 1px solid var(--grid); margin: 40px 0 0; }
@@ -86,7 +90,7 @@
   <h2>Two Tracks, Two Time Frames</h2>
   <p>MaLT, the weapon systems dashboard under its new name, needs to tie each OSIT system to its weapon system designator, a cleaned-up entity type that marks the physical assets it maintains, and its location. Dates are targets, and the two tracks run in parallel.</p>
   <figure class="wide">
-    <svg viewBox="0 0 1200 430" role="img" aria-labelledby="mT" aria-describedby="mD">
+    <svg viewBox="-2 0 1206 430" role="img" aria-labelledby="mT" aria-describedby="mD">
       <title id="mT">Timeline from now to mid-February. Near term: a spreadsheet maps MaLT's systems now. Long term: watching MaLT on 8 January leads to locking the fields in mid-January, which starts the notice and the build; both meet at the published change in mid-February. Filling in the new data runs on its own.</title>
       <desc id="mD">Near term, systems mapped: a spreadsheet on SIPR now; on 8 January (15 January as backup) we watch MaLT map systems with it; after that MaLT maps from the spreadsheet. What we see on 8 January feeds the long term. Long term, everything inside MaLT: the fields are locked in mid-January. That starts two paths. The 30-day notice is sent when the fields lock and runs straight to the release; a warning says to verify the 30 days end before the mid-February release date. The build inside OSIT, which is cheap to undo, targets late January, with a buffer into early February for MaLT coordination, then tests that the feeds for all data consumers still work. Both paths meet at the published change in mid-February: all bundled changes, costly to undo, for MaLT, CSpOC, SPACECOM and other readers. On its own track, filling in OSIT's new data (identifiers, locations, entity types) opens when we can enter data and doesn't hold up the notice or the release.</desc>
       <defs>
@@ -111,7 +115,7 @@
       <text x="182" y="73" class="s-t">Watch MaLT map systems</text>
       <text x="182" y="90" class="s-s">8 Jan, backup 15 Jan</text>
       <path d="M360,77 H376" class="s-arrow" marker-end="url(#bah)"/>
-      <rect x="380" y="64" width="820" height="26" rx="6" class="s-near" style="fill:#f3f8fd; stroke-dasharray:4 3"/>
+      <rect x="380" y="64" width="820" height="26" rx="6" class="s-near" style="fill:var(--near-faint); stroke-dasharray:4 3"/>
       <text x="394" y="82" class="s-s">MaLT maps from the spreadsheet</text>
 
       <!-- handoff: 8 January feeds the field lock -->
@@ -135,7 +139,7 @@
       <text x="572" y="191" class="s-t">30-day notice</text>
       <text x="572" y="208" class="s-s">sent when the fields lock</text>
       <path d="M760,195 H960 C995,195 995,240 1026,240" class="s-arrow" marker-end="url(#bah)"/>
-      <rect x="790" y="183" width="155" height="24" rx="12" fill="#ffffff"/>
+      <rect x="790" y="183" width="155" height="24" rx="12" style="fill:var(--surface)"/>
       <rect x="790" y="183" width="155" height="24" rx="12" class="s-warn"/>
       <text x="867" y="199" text-anchor="middle" class="s-wt">⚠ Verify 30-day cutoff</text>
 
@@ -145,7 +149,7 @@
       <text x="572" y="291" class="s-t">Build in OSIT</text>
       <text x="572" y="308" class="s-s">cheap to undo</text>
       <path d="M690,295 H701" class="s-arrow" marker-end="url(#bah)"/>
-      <rect x="705" y="270" width="140" height="50" rx="8" class="s-p1" style="fill:#faf8ff; stroke-dasharray:4 3"/>
+      <rect x="705" y="270" width="140" height="50" rx="8" class="s-p1" style="fill:var(--p1-faint); stroke-dasharray:4 3"/>
       <text x="717" y="291" class="s-t">Buffer</text>
       <text x="717" y="308" class="s-s">MaLT coordination</text>
       <path d="M845,295 H856" class="s-arrow" marker-end="url(#bah)"/>
