@@ -73,7 +73,7 @@
   .s-warn { fill: var(--warn-soft); stroke: var(--f-warn); stroke-width: 1.5; }
   .s-wt { fill: var(--warn-t); font: 700 12px system-ui, sans-serif; }
   .s-longt { fill: var(--f-p2); font: 700 12.5px system-ui, sans-serif; }
-  figure.wide { width: min(1200px, calc(100vw - 32px)); margin-left: 50%; transform: translateX(-50%); }
+  figure.wide { width: min(1244px, calc(100vw - 32px)); margin-left: 50%; transform: translateX(-50%); }
   hr { border: 0; border-top: 1px solid var(--grid); margin: 40px 0 0; }
 </style>
 </head>
@@ -90,92 +90,93 @@
   <h2>Two Tracks, Two Time Frames</h2>
   <p>MaLT, the weapon systems dashboard under its new name, needs to tie each OSIT system to its weapon system designator, a cleaned-up entity type that marks the physical assets it maintains, and its location. Dates are targets, and the two tracks run in parallel.</p>
   <figure class="wide">
-    <svg viewBox="-2 0 1206 430" role="img" aria-labelledby="mT" aria-describedby="mD">
-      <title id="mT">Timeline from now to mid-February. Near term: a spreadsheet maps MaLT's systems now. Long term: watching MaLT on 8 January leads to locking the fields in mid-January, which starts the notice and the build; both meet at the published change in mid-February. Filling in the new data runs on its own.</title>
-      <desc id="mD">Near term, systems mapped: a spreadsheet on SIPR now; on 8 January (15 January as backup) we watch MaLT map systems with it; after that MaLT maps from the spreadsheet. What we see on 8 January feeds the long term. Long term, everything inside MaLT: the fields are locked in mid-January. That starts two paths. The 30-day notice is sent when the fields lock and runs straight to the release; a warning says to verify the 30 days end before the mid-February release date. The build inside OSIT, which is cheap to undo, targets late January, with a buffer into early February for MaLT coordination, then tests that the feeds for all data consumers still work. Both paths meet at the published change in mid-February: all bundled changes, costly to undo, for MaLT, CSpOC, SPACECOM and other readers. On its own track, filling in OSIT's new data (identifiers, locations, entity types) opens when we can enter data and doesn't hold up the notice or the release.</desc>
+    <svg viewBox="-2 0 1246 450" role="img" aria-labelledby="mT" aria-describedby="mD">
+      <title id="mT">Timeline from now to mid-February. Track 1: a spreadsheet on SIPR now, and observing MaLT's mapping on 8 January. Track 2: lock the schema fields in mid-January, which starts the 30-day consumer notice and the build; both meet at the published OSIT schema in mid-February. Data population runs on its own.</title>
+      <desc id="mD">Track 1, near-term spreadsheet: a SIPR spreadsheet, available now; observe MaLT mapping on 8 January, backup 15 January; after that MaLT operates on the spreadsheet and S9ALA maintains OSIT updates. Observing MaLT validates the schema requirements. Track 2, published OSIT schema: lock schema fields in mid-January. The 30-day consumer notice, issued at schema lock, runs from mid-January to mid-February and drives the release date; a warning says to confirm there is no earlier MaLT deadline. The build in OSIT, internal and low risk to adjust, targets late January, with a buffer into early February for MaLT coordination, then tests the data feeds for all consumers. Both meet at the published OSIT schema: a single release, disruptive to rework, target mid-February, feeding MaLT, OPS 360, SPACECOM's common operating picture and others. Data population, on an independent timeline, starts once the OSIT fields exist: identifiers, locations and entity types. It runs independently and does not delay the release.</desc>
       <defs>
         <marker id="bah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="s-head"/></marker>
       </defs>
 
       <!-- time axis: labels, not to scale -->
-      <line x1="0" y1="22" x2="0" y2="425" class="s-tick"/><text x="6" y="16" class="s-axt">Now</text>
-      <line x1="170" y1="22" x2="170" y2="425" class="s-tick"/><text x="176" y="16" class="s-axt">Early Jan</text>
-      <line x1="380" y1="22" x2="380" y2="425" class="s-tick"/><text x="386" y="16" class="s-axt">Mid-Jan</text>
-      <line x1="560" y1="22" x2="560" y2="425" class="s-tick"/><text x="566" y="16" class="s-axt">Late Jan</text>
-      <line x1="705" y1="22" x2="705" y2="425" class="s-tick"/><text x="711" y="16" class="s-axt">Early Feb</text>
-      <line x1="1030" y1="22" x2="1030" y2="425" class="s-tick"/><text x="1036" y="16" class="s-axt">Mid-Feb</text>
+      <line x1="0" y1="22" x2="0" y2="445" class="s-tick"/><text x="6" y="16" class="s-axt">Now</text>
+      <line x1="170" y1="22" x2="170" y2="445" class="s-tick"/><text x="176" y="16" class="s-axt">Early Jan</text>
+      <line x1="380" y1="22" x2="380" y2="445" class="s-tick"/><text x="386" y="16" class="s-axt">Mid-Jan</text>
+      <line x1="560" y1="22" x2="560" y2="445" class="s-tick"/><text x="566" y="16" class="s-axt">Late Jan</text>
+      <line x1="712" y1="22" x2="712" y2="445" class="s-tick"/><text x="718" y="16" class="s-axt">Early Feb</text>
+      <line x1="1030" y1="22" x2="1030" y2="445" class="s-tick"/><text x="1036" y="16" class="s-axt">Mid-Feb</text>
 
-      <!-- near term -->
-      <text x="6" y="44" class="s-neart">NEAR TERM · SYSTEMS MAPPED</text>
+      <!-- track 1 -->
+      <text x="6" y="44" class="s-neart">TRACK 1 · NEAR-TERM SPREADSHEET</text>
       <rect x="0" y="52" width="150" height="50" rx="8" class="s-near"/>
-      <text x="12" y="73" class="s-t">Spreadsheet</text>
-      <text x="12" y="90" class="s-s">on SIPR · now</text>
+      <text x="12" y="73" class="s-t">SIPR Spreadsheet</text>
+      <text x="12" y="90" class="s-s">Available now</text>
       <path d="M150,77 H166" class="s-arrow" marker-end="url(#bah)"/>
       <rect x="170" y="52" width="190" height="50" rx="8" class="s-near"/>
-      <text x="182" y="73" class="s-t">Watch MaLT map systems</text>
-      <text x="182" y="90" class="s-s">8 Jan, backup 15 Jan</text>
+      <text x="182" y="73" class="s-t">Observe MaLT Mapping</text>
+      <text x="182" y="90" class="s-s">8 Jan; backup 15 Jan</text>
       <path d="M360,77 H376" class="s-arrow" marker-end="url(#bah)"/>
-      <rect x="380" y="64" width="820" height="26" rx="6" class="s-near" style="fill:var(--near-faint); stroke-dasharray:4 3"/>
-      <text x="394" y="82" class="s-s">MaLT maps from the spreadsheet</text>
+      <rect x="380" y="64" width="856" height="26" rx="6" class="s-near" style="fill:var(--near-faint); stroke-dasharray:4 3"/>
+      <text x="394" y="82" class="s-s">MaLT operates on spreadsheet; S9ALA maintains OSIT updates</text>
 
-      <!-- handoff: 8 January feeds the field lock -->
-      <path d="M265,102 V250 H376" class="s-arrow" stroke-dasharray="4 3" marker-end="url(#bah)"/>
-      <text x="273" y="196" class="s-s">what we see</text>
-      <text x="273" y="211" class="s-s">shapes the fields</text>
+      <!-- handoff: observing MaLT feeds the schema lock -->
+      <path d="M265,102 V265 H376" class="s-arrow" stroke-dasharray="4 3" marker-end="url(#bah)"/>
+      <text x="273" y="226" class="s-s">Validates schema</text>
+      <text x="273" y="241" class="s-s">requirements</text>
 
-      <line x1="0" y1="124" x2="1200" y2="124" class="s-line"/>
-      <text x="6" y="146" class="s-longt">LONG TERM · EVERYTHING INSIDE MaLT</text>
+      <line x1="0" y1="124" x2="1240" y2="124" class="s-line"/>
+      <text x="6" y="146" class="s-longt">TRACK 2 · PUBLISHED OSIT SCHEMA</text>
 
-      <!-- fields locked -->
-      <rect x="380" y="220" width="150" height="60" rx="8" class="s-box"/>
-      <text x="392" y="244" class="s-t">Fields locked</text>
-      <text x="392" y="262" class="s-s">mid-January</text>
-      <path d="M530,240 C548,240 545,195 556,195" class="s-arrow" marker-end="url(#bah)"/>
-      <path d="M530,260 C548,260 545,295 556,295" class="s-arrow" marker-end="url(#bah)"/>
+      <!-- consumer notice: mid-January to mid-February -->
+      <text x="380" y="164" class="s-acct">CONSUMER NOTICE · DRIVES RELEASE DATE</text>
+      <rect x="380" y="172" width="652" height="46" rx="8" class="s-acc"/>
+      <text x="392" y="192" class="s-t">30-Day Consumer Notice</text>
+      <text x="392" y="209" class="s-s">Issued at schema lock</text>
+      <rect x="790" y="183" width="226" height="24" rx="12" style="fill:var(--surface)"/>
+      <rect x="790" y="183" width="226" height="24" rx="12" class="s-warn"/>
+      <text x="903" y="199" text-anchor="middle" class="s-wt">⚠ Confirm no earlier MaLT deadline</text>
+      <path d="M1040,218 V228" class="s-arrow" marker-end="url(#bah)"/>
 
-      <!-- notice path -->
-      <text x="560" y="162" class="s-acct">NOTICE · SETS THE RELEASE DATE</text>
-      <rect x="560" y="170" width="200" height="50" rx="8" class="s-acc"/>
-      <text x="572" y="191" class="s-t">30-day notice</text>
-      <text x="572" y="208" class="s-s">sent when the fields lock</text>
-      <path d="M760,195 H960 C995,195 995,240 1026,240" class="s-arrow" marker-end="url(#bah)"/>
-      <rect x="790" y="183" width="155" height="24" rx="12" style="fill:var(--surface)"/>
-      <rect x="790" y="183" width="155" height="24" rx="12" class="s-warn"/>
-      <text x="867" y="199" text-anchor="middle" class="s-wt">⚠ Verify 30-day cutoff</text>
+      <!-- lock schema fields -->
+      <rect x="380" y="235" width="160" height="60" rx="8" class="s-box"/>
+      <text x="392" y="259" class="s-t">Lock Schema Fields</text>
+      <text x="392" y="277" class="s-s">Mid-January</text>
+      <path d="M460,235 V222" class="s-arrow" marker-end="url(#bah)"/>
+      <path d="M540,265 C550,265 548,300 556,300" class="s-arrow" marker-end="url(#bah)"/>
 
       <!-- build path -->
       <text x="560" y="262" class="s-p1t">BUILD</text>
-      <rect x="560" y="270" width="130" height="50" rx="8" class="s-p1"/>
+      <rect x="560" y="270" width="140" height="60" rx="8" class="s-p1"/>
       <text x="572" y="291" class="s-t">Build in OSIT</text>
-      <text x="572" y="308" class="s-s">cheap to undo</text>
-      <path d="M690,295 H701" class="s-arrow" marker-end="url(#bah)"/>
-      <rect x="705" y="270" width="140" height="50" rx="8" class="s-p1" style="fill:var(--p1-faint); stroke-dasharray:4 3"/>
-      <text x="717" y="291" class="s-t">Buffer</text>
-      <text x="717" y="308" class="s-s">MaLT coordination</text>
-      <path d="M845,295 H856" class="s-arrow" marker-end="url(#bah)"/>
-      <rect x="860" y="270" width="140" height="50" rx="8" class="s-warn"/>
-      <text x="872" y="291" class="s-t">Test feeds</text>
-      <text x="872" y="308" class="s-s">all data consumers</text>
-      <path d="M1000,295 C1015,295 1013,265 1026,265" class="s-arrow" marker-end="url(#bah)"/>
-      <text x="705" y="338" class="s-s">Build targets late January; buffer into early February</text>
+      <text x="572" y="308" class="s-s">Internal; low risk</text>
+      <text x="572" y="322" class="s-s">to adjust</text>
+      <path d="M700,300 H708" class="s-arrow" marker-end="url(#bah)"/>
+      <rect x="712" y="270" width="140" height="60" rx="8" class="s-p1" style="fill:var(--p1-faint); stroke-dasharray:4 3"/>
+      <text x="724" y="291" class="s-t">Buffer</text>
+      <text x="724" y="308" class="s-s">MaLT coordination</text>
+      <path d="M852,300 H860" class="s-arrow" marker-end="url(#bah)"/>
+      <rect x="864" y="270" width="142" height="60" rx="8" class="s-warn"/>
+      <text x="876" y="291" class="s-t">Test Data Feeds</text>
+      <text x="876" y="308" class="s-s">All consumers</text>
+      <path d="M1006,300 C1016,300 1016,290 1026,290" class="s-arrow" marker-end="url(#bah)"/>
+      <text x="712" y="348" class="s-s">Build targets late January; buffer into early February</text>
 
       <!-- release -->
-      <rect x="1030" y="208" width="170" height="92" rx="8" class="s-p2"/>
-      <text x="1042" y="230" class="s-t">Published change</text>
-      <text x="1042" y="249" class="s-s">all bundled changes,</text>
-      <text x="1042" y="265" class="s-s">costly to undo</text>
-      <text x="1042" y="287" class="s-p2t">mid-February</text>
-      <text x="1042" y="318" class="s-s">for MaLT, CSpOC,</text>
-      <text x="1042" y="333" class="s-s">SPACECOM and others</text>
+      <rect x="1030" y="232" width="206" height="96" rx="8" class="s-p2"/>
+      <text x="1042" y="254" class="s-t">Published OSIT Schema</text>
+      <text x="1042" y="273" class="s-s">Single release;</text>
+      <text x="1042" y="288" class="s-s">disruptive to rework</text>
+      <text x="1042" y="312" class="s-p2t">Target: Mid-February</text>
+      <text x="1042" y="346" class="s-s">Feeds MaLT, OPS 360,</text>
+      <text x="1042" y="361" class="s-s">SPACECOM COP, and others</text>
 
-      <!-- side track -->
-      <path d="M680,320 V395 H701" class="s-arrow" stroke-dasharray="3 3" marker-end="url(#bah)"/>
-      <text x="672" y="380" text-anchor="end" class="s-s">opens when we</text>
-      <text x="672" y="395" text-anchor="end" class="s-s">can enter data</text>
-      <text x="705" y="362" class="s-okt">SIDE TRACK · RUNS ON ITS OWN</text>
-      <rect x="705" y="370" width="495" height="50" rx="8" class="s-ok"/>
-      <text x="717" y="391" class="s-t">Filling in OSIT's new data: identifiers, locations, entity types</text>
-      <text x="717" y="408" class="s-s">doesn't hold up the notice or the release</text>
+      <!-- data population -->
+      <path d="M690,330 V412 H708" class="s-arrow" stroke-dasharray="3 3" marker-end="url(#bah)"/>
+      <text x="682" y="397" text-anchor="end" class="s-s">Starts once OSIT</text>
+      <text x="682" y="412" text-anchor="end" class="s-s">fields exist</text>
+      <text x="712" y="380" class="s-okt">DATA POPULATION · INDEPENDENT TIMELINE</text>
+      <rect x="712" y="388" width="524" height="50" rx="8" class="s-ok"/>
+      <text x="724" y="409" class="s-t">Populate OSIT Data: identifiers, locations, entity types</text>
+      <text x="724" y="426" class="s-s">Runs independently; does not delay release</text>
     </svg>
     <figcaption>Dates are targets, and the columns mark time, not length. The near term doesn't wait for the long term: MaLT can map its systems from the spreadsheet while the published change is built.</figcaption>
   </figure>
